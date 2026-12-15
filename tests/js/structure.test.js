@@ -273,6 +273,21 @@ test('year view uses flat metrics and RowButton table rows', () => {
   assert.doesNotMatch(year, /\bPanel\b|StatCard|hs-card/)
 })
 
+test('all view and subscription row use flat list primitives', () => {
+  const all = read('pages/AllView.js')
+  for (const token of ['SegmentedControl', 'SearchField', 'Section']) {
+    assert.ok(all.includes(token), token)
+  }
+  assert.doesNotMatch(all, /\bPanel\b|\bChip\b|hs-card|hs-chip/)
+  assert.doesNotMatch(all, /t\('add'\)/)
+  const row = read('components/rows/SubRow.js')
+  for (const token of ['Badge', 'Tip', 'aria-label']) {
+    assert.ok(row.includes(token), token)
+  }
+  assert.doesNotMatch(row, /\bChip\b|hs-chip/)
+  assert.doesNotMatch(row, /title:/)
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []

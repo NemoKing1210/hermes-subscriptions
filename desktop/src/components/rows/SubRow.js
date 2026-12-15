@@ -1,8 +1,7 @@
-import { Button, icons } from '@hermes/plugin-sdk'
+import { Badge, Button, Tip, icons } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { formatDate, formatMoney } from '../../format.js'
 import { scheduleKey } from '../../lib/labels.js'
-import { Chip } from '../ui.js'
 import { FreezeButton } from './FreezeButton.js'
 import { PaidButton } from './PaidButton.js'
 
@@ -10,33 +9,31 @@ export function SubRow({ entry, busy, t, locale, onTogglePaid, onToggleFrozen, o
   const schedule = scheduleKey(entry)
   const next = entry.next_charge ? formatDate(entry.next_charge, locale) : t('noNextCharge')
   return jsxs('div', {
-    className: 'hs-row hs-row--top',
-    style: { opacity: entry.frozen ? 0.62 : 1 },
+    className: `hs-row hs-row--top${entry.frozen ? ' hs-row--muted' : ''}`,
     children: [
       jsxs('div', {
-        style: { display: 'flex', flex: 1, flexDirection: 'column', gap: 2, minWidth: 0 },
+        className: 'hs-subrow__main',
         children: [
           jsxs('div', {
-            style: { alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 8, minWidth: 0 },
+            className: 'hs-subrow__title',
             children: [
-              jsx('span', {
-                className: 'truncate',
-                style: {
-                  color: 'var(--ui-text-primary)',
-                  fontSize: '0.75rem',
-                  fontWeight: 500,
-                },
-                children: entry.name,
-              }),
-              entry.category ? jsx(Chip, { children: entry.category }) : null,
-              entry.reminder_only ? jsx(Chip, { children: t('reminderOnly') }) : null,
-              entry.paid_this_month ? jsx(Chip, { tone: 'paid', children: t('paidBadge') }) : null,
-              entry.frozen ? jsx(Chip, { tone: 'frozen', children: t('frozenBadge') }) : null,
+              jsx('span', { className: 'hs-subrow__name', children: entry.name }),
+              entry.category
+                ? jsx(Badge, { variant: 'muted', size: 'xs', children: entry.category })
+                : null,
+              entry.reminder_only
+                ? jsx(Badge, { variant: 'muted', size: 'xs', children: t('reminderOnly') })
+                : null,
+              entry.paid_this_month
+                ? jsx(Badge, { variant: 'success', size: 'xs', children: t('paidBadge') })
+                : null,
+              entry.frozen
+                ? jsx(Badge, { variant: 'warn', size: 'xs', children: t('frozenBadge') })
+                : null,
             ].filter(Boolean),
           }),
           jsxs('div', {
-            className: 'hs-note',
-            style: { display: 'flex', flexWrap: 'wrap', gap: 6 },
+            className: 'hs-subrow__meta',
             children: [
               jsx('span', { children: t(schedule.key, schedule.params) }),
               jsx('span', { children: `· ${t('nextCharge')}: ${next}` }),
@@ -49,27 +46,21 @@ export function SubRow({ entry, busy, t, locale, onTogglePaid, onToggleFrozen, o
           }),
           entry.frozen && entry.frozen_since
             ? jsx('div', {
-                className: 'hs-note',
-                style: { color: 'var(--ui-orange)' },
+                className: 'hs-subrow__meta hs-tone-warn',
                 children: `${t('frozenSince')} ${formatDate(entry.frozen_since, locale)}${entry.frozen_note ? ` · ${entry.frozen_note}` : ''}`,
               })
             : null,
-          entry.note && !entry.frozen ? jsx('div', { className: 'hs-note', children: entry.note }) : null,
+          entry.note && !entry.frozen
+            ? jsx('div', { className: 'hs-subrow__meta', children: entry.note })
+            : null,
         ].filter(Boolean),
       }),
-      jsx('div', {
-        className: 'hs-num',
-        style: {
-          flexShrink: 0,
-          textAlign: 'right',
-          width: 92,
-          fontSize: '0.75rem',
-          fontWeight: 500,
-        },
+      jsx('span', {
+        className: 'hs-row__amount',
         children: formatMoney(entry.amount, entry.currency, locale),
       }),
       jsxs('div', {
-        style: { alignItems: 'center', display: 'flex', flexShrink: 0, gap: 4 },
+        className: 'hs-row__actions',
         children: [
           entry.month_charge && !entry.frozen
             ? jsx(PaidButton, {
@@ -85,21 +76,25 @@ export function SubRow({ entry, busy, t, locale, onTogglePaid, onToggleFrozen, o
             onToggle: (next) => onToggleFrozen(entry, next),
             t,
           }),
-          jsx(Button, {
-            'aria-label': t('edit'),
-            onClick: () => onEdit(entry),
-            size: 'icon-xs',
-            title: t('edit'),
-            variant: 'ghost',
-            children: jsx(icons.Pencil, { size: 12 }),
+          jsx(Tip, {
+            label: t('edit'),
+            children: jsx(Button, {
+              'aria-label': t('edit'),
+              onClick: () => onEdit(entry),
+              size: 'icon-xs',
+              variant: 'ghost',
+              children: jsx(icons.Pencil, { size: 12 }),
+            }),
           }),
-          jsx(Button, {
-            'aria-label': t('remove'),
-            onClick: () => onRemove(entry),
-            size: 'icon-xs',
-            title: t('remove'),
-            variant: 'ghost',
-            children: jsx(icons.Trash2, { size: 12 }),
+          jsx(Tip, {
+            label: t('remove'),
+            children: jsx(Button, {
+              'aria-label': t('remove'),
+              onClick: () => onRemove(entry),
+              size: 'icon-xs',
+              variant: 'ghost',
+              children: jsx(icons.Trash2, { size: 12 }),
+            }),
           }),
         ].filter(Boolean),
       }),

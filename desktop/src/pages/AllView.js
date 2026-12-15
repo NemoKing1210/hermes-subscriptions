@@ -1,5 +1,4 @@
 import {
-  Button,
   EmptyState,
   SearchField,
   SegmentedControl,
@@ -8,13 +7,12 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-  icons,
   useValue,
 } from '@hermes/plugin-sdk'
 import { useEffect, useMemo, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { SubRow } from '../components/rows/SubRow.js'
-import { Panel, SectionTitle } from '../components/ui.js'
+import { Section } from '../components/ui.js'
 import { FILTERS, SORTS } from '../const.js'
 import { filterMatch, sortEntries } from '../lib/labels.js'
 import { $filter, $sort } from '../state.js'
@@ -33,7 +31,7 @@ const SORT_KEYS = {
   name: 'sortName',
 }
 
-export function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, onRemove, onAdd }) {
+export function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, onRemove }) {
   const filter = useValue($filter)
   const sort = useValue($sort)
   const [draft, setDraft] = useState('')
@@ -55,10 +53,10 @@ export function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, o
   }, [data.entries, filter, query, sort])
 
   return jsxs('div', {
-    style: { display: 'flex', flexDirection: 'column', gap: 16 },
+    style: { display: 'flex', flexDirection: 'column', gap: 24 },
     children: [
       jsxs('div', {
-        style: { alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 12 },
+        className: 'hs-toolbar',
         children: [
           jsx(SegmentedControl, {
             onChange: (value) => $filter.set(value),
@@ -66,9 +64,9 @@ export function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, o
             value: filter,
           }),
           jsxs('div', {
-            style: { alignItems: 'center', display: 'flex', gap: 8, marginLeft: 'auto' },
+            className: 'hs-toolbar__right',
             children: [
-              jsx('span', { className: 'hs-note', children: t('sortBy') }),
+              jsx('span', { className: 'hs-toolbar__label', children: t('sortBy') }),
               jsxs(Select, {
                 onValueChange: (value) => $sort.set(value),
                 value: sort,
@@ -82,7 +80,7 @@ export function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, o
                 ],
               }),
               jsx(SearchField, {
-                containerClassName: 'w-52',
+                containerClassName: 'hs-search',
                 onChange: setDraft,
                 onClear: () => setDraft(''),
                 placeholder: t('search'),
@@ -92,39 +90,30 @@ export function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, o
           }),
         ],
       }),
-      jsxs(Panel, {
-        children: [
-          jsx(SectionTitle, {
-            hint: `${visible.length}`,
-            right: jsxs(Button, {
-              onClick: () => onAdd && onAdd(),
-              size: 'sm',
-              children: [jsx(icons.Plus, { size: 13 }), jsx('span', { children: t('add') })],
-            }),
-            title: t('allSubs'),
-          }),
-          visible.length
-            ? jsx('div', {
-                style: { display: 'flex', flexDirection: 'column' },
-                children: visible.map((entry) =>
-                  jsx(
-                    SubRow,
-                    {
-                      busy,
-                      entry,
-                      locale,
-                      onEdit,
-                      onRemove,
-                      onToggleFrozen,
-                      onTogglePaid,
-                      t,
-                    },
-                    entry.id
-                  )
-                ),
-              })
-            : jsx(EmptyState, { description: t('emptyHint'), title: t('empty') }),
-        ],
+      jsx(Section, {
+        meta: `${visible.length}`,
+        title: t('allSubs'),
+        children: visible.length
+          ? jsx('div', {
+              className: 'hs-list',
+              children: visible.map((entry) =>
+                jsx(
+                  SubRow,
+                  {
+                    busy,
+                    entry,
+                    locale,
+                    onEdit,
+                    onRemove,
+                    onToggleFrozen,
+                    onTogglePaid,
+                    t,
+                  },
+                  entry.id
+                )
+              ),
+            })
+          : jsx(EmptyState, { description: t('emptyHint'), title: t('empty') }),
       }),
     ],
   })
