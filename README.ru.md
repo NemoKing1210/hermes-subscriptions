@@ -1,14 +1,18 @@
 # hermes-subscriptions
 
-<img src="docs/assets/plugin-icon.png" alt="Иконка Hermes Subscriptions" width="96">
+<p align="center">
+  <img src="docs/assets/plugin-icon.png" alt="Иконка Hermes Subscriptions" width="96">
+</p>
 
 [English](README.md) · **Русский**
 
-[![CI](https://github.com/NemoKing1210/hermes-subscriptions/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/hermes-subscriptions/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![Hermes plugin](https://img.shields.io/badge/Hermes-plugin-7c5cff.svg)](https://github.com/NemoKing1210/hermes-subscriptions)
-[![Languages](https://img.shields.io/badge/i18n-14%20languages-success.svg)](docs/I18N.md)
+<p align="center">
+  <a href="https://github.com/NemoKing1210/hermes-subscriptions/actions/workflows/ci.yml"><img src="https://github.com/NemoKing1210/hermes-subscriptions/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.11%2B-blue.svg" alt="Python 3.11+"></a>
+  <a href="https://github.com/NemoKing1210/hermes-subscriptions"><img src="https://img.shields.io/badge/Hermes-plugin-7c5cff.svg" alt="Hermes plugin"></a>
+  <a href="docs/I18N.md"><img src="https://img.shields.io/badge/i18n-14%20languages-success.svg" alt="Languages"></a>
+</p>
 
 Локальный трекер подписок для [Hermes](https://github.com/NemoKing1210/hermes-subscriptions):
 итоги месяца и года, диаграммы, напоминания, пометки «оплачено заранее», заморозка и опциональная
