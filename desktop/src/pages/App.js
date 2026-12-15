@@ -1,0 +1,382 @@
+import {
+  Button,
+  ScrollArea,
+  Separator,
+  Skeleton,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  host,
+  icons,
+  queryClient,
+  useI18n,
+  usePluginI18n,
+  useQuery,
+  useValue,
+} from '@hermes/plugin-sdk'
+import { useCallback, useEffect, useState } from 'react'
+import { jsx, jsxs } from 'react/jsx-runtime'
+import { getApi } from '../api.js'
+import { ConfirmDelete } from '../components/dialogs/ConfirmDelete.js'
+import { SubscriptionEditor } from '../components/dialogs/SubscriptionEditor.js'
+import { ErrorBoundary } from '../components/ErrorBoundary.js'
+import { ErrorView } from '../components/ErrorView.js'
+import { PageHeader } from '../components/PageHeader.js'
+import { Panel } from '../components/ui.js'
+import { ID, TABS } from '../const.js'
+import { currencyLine, formatMoney, monthLabel } from '../format.js'
+import { makeT, toastError } from '../lib/ui.js'
+import { $editing, $month, $removing, $tab } from '../state.js'
+import { AllView } from './AllView.js'
+import { MonthView } from './MonthView.js'
+import { OverviewView } from './OverviewView.js'
+import { UpcomingView } from './UpcomingView.js'
+import { YearView } from './YearView.js'
+
+const TAB_ICONS = {
+  BarChart3: icons.BarChart3,
+  Clock: icons.Clock,
+  Send: icons.Send,
+  CreditCard: icons.CreditCard,
+  Layers3: icons.Layers3,
+}
+
+export function App({ ctx }) {
+  const t = makeT(usePluginI18n(ID))
+  const { locale } = useI18n()
+  const api = getApi()
+  const tab = useValue($tab)
+  const editing = useValue($editing)
+  const removing = useValue($removing)
+  const [busy, setBusy] = useState('')
+  const [copied, setCopied] = useState(false)
+
+  const overviewQuery = useQuery({
+    queryKey: [ID, 'overview'],
+    queryFn: () => api.overview({ days: 90, months: 12 }),
+    staleTime: 30_000,
+  })
+  const healthQuery = useQuery({
+    queryKey: [ID, 'health'],
+    queryFn: () => api.health(),
+    staleTime: 15_000,
+  })
+  const googleQuery = useQuery({
+    queryKey: [ID, 'google'],
+    queryFn: () => api.googleStatus(),
+    staleTime: 10_000,
+  })
+  const conflictsQuery = useQuery({
+    queryKey: [ID, 'conflicts'],
+    queryFn: () => api.googleConflicts(),
+    staleTime: 10_000,
+  })
+
+  useEffect(() => {
+    api.setClientLocale(locale).catch(() => {})
+  }, [api, locale])
+
+  const refreshAll = useCallback(async () => {
+    await queryClient.invalidateQueries?.({ queryKey: [ID] })
+  }, [])
+
+  const run = useCallback(async (key, work) => {
+    setBusy(key)
+    try {
+      return await work()
+    } finally {
+      setBusy('')
+    }
+  }, [])
+
+  const data = overviewQuery.data
+  const health = healthQuery.data
+  const google = googleQuery.data
+  const conflictCount =
+    conflictsQuery.data?.items?.length ?? google?.conflicts_count ?? health?.conflicts ?? 0
+
+  const onTogglePaid = async (id, month, paid) => {
+    try {
+      await run(`paid:${id}`, () => api.setPaid(id, month, paid))
+      host.notify({ kind: 'info', message: paid ? t('markedPaid') : t('unmarkedPaid') })
+      await refreshAll()
+    } catch (err) {
+      toastError(host, t, err)
+    }
+  }
+
+  const onToggleFrozen = async (entry, frozen) => {
+    try {
+      await run(`freeze:${entry.id}`, () => api.freeze(entry.id, frozen, ''))
+      await refreshAll()
+      host.notify({ kind: 'info', message: frozen ? t('frozenDone') : t('unfrozenDone') })
+    } catch (err) {
+      toastError(host, t, err)
+    }
+  }
+
+  const onMonthPaid = async (month, paid) => {
+    try {
+      await run('paid:month', () => api.setPaidBulk(month, paid))
+      host.notify({ kind: 'info', message: paid ? t('markedWhole') : t('unmarkedWhole') })
+      await refreshAll()
+    } catch (err) {
+      toastError(host, t, err)
+    }
+  }
+
+  const doSync = async () => {
+    try {
+      await run('sync', () => api.sync())
+      host.notify({ kind: 'info', message: t('syncStarted') })
+      await refreshAll()
+    } catch (err) {
+      toastError(host, t, err)
+    }
+  }
+
+  const copySummary = async () => {
+    if (!data) return
+    const month = data.month
+    const base = data.base_currency
+    const lines = [
+      `${t('pageTitle')} · ${data.today}`,
+      `${monthLabel(month.year, month.month, locale)}: ${currencyLine(month.by_currency, locale)}`,
+      `${t('statPaidAhead')}: ${formatMoney(month.paid.total.value, base, locale)} · ${t('statRemaining')}: ${formatMoney(month.remaining.total.value, base, locale)}`,
+      `${t('statYearAll')}: ${formatMoney(data.yearly.total_all, base, locale)}`,
+      '',
+      `${t('upcoming')}:`,
+      ...(data.upcoming || [])
+        .slice(0, 8)
+        .map(
+          (entry) =>
+            `  ${entry.next_charge} · ${entry.name} · ${formatMoney(entry.amount, entry.currency, locale)}`
+        ),
+    ]
+    const writeClipboard = ctx?.os?.writeClipboard
+    const ok = writeClipboard ? await writeClipboard(lines.join('\n')) : false
+    if (ok === false || ok === undefined) {
+      host.notify({ kind: 'error', message: t('copyFailed') })
+      return
+    }
+    setCopied(true)
+    host.notify({ kind: 'info', message: t('copied') })
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  if (overviewQuery.isPending && !data) {
+    return jsxs('div', {
+      style: { display: 'flex', flexDirection: 'column', gap: 12, padding: 16 },
+      children: [
+        jsx(Skeleton, { style: { height: 36, width: '100%' } }),
+        jsx(Skeleton, { style: { height: 96, width: '100%' } }),
+        jsx(Skeleton, { style: { height: 200, width: '100%' } }),
+      ],
+    })
+  }
+  if (overviewQuery.error) {
+    return jsx(ErrorView, {
+      error: overviewQuery.error,
+      onRetry: () => overviewQuery.refetch?.(),
+      t,
+    })
+  }
+  if (!data) return null
+
+  const views = {
+    all: AllView,
+    month: MonthView,
+    overview: OverviewView,
+    upcoming: UpcomingView,
+    year: YearView,
+  }
+  const View = views[tab] || OverviewView
+  const showWelcome = (data.entries || []).length === 0 && !editing
+
+  return jsxs('div', {
+    className: 'hs-page',
+    children: [
+      jsx(PageHeader, {
+        children: jsxs('header', {
+          className: 'hs-header',
+          style: { borderBottom: 'none', padding: 0, flex: 1 },
+          children: [
+            jsx('h1', {
+              className: 'text-sm font-semibold',
+              style: { color: 'var(--ui-text-primary)' },
+              children: t('pageTitle'),
+            }),
+            jsx('span', {
+              className: 'hs-chip hs-num',
+              children: data.entries.length,
+            }),
+            jsx('span', {
+              className: 'hs-note',
+              children: `${t('updated')} ${data.generated_at.replace('T', ' ')}`,
+            }),
+            jsxs('div', {
+              className: 'hs-header__actions',
+              children: [
+                google?.connected
+                  ? jsxs(Button, {
+                      disabled: busy === 'sync',
+                      onClick: () => void doSync(),
+                      size: 'sm',
+                      title: t('syncHint'),
+                      variant: 'secondary',
+                      children: [
+                        jsx(icons.RefreshCw, {
+                          className: busy === 'sync' ? 'animate-spin' : '',
+                          size: 13,
+                        }),
+                        jsx('span', { children: t('sync') }),
+                      ],
+                    })
+                  : null,
+                conflictCount
+                  ? jsxs(Button, {
+                      onClick: () => {
+                        // conflicts dialog is wired in Settings/Page by the integration UI
+                        host.notify({ kind: 'info', message: t('conflicts', { count: conflictCount }) })
+                      },
+                      size: 'sm',
+                      title: t('conflictsTitle'),
+                      variant: 'secondary',
+                      children: [
+                        jsx(icons.AlertTriangle, { size: 13 }),
+                        jsx('span', { children: conflictCount }),
+                      ],
+                    })
+                  : null,
+                jsx(Button, {
+                  'aria-label': t('refresh'),
+                  onClick: () => void refreshAll(),
+                  size: 'icon-xs',
+                  title: t('refresh'),
+                  variant: 'ghost',
+                  children: jsx(icons.RefreshCw, { size: 13 }),
+                }),
+                jsx(Button, {
+                  'aria-label': copied ? t('copied') : t('copySummary'),
+                  onClick: () => void copySummary(),
+                  size: 'icon-xs',
+                  title: copied ? t('copied') : t('copySummaryHint'),
+                  variant: 'ghost',
+                  children: jsx(icons.Copy, { size: 13 }),
+                }),
+                jsxs(Button, {
+                  onClick: () => $editing.set({}),
+                  size: 'sm',
+                  children: [jsx(icons.Plus, { size: 13 }), jsx('span', { children: t('add') })],
+                }),
+              ].filter(Boolean),
+            }),
+          ],
+        }),
+      }),
+      jsx('div', {
+        className: 'hs-tabs-bar',
+        children: jsx(Tabs, {
+          onValueChange: (value) => $tab.set(value),
+          value: tab,
+          children: jsx(TabsList, {
+            style: { flexWrap: 'wrap', height: 'auto', justifyContent: 'flex-start' },
+            children: TABS.map((item) => {
+              const Icon = TAB_ICONS[item.icon] || icons.CreditCard
+              return jsxs(
+                TabsTrigger,
+                {
+                  style: { alignItems: 'center', display: 'inline-flex', gap: 6 },
+                  value: item.id,
+                  children: [jsx(Icon, { size: 13 }), jsx('span', { children: t(item.labelKey) })],
+                },
+                item.id
+              )
+            }),
+          }),
+        }),
+      }),
+      jsx(Separator, {}),
+      jsx(ScrollArea, {
+        style: { flex: 1, minHeight: 0 },
+        children: jsxs('div', {
+          className: 'hs-body',
+          children: [
+            (data.warnings || []).length
+              ? jsx(Panel, {
+                  style: { borderColor: 'var(--ui-orange)' },
+                  children: data.warnings.map((warning) =>
+                    jsxs(
+                      'div',
+                      {
+                        className: 'hs-note',
+                        style: { alignItems: 'center', display: 'flex', gap: 6 },
+                        children: [
+                          jsx(icons.AlertTriangle, {
+                            size: 12,
+                            style: { color: 'var(--ui-orange)' },
+                          }),
+                          jsx('span', {
+                            children: t(`warnings.${warning.code}`, warning.params || {}),
+                          }),
+                        ],
+                      },
+                      `${warning.code}-${JSON.stringify(warning.params || {})}`
+                    )
+                  ),
+                })
+              : null,
+            showWelcome
+              ? jsxs(Panel, {
+                  children: [
+                    jsx('h2', { className: 'hs-card__title', children: t('welcomeTitle') }),
+                    jsx('p', { className: 'hs-note', children: t('welcomeBody') }),
+                    jsx('div', {
+                      style: { display: 'flex', gap: 8, flexWrap: 'wrap' },
+                      children: jsxs(Button, {
+                        onClick: () => $editing.set({}),
+                        size: 'sm',
+                        children: [jsx(icons.Plus, { size: 13 }), jsx('span', { children: t('add') })],
+                      }),
+                    }),
+                  ],
+                })
+              : null,
+            jsx(ErrorBoundary, {
+              t,
+              children: jsx(View, {
+                busy,
+                data,
+                locale,
+                onAdd: () => $editing.set({}),
+                onEdit: (entry) => $editing.set(entry),
+                onMonthPaid,
+                onOpenMonth: (label) => {
+                  $month.set(label)
+                  $tab.set('month')
+                },
+                onRemove: (entry) => $removing.set(entry),
+                onToggleFrozen,
+                onTogglePaid,
+                t,
+              }),
+            }),
+          ].filter(Boolean),
+        }),
+      }),
+      jsx(SubscriptionEditor, {
+        entry: editing,
+        locale,
+        onClose: () => $editing.set(null),
+        open: !!editing,
+        t,
+      }),
+      jsx(ConfirmDelete, {
+        entry: removing,
+        onClose: () => $removing.set(null),
+        open: !!removing,
+        t,
+      }),
+    ],
+  })
+}

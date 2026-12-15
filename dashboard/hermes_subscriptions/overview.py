@@ -53,6 +53,7 @@ def enrich_entry(
 
 def _charge_item(entry: dict, when: date, today: date) -> dict:
     return {
+        "id": entry.get("id"),
         "name": entry["name"],
         "date": when.isoformat(),
         "amount": entry.get("amount"),
