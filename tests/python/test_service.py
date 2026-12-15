@@ -11,7 +11,6 @@ from hermes_subscriptions.service import VERSION, Service
 
 NOW = datetime(2026, 12, 15, 10, 0, 0, tzinfo=UTC)
 FIXED_NOW = "2026-12-15T10:00:00Z"
-FIXTURE = Path(__file__).parent / "fixtures" / "legacy_subscriptions.json"
 
 
 def seed_rates(data_dir: Path, base: str, rates: dict, *, now: datetime = NOW):
@@ -55,7 +54,6 @@ def test_health_and_crud(tmp_path, monkeypatch):
     assert health["frozen"] == 0
     assert health["connected"] is False
     assert health["conflicts"] == 0
-    assert health["legacy_detected"] is False
 
     entry = service.save_subscription(monthly())
     assert entry["name"] == "Streaming"
@@ -101,26 +99,6 @@ def test_config_and_overview(tmp_path, monkeypatch):
     assert data["integration"]["connected"] is False
     assert data["integration"]["conflicts"] == 0
     assert data["integration"]["needs_import_review"] is False
-
-
-def test_legacy_preview_and_import(tmp_path, monkeypatch):
-    service = make_service(tmp_path, monkeypatch)
-    legacy = tmp_path / "workspace" / "subscriptions" / "subscriptions.json"
-    preview = service.legacy_preview()
-    assert preview["found"] is False
-    assert preview["items"] == []
-    legacy.parent.mkdir(parents=True)
-    legacy.write_bytes(FIXTURE.read_bytes())
-    preview = service.legacy_preview()
-    assert preview["found"] is True
-    assert preview["total"] == 5
-    with pytest.raises(PluginError) as bad:
-        service.legacy_import(confirm=False)
-    assert bad.value.code == "bad_request"
-    result = service.legacy_import(confirm=True, selected_indices=[0, 1])
-    assert result["imported"] == 2
-    assert len(service.list_subscriptions()) == 2
-    assert service.health()["legacy_detected"] is True
 
 
 def test_export_json_and_csv(tmp_path, monkeypatch):
@@ -186,7 +164,6 @@ def test_clear_cache_diagnostics_and_no_secrets(tmp_path, monkeypatch):
     assert diagnostics["version"] == "1.0.0"
     assert diagnostics["data_dir"] == str(tmp_path / "data")
     assert "paths" in diagnostics
-    assert diagnostics["legacy_plugin"]["present"] is False
 
     assert (tmp_path / "data" / "cache" / "rates.json").is_file()
     assert service.clear_cache("rates") == {"cleared": ["rates"]}

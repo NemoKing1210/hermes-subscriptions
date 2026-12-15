@@ -75,7 +75,7 @@ def test_calendar_doc_documents_markers_and_conflicts():
     assert "three-way" in text.lower()
 
 
-def test_agents_rules_and_migration_notes():
+def test_agents_rules_and_readme_references():
     agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
     for phrase in (
         "stdlib-only",
@@ -89,8 +89,7 @@ def test_agents_rules_and_migration_notes():
     claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
     assert "AGENTS.md" in claude
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "Migrating from the old plugin" in readme
-    assert "workspace/subscriptions/subscriptions.json" in readme
+    assert "Google Calendar" in readme
     assert "google_token.json" in readme
 
 
@@ -175,3 +174,35 @@ def test_justfile_has_contributor_targets():
         "ci",
     ):
         assert f"{target}:" in text, target
+
+
+def test_no_legacy_plugin_references():
+    import re
+
+    root = ROOT
+    forbidden = re.compile(
+        r"legacy|old plugin|old personal|hermes_sub\b|subs\.sh|google-workspace|"
+        r"workspace/subscriptions|LegacyDialog|legacyPreview|legacyImport|migrate\.py",
+        re.IGNORECASE,
+    )
+    skip_dirs = {".git", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache", ".superpowers"}
+    offenders = []
+    for path in root.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root).as_posix()
+        if any(part in skip_dirs for part in path.relative_to(root).parts):
+            continue
+        if rel.startswith("docs/superpowers/"):
+            continue
+        if rel == "tests/python/test_repo_docs.py":
+            continue
+        if path.suffix.lower() in {".pyc", ".pyo", ".png", ".jpg", ".zip"}:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        if forbidden.search(text):
+            offenders.append(rel)
+    assert offenders == []

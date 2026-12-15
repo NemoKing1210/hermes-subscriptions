@@ -51,8 +51,6 @@ export function createApi(rest) {
     freeze: (id, frozen, note) => post(`/subscriptions/${encodeURIComponent(id)}/freeze`, { frozen, note }),
     setPaid: (id, month, paid) => post('/paid', { id, month, paid }),
     setPaidBulk: (month, paid) => post('/paid/bulk', { month, paid }),
-    legacyPreview: () => get('/legacy/preview'),
-    legacyImport: (body) => post('/legacy/import', body),
     clearCache: (kind) => post('/cache/clear', { kind }),
     exportUrl: (format = 'json') => `${EXPORT_BASE_URL}/export?format=${encodeURIComponent(format)}`,
     diagnostics: () => get('/diagnostics'),

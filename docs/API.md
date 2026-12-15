@@ -19,7 +19,7 @@ A failure returns an HTTP status and a structured body:
 The UI renders `errors.<code>` from the active locale catalog and interpolates `params`. Codes
 include `bad_request`, `subscription_not_found`, `not_found`, `invalid_name`, `invalid_amount`,
 `invalid_currency`, `invalid_period`, `invalid_day`, `invalid_month`, `invalid_weekday`,
-`invalid_date`, `invalid_remind_days`, `validation_error`, `legacy_not_found`, `legacy_corrupt`,
+`invalid_date`, `invalid_remind_days`, `validation_error`,
 `google_not_configured`, `google_no_client`, `google_needs_auth`, `google_auth_expired`,
 `google_auth_failed`, `google_bad_client`, `google_bad_token`, `google_token_missing_client`,
 `google_scope_missing`, `google_rate_limited`, `google_unavailable`, `google_bad_response`,
@@ -31,7 +31,7 @@ include `bad_request`, `subscription_not_found`, `not_found`, `invalid_name`, `i
 
 | Method | Path | Body / query | Returns |
 | --- | --- | --- | --- |
-| `GET` | `/health` | — | `{version, subscriptions, frozen, connected, conflicts, legacy_detected}` |
+| `GET` | `/health` | — | `{version, subscriptions, frozen, connected, conflicts, storage_corrupt}` |
 | `GET` | `/config` | — | normalized config |
 | `PUT` | `/config` | `{"patch": {...}}` | config after merge |
 | `POST` | `/client-locale` | `{"locale": "ru"}` | `{locale}` |
@@ -42,8 +42,6 @@ include `bad_request`, `subscription_not_found`, `not_found`, `invalid_name`, `i
 | `POST` | `/subscriptions/{id}/freeze` | `{frozen, note?}` | `{ok, entry}` |
 | `POST` | `/paid` | `{id, month, paid}` | `{ok, entry}` |
 | `POST` | `/paid/bulk` | `{month, paid}` | `{ok, touched}` |
-| `GET` | `/legacy/preview` | — | legacy file preview |
-| `POST` | `/legacy/import` | `{confirm, selectedIndices?, createDuplicates?}` | `{imported, skipped, ids}` |
 | `POST` | `/cache/clear` | `{"kind": "rates"}` | `{cleared: ["rates"]}` |
 | `GET` | `/export` | `format=json\|csv` | file download with `Content-Disposition` |
 | `GET` | `/diagnostics` | — | paths, versions, sizes, last sync, no secrets |

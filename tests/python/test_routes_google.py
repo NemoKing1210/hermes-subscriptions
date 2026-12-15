@@ -102,7 +102,8 @@ def test_import_sync_conflicts_and_disconnect_routes(tmp_path, monkeypatch):
         tmp_path, monkeypatch, connected=False, policy={"syncDebounceMs": 0}
     )
     fields = snapshot_of(make_entry(name="Old", amount=5, day=10))
-    provider.add_candidate("legacy-1", "legacy", fields)
+    fields["id"] = "orphan-import-id"
+    provider.add_candidate("orphan-1", "managed", fields)
     selected = client.post("/integrations/google/calendar", json={"action": "select", "calendarId": "cal-1"})
     assert selected.status_code == 200
     assert selected.json()["needsImportReview"] is True
@@ -113,7 +114,7 @@ def test_import_sync_conflicts_and_disconnect_routes(tmp_path, monkeypatch):
     preview = client.post("/integrations/google/import/preview", json={"includeUnmarked": True})
     assert preview.status_code == 200
     assert preview.json()["total"] == 1
-    applied = client.post("/integrations/google/import/apply", json={"eventIds": ["legacy-1"]})
+    applied = client.post("/integrations/google/import/apply", json={"eventIds": ["orphan-1"]})
     assert applied.status_code == 200
     assert applied.json()["imported"] == 1
     assert state_store.load()["needsImportReview"] is False

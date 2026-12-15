@@ -39,8 +39,7 @@ Every managed event is marked in three ways:
    - `hermesSubscriptionId = <uuid>`
    - `hermesSubscriptionRevision = <revision>`
    - `hermesSubscriptionSource = hermes-subscriptions`
-2. **Visible summary**: `💳 {name}` or `💳 {name} — {amount} {currency}` (keeps compatibility with
-   the old plugin's events).
+2. **Visible summary**: `💳 {name}` or `💳 {name} — {amount} {currency}`.
 3. **Portable footer line** at the end of the description:
    `[hermes-subscriptions:v1:<uuid>]` on its own line, preceded by the user note and a blank line.
    The footer survives clients that hide extended properties and makes events self-identifying on
@@ -68,13 +67,11 @@ local day clamping:
 Reminders become popup overrides only for `remind_days * 1440` values Google accepts; unsupported
 values are omitted and reported in sync warnings.
 
-### Legacy and unmarked events
+### Unmarked events
 
-Legacy parsing recognises `hermes_sub` private properties, old Russian description labels
-(`Подписка:`, `Стоимость:`, `Период:`, `День списания:`, `— создано Hermes`) and the old `💳`
-summary. Import preview can optionally list unmarked events in the selected calendar and parse them
+Import preview can optionally list unmarked events in the selected calendar and parse them
 heuristically (summary, amount/currency, RRULE, reminders, note) with a confidence level. Nothing is
-imported without explicit selection; matched legacy candidates can link to an already-imported
+imported without explicit selection; matched candidates can link to an already-imported
 subscription by schedule signature (normalized name + period + day/month/weekday/date).
 
 ## Three-way merge
@@ -87,7 +84,7 @@ for each shared field:
 - local unchanged, remote changed → pull into the local subscription (bump revision);
 - both changed to the same value → update base;
 - both changed differently → field conflict;
-- adopted links (imported legacy/unmarked events) are rewritten once into canonical marked format.
+- adopted links (imported unmarked events) are rewritten once into canonical marked format.
 
 Conflict policies: `ask` (default: pause that subscription, persist a conflict record with field
 diffs and a `suggested` merge), `local` (Hermes wins automatically), `remote` (calendar wins).
@@ -113,7 +110,7 @@ side-by-side diffs and `suggested` merges non-conflicting fields automatically.
 
 ## Import gate and calendar switch
 
-Selecting a calendar scans for managed/legacy candidates; if any exist `needsImportReview` is set
+Selecting a calendar scans for managed candidates; if any exist `needsImportReview` is set
 and sync is blocked with `409 import_review_required` until the user imports selected events or skips.
 Changing calendars is explicit: `move` deletes managed events from the old calendar (only events
 with the Hermes marker), recreates them in the new one on the next sync; `leave` keeps old events.

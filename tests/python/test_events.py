@@ -122,7 +122,7 @@ def test_base_dataclasses():
     result = FetchResult(events=[remote], next_sync_token="tok")
     assert result.full_resync is False
     candidate = ImportCandidate(
-        remote_id="e1", source="legacy", fields={"name": "X"}, confidence="high", raw_summary="💳 X"
+        remote_id="e1", source="unmarked", fields={"name": "X"}, confidence="high", raw_summary="💳 X"
     )
     assert candidate.matched_subscription_id is None
     assert candidate.duplicate_of is None

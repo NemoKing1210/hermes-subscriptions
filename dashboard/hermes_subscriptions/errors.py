@@ -22,8 +22,6 @@ DETAILS: dict[str, str] = {
     "invalid_remind_days": "Reminder days must be integers between 0 and 30",
     "storage_corrupt": "Stored data could not be read",
     "fx_unavailable": "Exchange rates are unavailable",
-    "legacy_not_found": "No legacy subscriptions file found",
-    "legacy_corrupt": "The legacy subscriptions file could not be read",
     "google_not_configured": "Google Calendar is not connected",
     "google_no_client": "Google OAuth client credentials are missing",
     "google_needs_auth": "Google authorisation is required",

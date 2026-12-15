@@ -99,7 +99,7 @@ def test_subscription_crud_paid_freeze_routes(tmp_path, monkeypatch):
     assert gone.json()["code"] == "subscription_not_found"
 
 
-def test_overview_legacy_cache_export_diagnostics_routes(tmp_path, monkeypatch):
+def test_overview_cache_export_diagnostics_routes(tmp_path, monkeypatch):
     client, service = make_client(tmp_path, monkeypatch)
     service.save_subscription(monthly())
     overview = client.get("/overview?days=30&months=12")
@@ -107,13 +107,6 @@ def test_overview_legacy_cache_export_diagnostics_routes(tmp_path, monkeypatch):
     data = overview.json()
     assert data["month"]["by_currency"] == {"USD": 10}
     assert data["integration"]["connected"] is False
-
-    preview = client.get("/legacy/preview")
-    assert preview.status_code == 200
-    assert preview.json()["found"] is False
-    legacy_denied = client.post("/legacy/import", json={})
-    assert legacy_denied.status_code == 400
-    assert legacy_denied.json()["code"] == "bad_request"
 
     cleared = client.post("/cache/clear", json={"kind": "rates"})
     assert cleared.status_code == 200

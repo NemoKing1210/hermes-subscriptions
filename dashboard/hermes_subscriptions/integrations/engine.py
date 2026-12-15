@@ -1298,12 +1298,7 @@ def _import_apply_impl(
             continue
         source = candidate.get("source")
         matched = candidate.get("matchedSubscriptionId")
-        if (
-            action != "create"
-            and (action == "link" or (source == "legacy" and matched))
-            and matched
-            and matched in entries_by_id
-        ):
+        if action != "create" and action == "link" and matched and matched in entries_by_id:
             entry = entries_by_id[matched]
             links[matched] = {
                 "eventId": event_id,

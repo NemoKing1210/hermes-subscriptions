@@ -10,7 +10,7 @@ Hermes process
 │   └── dashboard/
 │       ├── plugin_api.py           → FastAPI router at /api/plugins/hermes-subscriptions/
 │       └── hermes_subscriptions/   → stdlib-only domain package
-│           ├── paths.py            data locations (plugin_data_dir, legacy path)
+│           ├── paths.py            data locations (plugin_data_dir, config/state paths)
 │           ├── errors.py           PluginError + structured codes
 │           ├── storage.py          atomic JSON + JsonStore + quarantine
 │           ├── constants.py        periods, sync fields, policy enums
@@ -22,7 +22,6 @@ Hermes process
 │           ├── currency.py         base currency + open.er-api.com cache
 │           ├── http.py             urllib client with limits
 │           ├── overview.py         totals, timeline, categories, insights
-│           ├── migrate.py          legacy workspace JSON import preview/apply
 │           ├── chat.py             localized /subscriptions replies
 │           ├── service.py          facade + Google orchestration + sync worker
 │           └── integrations/
@@ -32,7 +31,7 @@ Hermes process
 │               └── google/
 │                   ├── oauth.py    PKCE loopback OAuth, credentials, refresh/revoke
 │                   ├── api.py      Calendar REST client with retries
-│                   ├── mapping.py  subscription ↔ Google event, RRULE, legacy parsing
+│                   ├── mapping.py  subscription ↔ Google event, RRULE, event parsing
 │                   └── provider.py CalendarProvider implementation
 └── Desktop renderer
     └── desktop/plugin.js           committed bundle of desktop/src/

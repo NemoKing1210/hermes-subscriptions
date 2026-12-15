@@ -68,8 +68,7 @@ python -m pytest tests/python/test_engine_sync.py -v
 
 `pyproject.toml` sets `pythonpath = ["dashboard"]`, so tests import `hermes_subscriptions` directly.
 Network is never used in the suite: Google, HTTP and provider behavior are tested through
-`tests/python/fakes.py` (`FakeHttp`, `FakeProvider`) and fixtures. Legacy migration fixtures live in
-`tests/python/fixtures/`.
+`tests/python/fakes.py` (`FakeHttp`, `FakeProvider`).
 
 ### JavaScript
 

@@ -217,43 +217,6 @@ def test_parse_rrule_candidates_and_errors():
         mapping.parse_rrule(["RRULE:FREQ=DAILY"], date(2026, 12, 15))
 
 
-def test_parse_legacy_russian_event():
-    legacy = RemoteEvent(
-        remote_id="legacy-1",
-        etag="",
-        updated="",
-        status="confirmed",
-        summary="💳 1Password — 4.08 $",
-        description=(
-            "Подписка: 1Password\n"
-            "Стоимость: 4.08 $\n"
-            "Период: monthly\n"
-            "День списания: 21\n"
-            "Discount until 2027\n"
-            "— создано Hermes"
-        ),
-        start_date="2026-12-21",
-        end_date="2026-12-22",
-        recurrence=["RRULE:FREQ=MONTHLY;BYMONTHDAY=21"],
-        reminder_minutes=[4320, 1440],
-        private_props={"hermes_sub": "1password-21"},
-    )
-    candidate = mapping.parse_legacy_event(legacy)
-    assert candidate is not None
-    assert candidate.source == "legacy"
-    assert candidate.confidence == "high"
-    assert candidate.raw_summary == "💳 1Password — 4.08 $"
-    fields = candidate.fields
-    assert fields["name"] == "1Password"
-    assert fields["amount"] == 4.08
-    assert fields["currency"] == "USD"
-    assert fields["period"] == "monthly"
-    assert fields["day"] == 21
-    assert fields["remind_days"] == [1, 3]
-    assert "Discount until 2027" in fields["note"]
-    assert "создано Hermes" not in fields["note"]
-
-
 def test_parse_unmarked_recurring_event():
     unmarked = RemoteEvent(
         remote_id="u-1",

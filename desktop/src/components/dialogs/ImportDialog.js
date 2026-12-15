@@ -39,7 +39,7 @@ export function ImportDialog({ t }) {
     if (!open || !preview.data) return
     const next = {}
     for (const item of preview.data.items || []) {
-      if (item.source === 'legacy' && item.matchedSubscriptionId) next[item.remoteId] = 'link'
+      if (item.matchedSubscriptionId) next[item.remoteId] = 'link'
       else next[item.remoteId] = 'create'
     }
     setActions(next)

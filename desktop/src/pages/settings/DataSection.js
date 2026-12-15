@@ -2,16 +2,10 @@ import { Button, ListRow, host, useQuery, queryClient } from '@hermes/plugin-sdk
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { ID } from '../../const.js'
-import { $legacyOpen } from '../../state.js'
 import { errorText } from '../../lib/ui.js'
 
 export function DataSection({ t }) {
   const api = getApi()
-  const legacy = useQuery({
-    queryKey: [ID, 'legacy'],
-    queryFn: () => api.legacyPreview(),
-    staleTime: 30_000,
-  })
   const diagnostics = useQuery({
     queryKey: [ID, 'diagnostics'],
     queryFn: () => api.diagnostics(),
@@ -28,25 +22,11 @@ export function DataSection({ t }) {
     }
   }
 
-  const legacyCount = legacy.data?.total || 0
   const paths = diagnostics.data?.paths || {}
 
   return jsxs('div', {
     className: 'hs-settings-section',
     children: [
-      jsx(ListRow, {
-        title: t('settings_legacy'),
-        description: legacy.data?.found
-          ? t('settings_legacyFound', { count: legacyCount })
-          : t('settings_legacyNone'),
-        action: jsx(Button, {
-          disabled: !legacy.data?.found || !legacyCount,
-          onClick: () => $legacyOpen.set(true),
-          size: 'xs',
-          variant: 'secondary',
-          children: t('settings_legacyImport'),
-        }),
-      }),
       jsx(ListRow, {
         title: t('settings_export'),
         description: t('settings_exportHint'),
@@ -81,9 +61,6 @@ export function DataSection({ t }) {
       jsx(ListRow, {
         title: t('settings_dataPath'),
         description: diagnostics.data?.data_dir || '—',
-        action: diagnostics.data?.legacy_plugin?.present
-          ? jsx('span', { className: 'hs-chip hs-chip--frozen', children: t('settings_legacyPlugin') })
-          : null,
       }),
       jsxs('div', {
         className: 'hs-stack hs-stack--sm',

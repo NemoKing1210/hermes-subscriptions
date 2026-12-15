@@ -24,9 +24,9 @@ currency conversion or connect Google Calendar.
 - **Subscription editor** — flexible periods (monthly, quarterly, yearly, weekly, once), ISO
   currencies, reminders, categories, notes and freezing.
 - **Local-first storage** — versioned JSON in Hermes `plugin-data`, atomic writes, atomic
-  `id`/`revision`/`updated_at` tracking, legacy import from the old personal plugin.
+  `id`/`revision`/`updated_at` tracking.
 - **Google Calendar integration (optional)** — self-contained OAuth with loopback + PKCE, create or
-  select a calendar, import existing marked/legacy events, push and pull changes, and resolve
+  select a calendar, import existing marked events, push and pull changes, and resolve
   conflicts field by field.
 - **Three-way merge** — base snapshots, automatic non-conflicting merges, explicit conflict queue
   with `Hermes wins` / `Calendar wins` / ask policy.
@@ -68,9 +68,7 @@ automatically.
 1. Enable the plugin and open **Subscriptions**.
 2. Add a subscription manually, or connect Google Calendar in **Settings → Plugins → Subscriptions →
    Calendars**.
-3. If a legacy `subscriptions.json` from the old personal plugin exists, use **Data → Review and
-   import**.
-4. Optional: connect currency conversion by choosing a base currency in **General** (auto follows
+3. Optional: connect currency conversion by choosing a base currency in **General** (auto follows
    your language, or pick any ISO 4217 code).
 
 ## Settings
@@ -79,7 +77,7 @@ automatically.
 | --- | --- |
 | **General** | Base currency, converted totals, default tab, upcoming horizon, default reminder days, composer button |
 | **Calendars** | Google Calendar connection, OAuth client/token, calendar selection/creation, import, conflict and sync policy, sync now, disconnect |
-| **Data** | Legacy subscriptions import, JSON/CSV export, exchange-rate cache, paths, diagnostics |
+| **Data** | JSON/CSV export, exchange-rate cache, paths, diagnostics |
 | **About** | Version, repository, license, outbound hosts, data folder, diagnostics |
 
 ## Calendar integration
@@ -98,9 +96,9 @@ required.
    the first sync.
 
 Events created by Hermes carry a structured private marker and a portable footer line
-(`[hermes-subscriptions:v1:<id>]`). Old plugin events are recognised for import. Matching
-subscriptions use a stable id, so edits on either side are merged; conflicting edits, deletions and
-unreadable events become conflicts you resolve in the UI. See [docs/CALENDAR.md](docs/CALENDAR.md).
+(`[hermes-subscriptions:v1:<id>]`). Matching subscriptions use a stable id, so edits on either
+side are merged; conflicting edits, deletions and unreadable events become conflicts you resolve in
+the UI. See [docs/CALENDAR.md](docs/CALENDAR.md).
 
 ### Privacy and network
 
@@ -131,23 +129,6 @@ supported and are never returned by APIs, logs or diagnostics. See [SECURITY.md]
 ```
 
 Mutations stay in the desktop page; chat is read-only apart from sync and language.
-
-## Migrating from the old plugin
-
-The old personal `subscriptions` plugin kept `workspace/subscriptions/subscriptions.json` and used
-`scripts/subs.sh` plus the `google-workspace` skill. This plugin does not depend on either.
-
-- **Legacy JSON**: copy the old `subscriptions.json` to
-  `<HERMES_HOME>/workspace/subscriptions/subscriptions.json`, open **Settings → Data**, review the
-  preview and import selected entries. The old file is never modified or deleted. Symbol currencies
-  (`₽`, `$`, `€`) are normalised to ISO codes; quarterly entries derive an anchor month.
-- **Legacy calendar events**: the import dialog recognises old events marked with
-  `hermes_sub` / `💳` / `— создано Hermes`, and can link them to already-imported subscriptions.
-- **Old token**: paste the old `google_token.json` into the OAuth wizard; it is accepted if it
-  carries the matching client id and secret.
-- **Command collision**: the old plugin also registers `/subscriptions`. Disable the old plugin
-  before enabling this one; both cannot own the command at once. The new plugin uses id
-  `hermes-subscriptions` and never modifies the old plugin.
 
 ## Development
 

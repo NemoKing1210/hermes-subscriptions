@@ -157,7 +157,8 @@ def test_google_auth_delegation_with_fake_provider(tmp_path, monkeypatch):
 def test_calendar_select_creates_import_gate_and_clears_via_apply_or_skip(tmp_path, monkeypatch):
     service, provider, state_store = make_service(tmp_path, monkeypatch, connected=False)
     fields = snapshot_of(make_entry(name="Old", amount=5, day=10))
-    provider.add_candidate("legacy-1", "legacy", fields)
+    fields["id"] = "orphan-import-id"
+    provider.add_candidate("orphan-1", "managed", fields)
     result = service.google_change_calendar({"action": "select", "calendarId": "cal-1"})
     assert result["calendar"]["id"] == "cal-1"
     assert result["needsImportReview"] is True
@@ -172,7 +173,7 @@ def test_calendar_select_creates_import_gate_and_clears_via_apply_or_skip(tmp_pa
 
     preview = service.google_import_preview(include_unmarked=True)
     assert preview["total"] == 1
-    applied = service.google_import_apply({"eventIds": ["legacy-1"]})
+    applied = service.google_import_apply({"eventIds": ["orphan-1"]})
     assert applied["imported"] == 1
     assert state_store.load()["needsImportReview"] is False
     assert service.google_status()["needs_import_review"] is False

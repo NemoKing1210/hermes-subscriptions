@@ -41,11 +41,6 @@ def data_dir() -> Path:
     return root
 
 
-def legacy_subscriptions_path() -> Path:
-    """Where the old personal plugin kept its subscriptions file (read-only)."""
-    return _hermes_home() / "workspace" / "subscriptions" / "subscriptions.json"
-
-
 def subscriptions_path() -> Path:
     return data_dir() / "subscriptions.json"
 

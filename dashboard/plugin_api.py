@@ -136,27 +136,6 @@ async def set_paid_bulk(body: dict = Body(default_factory=dict)):
     return await _run(apply)
 
 
-@router.get("/legacy/preview")
-async def legacy_preview():
-    return await _run(lambda: get_service().legacy_preview())
-
-
-@router.post("/legacy/import")
-async def legacy_import(body: dict = Body(default_factory=dict)):
-    def apply():
-        data = _require_dict(body)
-        selected = data.get("selectedIndices")
-        if selected is not None and not isinstance(selected, list):
-            raise error("bad_request", status=400, field="selectedIndices")
-        return get_service().legacy_import(
-            confirm=bool(data.get("confirm")),
-            selected_indices=selected,
-            create_duplicates=bool(data.get("createDuplicates")),
-        )
-
-    return await _run(apply)
-
-
 @router.post("/cache/clear")
 async def clear_cache(body: dict = Body(default_factory=dict)):
     def apply():

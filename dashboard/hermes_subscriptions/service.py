@@ -1,4 +1,4 @@
-"""Service facade over storage, overview, migration, chat and integrations."""
+"""Service facade over storage, overview, chat and integrations."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import chat, i18n, migrate, paths
+from . import chat, i18n, paths
 from . import overview as overview_module
 from .constants import AUTO_SYNC, CONFLICT_POLICIES, STORE_VERSION
 from .currency import RatesService, resolve_base_currency
@@ -235,7 +235,6 @@ class Service:
             "frozen": sum(1 for entry in entries if entry.get("frozen")),
             "connected": summary["connected"],
             "conflicts": summary["conflicts"],
-            "legacy_detected": paths.legacy_subscriptions_path().is_file(),
             "storage_corrupt": getattr(self.store, "last_load_error", None) == "storage_corrupt",
         }
 
@@ -329,48 +328,7 @@ class Service:
         self._after_local_mutation()
         return touched
 
-    # -- legacy / cache / export / diagnostics ------------------------------
-
-    def legacy_preview(self) -> dict:
-        legacy_path = paths.legacy_subscriptions_path()
-        try:
-            return migrate.preview_legacy(
-                legacy_path,
-                self.store.load_subscriptions(),
-                today=self._today(),
-                now=self._iso_now(),
-            )
-        except PluginError as exc:
-            if exc.code == "legacy_not_found":
-                return {
-                    "found": False,
-                    "path": str(legacy_path),
-                    "total": 0,
-                    "items": [],
-                    "warnings": [],
-                    "duplicates": 0,
-                }
-            raise
-
-    def legacy_import(
-        self,
-        confirm: bool,
-        selected_indices: list[int] | None = None,
-        create_duplicates: bool = False,
-    ) -> dict:
-        if not confirm:
-            raise error("bad_request", status=400, field="confirm")
-        preview = self.legacy_preview()
-        if not preview.get("found") or not preview.get("items"):
-            return {"imported": 0, "skipped": 0, "ids": []}
-        result = migrate.apply_legacy(
-            self.store,
-            preview["items"],
-            selected_indices=selected_indices,
-            create_duplicates=create_duplicates,
-        )
-        self._after_local_mutation()
-        return result
+    # -- cache / export / diagnostics ---------------------------------------
 
     def clear_cache(self, kind: str) -> dict:
         if kind != "rates":
@@ -436,7 +394,6 @@ class Service:
         }
 
     def diagnostics(self) -> dict:
-        legacy_plugin_dir = paths.hermes_home() / "plugins" / "subscriptions"
         paths_map = {
             "subscriptions": self.store.subscriptions_store.path,
             "config": self.store.config_store.path,
@@ -452,12 +409,6 @@ class Service:
             "paths": {key: str(value) for key, value in paths_map.items()},
             "files": {
                 key: value.stat().st_size if value.is_file() else 0 for key, value in paths_map.items()
-            },
-            "legacy_subscriptions": str(paths.legacy_subscriptions_path()),
-            "legacy_detected": paths.legacy_subscriptions_path().is_file(),
-            "legacy_plugin": {
-                "present": legacy_plugin_dir.is_dir(),
-                "path": str(legacy_plugin_dir),
             },
             "google": self._google_diagnostics(),
             "storage": {

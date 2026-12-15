@@ -1,17 +1,17 @@
 // desktop/src/index.js
 import {
-  Button as Button19,
+  Button as Button18,
   COMPOSER_AREAS,
   PALETTE_AREA,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
   TRANSCRIPT_DIRECTIVE_AREA,
-  host as host11,
+  host as host10,
   icons as icons8,
   usePluginI18n as usePluginI18n3,
-  useQuery as useQuery14
+  useQuery as useQuery13
 } from "@hermes/plugin-sdk";
-import { jsx as jsx32 } from "react/jsx-runtime";
+import { jsx as jsx31 } from "react/jsx-runtime";
 
 // desktop/src/const.js
 var ID = "hermes-subscriptions";
@@ -103,8 +103,6 @@ function createApi(rest) {
     freeze: (id, frozen, note) => post(`/subscriptions/${encodeURIComponent(id)}/freeze`, { frozen, note }),
     setPaid: (id, month, paid) => post("/paid", { id, month, paid }),
     setPaidBulk: (month, paid) => post("/paid/bulk", { month, paid }),
-    legacyPreview: () => get("/legacy/preview"),
-    legacyImport: (body) => post("/legacy/import", body),
     clearCache: (kind) => post("/cache/clear", { kind }),
     exportUrl: (format2 = "json") => `${EXPORT_BASE_URL}/export?format=${encodeURIComponent(format2)}`,
     diagnostics: () => get("/diagnostics"),
@@ -151,8 +149,6 @@ var ar_default = {
     invalid_remind_days: "يجب أن تكون أيام التذكير أعداداً صحيحة بين 0 و30.",
     storage_corrupt: "تعذرت قراءة البيانات المخزنة.",
     fx_unavailable: "أسعار الصرف غير متاحة الآن.",
-    legacy_not_found: "لم يتم العثور على ملف الاشتراكات القديم.",
-    legacy_corrupt: "تعذرت قراءة ملف الاشتراكات القديم.",
     google_not_configured: "Google Calendar غير متصل.",
     google_no_client: "بيانات اعتماد عميل Google OAuth مفقودة.",
     google_needs_auth: "يلزم تصريح Google.",
@@ -179,7 +175,6 @@ var ar_default = {
   },
   warnings: {
     missing_amount: "لا يحتوي «{name}» على مبلغ.",
-    legacy_skipped_entry: "تم تخطي الإدخال {index}.",
     reminder_unsupported: "لا يمكن حفظ بعض أيام التذكير في تقويم Google لـ «{name}».",
     duplicate_event: "تم تجاهل حدث تقويم مكرر ({subscriptionId})."
   },
@@ -395,7 +390,6 @@ var ar_default = {
   importMatched: "يطابق الموجود",
   importOpen: "استيراد من التقويم",
   importSkip: "تخطي الاستيراد",
-  importSource_legacy: "الملحق القديم",
   importSource_managed: "Hermes",
   importSource_unmarked: "غير مؤشر",
   importTitle: "استيراد من التقويم",
@@ -419,14 +413,6 @@ var ar_default = {
       many: "بعد {count} يوماً"
     }
   },
-  legacyBanner: "تم العثور على ملف الملحق القديم مع {count} اشتراك.",
-  legacyBannerTitle: "تم العثور على اشتراكات قديمة",
-  legacyEmpty: "لا يوجد شيء للاستيراد.",
-  legacyHint: "راجع اشتراكات الملحق الشخصي القديم قبل الاستيراد.",
-  legacyImport: "استيراد",
-  legacyImported: "تم استيراد {count} اشتراك",
-  legacyOpen: "مراجعة",
-  legacyTitle: "استيراد الاشتراكات القديمة",
   markPaid: "تعليم كمدفوع",
   markWholeMonth: "تعليم الشهر كله كمدفوع",
   markedPaid: "تم التعليم كمدفوع",
@@ -483,11 +469,6 @@ var ar_default = {
   settings_export: "تصدير البيانات",
   settings_exportHint: "تنزيل الاشتراكات بصيغة JSON أو CSV",
   settings_horizonDays: "أفق المدفوعات القادمة",
-  settings_legacy: "الملف القديم",
-  settings_legacyFound: "تم العثور على {count} إدخال من الملحق القديم",
-  settings_legacyImport: "مراجعة واستيراد",
-  settings_legacyNone: "لم يتم العثور على ملف اشتراكات قديم",
-  settings_legacyPlugin: "الملحق القديم لا يزال مثبتاً",
   settings_paths: "المسارات",
   settings_rates: "أسعار الصرف",
   settings_ratesCleared: "تم مسح ذاكرة الأسعار المؤقتة",
@@ -593,8 +574,6 @@ var de_default = {
     invalid_remind_days: "Erinnerungstage müssen ganze Zahlen zwischen 0 und 30 sein.",
     storage_corrupt: "Gespeicherte Daten konnten nicht gelesen werden.",
     fx_unavailable: "Wechselkurse sind derzeit nicht verfügbar.",
-    legacy_not_found: "Keine alte Abonnementdatei gefunden.",
-    legacy_corrupt: "Die alte Abonnementdatei konnte nicht gelesen werden.",
     google_not_configured: "Google Calendar ist nicht verbunden.",
     google_no_client: "Anmeldedaten für den Google-OAuth-Client fehlen.",
     google_needs_auth: "Google-Autorisierung ist erforderlich.",
@@ -621,7 +600,6 @@ var de_default = {
   },
   warnings: {
     missing_amount: "„{name}“ hat keinen Betrag.",
-    legacy_skipped_entry: "Eintrag {index} wurde übersprungen.",
     reminder_unsupported: "Einige Erinnerungstage können für „{name}“ nicht in Google Calendar gespeichert werden.",
     duplicate_event: "Doppeltes Kalenderereignis ignoriert ({subscriptionId})."
   },
@@ -837,7 +815,6 @@ var de_default = {
   importMatched: "Passt zu vorhandenem Eintrag",
   importOpen: "Aus Kalender importieren",
   importSkip: "Import überspringen",
-  importSource_legacy: "Altes Plugin",
   importSource_managed: "Hermes",
   importSource_unmarked: "Unmarkiert",
   importTitle: "Aus Kalender importieren",
@@ -861,14 +838,6 @@ var de_default = {
       many: "in {count} Tagen"
     }
   },
-  legacyBanner: "Alte Plugin-Datei mit {count} Abonnements gefunden.",
-  legacyBannerTitle: "Ältere Abonnements gefunden",
-  legacyEmpty: "Nichts zu importieren.",
-  legacyHint: "Prüfe die Abonnements des alten persönlichen Plugins vor dem Import.",
-  legacyImport: "Importieren",
-  legacyImported: "{count} Abonnements importiert",
-  legacyOpen: "Prüfen",
-  legacyTitle: "Ältere Abonnements importieren",
   markPaid: "Als bezahlt markieren",
   markWholeMonth: "Ganzen Monat als bezahlt markieren",
   markedPaid: "Als bezahlt markiert",
@@ -925,11 +894,6 @@ var de_default = {
   settings_export: "Daten exportieren",
   settings_exportHint: "Abonnements als JSON oder CSV herunterladen",
   settings_horizonDays: "Vorschauzeitraum",
-  settings_legacy: "Alt-Datei",
-  settings_legacyFound: "{count} Einträge vom alten Plugin gefunden",
-  settings_legacyImport: "Prüfen und importieren",
-  settings_legacyNone: "Keine alte Abonnementdatei gefunden",
-  settings_legacyPlugin: "Altes Plugin noch installiert",
   settings_paths: "Pfade",
   settings_rates: "Wechselkurse",
   settings_ratesCleared: "Kurscache geleert",
@@ -1035,8 +999,6 @@ var en_default = {
     invalid_remind_days: "Reminder days must be whole numbers between 0 and 30.",
     storage_corrupt: "Stored data could not be read.",
     fx_unavailable: "Exchange rates are unavailable right now.",
-    legacy_not_found: "No old subscriptions file was found.",
-    legacy_corrupt: "The old subscriptions file could not be read.",
     google_not_configured: "Google Calendar is not connected.",
     google_no_client: "Google OAuth client credentials are missing.",
     google_needs_auth: "Google authorisation is required.",
@@ -1063,7 +1025,6 @@ var en_default = {
   },
   warnings: {
     missing_amount: "“{name}” has no amount.",
-    legacy_skipped_entry: "Entry {index} was skipped.",
     reminder_unsupported: "Some reminder days cannot be stored in Google Calendar for “{name}”.",
     duplicate_event: "Duplicate calendar event ignored ({subscriptionId})."
   },
@@ -1279,7 +1240,6 @@ var en_default = {
   importMatched: "Matches existing",
   importOpen: "Import from calendar",
   importSkip: "Skip import",
-  importSource_legacy: "Old plugin",
   importSource_managed: "Hermes",
   importSource_unmarked: "Unmarked",
   importTitle: "Import from calendar",
@@ -1303,14 +1263,6 @@ var en_default = {
       many: "in {count} days"
     }
   },
-  legacyBanner: "Old plugin file found with {count} subscriptions.",
-  legacyBannerTitle: "Legacy subscriptions found",
-  legacyEmpty: "Nothing to import.",
-  legacyHint: "Review the old personal plugin's subscriptions before importing.",
-  legacyImport: "Import",
-  legacyImported: "Imported {count} subscriptions",
-  legacyOpen: "Review",
-  legacyTitle: "Import legacy subscriptions",
   markPaid: "Mark paid",
   markWholeMonth: "Mark whole month paid",
   markedPaid: "Marked paid",
@@ -1367,11 +1319,6 @@ var en_default = {
   settings_export: "Export data",
   settings_exportHint: "Download subscriptions as JSON or CSV",
   settings_horizonDays: "Upcoming horizon",
-  settings_legacy: "Legacy file",
-  settings_legacyFound: "Found {count} entries from the old plugin",
-  settings_legacyImport: "Review and import",
-  settings_legacyNone: "No old subscriptions file found",
-  settings_legacyPlugin: "Old plugin still installed",
   settings_paths: "Paths",
   settings_rates: "Exchange rates",
   settings_ratesCleared: "Rates cache cleared",
@@ -1477,8 +1424,6 @@ var es_default = {
     invalid_remind_days: "Los días de aviso deben ser números enteros entre 0 y 30.",
     storage_corrupt: "No se pudieron leer los datos almacenados.",
     fx_unavailable: "Los tipos de cambio no están disponibles en este momento.",
-    legacy_not_found: "No se encontró ningún archivo de suscripciones antiguo.",
-    legacy_corrupt: "No se pudo leer el archivo de suscripciones antiguo.",
     google_not_configured: "Google Calendar no está conectado.",
     google_no_client: "Faltan las credenciales del cliente OAuth de Google.",
     google_needs_auth: "Se requiere autorización de Google.",
@@ -1505,7 +1450,6 @@ var es_default = {
   },
   warnings: {
     missing_amount: "“{name}” no tiene importe.",
-    legacy_skipped_entry: "Se omitió la entrada {index}.",
     reminder_unsupported: "Algunos días de recordatorio no se pueden guardar en Google Calendar para «{name}».",
     duplicate_event: "Evento de calendario duplicado ignorado ({subscriptionId})."
   },
@@ -1721,7 +1665,6 @@ var es_default = {
   importMatched: "Coincide con uno existente",
   importOpen: "Importar del calendario",
   importSkip: "Omitir importación",
-  importSource_legacy: "Plugin antiguo",
   importSource_managed: "Hermes",
   importSource_unmarked: "Sin marcar",
   importTitle: "Importar del calendario",
@@ -1745,14 +1688,6 @@ var es_default = {
       many: "dentro de {count} días"
     }
   },
-  legacyBanner: "Se encontró un archivo del plugin antiguo con {count} suscripciones.",
-  legacyBannerTitle: "Suscripciones heredadas encontradas",
-  legacyEmpty: "Nada que importar.",
-  legacyHint: "Revisa las suscripciones del antiguo plugin personal antes de importarlas.",
-  legacyImport: "Importar",
-  legacyImported: "Se importaron {count} suscripciones",
-  legacyOpen: "Revisar",
-  legacyTitle: "Importar suscripciones heredadas",
   markPaid: "Marcar como pagado",
   markWholeMonth: "Marcar todo el mes como pagado",
   markedPaid: "Marcado como pagado",
@@ -1809,11 +1744,6 @@ var es_default = {
   settings_export: "Exportar datos",
   settings_exportHint: "Descargar suscripciones como JSON o CSV",
   settings_horizonDays: "Horizonte próximo",
-  settings_legacy: "Archivo heredado",
-  settings_legacyFound: "Se encontraron {count} entradas del plugin antiguo",
-  settings_legacyImport: "Revisar e importar",
-  settings_legacyNone: "No se encontró ningún archivo de suscripciones antiguo",
-  settings_legacyPlugin: "Plugin antiguo aún instalado",
   settings_paths: "Rutas",
   settings_rates: "Tipos de cambio",
   settings_ratesCleared: "Caché de tipos de cambio borrada",
@@ -1919,8 +1849,6 @@ var fr_default = {
     invalid_remind_days: "Les jours de rappel doivent être des nombres entiers compris entre 0 et 30.",
     storage_corrupt: "Impossible de lire les données enregistrées.",
     fx_unavailable: "Les taux de change sont indisponibles pour le moment.",
-    legacy_not_found: "Aucun ancien fichier d'abonnements n'a été trouvé.",
-    legacy_corrupt: "Impossible de lire l'ancien fichier d'abonnements.",
     google_not_configured: "Google Calendar n'est pas connecté.",
     google_no_client: "Les identifiants du client OAuth Google sont manquants.",
     google_needs_auth: "L'autorisation Google est requise.",
@@ -1947,7 +1875,6 @@ var fr_default = {
   },
   warnings: {
     missing_amount: "“{name}” n'a pas de montant.",
-    legacy_skipped_entry: "L'entrée {index} a été ignorée.",
     reminder_unsupported: "Certains jours de rappel ne peuvent pas être enregistrés dans Google Agenda pour « {name} ».",
     duplicate_event: "Événement de calendrier en double ignoré ({subscriptionId})."
   },
@@ -2163,7 +2090,6 @@ var fr_default = {
   importMatched: "Correspond à un élément existant",
   importOpen: "Importer depuis le calendrier",
   importSkip: "Ignorer l'importation",
-  importSource_legacy: "Ancien plugin",
   importSource_managed: "Hermes",
   importSource_unmarked: "Non marqué",
   importTitle: "Importer depuis le calendrier",
@@ -2187,14 +2113,6 @@ var fr_default = {
       many: "dans {count} jours"
     }
   },
-  legacyBanner: "Ancien fichier du plugin trouvé avec {count} abonnements.",
-  legacyBannerTitle: "Abonnements hérités trouvés",
-  legacyEmpty: "Rien à importer.",
-  legacyHint: "Vérifiez les abonnements de l'ancien plugin personnel avant de les importer.",
-  legacyImport: "Importer",
-  legacyImported: "{count} abonnements importés",
-  legacyOpen: "Vérifier",
-  legacyTitle: "Importer les abonnements hérités",
   markPaid: "Marquer comme payé",
   markWholeMonth: "Marquer tout le mois comme payé",
   markedPaid: "Marqué comme payé",
@@ -2251,11 +2169,6 @@ var fr_default = {
   settings_export: "Exporter les données",
   settings_exportHint: "Télécharger les abonnements en JSON ou CSV",
   settings_horizonDays: "Horizon à venir",
-  settings_legacy: "Fichier hérité",
-  settings_legacyFound: "{count} entrées trouvées dans l'ancien plugin",
-  settings_legacyImport: "Vérifier et importer",
-  settings_legacyNone: "Aucun ancien fichier d'abonnements trouvé",
-  settings_legacyPlugin: "Ancien plugin toujours installé",
   settings_paths: "Chemins",
   settings_rates: "Taux de change",
   settings_ratesCleared: "Cache des taux vidé",
@@ -2361,8 +2274,6 @@ var it_default = {
     invalid_remind_days: "I giorni di promemoria devono essere numeri interi compresi tra 0 e 30.",
     storage_corrupt: "Impossibile leggere i dati archiviati.",
     fx_unavailable: "I tassi di cambio non sono disponibili al momento.",
-    legacy_not_found: "Nessun file degli abbonamenti precedenti trovato.",
-    legacy_corrupt: "Impossibile leggere il file degli abbonamenti precedenti.",
     google_not_configured: "Google Calendar non è connesso.",
     google_no_client: "Mancano le credenziali del client OAuth di Google.",
     google_needs_auth: "È necessaria l'autorizzazione di Google.",
@@ -2389,7 +2300,6 @@ var it_default = {
   },
   warnings: {
     missing_amount: "“{name}” non ha un importo.",
-    legacy_skipped_entry: "La voce {index} è stata ignorata.",
     reminder_unsupported: "Alcuni giorni di promemoria non possono essere salvati in Google Calendar per «{name}».",
     duplicate_event: "Evento di calendario duplicato ignorato ({subscriptionId})."
   },
@@ -2605,7 +2515,6 @@ var it_default = {
   importMatched: "Corrisponde a uno esistente",
   importOpen: "Importa dal calendario",
   importSkip: "Salta importazione",
-  importSource_legacy: "Plugin precedente",
   importSource_managed: "Hermes",
   importSource_unmarked: "Non contrassegnato",
   importTitle: "Importa dal calendario",
@@ -2629,14 +2538,6 @@ var it_default = {
       many: "tra {count} giorni"
     }
   },
-  legacyBanner: "Trovato un file del plugin precedente con {count} abbonamenti.",
-  legacyBannerTitle: "Abbonamenti precedenti trovati",
-  legacyEmpty: "Niente da importare.",
-  legacyHint: "Controlla gli abbonamenti del vecchio plugin personale prima di importarli.",
-  legacyImport: "Importa",
-  legacyImported: "Importati {count} abbonamenti",
-  legacyOpen: "Controlla",
-  legacyTitle: "Importa abbonamenti precedenti",
   markPaid: "Segna come pagato",
   markWholeMonth: "Segna tutto il mese come pagato",
   markedPaid: "Segnato come pagato",
@@ -2693,11 +2594,6 @@ var it_default = {
   settings_export: "Esporta dati",
   settings_exportHint: "Scarica gli abbonamenti come JSON o CSV",
   settings_horizonDays: "Orizzonte prossimo",
-  settings_legacy: "File precedente",
-  settings_legacyFound: "Trovate {count} voci dal vecchio plugin",
-  settings_legacyImport: "Controlla e importa",
-  settings_legacyNone: "Nessun file di abbonamenti precedenti trovato",
-  settings_legacyPlugin: "Plugin precedente ancora installato",
   settings_paths: "Percorsi",
   settings_rates: "Tassi di cambio",
   settings_ratesCleared: "Cache dei tassi svuotata",
@@ -2803,8 +2699,6 @@ var ja_default = {
     invalid_remind_days: "リマインダー日数は 0 から 30 の整数で指定してください。",
     storage_corrupt: "保存されたデータを読み込めませんでした。",
     fx_unavailable: "現在、為替レートを取得できません。",
-    legacy_not_found: "旧サブスクリプションファイルが見つかりませんでした。",
-    legacy_corrupt: "旧サブスクリプションファイルを読み込めませんでした。",
     google_not_configured: "Google Calendar は接続されていません。",
     google_no_client: "Google OAuth クライアント認証情報がありません。",
     google_needs_auth: "Google の認証が必要です。",
@@ -2831,7 +2725,6 @@ var ja_default = {
   },
   warnings: {
     missing_amount: "「{name}」に金額がありません。",
-    legacy_skipped_entry: "エントリ {index} をスキップしました。",
     reminder_unsupported: "「{name}」の一部のリマインダー日は Google カレンダーに保存できません。",
     duplicate_event: "重複したカレンダーイベントを無視しました（{subscriptionId}）。"
   },
@@ -3047,7 +2940,6 @@ var ja_default = {
   importMatched: "既存と一致",
   importOpen: "カレンダーからインポート",
   importSkip: "インポートをスキップ",
-  importSource_legacy: "旧プラグイン",
   importSource_managed: "Hermes",
   importSource_unmarked: "未マーク",
   importTitle: "カレンダーからインポート",
@@ -3071,14 +2963,6 @@ var ja_default = {
       many: "{count} 日後"
     }
   },
-  legacyBanner: "{count} 件のサブスクリプションを含む旧プラグインファイルが見つかりました。",
-  legacyBannerTitle: "旧サブスクリプションが見つかりました",
-  legacyEmpty: "インポートするものはありません。",
-  legacyHint: "インポートする前に旧個人プラグインのサブスクリプションを確認してください。",
-  legacyImport: "インポート",
-  legacyImported: "{count} 件のサブスクリプションをインポートしました",
-  legacyOpen: "確認",
-  legacyTitle: "旧サブスクリプションをインポート",
   markPaid: "支払い済みにする",
   markWholeMonth: "月全体を支払い済みにする",
   markedPaid: "支払い済みにしました",
@@ -3135,11 +3019,6 @@ var ja_default = {
   settings_export: "データをエクスポート",
   settings_exportHint: "サブスクリプションを JSON または CSV でダウンロード",
   settings_horizonDays: "今後の表示期間",
-  settings_legacy: "旧ファイル",
-  settings_legacyFound: "旧プラグインから {count} 件のエントリが見つかりました",
-  settings_legacyImport: "確認してインポート",
-  settings_legacyNone: "旧サブスクリプションファイルが見つかりません",
-  settings_legacyPlugin: "旧プラグインがまだインストールされています",
   settings_paths: "パス",
   settings_rates: "為替レート",
   settings_ratesCleared: "レートキャッシュをクリアしました",
@@ -3245,8 +3124,6 @@ var ko_default = {
     invalid_remind_days: "알림 일수는 0에서 30 사이의 정수여야 합니다.",
     storage_corrupt: "저장된 데이터를 읽을 수 없습니다.",
     fx_unavailable: "지금은 환율을 사용할 수 없습니다.",
-    legacy_not_found: "이전 구독 파일을 찾을 수 없습니다.",
-    legacy_corrupt: "이전 구독 파일을 읽을 수 없습니다.",
     google_not_configured: "Google Calendar가 연결되지 않았습니다.",
     google_no_client: "Google OAuth 클라이언트 자격 증명이 없습니다.",
     google_needs_auth: "Google 인증이 필요합니다.",
@@ -3273,7 +3150,6 @@ var ko_default = {
   },
   warnings: {
     missing_amount: "“{name}”에 금액이 없습니다.",
-    legacy_skipped_entry: "항목 {index}을(를) 건너뛰었습니다.",
     reminder_unsupported: "“{name}”의 일부 알림 일수는 Google 캘린더에 저장할 수 없습니다.",
     duplicate_event: "중복된 캘린더 이벤트를 무시했습니다({subscriptionId})."
   },
@@ -3489,7 +3365,6 @@ var ko_default = {
   importMatched: "기존 항목과 일치",
   importOpen: "캘린더에서 가져오기",
   importSkip: "가져오기 건너뛰기",
-  importSource_legacy: "이전 플러그인",
   importSource_managed: "Hermes",
   importSource_unmarked: "표시 안 됨",
   importTitle: "캘린더에서 가져오기",
@@ -3513,14 +3388,6 @@ var ko_default = {
       many: "{count}일 후"
     }
   },
-  legacyBanner: "구독 {count}개가 포함된 이전 플러그인 파일을 찾았습니다.",
-  legacyBannerTitle: "이전 구독을 찾았습니다",
-  legacyEmpty: "가져올 항목이 없습니다.",
-  legacyHint: "가져오기 전에 이전 개인 플러그인의 구독을 검토하세요.",
-  legacyImport: "가져오기",
-  legacyImported: "구독 {count}개를 가져왔습니다",
-  legacyOpen: "검토",
-  legacyTitle: "이전 구독 가져오기",
   markPaid: "결제 완료로 표시",
   markWholeMonth: "전체 월 결제 완료로 표시",
   markedPaid: "결제 완료로 표시했습니다",
@@ -3577,11 +3444,6 @@ var ko_default = {
   settings_export: "데이터 내보내기",
   settings_exportHint: "구독을 JSON 또는 CSV로 다운로드",
   settings_horizonDays: "예정 기간",
-  settings_legacy: "이전 파일",
-  settings_legacyFound: "이전 플러그인의 항목 {count}개를 찾았습니다",
-  settings_legacyImport: "검토 및 가져오기",
-  settings_legacyNone: "이전 구독 파일을 찾을 수 없습니다",
-  settings_legacyPlugin: "이전 플러그인이 아직 설치되어 있음",
   settings_paths: "경로",
   settings_rates: "환율",
   settings_ratesCleared: "환율 캐시를 지웠습니다",
@@ -3687,8 +3549,6 @@ var pt_default = {
     invalid_remind_days: "Os dias de lembrete devem ser números inteiros entre 0 e 30.",
     storage_corrupt: "Não foi possível ler os dados armazenados.",
     fx_unavailable: "As taxas de câmbio estão indisponíveis no momento.",
-    legacy_not_found: "Nenhum arquivo de assinaturas antigo foi encontrado.",
-    legacy_corrupt: "Não foi possível ler o arquivo de assinaturas antigo.",
     google_not_configured: "O Google Calendar não está conectado.",
     google_no_client: "As credenciais do cliente OAuth do Google estão ausentes.",
     google_needs_auth: "É necessária autorização do Google.",
@@ -3715,7 +3575,6 @@ var pt_default = {
   },
   warnings: {
     missing_amount: "“{name}” não tem valor.",
-    legacy_skipped_entry: "A entrada {index} foi ignorada.",
     reminder_unsupported: "Alguns dias de lembrete não podem ser salvos no Google Agenda para “{name}”.",
     duplicate_event: "Evento de calendário duplicado ignorado ({subscriptionId})."
   },
@@ -3931,7 +3790,6 @@ var pt_default = {
   importMatched: "Corresponde a um existente",
   importOpen: "Importar do calendário",
   importSkip: "Pular importação",
-  importSource_legacy: "Plugin antigo",
   importSource_managed: "Hermes",
   importSource_unmarked: "Não marcado",
   importTitle: "Importar do calendário",
@@ -3955,14 +3813,6 @@ var pt_default = {
       many: "em {count} dias"
     }
   },
-  legacyBanner: "Arquivo do plugin antigo encontrado com {count} assinaturas.",
-  legacyBannerTitle: "Assinaturas legadas encontradas",
-  legacyEmpty: "Nada para importar.",
-  legacyHint: "Revise as assinaturas do antigo plugin pessoal antes de importar.",
-  legacyImport: "Importar",
-  legacyImported: "{count} assinaturas importadas",
-  legacyOpen: "Revisar",
-  legacyTitle: "Importar assinaturas legadas",
   markPaid: "Marcar como pago",
   markWholeMonth: "Marcar o mês inteiro como pago",
   markedPaid: "Marcado como pago",
@@ -4019,11 +3869,6 @@ var pt_default = {
   settings_export: "Exportar dados",
   settings_exportHint: "Baixar assinaturas como JSON ou CSV",
   settings_horizonDays: "Horizonte futuro",
-  settings_legacy: "Arquivo legado",
-  settings_legacyFound: "{count} entradas encontradas do plugin antigo",
-  settings_legacyImport: "Revisar e importar",
-  settings_legacyNone: "Nenhum arquivo de assinaturas antigo encontrado",
-  settings_legacyPlugin: "Plugin antigo ainda instalado",
   settings_paths: "Caminhos",
   settings_rates: "Taxas de câmbio",
   settings_ratesCleared: "Cache de taxas limpo",
@@ -4129,8 +3974,6 @@ var ru_default = {
     invalid_remind_days: "Дни напоминаний должны быть целыми числами от 0 до 30.",
     storage_corrupt: "Не удалось прочитать сохранённые данные.",
     fx_unavailable: "Курсы валют сейчас недоступны.",
-    legacy_not_found: "Старый файл подписок не найден.",
-    legacy_corrupt: "Не удалось прочитать старый файл подписок.",
     google_not_configured: "Google Calendar не подключён.",
     google_no_client: "Отсутствуют учётные данные OAuth-клиента Google.",
     google_needs_auth: "Требуется авторизация Google.",
@@ -4157,7 +4000,6 @@ var ru_default = {
   },
   warnings: {
     missing_amount: "«{name}»: сумма не указана.",
-    legacy_skipped_entry: "Запись №{index} пропущена.",
     reminder_unsupported: "Некоторые дни напоминаний нельзя сохранить в Google Календаре для «{name}».",
     duplicate_event: "Повторное событие календаря пропущено ({subscriptionId})."
   },
@@ -4373,7 +4215,6 @@ var ru_default = {
   importMatched: "Совпадает с существующей",
   importOpen: "Импорт из календаря",
   importSkip: "Пропустить импорт",
-  importSource_legacy: "Старый плагин",
   importSource_managed: "Hermes",
   importSource_unmarked: "Без метки",
   importTitle: "Импорт из календаря",
@@ -4397,14 +4238,6 @@ var ru_default = {
       many: "через {count} дней"
     }
   },
-  legacyBanner: "Найден файл старого плагина: подписок — {count}.",
-  legacyBannerTitle: "Найдены старые подписки",
-  legacyEmpty: "Нечего импортировать.",
-  legacyHint: "Просмотрите подписки старого личного плагина перед импортом.",
-  legacyImport: "Импортировать",
-  legacyImported: "Импортировано подписок: {count}",
-  legacyOpen: "Просмотреть",
-  legacyTitle: "Импорт старых подписок",
   markPaid: "Отметить оплату",
   markWholeMonth: "Отметить оплату за весь месяц",
   markedPaid: "Оплата отмечена",
@@ -4461,11 +4294,6 @@ var ru_default = {
   settings_export: "Экспорт данных",
   settings_exportHint: "Скачать подписки в JSON или CSV",
   settings_horizonDays: "Горизонт ближайших списаний",
-  settings_legacy: "Старый файл",
-  settings_legacyFound: "Найдено записей старого плагина: {count}",
-  settings_legacyImport: "Просмотреть и импортировать",
-  settings_legacyNone: "Старый файл подписок не найден",
-  settings_legacyPlugin: "Старый плагин всё ещё установлен",
   settings_paths: "Пути",
   settings_rates: "Курсы валют",
   settings_ratesCleared: "Кэш курсов очищен",
@@ -4571,8 +4399,6 @@ var tr_default = {
     invalid_remind_days: "Hatırlatma günleri 0 ile 30 arasında tam sayılar olmalıdır.",
     storage_corrupt: "Kayıtlı veriler okunamadı.",
     fx_unavailable: "Döviz kurları şu anda kullanılamıyor.",
-    legacy_not_found: "Eski abonelik dosyası bulunamadı.",
-    legacy_corrupt: "Eski abonelik dosyası okunamadı.",
     google_not_configured: "Google Calendar bağlı değil.",
     google_no_client: "Google OAuth istemci kimlik bilgileri eksik.",
     google_needs_auth: "Google yetkilendirmesi gerekli.",
@@ -4599,7 +4425,6 @@ var tr_default = {
   },
   warnings: {
     missing_amount: "“{name}” için tutar yok.",
-    legacy_skipped_entry: "{index} numaralı giriş atlandı.",
     reminder_unsupported: "Bazı hatırlatma günleri “{name}” için Google Takvim’de saklanamaz.",
     duplicate_event: "Yinelenen takvim etkinliği yok sayıldı ({subscriptionId})."
   },
@@ -4815,7 +4640,6 @@ var tr_default = {
   importMatched: "Mevcutla eşleşiyor",
   importOpen: "Takvimden içe aktar",
   importSkip: "İçe aktarmayı atla",
-  importSource_legacy: "Eski eklenti",
   importSource_managed: "Hermes",
   importSource_unmarked: "İşaretlenmemiş",
   importTitle: "Takvimden içe aktar",
@@ -4839,14 +4663,6 @@ var tr_default = {
       many: "{count} gün sonra"
     }
   },
-  legacyBanner: "Eski eklenti dosyasında {count} abonelik bulundu.",
-  legacyBannerTitle: "Eski abonelikler bulundu",
-  legacyEmpty: "İçe aktarılacak bir şey yok.",
-  legacyHint: "İçe aktarmadan önce eski kişisel eklentinin aboneliklerini inceleyin.",
-  legacyImport: "İçe aktar",
-  legacyImported: "{count} abonelik içe aktarıldı",
-  legacyOpen: "İncele",
-  legacyTitle: "Eski abonelikleri içe aktar",
   markPaid: "Ödendi olarak işaretle",
   markWholeMonth: "Tüm ayı ödendi olarak işaretle",
   markedPaid: "Ödendi olarak işaretlendi",
@@ -4903,11 +4719,6 @@ var tr_default = {
   settings_export: "Verileri dışa aktar",
   settings_exportHint: "Abonelikleri JSON veya CSV olarak indir",
   settings_horizonDays: "Yaklaşan dönem",
-  settings_legacy: "Eski dosya",
-  settings_legacyFound: "Eski eklentiden {count} giriş bulundu",
-  settings_legacyImport: "İncele ve içe aktar",
-  settings_legacyNone: "Eski abonelik dosyası bulunamadı",
-  settings_legacyPlugin: "Eski eklenti hâlâ yüklü",
   settings_paths: "Yollar",
   settings_rates: "Döviz kurları",
   settings_ratesCleared: "Kur önbelleği temizlendi",
@@ -5013,8 +4824,6 @@ var uk_default = {
     invalid_remind_days: "Дні нагадувань мають бути цілими числами від 0 до 30.",
     storage_corrupt: "Не вдалося прочитати збережені дані.",
     fx_unavailable: "Курси валют зараз недоступні.",
-    legacy_not_found: "Старий файл підписок не знайдено.",
-    legacy_corrupt: "Не вдалося прочитати старий файл підписок.",
     google_not_configured: "Google Calendar не підключено.",
     google_no_client: "Відсутні облікові дані OAuth-клієнта Google.",
     google_needs_auth: "Потрібна авторизація Google.",
@@ -5041,7 +4850,6 @@ var uk_default = {
   },
   warnings: {
     missing_amount: "«{name}»: суму не вказано.",
-    legacy_skipped_entry: "Запис №{index} пропущено.",
     reminder_unsupported: "Деякі дні нагадувань не можна зберегти в Google Календарі для «{name}».",
     duplicate_event: "Повторну подію календаря пропущено ({subscriptionId})."
   },
@@ -5257,7 +5065,6 @@ var uk_default = {
   importMatched: "Збігається з наявною",
   importOpen: "Імпорт із календаря",
   importSkip: "Пропустити імпорт",
-  importSource_legacy: "Старий плагін",
   importSource_managed: "Hermes",
   importSource_unmarked: "Без мітки",
   importTitle: "Імпорт із календаря",
@@ -5281,14 +5088,6 @@ var uk_default = {
       many: "через {count} днів"
     }
   },
-  legacyBanner: "Знайдено файл старого плагіна: підписок — {count}.",
-  legacyBannerTitle: "Знайдено старі підписки",
-  legacyEmpty: "Нічого імпортувати.",
-  legacyHint: "Перегляньте підписки старого особистого плагіна перед імпортом.",
-  legacyImport: "Імпортувати",
-  legacyImported: "Імпортовано підписок: {count}",
-  legacyOpen: "Переглянути",
-  legacyTitle: "Імпорт старих підписок",
   markPaid: "Позначити оплату",
   markWholeMonth: "Позначити оплату за весь місяць",
   markedPaid: "Оплату позначено",
@@ -5345,11 +5144,6 @@ var uk_default = {
   settings_export: "Експорт даних",
   settings_exportHint: "Завантажити підписки у JSON або CSV",
   settings_horizonDays: "Горизонт найближчих списань",
-  settings_legacy: "Старий файл",
-  settings_legacyFound: "Знайдено записів старого плагіна: {count}",
-  settings_legacyImport: "Переглянути й імпортувати",
-  settings_legacyNone: "Старий файл підписок не знайдено",
-  settings_legacyPlugin: "Старий плагін досі встановлено",
   settings_paths: "Шляхи",
   settings_rates: "Курси валют",
   settings_ratesCleared: "Кеш курсів очищено",
@@ -5455,8 +5249,6 @@ var zh_default = {
     invalid_remind_days: "提醒天数必须为 0 到 30 之间的整数。",
     storage_corrupt: "无法读取已存储的数据。",
     fx_unavailable: "暂时无法获取汇率。",
-    legacy_not_found: "未找到旧版订阅文件。",
-    legacy_corrupt: "无法读取旧版订阅文件。",
     google_not_configured: "Google Calendar 尚未连接。",
     google_no_client: "缺少 Google OAuth 客户端凭据。",
     google_needs_auth: "需要 Google 授权。",
@@ -5483,7 +5275,6 @@ var zh_default = {
   },
   warnings: {
     missing_amount: "“{name}”没有金额。",
-    legacy_skipped_entry: "已跳过条目 {index}。",
     reminder_unsupported: "“{name}” 的部分提醒天数无法保存到 Google 日历。",
     duplicate_event: "已忽略重复的日历事件（{subscriptionId}）。"
   },
@@ -5699,7 +5490,6 @@ var zh_default = {
   importMatched: "与现有匹配",
   importOpen: "从日历导入",
   importSkip: "跳过导入",
-  importSource_legacy: "旧插件",
   importSource_managed: "Hermes",
   importSource_unmarked: "未标记",
   importTitle: "从日历导入",
@@ -5723,14 +5513,6 @@ var zh_default = {
       many: "{count} 天后"
     }
   },
-  legacyBanner: "发现旧插件文件，包含 {count} 个订阅。",
-  legacyBannerTitle: "发现旧版订阅",
-  legacyEmpty: "没有可导入的内容。",
-  legacyHint: "导入前请查看旧个人插件中的订阅。",
-  legacyImport: "导入",
-  legacyImported: "已导入 {count} 个订阅",
-  legacyOpen: "查看",
-  legacyTitle: "导入旧版订阅",
   markPaid: "标记为已付",
   markWholeMonth: "标记整月已付",
   markedPaid: "已标记为已付",
@@ -5787,11 +5569,6 @@ var zh_default = {
   settings_export: "导出数据",
   settings_exportHint: "将订阅下载为 JSON 或 CSV",
   settings_horizonDays: "即将到期范围",
-  settings_legacy: "旧版文件",
-  settings_legacyFound: "找到来自旧插件的 {count} 条记录",
-  settings_legacyImport: "查看并导入",
-  settings_legacyNone: "未找到旧订阅文件",
-  settings_legacyPlugin: "仍安装了旧插件",
   settings_paths: "路径",
   settings_rates: "汇率",
   settings_ratesCleared: "汇率缓存已清除",
@@ -5897,8 +5674,6 @@ var zh_hant_default = {
     invalid_remind_days: "提醒天數必須為 0 到 30 之間的整數。",
     storage_corrupt: "無法讀取已儲存的資料。",
     fx_unavailable: "目前無法取得匯率。",
-    legacy_not_found: "找不到舊版訂閱檔案。",
-    legacy_corrupt: "無法讀取舊版訂閱檔案。",
     google_not_configured: "Google Calendar 尚未連線。",
     google_no_client: "缺少 Google OAuth 用戶端憑證。",
     google_needs_auth: "需要 Google 授權。",
@@ -5925,7 +5700,6 @@ var zh_hant_default = {
   },
   warnings: {
     missing_amount: "“{name}”沒有金額。",
-    legacy_skipped_entry: "已略過項目 {index}。",
     reminder_unsupported: "「{name}」的部分提醒天數無法儲存到 Google 日曆。",
     duplicate_event: "已忽略重複的日曆事件（{subscriptionId}）。"
   },
@@ -6141,7 +5915,6 @@ var zh_hant_default = {
   importMatched: "與現有項目相符",
   importOpen: "從行事曆匯入",
   importSkip: "略過匯入",
-  importSource_legacy: "舊外掛程式",
   importSource_managed: "Hermes",
   importSource_unmarked: "未標記",
   importTitle: "從行事曆匯入",
@@ -6165,14 +5938,6 @@ var zh_hant_default = {
       many: "{count} 天後"
     }
   },
-  legacyBanner: "找到舊外掛程式檔案，包含 {count} 個訂閱。",
-  legacyBannerTitle: "找到舊版訂閱",
-  legacyEmpty: "沒有可匯入的內容。",
-  legacyHint: "匯入前請先檢視舊個人外掛程式中的訂閱。",
-  legacyImport: "匯入",
-  legacyImported: "已匯入 {count} 個訂閱",
-  legacyOpen: "檢視",
-  legacyTitle: "匯入舊版訂閱",
   markPaid: "標記為已付款",
   markWholeMonth: "標記整月已付款",
   markedPaid: "已標記為已付款",
@@ -6229,11 +5994,6 @@ var zh_hant_default = {
   settings_export: "匯出資料",
   settings_exportHint: "將訂閱下載為 JSON 或 CSV",
   settings_horizonDays: "即將到期範圍",
-  settings_legacy: "舊版檔案",
-  settings_legacyFound: "找到來自舊外掛程式的 {count} 個項目",
-  settings_legacyImport: "檢視並匯入",
-  settings_legacyNone: "找不到舊訂閱檔案",
-  settings_legacyPlugin: "仍安裝舊外掛程式",
   settings_paths: "路徑",
   settings_rates: "匯率",
   settings_ratesCleared: "匯率快取已清除",
@@ -6410,23 +6170,23 @@ function injectStyles(doc, css) {
 
 // desktop/src/pages/App.js
 import {
-  Button as Button13,
+  Button as Button12,
   ScrollArea,
   Separator,
-  Skeleton as Skeleton4,
+  Skeleton as Skeleton3,
   Tabs,
   TabsList,
   TabsTrigger,
-  host as host5,
+  host as host4,
   icons as icons7,
-  queryClient as queryClient7,
+  queryClient as queryClient6,
   useI18n,
   usePluginI18n,
-  useQuery as useQuery6,
-  useValue as useValue8
+  useQuery as useQuery5,
+  useValue as useValue7
 } from "@hermes/plugin-sdk";
-import { useCallback, useEffect as useEffect6, useRef, useState as useState6 } from "react";
-import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
+import { useCallback, useEffect as useEffect5, useRef, useState as useState5 } from "react";
+import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
 
 // desktop/src/components/dialogs/ConfirmDelete.js
 import { ConfirmDialog, host, queryClient } from "@hermes/plugin-sdk";
@@ -6450,8 +6210,6 @@ var FALLBACK = {
   "errors.invalid_remind_days": "Reminder days must be whole numbers between 0 and 30.",
   "errors.storage_corrupt": "Stored data could not be read.",
   "errors.fx_unavailable": "Exchange rates are unavailable right now.",
-  "errors.legacy_not_found": "No old subscriptions file was found.",
-  "errors.legacy_corrupt": "The old subscriptions file could not be read.",
   "errors.google_not_configured": "Google Calendar is not connected.",
   "errors.google_no_client": "Google OAuth client credentials are missing.",
   "errors.google_needs_auth": "Google authorisation is required.",
@@ -6476,7 +6234,6 @@ var FALLBACK = {
   "errors.response_too_large": "The response was too large.",
   "errors.unknown": "Something went wrong.",
   "warnings.missing_amount": "“{name}” has no amount.",
-  "warnings.legacy_skipped_entry": "Entry {index} was skipped.",
   "warnings.reminder_unsupported": "Some reminder days cannot be stored in Google Calendar for “{name}”.",
   "warnings.duplicate_event": "Duplicate calendar event ignored ({subscriptionId}).",
   "periods.monthly": "monthly",
@@ -6681,7 +6438,6 @@ var FALLBACK = {
   importMatched: "Matches existing",
   importOpen: "Import from calendar",
   importSkip: "Skip import",
-  importSource_legacy: "Old plugin",
   importSource_managed: "Hermes",
   importSource_unmarked: "Unmarked",
   importTitle: "Import from calendar",
@@ -6699,14 +6455,6 @@ var FALLBACK = {
   "labels.days_in.other": "in {count} days",
   "labels.days_in.few": "in {count} days",
   "labels.days_in.many": "in {count} days",
-  legacyBanner: "Old plugin file found with {count} subscriptions.",
-  legacyBannerTitle: "Legacy subscriptions found",
-  legacyEmpty: "Nothing to import.",
-  legacyHint: "Review the old personal plugin's subscriptions before importing.",
-  legacyImport: "Import",
-  legacyImported: "Imported {count} subscriptions",
-  legacyOpen: "Review",
-  legacyTitle: "Import legacy subscriptions",
   markPaid: "Mark paid",
   markWholeMonth: "Mark whole month paid",
   markedPaid: "Marked paid",
@@ -6763,11 +6511,6 @@ var FALLBACK = {
   settings_export: "Export data",
   settings_exportHint: "Download subscriptions as JSON or CSV",
   settings_horizonDays: "Upcoming horizon",
-  settings_legacy: "Legacy file",
-  settings_legacyFound: "Found {count} entries from the old plugin",
-  settings_legacyImport: "Review and import",
-  settings_legacyNone: "No old subscriptions file found",
-  settings_legacyPlugin: "Old plugin still installed",
   settings_paths: "Paths",
   settings_rates: "Exchange rates",
   settings_ratesCleared: "Rates cache cleared",
@@ -6893,9 +6636,9 @@ function errorText(t, error) {
   }
   return text || t("errors.unknown");
 }
-function toastError(host12, t, err) {
-  if (host12 && typeof host12.notify === "function") {
-    host12.notify({ kind: "error", message: errorText(t, err) });
+function toastError(host11, t, err) {
+  if (host11 && typeof host11.notify === "function") {
+    host11.notify({ kind: "error", message: errorText(t, err) });
   }
 }
 
@@ -7008,7 +6751,6 @@ var $editing = atom(null);
 var $removing = atom(null);
 var $conflictOpen = atom(false);
 var $importOpen = atom(false);
-var $legacyOpen = atom(false);
 var $syncOpen = atom(false);
 var $importIncludeUnmarked = atom(false);
 
@@ -7413,7 +7155,7 @@ function ImportDialog({ t }) {
     if (!open || !preview.data) return;
     const next = {};
     for (const item of preview.data.items || []) {
-      if (item.source === "legacy" && item.matchedSubscriptionId) next[item.remoteId] = "link";
+      if (item.matchedSubscriptionId) next[item.remoteId] = "link";
       else next[item.remoteId] = "create";
     }
     setActions(next);
@@ -7559,7 +7301,7 @@ function ImportDialog({ t }) {
   });
 }
 
-// desktop/src/components/dialogs/LegacyDialog.js
+// desktop/src/components/dialogs/SyncDialog.js
 import {
   Button as Button3,
   Dialog as Dialog3,
@@ -7568,140 +7310,15 @@ import {
   DialogFooter as DialogFooter3,
   DialogHeader as DialogHeader3,
   DialogTitle as DialogTitle3,
-  Skeleton as Skeleton3,
-  host as host3,
   queryClient as queryClient4,
   useQuery as useQuery3,
   useValue as useValue3
 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect3, useState as useState3 } from "react";
 import { jsx as jsx5, jsxs as jsxs4 } from "react/jsx-runtime";
-function LegacyDialog({ t }) {
-  const api = getApi();
-  const open = useValue3($legacyOpen);
-  const [selected, setSelected] = useState3({});
-  const [busy, setBusy] = useState3(false);
-  const [error, setError] = useState3("");
-  const preview = useQuery3({
-    queryKey: [ID, "legacy"],
-    queryFn: () => api.legacyPreview(),
-    enabled: open,
-    staleTime: 0
-  });
-  const items = preview.data?.items || [];
-  useEffect3(() => {
-    if (!open || !preview.data) return;
-    const next = {};
-    for (const item of preview.data.items || []) next[item.legacyIndex] = !item.duplicateOf;
-    setSelected(next);
-    setError("");
-  }, [open, preview.data]);
-  const apply = async () => {
-    setBusy(true);
-    setError("");
-    try {
-      const indices = items.filter((item) => selected[item.legacyIndex] !== false).map((item) => item.legacyIndex);
-      const result = await api.legacyImport({ confirm: true, selectedIndices: indices });
-      host3.notify({ kind: "info", message: t("legacyImported", { count: result.imported }) });
-      await queryClient4.invalidateQueries?.({ queryKey: [ID] });
-      $legacyOpen.set(false);
-    } catch (err) {
-      setError(errorText(t, err));
-    } finally {
-      setBusy(false);
-    }
-  };
-  return jsx5(Dialog3, {
-    onOpenChange: (value) => !value && $legacyOpen.set(false),
-    open,
-    children: jsxs4(DialogContent3, {
-      children: [
-        jsxs4(DialogHeader3, {
-          children: [
-            jsx5(DialogTitle3, { children: t("legacyTitle") }),
-            jsx5(DialogDescription3, { children: t("legacyHint") })
-          ]
-        }),
-        error ? jsx5("p", { className: "hs-error", role: "alert", children: error }) : null,
-        preview.isPending ? jsx5(Skeleton3, { style: { height: 120, width: "100%" } }) : items.length === 0 ? jsx5("p", { className: "hs-note", children: t("legacyEmpty") }) : jsx5("div", {
-          className: "hs-stack",
-          style: { maxHeight: 360, overflowY: "auto" },
-          children: items.map(
-            (item) => jsxs4(
-              "label",
-              {
-                className: "hs-import-item",
-                style: { alignItems: "center", display: "flex", gap: 8, cursor: "pointer" },
-                children: [
-                  jsx5("input", {
-                    checked: selected[item.legacyIndex] !== false,
-                    onChange: (event) => setSelected((current) => ({
-                      ...current,
-                      [item.legacyIndex]: !!event.target.checked
-                    })),
-                    type: "checkbox"
-                  }),
-                  jsxs4("span", {
-                    style: { display: "flex", flex: 1, flexDirection: "column", minWidth: 0 },
-                    children: [
-                      jsx5("span", {
-                        className: "hs-note",
-                        style: { color: "var(--ui-text-primary)" },
-                        children: item.entry?.name
-                      }),
-                      jsx5("span", {
-                        className: "hs-note",
-                        children: `${item.entry?.period || ""} · ${item.entry?.currency || ""} ${item.entry?.amount ?? ""}`
-                      })
-                    ]
-                  }),
-                  item.duplicateOf ? jsx5("span", {
-                    className: "hs-chip hs-chip--frozen",
-                    children: t("importDuplicate")
-                  }) : null
-                ]
-              },
-              item.legacyIndex
-            )
-          )
-        }),
-        jsxs4(DialogFooter3, {
-          children: [
-            jsx5(Button3, {
-              onClick: () => $legacyOpen.set(false),
-              variant: "ghost",
-              children: t("cancel")
-            }),
-            jsx5(Button3, {
-              disabled: busy || items.length === 0,
-              onClick: () => void apply(),
-              children: t("legacyImport")
-            })
-          ]
-        })
-      ]
-    })
-  });
-}
-
-// desktop/src/components/dialogs/SyncDialog.js
-import {
-  Button as Button4,
-  Dialog as Dialog4,
-  DialogContent as DialogContent4,
-  DialogDescription as DialogDescription4,
-  DialogFooter as DialogFooter4,
-  DialogHeader as DialogHeader4,
-  DialogTitle as DialogTitle4,
-  queryClient as queryClient5,
-  useQuery as useQuery4,
-  useValue as useValue4
-} from "@hermes/plugin-sdk";
-import { jsx as jsx6, jsxs as jsxs5 } from "react/jsx-runtime";
 function SyncDialog({ t }) {
   const api = getApi();
-  const open = useValue4($syncOpen);
-  const status = useQuery4({
+  const open = useValue3($syncOpen);
+  const status = useQuery3({
     queryKey: [ID, "sync"],
     queryFn: () => api.syncStatus(),
     enabled: open,
@@ -7718,33 +7335,33 @@ function SyncDialog({ t }) {
   };
   const close = async () => {
     $syncOpen.set(false);
-    await queryClient5.invalidateQueries?.({ queryKey: [ID] });
+    await queryClient4.invalidateQueries?.({ queryKey: [ID] });
   };
-  return jsx6(Dialog4, {
+  return jsx5(Dialog3, {
     onOpenChange: (value) => !value && void close(),
     open,
-    children: jsxs5(DialogContent4, {
+    children: jsxs4(DialogContent3, {
       children: [
-        jsxs5(DialogHeader4, {
+        jsxs4(DialogHeader3, {
           children: [
-            jsx6(DialogTitle4, { children: t("syncTitle") }),
-            jsx6(DialogDescription4, { children: t("syncHint") })
+            jsx5(DialogTitle3, { children: t("syncTitle") }),
+            jsx5(DialogDescription3, { children: t("syncHint") })
           ]
         }),
-        jsxs5("div", {
+        jsxs4("div", {
           className: "hs-stack hs-stack--sm",
           role: "status",
           "aria-live": "polite",
           children: [
-            jsx6("div", {
+            jsx5("div", {
               className: "hs-note",
               children: data.running ? t("syncRunning") : t("syncDone")
             }),
-            jsx6("div", {
+            jsx5("div", {
               className: "hs-note",
               children: `${t("syncPhase")}: ${data.phase || "idle"} · ${data.processed || 0}/${data.total || 0}`
             }),
-            jsxs5("div", {
+            jsxs4("div", {
               className: "hs-note hs-num",
               children: [
                 `${t("syncCreated")}: ${data.created || 0}`,
@@ -7754,13 +7371,13 @@ function SyncDialog({ t }) {
                 ` · ${t("conflictsTitle")}: ${data.conflicts || 0}`
               ].join("")
             }),
-            data.error ? jsx6("p", {
+            data.error ? jsx5("p", {
               className: "hs-error",
               role: "alert",
               children: errorText(t, { code: data.error })
             }) : null,
             (data.warnings || []).map(
-              (warning, index) => jsx6(
+              (warning, index) => jsx5(
                 "div",
                 {
                   className: "hs-note",
@@ -7771,14 +7388,14 @@ function SyncDialog({ t }) {
             )
           ]
         }),
-        jsxs5(DialogFooter4, {
+        jsxs4(DialogFooter3, {
           children: [
-            data.running ? jsx6(Button4, {
+            data.running ? jsx5(Button3, {
               onClick: () => void cancel(),
               variant: "secondary",
               children: t("syncCancel")
             }) : null,
-            jsx6(Button4, { onClick: () => void close(), children: t("close") })
+            jsx5(Button3, { onClick: () => void close(), children: t("close") })
           ]
         })
       ]
@@ -7788,13 +7405,13 @@ function SyncDialog({ t }) {
 
 // desktop/src/components/dialogs/SubscriptionEditor.js
 import {
-  Button as Button5,
-  Dialog as Dialog5,
-  DialogContent as DialogContent5,
-  DialogDescription as DialogDescription5,
-  DialogFooter as DialogFooter5,
-  DialogHeader as DialogHeader5,
-  DialogTitle as DialogTitle5,
+  Button as Button4,
+  Dialog as Dialog4,
+  DialogContent as DialogContent4,
+  DialogDescription as DialogDescription4,
+  DialogFooter as DialogFooter4,
+  DialogHeader as DialogHeader4,
+  DialogTitle as DialogTitle4,
   Input,
   Select,
   SelectContent,
@@ -7803,12 +7420,12 @@ import {
   SelectValue,
   Switch as Switch2,
   Textarea,
-  host as host4,
-  queryClient as queryClient6,
-  useQuery as useQuery5
+  host as host3,
+  queryClient as queryClient5,
+  useQuery as useQuery4
 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect4, useState as useState4 } from "react";
-import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
+import { useEffect as useEffect3, useState as useState3 } from "react";
+import { jsx as jsx6, jsxs as jsxs5 } from "react/jsx-runtime";
 
 // desktop/src/lib/validation.js
 var SYMBOLS2 = {
@@ -7939,12 +7556,12 @@ function weekdayName(locale, index) {
   }
 }
 function Field({ label, hint, children }) {
-  return jsxs6("div", {
+  return jsxs5("div", {
     style: { display: "flex", flexDirection: "column", gap: 4 },
     children: [
-      jsxs6("label", {
+      jsxs5("label", {
         className: "hs-note",
-        children: [jsx7("span", { children: label }), hint ? jsx7("span", { children: ` · ${hint}` }) : null]
+        children: [jsx6("span", { children: label }), hint ? jsx6("span", { children: ` · ${hint}` }) : null]
       }),
       children
     ]
@@ -7952,17 +7569,17 @@ function Field({ label, hint, children }) {
 }
 function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
   const api = getApi();
-  const configQuery = useQuery5({
+  const configQuery = useQuery4({
     queryKey: [ID, "config"],
     queryFn: () => api.config(),
     staleTime: 6e4
   });
   const defaultRemindDays = configQuery.data?.general?.defaultRemindDays || [3, 1];
   const isNew = !entry || !entry.id;
-  const [draft, setDraft] = useState4(draftFromEntry({}, { defaultRemindDays }));
-  const [error, setError] = useState4("");
-  const [saving, setSaving] = useState4(false);
-  useEffect4(() => {
+  const [draft, setDraft] = useState3(draftFromEntry({}, { defaultRemindDays }));
+  const [error, setError] = useState3("");
+  const [saving, setSaving] = useState3(false);
+  useEffect3(() => {
     if (!open) return;
     setDraft(draftFromEntry(entry || {}, { defaultRemindDays }));
     setError("");
@@ -7979,8 +7596,8 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
     setSaving(true);
     try {
       await api.saveSubscription(payloadFromDraft(draft));
-      host4.notify({ kind: "info", message: isNew ? t("added") : t("saved") });
-      queryClient6.invalidateQueries?.({ queryKey: [ID] });
+      host3.notify({ kind: "info", message: isNew ? t("added") : t("saved") });
+      queryClient5.invalidateQueries?.({ queryKey: [ID] });
       onClose();
     } catch (err) {
       setError(errorText(t, err));
@@ -7993,51 +7610,51 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
   const needsDay = period === "monthly" || period === "quarterly" || period === "yearly";
   const needsMonth = period === "yearly" || period === "quarterly";
   const currencies = CURRENCIES.includes(draft.currency) ? CURRENCIES : [draft.currency, ...CURRENCIES].filter(Boolean);
-  return jsx7(Dialog5, {
+  return jsx6(Dialog4, {
     onOpenChange: (value) => !value && onClose(),
     open,
-    children: jsxs6(DialogContent5, {
+    children: jsxs5(DialogContent4, {
       children: [
-        jsxs6(DialogHeader5, {
+        jsxs5(DialogHeader4, {
           children: [
-            jsx7(DialogTitle5, { children: isNew ? t("addTitle") : t("editTitle") }),
-            jsx7(DialogDescription5, { children: t("editHint") })
+            jsx6(DialogTitle4, { children: isNew ? t("addTitle") : t("editTitle") }),
+            jsx6(DialogDescription4, { children: t("editHint") })
           ]
         }),
-        jsxs6("div", {
+        jsxs5("div", {
           style: { display: "flex", flexDirection: "column", gap: 12, padding: "8px 0" },
           children: [
-            jsx7(Field, {
+            jsx6(Field, {
               label: t("fieldName"),
-              children: jsx7(Input, {
+              children: jsx6(Input, {
                 autoFocus: isNew,
                 onChange: (event) => set("name")(event.target.value),
                 placeholder: t("nameHint"),
                 value: draft.name || ""
               })
             }),
-            jsxs6("div", {
+            jsxs5("div", {
               style: { display: "flex", gap: 12 },
               children: [
-                jsx7(Field, {
+                jsx6(Field, {
                   label: t("fieldAmount"),
-                  children: jsx7(Input, {
+                  children: jsx6(Input, {
                     inputMode: "decimal",
                     onChange: (event) => set("amount")(event.target.value),
                     placeholder: "649",
                     value: draft.amount || ""
                   })
                 }),
-                jsx7(Field, {
+                jsx6(Field, {
                   label: t("fieldCurrency"),
-                  children: jsxs6(Select, {
+                  children: jsxs5(Select, {
                     onValueChange: set("currency"),
                     value: draft.currency,
                     children: [
-                      jsx7(SelectTrigger, { children: jsx7(SelectValue, {}) }),
-                      jsx7(SelectContent, {
+                      jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
+                      jsx6(SelectContent, {
                         children: currencies.map(
-                          (currency) => jsx7(SelectItem, { value: currency, children: currency }, currency)
+                          (currency) => jsx6(SelectItem, { value: currency, children: currency }, currency)
                         )
                       })
                     ]
@@ -8045,39 +7662,39 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
                 })
               ]
             }),
-            jsx7(Field, {
+            jsx6(Field, {
               label: t("fieldPeriod"),
-              children: jsxs6(Select, {
+              children: jsxs5(Select, {
                 onValueChange: set("period"),
                 value: period,
                 children: [
-                  jsx7(SelectTrigger, { children: jsx7(SelectValue, {}) }),
-                  jsx7(SelectContent, {
+                  jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
+                  jsx6(SelectContent, {
                     children: PERIODS.map(
-                      (value) => jsx7(SelectItem, { value, children: t(`periods.${value}`) }, value)
+                      (value) => jsx6(SelectItem, { value, children: t(`periods.${value}`) }, value)
                     )
                   })
                 ]
               })
             }),
-            period === "once" ? jsx7(Field, {
+            period === "once" ? jsx6(Field, {
               label: t("fieldDate"),
-              children: jsx7(Input, {
+              children: jsx6(Input, {
                 onChange: (event) => set("date")(event.target.value),
                 placeholder: "2027-06-23",
                 value: draft.date || ""
               })
             }) : null,
-            period === "weekly" ? jsx7(Field, {
+            period === "weekly" ? jsx6(Field, {
               label: t("fieldWeekday"),
-              children: jsxs6(Select, {
+              children: jsxs5(Select, {
                 onValueChange: set("weekday"),
                 value: String(draft.weekday ?? "0"),
                 children: [
-                  jsx7(SelectTrigger, { children: jsx7(SelectValue, {}) }),
-                  jsx7(SelectContent, {
+                  jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
+                  jsx6(SelectContent, {
                     children: [0, 1, 2, 3, 4, 5, 6].map(
-                      (index) => jsx7(
+                      (index) => jsx6(
                         SelectItem,
                         { value: String(index), children: weekdayName(locale, index) },
                         String(index)
@@ -8087,28 +7704,28 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
                 ]
               })
             }) : null,
-            needsDay ? jsxs6("div", {
+            needsDay ? jsxs5("div", {
               style: { display: "flex", gap: 12 },
               children: [
-                jsx7(Field, {
+                jsx6(Field, {
                   label: t("fieldDay"),
-                  children: jsx7(Input, {
+                  children: jsx6(Input, {
                     inputMode: "numeric",
                     onChange: (event) => set("day")(event.target.value),
                     placeholder: "20",
                     value: draft.day || ""
                   })
                 }),
-                needsMonth ? jsx7(Field, {
+                needsMonth ? jsx6(Field, {
                   label: t("fieldMonth"),
-                  children: jsxs6(Select, {
+                  children: jsxs5(Select, {
                     onValueChange: set("month"),
                     value: String(draft.month ?? "1"),
                     children: [
-                      jsx7(SelectTrigger, { children: jsx7(SelectValue, {}) }),
-                      jsx7(SelectContent, {
+                      jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
+                      jsx6(SelectContent, {
                         children: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(
-                          (month) => jsx7(
+                          (month) => jsx6(
                             SelectItem,
                             { value: String(month), children: t(`months.${month}`) },
                             String(month)
@@ -8120,20 +7737,20 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
                 }) : null
               ]
             }) : null,
-            jsxs6("div", {
+            jsxs5("div", {
               style: { display: "flex", gap: 12 },
               children: [
-                jsx7(Field, {
+                jsx6(Field, {
                   label: t("fieldRemind"),
-                  children: jsx7(Input, {
+                  children: jsx6(Input, {
                     onChange: (event) => set("remind_days")(event.target.value),
                     placeholder: "3,1",
                     value: draft.remind_days || ""
                   })
                 }),
-                jsx7(Field, {
+                jsx6(Field, {
                   label: t("fieldCategory"),
-                  children: jsx7(Input, {
+                  children: jsx6(Input, {
                     onChange: (event) => set("category")(event.target.value),
                     placeholder: t("categoryHint"),
                     value: draft.category || ""
@@ -8141,38 +7758,38 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
                 })
               ]
             }),
-            jsx7(Field, {
+            jsx6(Field, {
               label: t("fieldNote"),
-              children: jsx7(Textarea, {
+              children: jsx6(Textarea, {
                 onChange: (event) => set("note")(event.target.value),
                 style: { minHeight: 80 },
                 value: draft.note || ""
               })
             }),
-            jsxs6("div", {
+            jsxs5("div", {
               style: { alignItems: "center", display: "flex", gap: 8 },
               children: [
-                jsx7(Switch2, {
+                jsx6(Switch2, {
                   checked: !!draft.frozen,
                   onCheckedChange: (value) => set("frozen")(!!value),
                   size: "xs"
                 }),
-                jsxs6("div", {
+                jsxs5("div", {
                   style: { display: "flex", flexDirection: "column" },
                   children: [
-                    jsx7("span", { className: "hs-note", children: t("fieldFrozen") }),
-                    jsx7("span", { className: "hs-note", children: t("fieldFrozenHint") })
+                    jsx6("span", { className: "hs-note", children: t("fieldFrozen") }),
+                    jsx6("span", { className: "hs-note", children: t("fieldFrozenHint") })
                   ]
                 })
               ]
             }),
-            error ? jsx7("p", { className: "hs-error", role: "alert", children: error }) : null
+            error ? jsx6("p", { className: "hs-error", role: "alert", children: error }) : null
           ].filter(Boolean)
         }),
-        jsxs6(DialogFooter5, {
+        jsxs5(DialogFooter4, {
           children: [
-            jsx7(Button5, { onClick: onClose, variant: "ghost", children: t("cancel") }),
-            jsx7(Button5, {
+            jsx6(Button4, { onClick: onClose, variant: "ghost", children: t("cancel") }),
+            jsx6(Button4, {
               disabled: saving,
               onClick: () => void submit(),
               children: isNew ? t("add") : t("save")
@@ -8185,9 +7802,9 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
 }
 
 // desktop/src/components/ErrorBoundary.js
-import { Button as Button6, ErrorState } from "@hermes/plugin-sdk";
+import { Button as Button5, ErrorState } from "@hermes/plugin-sdk";
 import { Component } from "react";
-import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
 var ErrorBoundary = class extends Component {
   constructor(props) {
     super(props);
@@ -8203,19 +7820,19 @@ var ErrorBoundary = class extends Component {
   render() {
     if (!this.state.error) return this.props.children;
     const { t, onBack } = this.props;
-    return jsx8(ErrorState, {
+    return jsx7(ErrorState, {
       title: t("errorTitle"),
       description: t("errors.unknown"),
-      children: jsxs7("div", {
+      children: jsxs6("div", {
         className: "hs-header__actions",
         children: [
-          jsx8(Button6, {
+          jsx7(Button5, {
             onClick: this.reset,
             size: "sm",
             variant: "secondary",
             children: t("retry")
           }),
-          onBack ? jsx8(Button6, {
+          onBack ? jsx7(Button5, {
             onClick: onBack,
             size: "sm",
             variant: "ghost",
@@ -8228,13 +7845,13 @@ var ErrorBoundary = class extends Component {
 };
 
 // desktop/src/components/ErrorView.js
-import { Button as Button7, ErrorState as ErrorState2 } from "@hermes/plugin-sdk";
-import { jsx as jsx9, jsxs as jsxs8 } from "react/jsx-runtime";
+import { Button as Button6, ErrorState as ErrorState2 } from "@hermes/plugin-sdk";
+import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
 function ErrorView({ error, t, onRetry }) {
-  return jsx9(ErrorState2, {
+  return jsx8(ErrorState2, {
     title: t("errorTitle", { defaultValue: "Could not load subscriptions" }),
     description: errorText(t, error),
-    children: onRetry ? jsxs8(Button7, {
+    children: onRetry ? jsxs7(Button6, {
       onClick: onRetry,
       size: "sm",
       variant: "secondary",
@@ -8245,13 +7862,13 @@ function ErrorView({ error, t, onRetry }) {
 
 // desktop/src/components/PageHeader.js
 import * as sdk from "@hermes/plugin-sdk";
-import { jsx as jsx10 } from "react/jsx-runtime";
+import { jsx as jsx9 } from "react/jsx-runtime";
 function PageHeader({ children, id = "hermes-subscriptions:page-header" }) {
   const Host = sdk.WorkspacePageHeaderControl;
   if (!Host) {
-    return jsx10("div", { className: "hs-page-header hs-page-header--inline", children });
+    return jsx9("div", { className: "hs-page-header hs-page-header--inline", children });
   }
-  return jsx10(Host, { id, children: jsx10("div", { className: "hs-page-header", children }) });
+  return jsx9(Host, { id, children: jsx9("div", { className: "hs-page-header", children }) });
 }
 
 // desktop/src/lib/labels.js
@@ -8319,7 +7936,7 @@ function monthKeyFromLabel(label) {
 
 // desktop/src/pages/AllView.js
 import {
-  Button as Button11,
+  Button as Button10,
   EmptyState,
   SearchField,
   SegmentedControl as SegmentedControl2,
@@ -8329,47 +7946,47 @@ import {
   SelectTrigger as SelectTrigger2,
   SelectValue as SelectValue2,
   icons as icons4,
-  useValue as useValue5
+  useValue as useValue4
 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect5, useMemo, useState as useState5 } from "react";
-import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
-
-// desktop/src/components/rows/SubRow.js
-import { Button as Button10, icons as icons3 } from "@hermes/plugin-sdk";
+import { useEffect as useEffect4, useMemo, useState as useState4 } from "react";
 import { jsx as jsx13, jsxs as jsxs9 } from "react/jsx-runtime";
 
+// desktop/src/components/rows/SubRow.js
+import { Button as Button9, icons as icons3 } from "@hermes/plugin-sdk";
+import { jsx as jsx12, jsxs as jsxs8 } from "react/jsx-runtime";
+
 // desktop/src/components/rows/FreezeButton.js
-import { Button as Button8, Tip, icons } from "@hermes/plugin-sdk";
-import { jsx as jsx11 } from "react/jsx-runtime";
+import { Button as Button7, Tip, icons } from "@hermes/plugin-sdk";
+import { jsx as jsx10 } from "react/jsx-runtime";
 function FreezeButton({ frozen, onToggle, disabled, t }) {
   const label = frozen ? t("unfreeze") : t("freeze");
-  return jsx11(Tip, {
+  return jsx10(Tip, {
     label,
-    children: jsx11(Button8, {
+    children: jsx10(Button7, {
       "aria-label": label,
       disabled,
       onClick: () => onToggle(!frozen),
       size: "icon-xs",
       variant: "ghost",
-      children: frozen ? jsx11(icons.Play, { size: 12, style: { color: "var(--ui-orange)" } }) : jsx11(icons.Pause, { size: 12 })
+      children: frozen ? jsx10(icons.Play, { size: 12, style: { color: "var(--ui-orange)" } }) : jsx10(icons.Pause, { size: 12 })
     })
   });
 }
 
 // desktop/src/components/rows/PaidButton.js
-import { Button as Button9, Tip as Tip2, icons as icons2 } from "@hermes/plugin-sdk";
-import { jsx as jsx12 } from "react/jsx-runtime";
+import { Button as Button8, Tip as Tip2, icons as icons2 } from "@hermes/plugin-sdk";
+import { jsx as jsx11 } from "react/jsx-runtime";
 function PaidButton({ paid, onToggle, disabled, t }) {
   const label = paid ? t("unmarkPaid") : t("markPaid");
-  return jsx12(Tip2, {
+  return jsx11(Tip2, {
     label,
-    children: jsx12(Button9, {
+    children: jsx11(Button8, {
       "aria-label": label,
       disabled,
       onClick: () => onToggle(!paid),
       size: "icon-xs",
       variant: "ghost",
-      children: paid ? jsx12(icons2.CheckCircle2, { size: 13, style: { color: "var(--ui-green)" } }) : jsx12(icons2.CircleIcon, { size: 13, style: { color: "var(--ui-text-quaternary)" } })
+      children: paid ? jsx11(icons2.CheckCircle2, { size: 13, style: { color: "var(--ui-green)" } }) : jsx11(icons2.CircleIcon, { size: 13, style: { color: "var(--ui-text-quaternary)" } })
     })
   });
 }
@@ -8378,17 +7995,17 @@ function PaidButton({ paid, onToggle, disabled, t }) {
 function SubRow({ entry, busy, t, locale, onTogglePaid, onToggleFrozen, onEdit, onRemove }) {
   const schedule = scheduleKey(entry);
   const next = entry.next_charge ? formatDate(entry.next_charge, locale) : t("noNextCharge");
-  return jsxs9("div", {
+  return jsxs8("div", {
     className: "hs-row hs-row--top",
     style: { opacity: entry.frozen ? 0.62 : 1 },
     children: [
-      jsxs9("div", {
+      jsxs8("div", {
         style: { display: "flex", flex: 1, flexDirection: "column", gap: 2, minWidth: 0 },
         children: [
-          jsxs9("div", {
+          jsxs8("div", {
             style: { alignItems: "center", display: "flex", flexWrap: "wrap", gap: 8, minWidth: 0 },
             children: [
-              jsx13("span", {
+              jsx12("span", {
                 className: "truncate",
                 style: {
                   color: "var(--ui-text-primary)",
@@ -8397,32 +8014,32 @@ function SubRow({ entry, busy, t, locale, onTogglePaid, onToggleFrozen, onEdit, 
                 },
                 children: entry.name
               }),
-              entry.category ? jsx13(Chip, { children: entry.category }) : null,
-              entry.reminder_only ? jsx13(Chip, { children: t("reminderOnly") }) : null,
-              entry.paid_this_month ? jsx13(Chip, { tone: "paid", children: t("paidBadge") }) : null,
-              entry.frozen ? jsx13(Chip, { tone: "frozen", children: t("frozenBadge") }) : null
+              entry.category ? jsx12(Chip, { children: entry.category }) : null,
+              entry.reminder_only ? jsx12(Chip, { children: t("reminderOnly") }) : null,
+              entry.paid_this_month ? jsx12(Chip, { tone: "paid", children: t("paidBadge") }) : null,
+              entry.frozen ? jsx12(Chip, { tone: "frozen", children: t("frozenBadge") }) : null
             ].filter(Boolean)
           }),
-          jsxs9("div", {
+          jsxs8("div", {
             className: "hs-note",
             style: { display: "flex", flexWrap: "wrap", gap: 6 },
             children: [
-              jsx13("span", { children: t(schedule.key, schedule.params) }),
-              jsx13("span", { children: `· ${t("nextCharge")}: ${next}` }),
-              entry.per_year ? jsx13("span", {
+              jsx12("span", { children: t(schedule.key, schedule.params) }),
+              jsx12("span", { children: `· ${t("nextCharge")}: ${next}` }),
+              entry.per_year ? jsx12("span", {
                 children: `· ${t("perYear")}: ${formatMoney(entry.per_year, entry.currency, locale)}`
               }) : null
             ].filter(Boolean)
           }),
-          entry.frozen && entry.frozen_since ? jsx13("div", {
+          entry.frozen && entry.frozen_since ? jsx12("div", {
             className: "hs-note",
             style: { color: "var(--ui-orange)" },
             children: `${t("frozenSince")} ${formatDate(entry.frozen_since, locale)}${entry.frozen_note ? ` · ${entry.frozen_note}` : ""}`
           }) : null,
-          entry.note && !entry.frozen ? jsx13("div", { className: "hs-note", children: entry.note }) : null
+          entry.note && !entry.frozen ? jsx12("div", { className: "hs-note", children: entry.note }) : null
         ].filter(Boolean)
       }),
-      jsx13("div", {
+      jsx12("div", {
         className: "hs-num",
         style: {
           flexShrink: 0,
@@ -8433,36 +8050,36 @@ function SubRow({ entry, busy, t, locale, onTogglePaid, onToggleFrozen, onEdit, 
         },
         children: formatMoney(entry.amount, entry.currency, locale)
       }),
-      jsxs9("div", {
+      jsxs8("div", {
         style: { alignItems: "center", display: "flex", flexShrink: 0, gap: 4 },
         children: [
-          entry.month_charge && !entry.frozen ? jsx13(PaidButton, {
+          entry.month_charge && !entry.frozen ? jsx12(PaidButton, {
             disabled: busy,
             onToggle: (next2) => onTogglePaid(entry.id, entry.month_charge.slice(0, 7), next2),
             paid: !!entry.paid_this_month,
             t
           }) : null,
-          jsx13(FreezeButton, {
+          jsx12(FreezeButton, {
             disabled: busy,
             frozen: !!entry.frozen,
             onToggle: (next2) => onToggleFrozen(entry, next2),
             t
           }),
-          jsx13(Button10, {
+          jsx12(Button9, {
             "aria-label": t("edit"),
             onClick: () => onEdit(entry),
             size: "icon-xs",
             title: t("edit"),
             variant: "ghost",
-            children: jsx13(icons3.Pencil, { size: 12 })
+            children: jsx12(icons3.Pencil, { size: 12 })
           }),
-          jsx13(Button10, {
+          jsx12(Button9, {
             "aria-label": t("remove"),
             onClick: () => onRemove(entry),
             size: "icon-xs",
             title: t("remove"),
             variant: "ghost",
-            children: jsx13(icons3.Trash2, { size: 12 })
+            children: jsx12(icons3.Trash2, { size: 12 })
           })
         ].filter(Boolean)
       })
@@ -8485,11 +8102,11 @@ var SORT_KEYS = {
   name: "sortName"
 };
 function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, onRemove, onAdd }) {
-  const filter = useValue5($filter);
-  const sort = useValue5($sort);
-  const [draft, setDraft] = useState5("");
-  const [query, setQuery] = useState5("");
-  useEffect5(() => {
+  const filter = useValue4($filter);
+  const sort = useValue4($sort);
+  const [draft, setDraft] = useState4("");
+  const [query, setQuery] = useState4("");
+  useEffect4(() => {
     const timer = setTimeout(() => setQuery(draft.trim().toLowerCase()), 200);
     return () => clearTimeout(timer);
   }, [draft]);
@@ -8502,34 +8119,34 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
     });
     return sortEntries(filtered, sort);
   }, [data.entries, filter, query, sort]);
-  return jsxs10("div", {
+  return jsxs9("div", {
     style: { display: "flex", flexDirection: "column", gap: 16 },
     children: [
-      jsxs10("div", {
+      jsxs9("div", {
         style: { alignItems: "center", display: "flex", flexWrap: "wrap", gap: 12 },
         children: [
-          jsx14(SegmentedControl2, {
+          jsx13(SegmentedControl2, {
             onChange: (value) => $filter.set(value),
             options: FILTERS.map((id) => ({ id, label: t(FILTER_KEYS2[id]) })),
             value: filter
           }),
-          jsxs10("div", {
+          jsxs9("div", {
             style: { alignItems: "center", display: "flex", gap: 8, marginLeft: "auto" },
             children: [
-              jsx14("span", { className: "hs-note", children: t("sortBy") }),
-              jsxs10(Select2, {
+              jsx13("span", { className: "hs-note", children: t("sortBy") }),
+              jsxs9(Select2, {
                 onValueChange: (value) => $sort.set(value),
                 value: sort,
                 children: [
-                  jsx14(SelectTrigger2, { className: "hs-select-trigger", children: jsx14(SelectValue2, {}) }),
-                  jsx14(SelectContent2, {
+                  jsx13(SelectTrigger2, { className: "hs-select-trigger", children: jsx13(SelectValue2, {}) }),
+                  jsx13(SelectContent2, {
                     children: SORTS.map(
-                      (key) => jsx14(SelectItem2, { value: key, children: t(SORT_KEYS[key]) }, key)
+                      (key) => jsx13(SelectItem2, { value: key, children: t(SORT_KEYS[key]) }, key)
                     )
                   })
                 ]
               }),
-              jsx14(SearchField, {
+              jsx13(SearchField, {
                 containerClassName: "w-52",
                 onChange: setDraft,
                 onClear: () => setDraft(""),
@@ -8540,21 +8157,21 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
           })
         ]
       }),
-      jsxs10(Panel, {
+      jsxs9(Panel, {
         children: [
-          jsx14(SectionTitle, {
+          jsx13(SectionTitle, {
             hint: `${visible.length}`,
-            right: jsxs10(Button11, {
+            right: jsxs9(Button10, {
               onClick: () => onAdd && onAdd(),
               size: "sm",
-              children: [jsx14(icons4.Plus, { size: 13 }), jsx14("span", { children: t("add") })]
+              children: [jsx13(icons4.Plus, { size: 13 }), jsx13("span", { children: t("add") })]
             }),
             title: t("allSubs")
           }),
-          visible.length ? jsx14("div", {
+          visible.length ? jsx13("div", {
             style: { display: "flex", flexDirection: "column" },
             children: visible.map(
-              (entry) => jsx14(
+              (entry) => jsx13(
                 SubRow,
                 {
                   busy,
@@ -8569,7 +8186,7 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
                 entry.id
               )
             )
-          }) : jsx14(EmptyState, { description: t("emptyHint"), title: t("empty") })
+          }) : jsx13(EmptyState, { description: t("emptyHint"), title: t("empty") })
         ]
       })
     ]
@@ -8577,36 +8194,36 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
 }
 
 // desktop/src/pages/MonthView.js
-import { Button as Button12, EmptyState as EmptyState2, useValue as useValue6 } from "@hermes/plugin-sdk";
-import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
+import { Button as Button11, EmptyState as EmptyState2, useValue as useValue5 } from "@hermes/plugin-sdk";
+import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
 
 // desktop/src/components/rows/ChargeRow.js
-import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
+import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 function ChargeRow({ charge, busy, t, locale, onTogglePaid }) {
   const month = (charge.date || "").slice(0, 7);
-  return jsxs11("div", {
+  return jsxs10("div", {
     className: "hs-row",
     children: [
-      jsx15("div", {
+      jsx14("div", {
         className: "hs-num hs-soft",
         style: { flexShrink: 0, width: 92, fontSize: "0.6875rem" },
         children: charge.date
       }),
-      jsx15("div", {
+      jsx14("div", {
         className: "truncate",
         style: { flex: 1, minWidth: 0, fontSize: "0.75rem" },
         title: charge.name,
         children: charge.name
       }),
-      charge.category ? jsx15(Chip, { children: charge.category }) : null,
-      charge.paid ? jsx15(Chip, { tone: "paid", children: t("paidBadge") }) : null,
-      charge.passed && !charge.paid ? jsx15(Chip, { children: t("passed") }) : null,
-      jsx15("div", {
+      charge.category ? jsx14(Chip, { children: charge.category }) : null,
+      charge.paid ? jsx14(Chip, { tone: "paid", children: t("paidBadge") }) : null,
+      charge.passed && !charge.paid ? jsx14(Chip, { children: t("passed") }) : null,
+      jsx14("div", {
         className: "hs-num",
         style: { flexShrink: 0, textAlign: "right", width: 92, fontSize: "0.75rem", fontWeight: 500 },
         children: formatMoney(charge.amount, charge.currency, locale)
       }),
-      onTogglePaid ? jsx15(PaidButton, {
+      onTogglePaid ? jsx14(PaidButton, {
         disabled: busy,
         onToggle: (next) => onTogglePaid(charge.id, month, next),
         paid: charge.paid,
@@ -8618,18 +8235,18 @@ function ChargeRow({ charge, busy, t, locale, onTogglePaid }) {
 
 // desktop/src/pages/MonthView.js
 function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) {
-  const selected = useValue6($month) || data.timeline[0] && data.timeline[0].label;
+  const selected = useValue5($month) || data.timeline[0] && data.timeline[0].label;
   const month = data.timeline.find((item) => item.label === selected) || data.timeline[0];
   const allPaid = month.charges.length > 0 && month.charges.every((charge) => charge.paid);
   const base = data.base_currency;
-  return jsxs12("div", {
+  return jsxs11("div", {
     style: { display: "flex", flexDirection: "column", gap: 16 },
     children: [
-      jsx16("div", {
+      jsx15("div", {
         style: { alignItems: "center", display: "flex", flexWrap: "wrap", gap: 6 },
         children: data.timeline.map((item) => {
           const active = item.label === month.label;
-          return jsx16(
+          return jsx15(
             "button",
             {
               "aria-pressed": active,
@@ -8650,17 +8267,17 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) {
           );
         })
       }),
-      jsxs12("div", {
+      jsxs11("div", {
         className: "hs-grid",
         children: [
-          jsx16(StatCard, {
+          jsx15(StatCard, {
             icon: void 0,
             label: t("monthTotal"),
             sub: `${month.charges.length} · ${currencyLine(month.by_currency, locale)}`,
             value: formatMoney(month.total.value, base, locale)
           }),
-          jsx16(StatCard, {
-            extra: jsx16(Progress, {
+          jsx15(StatCard, {
+            extra: jsx15(Progress, {
               labels: { paid: t("paid"), planned: t("planned") },
               locale,
               paid: month.paid_total.value,
@@ -8671,18 +8288,18 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) {
             tone: "var(--ui-green)",
             value: formatMoney(month.paid_total.value, base, locale)
           }),
-          jsx16(StatCard, {
+          jsx15(StatCard, {
             label: t("statPlanned"),
             sub: currencyLine(month.unpaid_by_currency, locale),
             value: formatMoney(month.unpaid_total.value, base, locale)
           })
         ]
       }),
-      jsxs12(Panel, {
+      jsxs11(Panel, {
         children: [
-          jsx16(SectionTitle, {
+          jsx15(SectionTitle, {
             hint: month.is_current ? t("thisMonthHint") : t("monthHint"),
-            right: jsx16(Button12, {
+            right: jsx15(Button11, {
               disabled: busy,
               onClick: () => onMonthPaid && onMonthPaid(month.label, !allPaid),
               size: "sm",
@@ -8691,16 +8308,16 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) {
             }),
             title: monthLabel(month.year, month.month, locale)
           }),
-          month.charges.length ? jsx16("div", {
+          month.charges.length ? jsx15("div", {
             style: { display: "flex", flexDirection: "column" },
             children: month.charges.map(
-              (charge) => jsx16(
+              (charge) => jsx15(
                 ChargeRow,
                 { busy, charge, locale, onTogglePaid, t },
                 `${charge.id || charge.name}-${charge.date}`
               )
             )
-          }) : jsx16(EmptyState2, { description: t("emptyMonthHint"), title: t("empty") })
+          }) : jsx15(EmptyState2, { description: t("emptyMonthHint"), title: t("empty") })
         ]
       })
     ]
@@ -8709,10 +8326,10 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) {
 
 // desktop/src/pages/OverviewView.js
 import { icons as icons5 } from "@hermes/plugin-sdk";
-import { jsx as jsx19, jsxs as jsxs15 } from "react/jsx-runtime";
+import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
 
 // desktop/src/components/charts/Donut.js
-import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
+import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
 function arcPath(cx, cy, outer, inner, start, end) {
   const point = (radius, angle) => [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
   const span = Math.min(end - start, Math.PI * 2 - 1e-4);
@@ -8733,7 +8350,7 @@ function arcPath(cx, cy, outer, inner, start, end) {
 function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
   const total = slices.reduce((sum, slice) => sum + (Number(slice.value) || 0), 0);
   if (!total) {
-    return jsx17("div", {
+    return jsx16("div", {
       className: "hs-note",
       style: { alignItems: "center", display: "flex", height: 160, justifyContent: "center" },
       children: emptyLabel
@@ -8745,7 +8362,7 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
   const cy = size / 2;
   const paths = slices.map((slice, index) => {
     const span = (Number(slice.value) || 0) / total * Math.PI * 2;
-    const path = jsx17(
+    const path = jsx16(
       "path",
       {
         d: arcPath(cx, cy, 76, 50, angle, angle + span),
@@ -8757,17 +8374,17 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
     angle += span;
     return path;
   });
-  return jsxs13("div", {
+  return jsxs12("div", {
     style: { alignItems: "center", display: "flex", flexWrap: "wrap", gap: 16 },
     children: [
-      jsxs13("svg", {
+      jsxs12("svg", {
         "aria-hidden": true,
         height: size,
         viewBox: `0 0 ${size} ${size}`,
         width: size,
         children: [
           ...paths,
-          jsx17("text", {
+          jsx16("text", {
             fill: "var(--ui-text-secondary)",
             fontSize: 15,
             fontWeight: 600,
@@ -8776,7 +8393,7 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
             y: cy - 2,
             children: center
           }),
-          jsx17("text", {
+          jsx16("text", {
             fill: "var(--ui-text-tertiary)",
             fontSize: 9,
             textAnchor: "middle",
@@ -8786,16 +8403,16 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
           })
         ]
       }),
-      jsx17("div", {
+      jsx16("div", {
         style: { display: "flex", flex: 1, flexDirection: "column", gap: 6, minWidth: 200 },
         children: slices.map(
-          (slice, index) => jsxs13(
+          (slice, index) => jsxs12(
             "div",
             {
               className: "hs-note",
               style: { alignItems: "center", display: "flex", gap: 8 },
               children: [
-                jsx17("span", {
+                jsx16("span", {
                   style: {
                     background: PALETTE[index % PALETTE.length],
                     borderRadius: 999,
@@ -8804,17 +8421,17 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
                     width: 8
                   }
                 }),
-                jsx17("span", {
+                jsx16("span", {
                   className: "truncate",
                   style: { flex: 1, minWidth: 0 },
                   title: slice.title || slice.label,
                   children: slice.label
                 }),
-                jsx17("span", {
+                jsx16("span", {
                   className: "hs-num",
                   children: formatNumber(slice.value, locale, { maximumFractionDigits: 2 })
                 }),
-                jsx17("span", {
+                jsx16("span", {
                   className: "hs-num",
                   style: { textAlign: "right", width: 40 },
                   children: `${Math.round((Number(slice.value) || 0) / total * 100)}%`
@@ -8830,13 +8447,13 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
 }
 
 // desktop/src/components/charts/MonthBars.js
-import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
+import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
 function LegendItem({ color, label }) {
-  return jsxs14("span", {
+  return jsxs13("span", {
     style: { alignItems: "center", display: "flex", gap: 4 },
     children: [
-      jsx18("span", { style: { background: color, borderRadius: 2, height: 8, width: 8 } }),
-      jsx18("span", { children: label })
+      jsx17("span", { style: { background: color, borderRadius: 2, height: 8, width: 8 } }),
+      jsx17("span", { children: label })
     ]
   });
 }
@@ -8850,18 +8467,18 @@ function monthShort(year, month, locale) {
 function MonthBars({ timeline = [], selected, labels, locale = "en", onPick }) {
   const values = timeline.map((month) => Number(month.total?.value ?? month.rub?.value) || 0);
   const max = Math.max(1, ...values);
-  return jsxs14("div", {
+  return jsxs13("div", {
     style: { display: "flex", flexDirection: "column", gap: 6 },
     children: [
-      jsxs14("div", {
+      jsxs13("div", {
         className: "hs-note",
         style: { alignItems: "center", display: "flex", gap: 12 },
         children: [
-          jsx18(LegendItem, { color: "var(--ui-green)", label: labels?.paid || "Paid" }),
-          jsx18(LegendItem, { color: "var(--ui-accent)", label: labels?.planned || "Planned" })
+          jsx17(LegendItem, { color: "var(--ui-green)", label: labels?.paid || "Paid" }),
+          jsx17(LegendItem, { color: "var(--ui-accent)", label: labels?.planned || "Planned" })
         ]
       }),
-      jsx18("div", {
+      jsx17("div", {
         style: { alignItems: "flex-end", display: "flex", gap: 6, height: 176 },
         children: timeline.map((month) => {
           const total = Number(month.total?.value ?? month.rub?.value) || 0;
@@ -8870,7 +8487,7 @@ function MonthBars({ timeline = [], selected, labels, locale = "en", onPick }) {
           const paidShare = total ? Math.round(paid / total * 100) : 0;
           const active = selected === month.label;
           const title = `${month.label}: ${formatNumber(total, locale, { maximumFractionDigits: 2 })}`;
-          return jsxs14(
+          return jsxs13(
             "button",
             {
               "aria-label": title,
@@ -8892,12 +8509,12 @@ function MonthBars({ timeline = [], selected, labels, locale = "en", onPick }) {
               title,
               type: "button",
               children: [
-                jsx18("span", {
+                jsx17("span", {
                   className: "hs-note hs-num",
                   style: { height: 12, fontSize: "0.5625rem" },
                   children: total ? formatNumber(total, locale, { maximumFractionDigits: 0 }) : ""
                 }),
-                jsxs14("span", {
+                jsxs13("span", {
                   style: {
                     display: "flex",
                     flexDirection: "column",
@@ -8906,10 +8523,10 @@ function MonthBars({ timeline = [], selected, labels, locale = "en", onPick }) {
                     width: "100%"
                   },
                   children: [
-                    paidShare ? jsx18("span", {
+                    paidShare ? jsx17("span", {
                       style: { background: "var(--ui-green)", height: `${paidShare}%` }
                     }) : null,
-                    jsx18("span", {
+                    jsx17("span", {
                       style: {
                         background: "var(--ui-accent)",
                         height: `${100 - paidShare}%`,
@@ -8918,7 +8535,7 @@ function MonthBars({ timeline = [], selected, labels, locale = "en", onPick }) {
                     })
                   ]
                 }),
-                jsx18("span", {
+                jsx17("span", {
                   className: month.is_current ? "hs-num" : "hs-note hs-num",
                   style: month.is_current ? { fontSize: "0.5625rem", fontWeight: 600, color: "var(--ui-text-primary)" } : { fontSize: "0.5625rem" },
                   children: monthShort(month.year, month.month, locale)
@@ -8944,14 +8561,14 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
     title: `${category.category || t("other")}: ${currencyLine(category.by_currency, locale)}`,
     value: category.total.value
   }));
-  return jsxs15("div", {
+  return jsxs14("div", {
     style: { display: "flex", flexDirection: "column", gap: 16 },
     children: [
-      jsxs15("div", {
+      jsxs14("div", {
         className: "hs-grid",
         children: [
-          jsx19(StatCard, {
-            extra: jsx19(Progress, {
+          jsx18(StatCard, {
+            extra: jsx18(Progress, {
               labels: { paid: t("paid"), planned: t("planned") },
               locale,
               paid: month.paid.total.value,
@@ -8962,26 +8579,26 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
             sub: `${month.charges.length} · ${currencyLine(month.by_currency, locale)}`,
             value: formatMoney(month.total.value, base, locale)
           }),
-          jsx19(StatCard, {
+          jsx18(StatCard, {
             icon: icons5.CheckCircle2,
             label: t("statPaidAhead"),
             sub: currencyLine(month.paid.by_currency, locale),
             tone: "var(--ui-green)",
             value: formatMoney(month.paid.total.value, base, locale)
           }),
-          jsx19(StatCard, {
+          jsx18(StatCard, {
             icon: icons5.Clock,
             label: t("statRemaining"),
             sub: currencyLine(month.remaining.by_currency, locale),
             value: formatMoney(month.remaining.total.value, base, locale)
           }),
-          jsx19(StatCard, {
+          jsx18(StatCard, {
             icon: icons5.BarChart3,
             label: t("statYear"),
             sub: `${t("perDay")}: ${formatMoney(insights.per_day, base, locale)} · ${t("perMonth")}: ${formatMoney(insights.per_month, base, locale)}`,
             value: formatMoney(yearly.total.value, base, locale)
           }),
-          insights.frozen_count ? jsx19(StatCard, {
+          insights.frozen_count ? jsx18(StatCard, {
             icon: icons5.Archive,
             label: t("statFrozen"),
             sub: `${t("perMonth")}: ${formatMoney(insights.frozen_per_month, base, locale)}`,
@@ -8990,13 +8607,13 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
           }) : null
         ].filter(Boolean)
       }),
-      jsxs15("div", {
+      jsxs14("div", {
         className: "hs-grid hs-grid--wide",
         children: [
-          jsxs15(Panel, {
+          jsxs14(Panel, {
             children: [
-              jsx19(SectionTitle, { hint: t("structureHint"), title: t("structure") }),
-              jsx19(Donut, {
+              jsx18(SectionTitle, { hint: t("structureHint"), title: t("structure") }),
+              jsx18(Donut, {
                 center: formatMoney(data.yearly.total.value, base, locale),
                 centerHint: t("perYearTotal"),
                 emptyLabel: t("emptyHint"),
@@ -9005,14 +8622,14 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
               })
             ]
           }),
-          jsxs15(Panel, {
+          jsxs14(Panel, {
             children: [
-              jsx19(SectionTitle, {
+              jsx18(SectionTitle, {
                 hint: t("timelineHint"),
-                right: jsx19("span", { className: "hs-note", children: t("clickMonth") }),
+                right: jsx18("span", { className: "hs-note", children: t("clickMonth") }),
                 title: t("timeline")
               }),
-              jsx19(MonthBars, {
+              jsx18(MonthBars, {
                 labels: { paid: t("paid"), planned: t("planned") },
                 locale,
                 onPick: (label) => onOpenMonth && onOpenMonth(label),
@@ -9022,30 +8639,30 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
           })
         ]
       }),
-      jsxs15("div", {
+      jsxs14("div", {
         className: "hs-grid hs-grid--wide",
         children: [
-          jsxs15(Panel, {
+          jsxs14(Panel, {
             children: [
-              jsx19(SectionTitle, { hint: t("topHint"), title: t("top") }),
-              jsxs15("div", {
+              jsx18(SectionTitle, { hint: t("topHint"), title: t("top") }),
+              jsxs14("div", {
                 style: { display: "flex", flexDirection: "column" },
                 children: (insights.top || []).map(
-                  (item) => jsxs15(
+                  (item) => jsxs14(
                     "div",
                     {
                       className: "hs-row",
                       children: [
-                        jsx19("span", {
+                        jsx18("span", {
                           className: "truncate",
                           style: { flex: 1, minWidth: 0, fontSize: "0.75rem" },
                           children: item.name
                         }),
-                        jsx19("span", {
+                        jsx18("span", {
                           className: "hs-note",
                           children: t(`periods.${item.period || "monthly"}`)
                         }),
-                        jsx19("span", {
+                        jsx18("span", {
                           className: "hs-num",
                           style: { flexShrink: 0, textAlign: "right", width: 90, fontSize: "0.75rem" },
                           children: formatMoney(item.base_year, base, locale)
@@ -9058,23 +8675,23 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
               })
             ]
           }),
-          jsxs15(Panel, {
+          jsxs14(Panel, {
             children: [
-              jsx19(SectionTitle, { hint: t("insightsHint"), title: t("insights") }),
-              jsxs15("div", {
+              jsx18(SectionTitle, { hint: t("insightsHint"), title: t("insights") }),
+              jsxs14("div", {
                 style: { display: "flex", flexDirection: "column", gap: 6 },
                 children: [
-                  jsx19(Line, { label: t("perDay"), value: formatMoney(insights.per_day, base, locale) }),
-                  jsx19(Line, { label: t("perMonth"), value: formatMoney(insights.per_month, base, locale) }),
-                  jsx19(Line, {
+                  jsx18(Line, { label: t("perDay"), value: formatMoney(insights.per_day, base, locale) }),
+                  jsx18(Line, { label: t("perMonth"), value: formatMoney(insights.per_month, base, locale) }),
+                  jsx18(Line, {
                     label: t("perYear"),
                     value: formatMoney(yearly.total.value + yearly.one_off_total.value, base, locale)
                   }),
-                  jsx19(Line, {
+                  jsx18(Line, {
                     label: t("currencyShare"),
                     value: Object.entries(insights.currency_share || {}).sort((a, b) => b[1] - a[1]).map(([currency, share]) => `${currency} ${formatNumber(share, locale)}%`).join(" · ") || "—"
                   }),
-                  jsx19(Line, {
+                  jsx18(Line, {
                     label: t("paid"),
                     value: `${formatMoney(insights.paid_ahead ? insights.paid_ahead.total.value : 0, base, locale)} · ${t("statPlanned")}: ${formatMoney(insights.unpaid ? insights.unpaid.total.value : 0, base, locale)}`
                   })
@@ -9082,45 +8699,45 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
               })
             ]
           }),
-          data.frozen && data.frozen.count ? jsxs15(Panel, {
+          data.frozen && data.frozen.count ? jsxs14(Panel, {
             children: [
-              jsx19(SectionTitle, {
+              jsx18(SectionTitle, {
                 hint: t("frozenHint"),
-                right: jsx19("span", {
+                right: jsx18("span", {
                   className: "hs-note hs-num",
                   children: `${t("perMonth")}: ${formatMoney(data.frozen.yearly.per_month, base, locale)} · ${t("perYear")}: ${formatMoney(data.frozen.yearly.total.value, base, locale)}`
                 }),
                 title: t("frozenPanel")
               }),
-              jsxs15("div", {
+              jsxs14("div", {
                 style: { display: "flex", flexDirection: "column" },
                 children: data.frozen.entries.map(
-                  (entry) => jsxs15(
+                  (entry) => jsxs14(
                     "div",
                     {
                       className: "hs-row",
                       style: { opacity: 0.8 },
                       children: [
-                        jsx19("span", {
+                        jsx18("span", {
                           className: "truncate",
                           style: { flex: 1, minWidth: 0, fontSize: "0.75rem" },
                           title: entry.frozen_note || entry.name,
                           children: entry.name
                         }),
-                        entry.frozen_since ? jsx19("span", {
+                        entry.frozen_since ? jsx18("span", {
                           className: "hs-note",
                           children: `${t("frozenSince")} ${entry.frozen_since}`
                         }) : null,
-                        jsx19("span", {
+                        jsx18("span", {
                           className: "hs-note hs-num",
                           children: entry.per_year ? formatMoney(entry.per_year, entry.currency, locale) : "—"
                         }),
-                        jsx19("span", {
+                        jsx18("span", {
                           className: "hs-num",
                           style: { flexShrink: 0, textAlign: "right", width: 84, fontSize: "0.75rem" },
                           children: formatMoney(entry.base_year, base, locale)
                         }),
-                        jsx19(FreezeButton, {
+                        jsx18(FreezeButton, {
                           disabled: busy,
                           frozen: true,
                           onToggle: (next) => onToggleFrozen && onToggleFrozen(entry, next),
@@ -9134,36 +8751,36 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
               })
             ]
           }) : null,
-          jsxs15(Panel, {
+          jsxs14(Panel, {
             children: [
-              jsx19(SectionTitle, {
+              jsx18(SectionTitle, {
                 hint: data.horizon ? `${data.horizon.days} ${t("daysShort")}` : "",
                 title: t("upcoming")
               }),
-              jsxs15("div", {
+              jsxs14("div", {
                 style: { display: "flex", flexDirection: "column" },
                 children: (data.upcoming || []).slice(0, 5).map(
-                  (entry) => jsxs15(
+                  (entry) => jsxs14(
                     "div",
                     {
                       className: "hs-row",
                       children: [
-                        jsx19("span", {
+                        jsx18("span", {
                           className: "hs-num hs-soft",
                           style: { flexShrink: 0, width: 84, fontSize: "0.6875rem" },
                           children: entry.next_charge
                         }),
-                        jsx19("span", {
+                        jsx18("span", {
                           className: "truncate",
                           style: { flex: 1, minWidth: 0, fontSize: "0.75rem" },
                           children: entry.name
                         }),
-                        entry.paid_this_month ? jsx19(Chip, { tone: "paid", children: t("paidBadge") }) : null,
-                        jsx19("span", {
+                        entry.paid_this_month ? jsx18(Chip, { tone: "paid", children: t("paidBadge") }) : null,
+                        jsx18("span", {
                           className: "hs-note",
                           children: daysLabel(entry.days_left, t, locale)
                         }),
-                        jsx19("span", {
+                        jsx18("span", {
                           className: "hs-num",
                           style: { flexShrink: 0, textAlign: "right", width: 84, fontSize: "0.75rem" },
                           children: formatMoney(entry.amount, entry.currency, locale)
@@ -9183,11 +8800,11 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
 }
 
 // desktop/src/pages/UpcomingView.js
-import { EmptyState as EmptyState3, SegmentedControl as SegmentedControl3, useValue as useValue7 } from "@hermes/plugin-sdk";
+import { EmptyState as EmptyState3, SegmentedControl as SegmentedControl3, useValue as useValue6 } from "@hermes/plugin-sdk";
 import { useMemo as useMemo2 } from "react";
-import { jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
+import { jsx as jsx19, jsxs as jsxs15 } from "react/jsx-runtime";
 function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
-  const horizon = useValue7($horizon);
+  const horizon = useValue6($horizon);
   const groups = useMemo2(() => {
     const buckets = /* @__PURE__ */ new Map();
     for (const entry of data.upcoming_all || []) {
@@ -9204,24 +8821,24 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
   const base = data.base_currency;
   const total = rows.reduce((sum, entry) => sum + (entry.base_next || 0), 0);
   const totalPaid = rows.filter((entry) => entry.next_paid).reduce((sum, entry) => sum + (entry.base_next || 0), 0);
-  return jsxs16("div", {
+  return jsxs15("div", {
     style: { display: "flex", flexDirection: "column", gap: 16 },
     children: [
-      jsxs16("div", {
+      jsxs15("div", {
         style: { alignItems: "center", display: "flex", flexWrap: "wrap", gap: 12 },
         children: [
-          jsx20(SegmentedControl3, {
+          jsx19(SegmentedControl3, {
             onChange: (value) => $horizon.set(Number(value)),
             options: HORIZONS.map((days) => ({ id: String(days), label: `${days} ${t("daysShort")}` })),
             value: String(horizon)
           }),
-          jsxs16("span", {
+          jsxs15("span", {
             className: "hs-note",
             children: [
-              jsx20("span", {
+              jsx19("span", {
                 children: `${t("totalShort")}: ${formatMoney(total, base, locale)}`
               }),
-              totalPaid ? jsx20("span", {
+              totalPaid ? jsx19("span", {
                 children: ` · ${t("paid")}: ${formatMoney(totalPaid, base, locale)}`
               }) : null
             ]
@@ -9235,42 +8852,42 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
           return acc;
         }, {});
         const monthBase = items.reduce((sum, entry) => sum + (entry.base_next || 0), 0);
-        return jsxs16(
+        return jsxs15(
           Panel,
           {
             children: [
-              jsx20(SectionTitle, {
-                right: jsx20("span", {
+              jsx19(SectionTitle, {
+                right: jsx19("span", {
                   className: "hs-note hs-num",
                   children: `${currencyLine(byCurrency, locale)} · ${formatMoney(monthBase, base, locale)}`
                 }),
                 title: monthLabel(Number(key.slice(0, 4)), Number(key.slice(5, 7)), locale)
               }),
-              jsx20("div", {
+              jsx19("div", {
                 style: { display: "flex", flexDirection: "column" },
                 children: items.map(
-                  (entry) => jsxs16(
+                  (entry) => jsxs15(
                     "div",
                     {
                       className: "hs-row",
                       children: [
-                        jsx20("span", {
+                        jsx19("span", {
                           className: "hs-num hs-soft",
                           style: { flexShrink: 0, width: 88, fontSize: "0.6875rem" },
                           children: entry.next_charge
                         }),
-                        jsx20("span", {
+                        jsx19("span", {
                           className: "hs-note",
                           style: { flexShrink: 0, width: 96 },
                           children: daysLabel(entry.days_left, t, locale)
                         }),
-                        jsx20("span", {
+                        jsx19("span", {
                           className: "truncate",
                           style: { flex: 1, minWidth: 0, fontSize: "0.75rem" },
                           children: entry.name
                         }),
-                        entry.next_paid ? jsx20(Chip, { tone: "paid", children: t("paidBadge") }) : null,
-                        jsx20("span", {
+                        entry.next_paid ? jsx19(Chip, { tone: "paid", children: t("paidBadge") }) : null,
+                        jsx19("span", {
                           className: "hs-num",
                           style: {
                             flexShrink: 0,
@@ -9281,12 +8898,12 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
                           },
                           children: formatMoney(entry.amount, entry.currency, locale)
                         }),
-                        jsx20("span", {
+                        jsx19("span", {
                           className: "hs-note hs-num",
                           style: { flexShrink: 0, textAlign: "right", width: 76 },
                           children: entry.base_next ? `≈ ${formatMoney(entry.base_next, base, locale)}` : "—"
                         }),
-                        entry.next_month ? jsx20(PaidButton, {
+                        entry.next_month ? jsx19(PaidButton, {
                           disabled: busy,
                           onToggle: (next) => onTogglePaid && onTogglePaid(entry.id, entry.next_month, next),
                           paid: !!entry.next_paid,
@@ -9302,8 +8919,8 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
           },
           key
         );
-      }) : jsx20(Panel, {
-        children: jsx20(EmptyState3, { description: t("emptyHorizonHint"), title: t("empty") })
+      }) : jsx19(Panel, {
+        children: jsx19(EmptyState3, { description: t("emptyHorizonHint"), title: t("empty") })
       })
     ]
   });
@@ -9311,29 +8928,29 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
 
 // desktop/src/pages/YearView.js
 import { icons as icons6 } from "@hermes/plugin-sdk";
-import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
+import { jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
 function YearView({ data, t, locale }) {
   const base = data.base_currency;
   const yearly = data.yearly;
-  return jsxs17("div", {
+  return jsxs16("div", {
     style: { display: "flex", flexDirection: "column", gap: 16 },
     children: [
-      jsxs17("div", {
+      jsxs16("div", {
         className: "hs-grid",
         children: [
-          jsx21(StatCard, {
+          jsx20(StatCard, {
             icon: icons6.RefreshCw,
             label: t("statYearRecurring"),
             sub: currencyLine(yearly.by_currency, locale),
             value: formatMoney(yearly.total.value, base, locale)
           }),
-          jsx21(StatCard, {
+          jsx20(StatCard, {
             icon: icons6.Send,
             label: t("statOneOff"),
             sub: currencyLine(yearly.one_off_by_currency, locale),
             value: formatMoney(yearly.one_off_total.value, base, locale)
           }),
-          jsx21(StatCard, {
+          jsx20(StatCard, {
             icon: icons6.CreditCard,
             label: t("statYearAll"),
             sub: t("yearAllHint"),
@@ -9341,10 +8958,10 @@ function YearView({ data, t, locale }) {
           })
         ]
       }),
-      jsxs17(Panel, {
+      jsxs16(Panel, {
         children: [
-          jsx21(SectionTitle, { hint: t("timelineHint"), title: t("timeline") }),
-          jsx21(MonthBars, {
+          jsx20(SectionTitle, { hint: t("timelineHint"), title: t("timeline") }),
+          jsx20(MonthBars, {
             labels: { paid: t("paid"), planned: t("planned") },
             locale,
             onPick: (label) => {
@@ -9356,14 +8973,14 @@ function YearView({ data, t, locale }) {
           })
         ]
       }),
-      jsxs17(Panel, {
+      jsxs16(Panel, {
         children: [
-          jsx21(SectionTitle, { hint: t("monthTableHint"), title: t("monthTable") }),
-          jsxs17("div", {
+          jsx20(SectionTitle, { hint: t("monthTableHint"), title: t("monthTable") }),
+          jsxs16("div", {
             className: "hs-table",
             role: "table",
             children: [
-              jsxs17("div", {
+              jsxs16("div", {
                 className: "hs-note",
                 role: "row",
                 style: {
@@ -9373,15 +8990,15 @@ function YearView({ data, t, locale }) {
                   padding: "4px 8px"
                 },
                 children: [
-                  jsx21("span", { style: { flex: 1 }, children: t("monthCol") }),
-                  jsx21("span", { style: { textAlign: "right", width: 44 }, children: t("countCol") }),
-                  jsx21("span", { style: { textAlign: "right", width: 96 }, children: t("totalCol") }),
-                  jsx21("span", { style: { textAlign: "right", width: 96 }, children: t("paidCol") }),
-                  jsx21("span", { style: { textAlign: "right", width: 96 }, children: t("plannedCol") })
+                  jsx20("span", { style: { flex: 1 }, children: t("monthCol") }),
+                  jsx20("span", { style: { textAlign: "right", width: 44 }, children: t("countCol") }),
+                  jsx20("span", { style: { textAlign: "right", width: 96 }, children: t("totalCol") }),
+                  jsx20("span", { style: { textAlign: "right", width: 96 }, children: t("paidCol") }),
+                  jsx20("span", { style: { textAlign: "right", width: 96 }, children: t("plannedCol") })
                 ]
               }),
               ...data.timeline.map(
-                (month) => jsxs17(
+                (month) => jsxs16(
                   "button",
                   {
                     "aria-label": `${monthLabel(month.year, month.month, locale)}: ${formatMoney(month.total.value, base, locale)}`,
@@ -9404,7 +9021,7 @@ function YearView({ data, t, locale }) {
                     },
                     type: "button",
                     children: [
-                      jsx21("span", {
+                      jsx20("span", {
                         className: month.is_current ? "font-semibold" : "",
                         style: {
                           flex: 1,
@@ -9413,17 +9030,17 @@ function YearView({ data, t, locale }) {
                         },
                         children: monthLabel(month.year, month.month, locale)
                       }),
-                      jsx21("span", {
+                      jsx20("span", {
                         className: "hs-note hs-num",
                         style: { textAlign: "right", width: 44 },
                         children: month.charges.length
                       }),
-                      jsx21("span", {
+                      jsx20("span", {
                         className: "hs-num",
                         style: { fontSize: "0.6875rem", textAlign: "right", width: 96 },
                         children: formatMoney(month.total.value, base, locale)
                       }),
-                      jsx21("span", {
+                      jsx20("span", {
                         className: "hs-num",
                         style: {
                           color: "var(--ui-green)",
@@ -9433,7 +9050,7 @@ function YearView({ data, t, locale }) {
                         },
                         children: month.paid_total.value ? formatMoney(month.paid_total.value, base, locale) : "—"
                       }),
-                      jsx21("span", {
+                      jsx20("span", {
                         className: "hs-num hs-soft",
                         style: { fontSize: "0.6875rem", textAlign: "right", width: 96 },
                         children: formatMoney(month.unpaid_total.value, base, locale)
@@ -9463,44 +9080,39 @@ function App({ ctx }) {
   const t = makeT(usePluginI18n(ID));
   const { locale } = useI18n();
   const api = getApi();
-  const tab = useValue8($tab);
-  const horizon = useValue8($horizon);
-  const editing = useValue8($editing);
-  const removing = useValue8($removing);
-  const [busy, setBusy] = useState6("");
-  const [copied, setCopied] = useState6(false);
-  const configQuery = useQuery6({
+  const tab = useValue7($tab);
+  const horizon = useValue7($horizon);
+  const editing = useValue7($editing);
+  const removing = useValue7($removing);
+  const [busy, setBusy] = useState5("");
+  const [copied, setCopied] = useState5(false);
+  const configQuery = useQuery5({
     queryKey: [ID, "config"],
     queryFn: () => api.config(),
     staleTime: 6e4
   });
-  const overviewQuery = useQuery6({
+  const overviewQuery = useQuery5({
     queryKey: [ID, "overview", horizon],
     queryFn: () => api.overview({ days: horizon, months: 12 }),
     staleTime: 3e4
   });
-  const healthQuery = useQuery6({
+  const healthQuery = useQuery5({
     queryKey: [ID, "health"],
     queryFn: () => api.health(),
     staleTime: 15e3
   });
-  const googleQuery = useQuery6({
+  const googleQuery = useQuery5({
     queryKey: [ID, "google"],
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
   });
-  const conflicts = useQuery6({
+  const conflicts = useQuery5({
     queryKey: [ID, "conflicts"],
     queryFn: () => api.googleConflicts(),
     staleTime: 1e4
   });
-  const legacy = useQuery6({
-    queryKey: [ID, "legacy"],
-    queryFn: () => api.legacyPreview(),
-    staleTime: 6e4
-  });
   const refreshAll = useCallback(async () => {
-    await queryClient7.invalidateQueries?.({ queryKey: [ID] });
+    await queryClient6.invalidateQueries?.({ queryKey: [ID] });
   }, []);
   const run = useCallback(async (key, work) => {
     setBusy(key);
@@ -9515,19 +9127,19 @@ function App({ ctx }) {
   const google = googleQuery.data;
   const conflictCount = conflicts.data?.items?.length ?? google?.conflicts_count ?? health?.conflicts ?? 0;
   const configApplied = useRef(false);
-  useEffect6(() => {
+  useEffect5(() => {
     const general = configQuery.data?.general;
     if (!general || configApplied.current) return;
     configApplied.current = true;
     if (general.horizonDays) $horizon.set(Number(general.horizonDays));
     if (general.defaultTab) $tab.set(general.defaultTab);
   }, [configQuery.data]);
-  useEffect6(() => {
+  useEffect5(() => {
     api.setClientLocale(locale).catch(() => {
     });
   }, [api, locale]);
   const autoSyncTried = useRef(false);
-  useEffect6(() => {
+  useEffect5(() => {
     if (!google?.connected || google?.needs_import_review || autoSyncTried.current) return;
     const autoSync = google?.policies?.autoSync;
     const lastSyncAt = google?.last_sync?.at;
@@ -9540,39 +9152,39 @@ function App({ ctx }) {
   const onTogglePaid = async (id, month, paid) => {
     try {
       await run(`paid:${id}`, () => api.setPaid(id, month, paid));
-      host5.notify({ kind: "info", message: paid ? t("markedPaid") : t("unmarkedPaid") });
+      host4.notify({ kind: "info", message: paid ? t("markedPaid") : t("unmarkedPaid") });
       await refreshAll();
     } catch (err) {
-      toastError(host5, t, err);
+      toastError(host4, t, err);
     }
   };
   const onToggleFrozen = async (entry, frozen) => {
     try {
       await run(`freeze:${entry.id}`, () => api.freeze(entry.id, frozen, ""));
       await refreshAll();
-      host5.notify({ kind: "info", message: frozen ? t("frozenDone") : t("unfrozenDone") });
+      host4.notify({ kind: "info", message: frozen ? t("frozenDone") : t("unfrozenDone") });
     } catch (err) {
-      toastError(host5, t, err);
+      toastError(host4, t, err);
     }
   };
   const onMonthPaid = async (month, paid) => {
     try {
       await run("paid:month", () => api.setPaidBulk(monthKeyFromLabel(month), paid));
-      host5.notify({ kind: "info", message: paid ? t("markedWhole") : t("unmarkedWhole") });
+      host4.notify({ kind: "info", message: paid ? t("markedWhole") : t("unmarkedWhole") });
       await refreshAll();
     } catch (err) {
-      toastError(host5, t, err);
+      toastError(host4, t, err);
     }
   };
   const doSync = async () => {
     $syncOpen.set(true);
     try {
       await run("sync", () => api.sync());
-      host5.notify({ kind: "info", message: t("syncStarted") });
+      host4.notify({ kind: "info", message: t("syncStarted") });
       await refreshAll();
     } catch (err) {
       $syncOpen.set(false);
-      toastError(host5, t, err);
+      toastError(host4, t, err);
     }
   };
   const copySummary = async () => {
@@ -9593,25 +9205,25 @@ function App({ ctx }) {
     const writeClipboard = ctx?.os?.writeClipboard;
     const ok = writeClipboard ? await writeClipboard(lines.join("\n")) : false;
     if (ok === false || ok === void 0) {
-      host5.notify({ kind: "error", message: t("copyFailed") });
+      host4.notify({ kind: "error", message: t("copyFailed") });
       return;
     }
     setCopied(true);
-    host5.notify({ kind: "info", message: t("copied") });
+    host4.notify({ kind: "info", message: t("copied") });
     setTimeout(() => setCopied(false), 2e3);
   };
   if (overviewQuery.isPending && !data) {
-    return jsxs18("div", {
+    return jsxs17("div", {
       style: { display: "flex", flexDirection: "column", gap: 12, padding: 16 },
       children: [
-        jsx22(Skeleton4, { style: { height: 36, width: "100%" } }),
-        jsx22(Skeleton4, { style: { height: 96, width: "100%" } }),
-        jsx22(Skeleton4, { style: { height: 200, width: "100%" } })
+        jsx21(Skeleton3, { style: { height: 36, width: "100%" } }),
+        jsx21(Skeleton3, { style: { height: 96, width: "100%" } }),
+        jsx21(Skeleton3, { style: { height: 200, width: "100%" } })
       ]
     });
   }
   if (overviewQuery.error) {
-    return jsx22(ErrorView, {
+    return jsx21(ErrorView, {
       error: overviewQuery.error,
       onRetry: () => overviewQuery.refetch?.(),
       t
@@ -9627,95 +9239,95 @@ function App({ ctx }) {
   };
   const View = views[tab] || OverviewView;
   const showWelcome = (data.entries || []).length === 0 && !editing;
-  return jsxs18("div", {
+  return jsxs17("div", {
     className: "hs-page",
     children: [
-      jsx22(PageHeader, {
-        children: jsxs18("header", {
+      jsx21(PageHeader, {
+        children: jsxs17("header", {
           className: "hs-header",
           style: { borderBottom: "none", padding: 0, flex: 1 },
           children: [
-            jsx22("h1", {
+            jsx21("h1", {
               className: "text-sm font-semibold",
               style: { color: "var(--ui-text-primary)" },
               children: t("pageTitle")
             }),
-            jsx22("span", {
+            jsx21("span", {
               className: "hs-chip hs-num",
               children: data.entries.length
             }),
-            jsx22("span", {
+            jsx21("span", {
               className: "hs-note",
               children: `${t("updated")} ${data.generated_at.replace("T", " ")}`
             }),
-            jsxs18("div", {
+            jsxs17("div", {
               className: "hs-header__actions",
               children: [
-                google?.connected ? jsxs18(Button13, {
+                google?.connected ? jsxs17(Button12, {
                   disabled: busy === "sync",
                   onClick: () => void doSync(),
                   size: "sm",
                   title: t("syncHint"),
                   variant: "secondary",
                   children: [
-                    jsx22(icons7.RefreshCw, {
+                    jsx21(icons7.RefreshCw, {
                       className: busy === "sync" ? "animate-spin" : "",
                       size: 13
                     }),
-                    jsx22("span", { children: t("sync") })
+                    jsx21("span", { children: t("sync") })
                   ]
                 }) : null,
-                conflictCount ? jsxs18(Button13, {
+                conflictCount ? jsxs17(Button12, {
                   onClick: () => $conflictOpen.set(true),
                   size: "sm",
                   title: t("conflictsTitle"),
                   variant: "secondary",
                   children: [
-                    jsx22(icons7.AlertTriangle, { size: 13 }),
-                    jsx22("span", { children: conflictCount })
+                    jsx21(icons7.AlertTriangle, { size: 13 }),
+                    jsx21("span", { children: conflictCount })
                   ]
                 }) : null,
-                jsx22(Button13, {
+                jsx21(Button12, {
                   "aria-label": t("refresh"),
                   onClick: () => void refreshAll(),
                   size: "icon-xs",
                   title: t("refresh"),
                   variant: "ghost",
-                  children: jsx22(icons7.RefreshCw, { size: 13 })
+                  children: jsx21(icons7.RefreshCw, { size: 13 })
                 }),
-                jsx22(Button13, {
+                jsx21(Button12, {
                   "aria-label": copied ? t("copied") : t("copySummary"),
                   onClick: () => void copySummary(),
                   size: "icon-xs",
                   title: copied ? t("copied") : t("copySummaryHint"),
                   variant: "ghost",
-                  children: jsx22(icons7.Copy, { size: 13 })
+                  children: jsx21(icons7.Copy, { size: 13 })
                 }),
-                jsxs18(Button13, {
+                jsxs17(Button12, {
                   onClick: () => $editing.set({}),
                   size: "sm",
-                  children: [jsx22(icons7.Plus, { size: 13 }), jsx22("span", { children: t("add") })]
+                  children: [jsx21(icons7.Plus, { size: 13 }), jsx21("span", { children: t("add") })]
                 })
               ].filter(Boolean)
             })
           ]
         })
       }),
-      jsx22("div", {
+      jsx21("div", {
         className: "hs-tabs-bar",
-        children: jsx22(Tabs, {
+        children: jsx21(Tabs, {
           onValueChange: (value) => $tab.set(value),
           value: tab,
-          children: jsx22(TabsList, {
+          children: jsx21(TabsList, {
             style: { flexWrap: "wrap", height: "auto", justifyContent: "flex-start" },
             children: TABS.map((item) => {
               const Icon = TAB_ICONS[item.icon] || icons7.CreditCard;
-              return jsxs18(
+              return jsxs17(
                 TabsTrigger,
                 {
                   style: { alignItems: "center", display: "inline-flex", gap: 6 },
                   value: item.id,
-                  children: [jsx22(Icon, { size: 13 }), jsx22("span", { children: t(item.labelKey) })]
+                  children: [jsx21(Icon, { size: 13 }), jsx21("span", { children: t(item.labelKey) })]
                 },
                 item.id
               );
@@ -9723,13 +9335,13 @@ function App({ ctx }) {
           })
         })
       }),
-      jsx22(Separator, {}),
-      jsx22(ScrollArea, {
+      jsx21(Separator, {}),
+      jsx21(ScrollArea, {
         style: { flex: 1, minHeight: 0 },
-        children: jsxs18("div", {
+        children: jsxs17("div", {
           className: "hs-body",
           children: [
-            data.rates && data.convert !== false ? jsx22("div", {
+            data.rates && data.convert !== false ? jsx21("div", {
               className: "hs-note",
               children: data.rates.error ? t("errors.fx_unavailable") : t("chat.rate_line", {
                 date: data.rates.date || "—",
@@ -9737,21 +9349,21 @@ function App({ ctx }) {
                 source: data.rates.source || ""
               })
             }) : null,
-            data.convert !== false && (data.month?.total && data.month.total.complete === false || data.yearly?.total && data.yearly.total.complete === false) ? jsx22("div", { className: "hs-note", children: t("ratesIncomplete") }) : null,
-            (data.warnings || []).length ? jsx22(Panel, {
+            data.convert !== false && (data.month?.total && data.month.total.complete === false || data.yearly?.total && data.yearly.total.complete === false) ? jsx21("div", { className: "hs-note", children: t("ratesIncomplete") }) : null,
+            (data.warnings || []).length ? jsx21(Panel, {
               style: { borderColor: "var(--ui-orange)" },
               children: data.warnings.map(
-                (warning) => jsxs18(
+                (warning) => jsxs17(
                   "div",
                   {
                     className: "hs-note",
                     style: { alignItems: "center", display: "flex", gap: 6 },
                     children: [
-                      jsx22(icons7.AlertTriangle, {
+                      jsx21(icons7.AlertTriangle, {
                         size: 12,
                         style: { color: "var(--ui-orange)" }
                       }),
-                      jsx22("span", {
+                      jsx21("span", {
                         children: (() => {
                           const key = `warnings.${warning.code}`;
                           const text = t(key, warning.params || {});
@@ -9764,34 +9376,19 @@ function App({ ctx }) {
                 )
               )
             }) : null,
-            legacy.data?.found && (legacy.data.total || 0) > 0 ? jsxs18(Panel, {
+            showWelcome ? jsxs17(Panel, {
               children: [
-                jsx22("h2", { className: "hs-card__title", children: t("legacyBannerTitle") }),
-                jsx22("p", {
-                  className: "hs-note",
-                  children: t("legacyBanner", { count: legacy.data.total || 0 })
-                }),
-                jsx22(Button13, {
-                  onClick: () => $legacyOpen.set(true),
-                  size: "sm",
-                  variant: "secondary",
-                  children: t("legacyOpen")
-                })
-              ]
-            }) : null,
-            showWelcome ? jsxs18(Panel, {
-              children: [
-                jsx22("h2", { className: "hs-card__title", children: t("welcomeTitle") }),
-                jsx22("p", { className: "hs-note", children: t("welcomeBody") }),
-                jsxs18("div", {
+                jsx21("h2", { className: "hs-card__title", children: t("welcomeTitle") }),
+                jsx21("p", { className: "hs-note", children: t("welcomeBody") }),
+                jsxs17("div", {
                   style: { display: "flex", gap: 8, flexWrap: "wrap" },
                   children: [
-                    jsxs18(Button13, {
+                    jsxs17(Button12, {
                       onClick: () => $editing.set({}),
                       size: "sm",
-                      children: [jsx22(icons7.Plus, { size: 13 }), jsx22("span", { children: t("add") })]
+                      children: [jsx21(icons7.Plus, { size: 13 }), jsx21("span", { children: t("add") })]
                     }),
-                    google?.connected ? jsx22(Button13, {
+                    google?.connected ? jsx21(Button12, {
                       onClick: () => $importOpen.set(true),
                       size: "sm",
                       variant: "secondary",
@@ -9801,9 +9398,9 @@ function App({ ctx }) {
                 })
               ]
             }) : null,
-            jsx22(ErrorBoundary, {
+            jsx21(ErrorBoundary, {
               t,
-              children: jsx22(View, {
+              children: jsx21(View, {
                 busy,
                 data,
                 locale,
@@ -9823,31 +9420,30 @@ function App({ ctx }) {
           ].filter(Boolean)
         })
       }),
-      jsx22(SubscriptionEditor, {
+      jsx21(SubscriptionEditor, {
         entry: editing,
         locale,
         onClose: () => $editing.set(null),
         open: !!editing,
         t
       }),
-      jsx22(ConfirmDelete, {
+      jsx21(ConfirmDelete, {
         entry: removing,
         onClose: () => $removing.set(null),
         open: !!removing,
         t
       }),
-      jsx22(ConflictDialog, { t }),
-      jsx22(ImportDialog, { t }),
-      jsx22(SyncDialog, { t }),
-      jsx22(LegacyDialog, { t })
+      jsx21(ConflictDialog, { t }),
+      jsx21(ImportDialog, { t }),
+      jsx21(SyncDialog, { t })
     ]
   });
 }
 
 // desktop/src/pages/SettingsPage.js
-import { usePluginI18n as usePluginI18n2, useQuery as useQuery13, queryClient as queryClient13 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback2, useEffect as useEffect8, useRef as useRef2, useState as useState10 } from "react";
-import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
+import { usePluginI18n as usePluginI18n2, useQuery as useQuery12, queryClient as queryClient12 } from "@hermes/plugin-sdk";
+import { useCallback as useCallback2, useEffect as useEffect7, useRef as useRef2, useState as useState9 } from "react";
+import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
 function mergeDeep(base, patch) {
@@ -9868,48 +9464,48 @@ var AUTO_SYNC = ["off", "6h", "daily", "weekly"];
 var SETTINGS_SECTIONS = ["general", "calendars", "data", "about"];
 
 // desktop/src/pages/settings/AboutSection.js
-import { Button as Button14, host as host6, useQuery as useQuery7 } from "@hermes/plugin-sdk";
-import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
+import { Button as Button13, host as host5, useQuery as useQuery6 } from "@hermes/plugin-sdk";
+import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
 import { ListRow } from "@hermes/plugin-sdk";
 var REPO = "https://github.com/NemoKing1210/hermes-subscriptions";
 function AboutSection({ t }) {
   const api = getApi();
-  const diagnostics = useQuery7({
+  const diagnostics = useQuery6({
     queryKey: [ID, "diagnostics"],
     queryFn: () => api.diagnostics(),
     staleTime: 3e4
   });
-  return jsxs19("div", {
+  return jsxs18("div", {
     className: "hs-settings-section",
     children: [
-      jsx23(ListRow, {
+      jsx22(ListRow, {
         title: t("about_version"),
         description: diagnostics.data?.version || "—"
       }),
-      jsx23(ListRow, {
+      jsx22(ListRow, {
         title: t("about_repository"),
         description: REPO,
-        action: jsx23(Button14, {
-          onClick: () => host6.openExternal?.(REPO),
+        action: jsx22(Button13, {
+          onClick: () => host5.openExternal?.(REPO),
           size: "xs",
           variant: "secondary",
           children: t("about_openRepository")
         })
       }),
-      jsx23(ListRow, { title: t("about_license"), description: "MIT" }),
-      jsx23(ListRow, {
+      jsx22(ListRow, { title: t("about_license"), description: "MIT" }),
+      jsx22(ListRow, {
         title: t("about_outbound"),
         description: t("about_outboundHosts")
       }),
-      jsx23(ListRow, {
+      jsx22(ListRow, {
         title: t("about_dataPath"),
         description: diagnostics.data?.data_dir || "—"
       }),
-      jsxs19("div", {
+      jsxs18("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx23("div", { className: "hs-note", children: t("about_diagnosticsHint") }),
-          jsx23("pre", {
+          jsx22("div", { className: "hs-note", children: t("about_diagnosticsHint") }),
+          jsx22("pre", {
             className: "hs-pre",
             children: diagnostics.data ? JSON.stringify(diagnostics.data, null, 2) : t("appLoading")
           })
@@ -9920,35 +9516,35 @@ function AboutSection({ t }) {
 }
 
 // desktop/src/pages/settings/CalendarsSection.js
-import { Button as Button17, ConfirmDialog as ConfirmDialog3, ListRow as ListRow5, Switch as Switch4, host as host9, queryClient as queryClient11, useQuery as useQuery11 } from "@hermes/plugin-sdk";
-import { useState as useState9 } from "react";
-import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
+import { Button as Button16, ConfirmDialog as ConfirmDialog3, ListRow as ListRow5, Switch as Switch4, host as host8, queryClient as queryClient10, useQuery as useQuery10 } from "@hermes/plugin-sdk";
+import { useState as useState8 } from "react";
+import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
 
 // desktop/src/components/settings/CalendarPicker.js
-import { Button as Button15, Input as Input2, ListRow as ListRow2, queryClient as queryClient8, useQuery as useQuery8 } from "@hermes/plugin-sdk";
-import { useState as useState7 } from "react";
-import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
+import { Button as Button14, Input as Input2, ListRow as ListRow2, queryClient as queryClient7, useQuery as useQuery7 } from "@hermes/plugin-sdk";
+import { useState as useState6 } from "react";
+import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
 function CalendarPicker({ t }) {
   const api = getApi();
-  const status = useQuery8({
+  const status = useQuery7({
     queryKey: [ID, "google"],
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
   });
-  const calendars = useQuery8({
+  const calendars = useQuery7({
     queryKey: [ID, "google", "calendars"],
     queryFn: () => api.googleCalendars(),
     staleTime: 3e4
   });
-  const [summary, setSummary] = useState7("");
-  const [pending, setPending] = useState7(null);
-  const [error, setError] = useState7("");
+  const [summary, setSummary] = useState6("");
+  const [pending, setPending] = useState6(null);
+  const [error, setError] = useState6("");
   const current = status.data?.calendar || null;
   const apply = async (body) => {
     setError("");
     try {
       await api.googleCalendar(body);
-      await queryClient8.invalidateQueries?.({ queryKey: [ID] });
+      await queryClient7.invalidateQueries?.({ queryKey: [ID] });
       setPending(null);
     } catch (err) {
       setError(errorText(t, err));
@@ -9971,35 +9567,35 @@ function CalendarPicker({ t }) {
   };
   const items = calendars.data?.items || [];
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  return jsxs20(Panel, {
+  return jsxs19(Panel, {
     children: [
-      jsx24(SectionTitle, {
+      jsx23(SectionTitle, {
         hint: current ? `${current.summary} · ${current.id}` : t("calendar_none"),
         title: t("calendar_title")
       }),
-      jsx24("div", {
+      jsx23("div", {
         className: "hs-stack hs-stack--sm",
         children: items.map(
-          (item) => jsxs20(
+          (item) => jsxs19(
             "div",
             {
               className: "hs-row",
               children: [
-                jsxs20("div", {
+                jsxs19("div", {
                   style: { display: "flex", flex: 1, minWidth: 0, flexDirection: "column" },
                   children: [
-                    jsx24("span", {
+                    jsx23("span", {
                       className: "hs-note",
                       style: { color: "var(--ui-text-primary)" },
                       children: item.summary
                     }),
-                    jsx24("span", {
+                    jsx23("span", {
                       className: "hs-note",
                       children: `${item.timeZone || "UTC"} · ${item.accessRole || ""}`
                     })
                   ]
                 }),
-                item.id === current?.id ? jsx24("span", { className: "hs-chip hs-chip--paid", children: t("calendar_selected") }) : jsx24(Button15, {
+                item.id === current?.id ? jsx23("span", { className: "hs-chip hs-chip--paid", children: t("calendar_selected") }) : jsx23(Button14, {
                   disabled: !status.data?.connected && !status.data?.auth?.has_token,
                   onClick: () => select2(item.id),
                   size: "xs",
@@ -10012,14 +9608,14 @@ function CalendarPicker({ t }) {
           )
         )
       }),
-      pending ? jsxs20("div", {
+      pending ? jsxs19("div", {
         className: "hs-card",
         children: [
-          jsx24("div", { className: "hs-note", children: t("calendar_switchPrompt") }),
-          jsxs20("div", {
+          jsx23("div", { className: "hs-note", children: t("calendar_switchPrompt") }),
+          jsxs19("div", {
             style: { display: "flex", gap: 8, flexWrap: "wrap" },
             children: [
-              jsx24(Button15, {
+              jsx23(Button14, {
                 onClick: () => {
                   if (pending.action === "create") {
                     void apply({ ...pending, switchMode: "move" });
@@ -10032,7 +9628,7 @@ function CalendarPicker({ t }) {
                 variant: "secondary",
                 children: t("calendar_switchMove")
               }),
-              jsx24(Button15, {
+              jsx23(Button14, {
                 onClick: () => {
                   if (pending.action === "create") {
                     void apply({ ...pending, switchMode: "leave" });
@@ -10045,7 +9641,7 @@ function CalendarPicker({ t }) {
                 variant: "ghost",
                 children: t("calendar_switchLeave")
               }),
-              jsx24(Button15, {
+              jsx23(Button14, {
                 onClick: () => setPending(null),
                 size: "xs",
                 variant: "ghost",
@@ -10055,18 +9651,18 @@ function CalendarPicker({ t }) {
           })
         ]
       }) : null,
-      jsxs20(ListRow2, {
+      jsxs19(ListRow2, {
         title: t("calendar_create"),
         description: t("calendar_createHint", { timeZone }),
-        action: jsxs20("div", {
+        action: jsxs19("div", {
           style: { display: "flex", gap: 8, flexWrap: "wrap" },
           children: [
-            jsx24(Input2, {
+            jsx23(Input2, {
               onChange: (event) => setSummary(event.target.value),
               placeholder: t("calendar_createPlaceholder"),
               value: summary
             }),
-            jsx24(Button15, {
+            jsx23(Button14, {
               disabled: !summary.trim(),
               onClick: create,
               size: "xs",
@@ -10075,15 +9671,15 @@ function CalendarPicker({ t }) {
           ]
         })
       }),
-      error ? jsx24("p", { className: "hs-error", children: error }) : null
+      error ? jsx23("p", { className: "hs-error", children: error }) : null
     ]
   });
 }
 
 // desktop/src/components/settings/GoogleWizard.js
-import { Button as Button16, Input as Input3, ListRow as ListRow3, Textarea as Textarea2, host as host7, queryClient as queryClient9, useQuery as useQuery9 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect7, useState as useState8 } from "react";
-import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
+import { Button as Button15, Input as Input3, ListRow as ListRow3, Textarea as Textarea2, host as host6, queryClient as queryClient8, useQuery as useQuery8 } from "@hermes/plugin-sdk";
+import { useEffect as useEffect6, useState as useState7 } from "react";
+import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
 var GOOGLE_LINKS = {
   credentials: "https://console.cloud.google.com/apis/credentials",
   audience: "https://console.cloud.google.com/auth/audience",
@@ -10092,25 +9688,25 @@ var GOOGLE_LINKS = {
 };
 function GoogleWizard({ t, ctx }) {
   const api = getApi();
-  const status = useQuery9({
+  const status = useQuery8({
     queryKey: [ID, "google"],
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
   });
-  const [clientJson, setClientJson] = useState8("");
-  const [tokenJson, setTokenJson] = useState8("");
-  const [authUrl, setAuthUrl] = useState8("");
-  const [authState, setAuthState] = useState8("idle");
-  const [code, setCode] = useState8("");
-  const [busy, setBusy] = useState8("");
-  const [message, setMessage] = useState8("");
+  const [clientJson, setClientJson] = useState7("");
+  const [tokenJson, setTokenJson] = useState7("");
+  const [authUrl, setAuthUrl] = useState7("");
+  const [authState, setAuthState] = useState7("idle");
+  const [code, setCode] = useState7("");
+  const [busy, setBusy] = useState7("");
+  const [message, setMessage] = useState7("");
   const openExternal = (url) => {
     if (!url) return;
     if (ctx?.os?.openExternal) ctx.os.openExternal(url);
-    else if (host7.openExternal) host7.openExternal(url);
+    else if (host6.openExternal) host6.openExternal(url);
   };
   const refresh = async () => {
-    await queryClient9.invalidateQueries?.({ queryKey: [ID, "google"] });
+    await queryClient8.invalidateQueries?.({ queryKey: [ID, "google"] });
   };
   const run = async (key, work) => {
     setBusy(key);
@@ -10126,7 +9722,7 @@ function GoogleWizard({ t, ctx }) {
       setBusy("");
     }
   };
-  useEffect7(() => {
+  useEffect6(() => {
     if (authState !== "pending") return void 0;
     if (ctx?.setInterval) {
       const dispose = ctx.setInterval(
@@ -10168,54 +9764,54 @@ function GoogleWizard({ t, ctx }) {
   const data = status.data;
   const auth = data?.auth || {};
   const state = data?.state || "not_configured";
-  return jsxs21(Panel, {
+  return jsxs20(Panel, {
     children: [
-      jsx25(SectionTitle, {
+      jsx24(SectionTitle, {
         hint: t("google_statusHint"),
-        right: jsx25("span", { className: "hs-chip", children: t(`googleState_${state}`) }),
+        right: jsx24("span", { className: "hs-chip", children: t(`googleState_${state}`) }),
         title: t("google_status")
       }),
-      jsxs21("div", {
+      jsxs20("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx25(ListRow3, {
+          jsx24(ListRow3, {
             title: t("google_client"),
             description: auth.has_client ? t("google_clientReady") : t("google_clientMissing")
           }),
-          jsx25(ListRow3, {
+          jsx24(ListRow3, {
             title: t("google_token"),
             description: auth.has_token ? t("google_tokenReady") : t("google_tokenMissing")
           }),
-          auth.client_id ? jsx25(ListRow3, { title: t("google_clientId"), description: auth.client_id }) : null,
-          auth.scopes?.length ? jsx25(ListRow3, { title: t("google_scopes"), description: auth.scopes.join(", ") }) : null
+          auth.client_id ? jsx24(ListRow3, { title: t("google_clientId"), description: auth.client_id }) : null,
+          auth.scopes?.length ? jsx24(ListRow3, { title: t("google_scopes"), description: auth.scopes.join(", ") }) : null
         ].filter(Boolean)
       }),
-      jsxs21("div", {
+      jsxs20("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx25("div", { className: "hs-note", children: t("google_links") }),
-          jsxs21("div", {
+          jsx24("div", { className: "hs-note", children: t("google_links") }),
+          jsxs20("div", {
             style: { display: "flex", flexWrap: "wrap", gap: 8 },
             children: [
-              jsx25(Button16, {
+              jsx24(Button15, {
                 onClick: () => openExternal(GOOGLE_LINKS.credentials),
                 size: "xs",
                 variant: "secondary",
                 children: t("google_openCredentials")
               }),
-              jsx25(Button16, {
+              jsx24(Button15, {
                 onClick: () => openExternal(GOOGLE_LINKS.audience),
                 size: "xs",
                 variant: "ghost",
                 children: t("google_openAudience")
               }),
-              jsx25(Button16, {
+              jsx24(Button15, {
                 onClick: () => openExternal(GOOGLE_LINKS.library),
                 size: "xs",
                 variant: "ghost",
                 children: t("google_openLibrary")
               }),
-              jsx25(Button16, {
+              jsx24(Button15, {
                 onClick: () => openExternal(GOOGLE_LINKS.docs),
                 size: "xs",
                 variant: "ghost",
@@ -10225,17 +9821,17 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs21("div", {
+      jsxs20("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx25("div", { className: "hs-note", children: t("google_stepClient") }),
-          jsx25(Textarea2, {
+          jsx24("div", { className: "hs-note", children: t("google_stepClient") }),
+          jsx24(Textarea2, {
             onChange: (event) => setClientJson(event.target.value),
             placeholder: t("google_clientPlaceholder"),
             style: { fontFamily: "var(--font-mono)", fontSize: "0.6875rem", minHeight: 70 },
             value: clientJson
           }),
-          jsx25(Button16, {
+          jsx24(Button15, {
             disabled: busy === "client" || !clientJson.trim(),
             onClick: () => void saveClient(),
             size: "xs",
@@ -10244,17 +9840,17 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs21("div", {
+      jsxs20("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx25("div", { className: "hs-note", children: t("google_stepToken") }),
-          jsx25(Textarea2, {
+          jsx24("div", { className: "hs-note", children: t("google_stepToken") }),
+          jsx24(Textarea2, {
             onChange: (event) => setTokenJson(event.target.value),
             placeholder: t("google_tokenPlaceholder"),
             style: { fontFamily: "var(--font-mono)", fontSize: "0.6875rem", minHeight: 70 },
             value: tokenJson
           }),
-          jsx25(Button16, {
+          jsx24(Button15, {
             disabled: busy === "token" || !tokenJson.trim(),
             onClick: () => void saveToken(),
             size: "xs",
@@ -10263,26 +9859,26 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs21("div", {
+      jsxs20("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx25("div", { className: "hs-note", children: t("google_stepAuth") }),
-          jsxs21("div", {
+          jsx24("div", { className: "hs-note", children: t("google_stepAuth") }),
+          jsxs20("div", {
             style: { display: "flex", flexWrap: "wrap", gap: 8 },
             children: [
-              jsx25(Button16, {
+              jsx24(Button15, {
                 disabled: busy === "start" || !auth.has_client,
                 onClick: () => void startAuth(),
                 size: "xs",
                 children: t("google_startAuth")
               }),
-              authUrl ? jsx25(Button16, {
+              authUrl ? jsx24(Button15, {
                 onClick: () => openExternal(authUrl),
                 size: "xs",
                 variant: "secondary",
                 children: t("google_openAuth")
               }) : null,
-              authState === "pending" ? jsx25(Button16, {
+              authState === "pending" ? jsx24(Button15, {
                 onClick: () => void cancelAuth(),
                 size: "xs",
                 variant: "ghost",
@@ -10290,21 +9886,21 @@ function GoogleWizard({ t, ctx }) {
               }) : null
             ].filter(Boolean)
           }),
-          authState === "pending" ? jsx25("div", { className: "hs-note", role: "status", children: t("google_authPending") }) : null,
-          authState === "done" ? jsx25("div", {
+          authState === "pending" ? jsx24("div", { className: "hs-note", role: "status", children: t("google_authPending") }) : null,
+          authState === "done" ? jsx24("div", {
             className: "hs-note",
             style: { color: "var(--ui-green)" },
             children: t("google_authDone")
           }) : null,
-          jsxs21("div", {
+          jsxs20("div", {
             style: { display: "flex", gap: 8, flexWrap: "wrap" },
             children: [
-              jsx25(Input3, {
+              jsx24(Input3, {
                 onChange: (event) => setCode(event.target.value),
                 placeholder: t("google_codePlaceholder"),
                 value: code
               }),
-              jsx25(Button16, {
+              jsx24(Button15, {
                 disabled: busy === "code" || !code.trim(),
                 onClick: () => void submitCode(),
                 size: "xs",
@@ -10315,32 +9911,32 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      message ? jsx25("p", { className: "hs-error", role: "alert", children: message }) : null
+      message ? jsx24("p", { className: "hs-error", role: "alert", children: message }) : null
     ]
   });
 }
 
 // desktop/src/components/settings/PolicyControls.js
-import { ListRow as ListRow4, Switch as Switch3, host as host8, queryClient as queryClient10, useQuery as useQuery10 } from "@hermes/plugin-sdk";
-import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
+import { ListRow as ListRow4, Switch as Switch3, host as host7, queryClient as queryClient9, useQuery as useQuery9 } from "@hermes/plugin-sdk";
+import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/controls.js
 import { Input as Input4, Select as Select3, SelectContent as SelectContent3, SelectItem as SelectItem3, SelectTrigger as SelectTrigger3, SelectValue as SelectValue3 } from "@hermes/plugin-sdk";
-import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
+import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
 function select(value, options, onChange) {
-  return jsxs22(Select3, {
+  return jsxs21(Select3, {
     value,
     onValueChange: onChange,
     children: [
-      jsx26(SelectTrigger3, { className: "hs-select-trigger", children: jsx26(SelectValue3, {}) }),
-      jsx26(SelectContent3, {
-        children: options.map(([id, label]) => jsx26(SelectItem3, { value: id, children: label }, id))
+      jsx25(SelectTrigger3, { className: "hs-select-trigger", children: jsx25(SelectValue3, {}) }),
+      jsx25(SelectContent3, {
+        children: options.map(([id, label]) => jsx25(SelectItem3, { value: id, children: label }, id))
       })
     ]
   });
 }
 function numberInput({ value, min, max, onChange }) {
-  return jsx26(Input4, {
+  return jsx25(Input4, {
     type: "number",
     min,
     max,
@@ -10359,7 +9955,7 @@ function numberInput({ value, min, max, onChange }) {
 // desktop/src/components/settings/PolicyControls.js
 function PolicyControls({ t }) {
   const api = getApi();
-  const status = useQuery10({
+  const status = useQuery9({
     queryKey: [ID, "google"],
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
@@ -10368,15 +9964,15 @@ function PolicyControls({ t }) {
   const save = async (patch) => {
     try {
       await api.updateGooglePolicy({ ...policies, ...patch });
-      await queryClient10.invalidateQueries?.({ queryKey: [ID] });
+      await queryClient9.invalidateQueries?.({ queryKey: [ID] });
     } catch (err) {
-      host8.notify({ kind: "error", message: errorText(t, err) });
+      host7.notify({ kind: "error", message: errorText(t, err) });
     }
   };
-  return jsxs23("div", {
+  return jsxs22("div", {
     className: "hs-settings-section",
     children: [
-      jsx27(ListRow4, {
+      jsx26(ListRow4, {
         title: t("policy_conflict"),
         description: t("policy_conflictHint"),
         action: select(
@@ -10389,16 +9985,16 @@ function PolicyControls({ t }) {
           (value) => void save({ conflictPolicy: value })
         )
       }),
-      jsx27(ListRow4, {
+      jsx26(ListRow4, {
         title: t("policy_syncOnChange"),
         description: t("policy_syncOnChangeHint"),
-        action: jsx27(Switch3, {
+        action: jsx26(Switch3, {
           checked: policies.syncOnChange !== false,
           onCheckedChange: (value) => void save({ syncOnChange: !!value }),
           size: "xs"
         })
       }),
-      jsx27(ListRow4, {
+      jsx26(ListRow4, {
         title: t("policy_autoSync"),
         action: select(
           policies.autoSync || "off",
@@ -10406,7 +10002,7 @@ function PolicyControls({ t }) {
           (value) => void save({ autoSync: value })
         )
       }),
-      jsx27(ListRow4, {
+      jsx26(ListRow4, {
         title: t("policy_syncDebounceMs"),
         description: t("policy_syncDebounceMsHint"),
         action: numberInput({
@@ -10423,22 +10019,22 @@ function PolicyControls({ t }) {
 // desktop/src/pages/settings/CalendarsSection.js
 function CalendarsSection({ t, ctx }) {
   const api = getApi();
-  const status = useQuery11({
+  const status = useQuery10({
     queryKey: [ID, "google"],
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
   });
-  const [disconnectOpen, setDisconnectOpen] = useState9(false);
-  const [removeEvents, setRemoveEvents] = useState9(true);
-  const [revoke, setRevoke] = useState9(true);
-  const [error, setError] = useState9("");
+  const [disconnectOpen, setDisconnectOpen] = useState8(false);
+  const [removeEvents, setRemoveEvents] = useState8(true);
+  const [revoke, setRevoke] = useState8(true);
+  const [error, setError] = useState8("");
   const data = status.data;
   const startSync = async () => {
     setError("");
     try {
       await api.sync();
       $syncOpen.set(true);
-      await queryClient11.invalidateQueries?.({ queryKey: [ID] });
+      await queryClient10.invalidateQueries?.({ queryKey: [ID] });
     } catch (err) {
       setError(errorText(t, err));
     }
@@ -10448,63 +10044,63 @@ function CalendarsSection({ t, ctx }) {
     try {
       await api.disconnectGoogle({ confirm: true, removeEvents, revoke });
       setDisconnectOpen(false);
-      host9.notify({ kind: "info", message: t("google_disconnected") });
-      await queryClient11.invalidateQueries?.({ queryKey: [ID] });
+      host8.notify({ kind: "info", message: t("google_disconnected") });
+      await queryClient10.invalidateQueries?.({ queryKey: [ID] });
     } catch (err) {
       setError(errorText(t, err));
     }
   };
-  return jsxs24("div", {
+  return jsxs23("div", {
     className: "hs-stack",
     style: { gap: 16 },
     children: [
-      jsxs24("div", {
+      jsxs23("div", {
         className: "hs-card",
         children: [
-          jsxs24("div", {
+          jsxs23("div", {
             className: "hs-card__head",
             children: [
-              jsx28("h2", { className: "hs-card__title", children: t("google_title") }),
-              jsx28("span", {
+              jsx27("h2", { className: "hs-card__title", children: t("google_title") }),
+              jsx27("span", {
                 className: `hs-chip${data?.connected ? " hs-chip--paid" : ""}`,
                 children: data?.connected ? t("google_connected") : t("google_disconnectedState")
               }),
-              jsxs24("div", {
+              jsxs23("div", {
                 className: "hs-header__actions",
                 children: [
-                  data?.connected ? jsxs24(Button17, {
+                  data?.connected ? jsxs23(Button16, {
                     onClick: () => void startSync(),
                     size: "xs",
                     variant: "secondary",
                     children: t("sync")
                   }) : null,
-                  data?.connected ? jsx28(Button17, {
+                  data?.connected ? jsx27(Button16, {
                     onClick: () => $importOpen.set(true),
                     size: "xs",
                     variant: "secondary",
                     children: t("importOpen")
                   }) : null,
-                  data?.conflicts_count ? jsxs24(Button17, {
+                  data?.conflicts_count ? jsxs23(Button16, {
                     onClick: () => $conflictOpen.set(true),
                     size: "xs",
                     variant: "secondary",
                     children: [
-                      jsx28("span", { children: t("conflictsTitle") }),
-                      jsx28("span", { children: data.conflicts_count })
+                      jsx27("span", { children: t("conflictsTitle") }),
+                      jsx27("span", { children: data.conflicts_count })
                     ]
                   }) : null
                 ].filter(Boolean)
               })
             ]
           }),
-          jsx28(ListRow5, {
+          jsx27(ListRow5, {
             title: t("google_lastSync"),
             description: data?.last_sync?.at ? `${data.last_sync.at} · ${data.last_sync.status || ""}` : t("google_neverSynced")
           }),
-          data?.needs_import_review ? jsx28(ListRow5, {
+          data?.needs_import_review ? jsx27(ListRow5, {
             title: t("google_importGate"),
             description: t("google_importGateHint"),
-            action: jsx28(Button17, {
+            action: jsx27(Button16, {
               onClick: () => $importOpen.set(true),
               size: "xs",
               children: t("importOpen")
@@ -10512,15 +10108,15 @@ function CalendarsSection({ t, ctx }) {
           }) : null
         ]
       }),
-      jsx28(GoogleWizard, { ctx, t }),
-      data?.auth?.has_token ? jsx28(CalendarPicker, { t }) : null,
-      data?.auth?.has_token ? jsx28(PolicyControls, { t }) : null,
-      data?.auth?.has_token ? jsxs24("div", {
+      jsx27(GoogleWizard, { ctx, t }),
+      data?.auth?.has_token ? jsx27(CalendarPicker, { t }) : null,
+      data?.auth?.has_token ? jsx27(PolicyControls, { t }) : null,
+      data?.auth?.has_token ? jsxs23("div", {
         className: "hs-card hs-danger-zone",
         children: [
-          jsx28("h2", { className: "hs-card__title", children: t("google_disconnectTitle") }),
-          jsx28("p", { className: "hs-note", children: t("google_disconnectHint") }),
-          jsx28(Button17, {
+          jsx27("h2", { className: "hs-card__title", children: t("google_disconnectTitle") }),
+          jsx27("p", { className: "hs-note", children: t("google_disconnectHint") }),
+          jsx27(Button16, {
             onClick: () => setDisconnectOpen(true),
             size: "xs",
             variant: "secondary",
@@ -10528,8 +10124,8 @@ function CalendarsSection({ t, ctx }) {
           })
         ]
       }) : null,
-      error ? jsx28("p", { className: "hs-error", role: "alert", children: error }) : null,
-      jsx28(ConfirmDialog3, {
+      error ? jsx27("p", { className: "hs-error", role: "alert", children: error }) : null,
+      jsx27(ConfirmDialog3, {
         confirmLabel: t("google_disconnect"),
         description: t("google_disconnectConfirm"),
         destructive: true,
@@ -10537,29 +10133,29 @@ function CalendarsSection({ t, ctx }) {
         onConfirm: disconnect,
         open: disconnectOpen,
         title: t("google_disconnectTitle"),
-        children: jsxs24("div", {
+        children: jsxs23("div", {
           className: "hs-stack hs-stack--sm",
           children: [
-            jsxs24("div", {
+            jsxs23("div", {
               style: { alignItems: "center", display: "flex", gap: 8 },
               children: [
-                jsx28(Switch4, {
+                jsx27(Switch4, {
                   checked: removeEvents,
                   onCheckedChange: (value) => setRemoveEvents(!!value),
                   size: "xs"
                 }),
-                jsx28("span", { className: "hs-note", children: t("google_disconnectRemoveEvents") })
+                jsx27("span", { className: "hs-note", children: t("google_disconnectRemoveEvents") })
               ]
             }),
-            jsxs24("div", {
+            jsxs23("div", {
               style: { alignItems: "center", display: "flex", gap: 8 },
               children: [
-                jsx28(Switch4, {
+                jsx27(Switch4, {
                   checked: revoke,
                   onCheckedChange: (value) => setRevoke(!!value),
                   size: "xs"
                 }),
-                jsx28("span", { className: "hs-note", children: t("google_disconnectRevoke") })
+                jsx27("span", { className: "hs-note", children: t("google_disconnectRevoke") })
               ]
             })
           ]
@@ -10570,16 +10166,11 @@ function CalendarsSection({ t, ctx }) {
 }
 
 // desktop/src/pages/settings/DataSection.js
-import { Button as Button18, ListRow as ListRow6, host as host10, useQuery as useQuery12, queryClient as queryClient12 } from "@hermes/plugin-sdk";
-import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
+import { Button as Button17, ListRow as ListRow6, host as host9, useQuery as useQuery11, queryClient as queryClient11 } from "@hermes/plugin-sdk";
+import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
 function DataSection({ t }) {
   const api = getApi();
-  const legacy = useQuery12({
-    queryKey: [ID, "legacy"],
-    queryFn: () => api.legacyPreview(),
-    staleTime: 3e4
-  });
-  const diagnostics = useQuery12({
+  const diagnostics = useQuery11({
     queryKey: [ID, "diagnostics"],
     queryFn: () => api.diagnostics(),
     staleTime: 3e4
@@ -10587,41 +10178,29 @@ function DataSection({ t }) {
   const clearRates = async () => {
     try {
       await api.clearCache("rates");
-      host10.notify({ kind: "info", message: t("settings_ratesCleared") });
-      await queryClient12.invalidateQueries?.({ queryKey: [ID] });
+      host9.notify({ kind: "info", message: t("settings_ratesCleared") });
+      await queryClient11.invalidateQueries?.({ queryKey: [ID] });
     } catch (err) {
-      host10.notify({ kind: "error", message: errorText(t, err) });
+      host9.notify({ kind: "error", message: errorText(t, err) });
     }
   };
-  const legacyCount = legacy.data?.total || 0;
   const paths = diagnostics.data?.paths || {};
-  return jsxs25("div", {
+  return jsxs24("div", {
     className: "hs-settings-section",
     children: [
-      jsx29(ListRow6, {
-        title: t("settings_legacy"),
-        description: legacy.data?.found ? t("settings_legacyFound", { count: legacyCount }) : t("settings_legacyNone"),
-        action: jsx29(Button18, {
-          disabled: !legacy.data?.found || !legacyCount,
-          onClick: () => $legacyOpen.set(true),
-          size: "xs",
-          variant: "secondary",
-          children: t("settings_legacyImport")
-        })
-      }),
-      jsx29(ListRow6, {
+      jsx28(ListRow6, {
         title: t("settings_export"),
         description: t("settings_exportHint"),
-        action: jsxs25("div", {
+        action: jsxs24("div", {
           className: "hs-header__actions",
           children: [
-            jsx29(Button18, {
+            jsx28(Button17, {
               onClick: () => window.open(api.exportUrl("json"), "_blank", "noopener,noreferrer"),
               size: "xs",
               variant: "secondary",
               children: "JSON"
             }),
-            jsx29(Button18, {
+            jsx28(Button17, {
               onClick: () => window.open(api.exportUrl("csv"), "_blank", "noopener,noreferrer"),
               size: "xs",
               variant: "secondary",
@@ -10630,34 +10209,33 @@ function DataSection({ t }) {
           ]
         })
       }),
-      jsx29(ListRow6, {
+      jsx28(ListRow6, {
         title: t("settings_rates"),
         description: t("settings_ratesHint"),
-        action: jsx29(Button18, {
+        action: jsx28(Button17, {
           onClick: () => void clearRates(),
           size: "xs",
           variant: "secondary",
           children: t("settings_clearRates")
         })
       }),
-      jsx29(ListRow6, {
+      jsx28(ListRow6, {
         title: t("settings_dataPath"),
-        description: diagnostics.data?.data_dir || "—",
-        action: diagnostics.data?.legacy_plugin?.present ? jsx29("span", { className: "hs-chip hs-chip--frozen", children: t("settings_legacyPlugin") }) : null
+        description: diagnostics.data?.data_dir || "—"
       }),
-      jsxs25("div", {
+      jsxs24("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx29("div", { className: "hs-note", children: t("settings_paths") }),
+          jsx28("div", { className: "hs-note", children: t("settings_paths") }),
           ...Object.entries(paths).map(
-            ([key, value]) => jsxs25(
+            ([key, value]) => jsxs24(
               "div",
               {
                 className: "hs-note hs-code",
                 style: { display: "flex", gap: 8 },
                 children: [
-                  jsx29("span", { style: { flexShrink: 0, minWidth: 140 }, children: key }),
-                  jsx29("span", { children: value })
+                  jsx28("span", { style: { flexShrink: 0, minWidth: 140 }, children: key }),
+                  jsx28("span", { children: value })
                 ]
               },
               key
@@ -10671,15 +10249,15 @@ function DataSection({ t }) {
 
 // desktop/src/pages/settings/GeneralSection.js
 import { Input as Input5, ListRow as ListRow7, Switch as Switch5 } from "@hermes/plugin-sdk";
-import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
+import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
 function GeneralSection({ config, save, t }) {
   const general = config?.general ?? {};
   const patch = (values) => save({ general: values });
   const remindValue = (general.defaultRemindDays || [3, 1]).join(",");
-  return jsxs26("div", {
+  return jsxs25("div", {
     className: "hs-settings-section",
     children: [
-      jsx30(ListRow7, {
+      jsx29(ListRow7, {
         title: t("settings_baseCurrency"),
         description: t("settings_baseCurrencyHint"),
         action: select(
@@ -10688,16 +10266,16 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ baseCurrency: value })
         )
       }),
-      jsx30(ListRow7, {
+      jsx29(ListRow7, {
         title: t("settings_convert"),
         description: t("settings_convertHint"),
-        action: jsx30(Switch5, {
+        action: jsx29(Switch5, {
           checked: general.convert !== false,
           onCheckedChange: (value) => patch({ convert: !!value }),
           size: "xs"
         })
       }),
-      jsx30(ListRow7, {
+      jsx29(ListRow7, {
         title: t("settings_defaultTab"),
         action: select(
           general.defaultTab ?? "overview",
@@ -10705,7 +10283,7 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ defaultTab: value })
         )
       }),
-      jsx30(ListRow7, {
+      jsx29(ListRow7, {
         title: t("settings_horizonDays"),
         action: select(
           String(general.horizonDays ?? 30),
@@ -10713,10 +10291,10 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ horizonDays: Number(value) })
         )
       }),
-      jsx30(ListRow7, {
+      jsx29(ListRow7, {
         title: t("settings_remindDays"),
         description: t("settings_remindDaysHint"),
-        action: jsx30(Input5, {
+        action: jsx29(Input5, {
           className: "hs-input--num",
           defaultValue: remindValue,
           key: remindValue,
@@ -10737,9 +10315,9 @@ function GeneralSection({ config, save, t }) {
           }
         })
       }),
-      jsx30(ListRow7, {
+      jsx29(ListRow7, {
         title: t("settings_chatButton"),
-        action: jsx30(Switch5, {
+        action: jsx29(Switch5, {
           checked: general.chatButton !== false,
           onCheckedChange: (value) => patch({ chatButton: !!value }),
           size: "xs"
@@ -10759,10 +10337,10 @@ var TITLES = {
 function SettingsPage({ section = "general", ctx }) {
   const t = makeT(usePluginI18n2(ID));
   const api = getApi();
-  const config = useQuery13({ queryKey: [ID, "config"], queryFn: () => api.config() });
+  const config = useQuery12({ queryKey: [ID, "config"], queryFn: () => api.config() });
   const pending = useRef2({});
   const timer = useRef2(null);
-  const [status, setStatus] = useState10("idle");
+  const [status, setStatus] = useState9("idle");
   const flush = useCallback2(async () => {
     const patch = pending.current;
     pending.current = {};
@@ -10770,47 +10348,47 @@ function SettingsPage({ section = "general", ctx }) {
     try {
       const updated = await api.saveConfig(patch);
       if (!Object.keys(pending.current).length) {
-        queryClient13.setQueryData?.([ID, "config"], updated);
+        queryClient12.setQueryData?.([ID, "config"], updated);
       }
       setStatus("saved");
     } catch {
-      queryClient13.invalidateQueries?.({ queryKey: [ID, "config"] });
+      queryClient12.invalidateQueries?.({ queryKey: [ID, "config"] });
       setStatus("error");
     }
   }, [api]);
   const save = useCallback2(
     (patch) => {
       pending.current = mergeDeep(pending.current, patch);
-      queryClient13.setQueryData?.([ID, "config"], (current) => mergeDeep(current ?? {}, patch));
+      queryClient12.setQueryData?.([ID, "config"], (current) => mergeDeep(current ?? {}, patch));
       setStatus("saving");
       clearTimeout(timer.current);
       timer.current = setTimeout(() => void flush(), 400);
     },
     [flush]
   );
-  useEffect8(() => {
+  useEffect7(() => {
     return () => {
       clearTimeout(timer.current);
       if (Object.keys(pending.current).length) void flush();
     };
   }, [flush]);
   if (config.error) {
-    return jsx31(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
+    return jsx30(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
   }
   const renderSection = () => {
     if (config.isPending) {
-      return jsx31("p", { className: "hs-note", children: t("appLoading") });
+      return jsx30("p", { className: "hs-note", children: t("appLoading") });
     }
     const shared = { api, config: config.data, t, ctx, save };
-    if (section === "calendars") return jsx31(CalendarsSection, shared);
-    if (section === "data") return jsx31(DataSection, shared);
-    if (section === "about") return jsx31(AboutSection, shared);
-    return jsx31(GeneralSection, shared);
+    if (section === "calendars") return jsx30(CalendarsSection, shared);
+    if (section === "data") return jsx30(DataSection, shared);
+    if (section === "about") return jsx30(AboutSection, shared);
+    return jsx30(GeneralSection, shared);
   };
-  return jsxs27("div", {
+  return jsxs26("div", {
     className: "hs-settings-section",
     children: [
-      status !== "idle" ? jsx31("div", {
+      status !== "idle" ? jsx30("div", {
         className: `hs-settings__status${status === "error" ? " hs-settings__error" : ""}`,
         "aria-live": "polite",
         role: "status",
@@ -10826,11 +10404,11 @@ function settingsPage(ctx, pick) {
     title: pick("meta.name", "Subscriptions"),
     icon: "credit-card",
     order: 49,
-    render: () => jsx31(SettingsPage, { section: "general", ctx }),
+    render: () => jsx30(SettingsPage, { section: "general", ctx }),
     children: SETTINGS_SECTIONS.map((id) => ({
       id,
       title: pick(TITLES[id], id),
-      render: () => jsx31(SettingsPage, { section: id, ctx })
+      render: () => jsx30(SettingsPage, { section: id, ctx })
     }))
   };
 }
@@ -10840,32 +10418,32 @@ var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every co
 
 // desktop/src/index.js
 function ComposerButton({ label }) {
-  const config = useQuery14({
+  const config = useQuery13({
     queryKey: [ID, "config"],
     queryFn: () => getApi().config(),
     staleTime: 6e4
   });
   if (config.data?.general?.chatButton === false) return null;
-  return jsx32(Button19, {
+  return jsx31(Button18, {
     "aria-label": label,
-    onClick: () => host11.navigate(PAGE_PATH),
+    onClick: () => host10.navigate(PAGE_PATH),
     size: "icon-sm",
     title: label,
     variant: "ghost",
-    children: jsx32(icons8.CreditCard, { size: 14 })
+    children: jsx31(icons8.CreditCard, { size: 14 })
   });
 }
 function SubscriptionsChip(props) {
   const t = usePluginI18n3(ID);
   const attrs = parseChipAttrs(props?.attrs || {});
   const text = chipText(attrs, t);
-  return jsx32("button", {
+  return jsx31("button", {
     "aria-label": text,
     className: "hs-chip",
     onClick: () => {
       if (attrs.filter) $filter.set(attrs.filter);
       $tab.set(attrs.view || (attrs.filter ? "all" : "overview"));
-      host11.navigate(PAGE_PATH);
+      host10.navigate(PAGE_PATH);
     },
     title: t("openPageTip"),
     type: "button",
@@ -10882,14 +10460,14 @@ function contributions(ctx) {
   const pick = translate(ctx);
   const open = (view) => () => {
     if (view && TAB_IDS.includes(view)) $tab.set(view);
-    host11.navigate(PAGE_PATH);
+    host10.navigate(PAGE_PATH);
   };
   return [
     {
       id: "page",
       area: ROUTES_AREA,
       data: { path: PAGE_PATH },
-      render: () => jsx32(App, { ctx })
+      render: () => jsx31(App, { ctx })
     },
     {
       id: "nav",
@@ -10958,23 +10536,23 @@ function contributions(ctx) {
         id: "hermes-subscriptions.settings",
         label: pick("palette.settings", "Subscriptions: settings"),
         keywords: ["subscriptions", "settings", "google", "calendar"],
-        run: () => host11.navigate("/settings?tab=plugins&plugin=hermes-subscriptions")
+        run: () => host10.navigate("/settings?tab=plugins&plugin=hermes-subscriptions")
       }
     },
     {
       id: "composer",
       area: COMPOSER_AREAS.actions,
-      render: () => jsx32(ComposerButton, { label: pick("composer.subscriptions", "Subscriptions") })
+      render: () => jsx31(ComposerButton, { label: pick("composer.subscriptions", "Subscriptions") })
     },
     {
       id: "directive",
       area: TRANSCRIPT_DIRECTIVE_AREA,
-      data: { name: "subscriptions", render: (props) => jsx32(SubscriptionsChip, props) }
+      data: { name: "subscriptions", render: (props) => jsx31(SubscriptionsChip, props) }
     },
     {
       id: "directive-subs",
       area: TRANSCRIPT_DIRECTIVE_AREA,
-      data: { name: "subs", render: (props) => jsx32(SubscriptionsChip, props) }
+      data: { name: "subs", render: (props) => jsx31(SubscriptionsChip, props) }
     }
   ];
 }

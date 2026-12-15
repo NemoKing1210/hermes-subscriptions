@@ -65,7 +65,6 @@ DAY_FROM_CANDIDATES = {
     (28, 29, 30, 31): 31,
 }
 _UNMARKED_AMOUNT_RE = re.compile(r"^(.*?)\s*(?:—|–|-)?\s*([-+]?\d+(?:[.,]\d+)?)\s+([A-Za-z]{3}|[$€₽£¥₴₺])$")
-_DESC_PRICE_RE = re.compile(r"^([-+]?\d+(?:[.,]\d+)?)\s+([^\s]+)$")
 _LEADING_SYMBOLS_RE = re.compile(r"^[^\w]+", re.UNICODE)
 
 
@@ -314,143 +313,6 @@ def decode_event(remote: RemoteEvent) -> EventRecord | None:
     )
 
 
-def _legacy_detected(remote: RemoteEvent) -> bool:
-    props = remote.private_props or {}
-    if "hermes_sub" in props:
-        return True
-    description = remote.description or ""
-    return "— создано Hermes" in description or "Подписка:" in description
-
-
-def _legacy_note_and_labels(description: str) -> tuple[dict, str]:
-    labels: dict = {}
-    note_lines: list[str] = []
-    for raw_line in (description or "").replace("\r\n", "\n").split("\n"):
-        line = raw_line.strip()
-        if not line:
-            note_lines.append(raw_line)
-            continue
-        if line.startswith("Подписка:"):
-            labels["name"] = line.split(":", 1)[1].strip()
-        elif line.startswith("Стоимость:"):
-            value = line.split(":", 1)[1].strip()
-            if "не указана" not in value.lower():
-                match = _DESC_PRICE_RE.match(value)
-                if match:
-                    labels["amount"] = round(float(match.group(1).replace(",", ".")), 2)
-                    labels["currency"] = normalize_currency(match.group(2), default=match.group(2))
-        elif line.startswith("Период:"):
-            labels["period"] = line.split(":", 1)[1].strip().lower()
-        elif line.startswith("День списания:"):
-            try:
-                labels["day"] = int(line.split(":", 1)[1].strip())
-            except ValueError:
-                pass
-        elif "создано Hermes" in line:
-            continue
-        else:
-            note_lines.append(raw_line)
-    return labels, "\n".join(note_lines).strip()
-
-
-def parse_legacy_event(remote: RemoteEvent) -> ImportCandidate | None:
-    if not _legacy_detected(remote):
-        return None
-    labels, note = _legacy_note_and_labels(remote.description or "")
-    name = None
-    amount = None
-    currency = None
-    try:
-        parsed = events.parse_summary(remote.summary)
-        name, amount, currency = parsed["name"], parsed["amount"], parsed["currency"]
-    except ValueError:
-        text = str(remote.summary or "").strip()
-        if text.startswith(events.SUMMARY_PREFIX):
-            text = text[len(events.SUMMARY_PREFIX) :].strip()
-        name = text or labels.get("name")
-    if not name:
-        name = labels.get("name")
-    if not name:
-        return None
-    if amount is None and labels.get("amount") is not None:
-        amount = labels["amount"]
-    if not currency and labels.get("currency"):
-        currency = labels["currency"]
-    try:
-        start_date = _parse_iso_date(remote.start_date)
-    except ValueError:
-        return None
-    schedule: dict | None = None
-    if remote.recurrence:
-        try:
-            schedule = parse_rrule(remote.recurrence, start_date)
-        except ValueError:
-            schedule = None
-    if schedule is None:
-        if not remote.recurrence:
-            schedule = parse_rrule([], start_date)
-        else:
-            period_label = labels.get("period") if labels.get("period") in PERIODS else "monthly"
-            day = labels.get("day") or start_date.day
-            if period_label == "monthly":
-                schedule = {"period": "monthly", "day": day, "month": None, "weekday": None, "date": None}
-            elif period_label == "quarterly":
-                schedule = {
-                    "period": "quarterly",
-                    "day": day,
-                    "month": start_date.month,
-                    "weekday": None,
-                    "date": None,
-                }
-            elif period_label == "yearly":
-                schedule = {
-                    "period": "yearly",
-                    "day": day,
-                    "month": start_date.month,
-                    "weekday": None,
-                    "date": None,
-                }
-            elif period_label == "weekly":
-                schedule = {
-                    "period": "weekly",
-                    "day": None,
-                    "month": None,
-                    "weekday": start_date.weekday(),
-                    "date": None,
-                }
-            else:
-                schedule = {
-                    "period": "once",
-                    "day": None,
-                    "month": None,
-                    "weekday": None,
-                    "date": start_date.isoformat(),
-                }
-    remind_days = _reminder_days(remote.reminder_minutes) or [1, 3]
-    fields = snapshot_from_fields(
-        {
-            "name": name,
-            "amount": amount,
-            "currency": currency or "USD",
-            "period": schedule["period"],
-            "day": schedule["day"],
-            "month": schedule["month"],
-            "weekday": schedule["weekday"],
-            "date": schedule["date"],
-            "remind_days": remind_days,
-            "note": note,
-        },
-        today=start_date,
-    )
-    return ImportCandidate(
-        remote_id=remote.remote_id,
-        source="legacy",
-        fields=fields,
-        confidence="high",
-        raw_summary=remote.summary,
-    )
-
-
 def parse_unmarked_event(remote: RemoteEvent) -> ImportCandidate | None:
     if remote.status == "cancelled":
         return None
@@ -526,9 +388,6 @@ def parse_candidate(remote: RemoteEvent, include_unmarked: bool = False) -> Impo
             confidence="high",
             raw_summary=remote.summary,
         )
-    legacy = parse_legacy_event(remote)
-    if legacy is not None:
-        return legacy
     if include_unmarked:
         return parse_unmarked_event(remote)
     return None

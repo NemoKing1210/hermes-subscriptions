@@ -104,7 +104,6 @@ test('settings page has all four sections wired to the config save debounce', ()
   assert.match(read('pages/settings/CalendarsSection.js'), /GoogleWizard/)
   assert.match(read('pages/settings/CalendarsSection.js'), /CalendarPicker/)
   assert.match(read('pages/settings/CalendarsSection.js'), /PolicyControls/)
-  assert.match(read('pages/settings/DataSection.js'), /legacyPreview/)
   assert.match(read('pages/settings/DataSection.js'), /exportUrl/)
   assert.match(read('pages/settings/AboutSection.js'), /diagnostics/)
 })
@@ -132,7 +131,7 @@ test('conflict dialog handles stale conflicts and destructive actions', () => {
   assert.match(dialog, /aria-label|role=/)
 })
 
-test('import, sync and legacy dialogs are wired', () => {
+test('import and sync dialogs are wired', () => {
   const importer = read('components/dialogs/ImportDialog.js')
   assert.match(importer, /googleImportPreview/)
   assert.match(importer, /googleImportApply/)
@@ -142,19 +141,14 @@ test('import, sync and legacy dialogs are wired', () => {
   assert.match(sync, /syncStatus/)
   assert.match(sync, /cancelSync/)
   assert.match(sync, /refetchInterval|setInterval/)
-  const legacy = read('components/dialogs/LegacyDialog.js')
-  assert.match(legacy, /legacyPreview/)
-  assert.match(legacy, /legacyImport/)
 })
 
-test('app wires conflicts, import, sync and legacy dialogs plus auto sync', () => {
+test('app wires conflicts, import and sync dialogs plus auto sync', () => {
   const app = read('pages/App.js')
   assert.match(app, /ConflictDialog/)
   assert.match(app, /ImportDialog/)
   assert.match(app, /SyncDialog/)
-  assert.match(app, /LegacyDialog/)
   assert.match(app, /syncDue/)
-  assert.match(app, /legacyPreview/)
   assert.match(app, /conflicts\.data/)
 })
 

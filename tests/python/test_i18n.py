@@ -115,7 +115,7 @@ def test_real_english_catalog_has_all_error_codes_and_initial_keys():
     for code in errors.DETAILS:
         assert code in catalog.get("errors", {}), code
         assert catalog["errors"][code]
-    for warning in ("missing_amount", "legacy_skipped_entry"):
+    for warning in ("missing_amount",):
         assert warning in catalog["warnings"]
     for period in ("monthly", "quarterly", "yearly", "weekly", "once"):
         assert period in catalog["periods"]

@@ -253,24 +253,24 @@ def test_cancel_raises_sync_cancelled_and_records_error(tmp_path):
 def test_import_preview_apply_adopt_and_skip(tmp_path):
     existing = make_entry(name="Netflix", amount=15.99, day=15)
     store, provider, state_store = make_env(tmp_path, [existing])
-    legacy_fields = snap(name="Netflix", amount=15.99, day=15)
+    matched_fields = snap(name="Netflix", amount=15.99, day=15)
     unmarked_fields = snap(name="Gym", amount=20, currency="RUB", period="weekly", weekday=0)
     managed_fields = snap(name="Cloud", amount=5, day=20)
     managed_fields["id"] = "orphan-cloud-id"
-    provider.add_candidate("legacy-1", "legacy", legacy_fields)
+    provider.add_candidate("matched-1", "unmarked", matched_fields)
     provider.add_candidate("unmarked-1", "unmarked", unmarked_fields, confidence="medium")
     provider.add_candidate("managed-1", "managed", managed_fields, confidence="high")
 
     preview = import_preview(provider, store, state_store, include_unmarked=True)
     assert preview["total"] == 3
     by_id = {item["remoteId"]: item for item in preview["items"]}
-    assert by_id["legacy-1"]["source"] == "legacy"
-    assert by_id["legacy-1"]["matchedSubscriptionId"] == existing["id"]
-    assert by_id["legacy-1"]["duplicateOf"] == existing["id"]
+    assert by_id["matched-1"]["source"] == "unmarked"
+    assert by_id["matched-1"]["matchedSubscriptionId"] == existing["id"]
+    assert by_id["matched-1"]["duplicateOf"] == existing["id"]
     assert by_id["unmarked-1"]["source"] == "unmarked"
     assert by_id["managed-1"]["source"] == "managed"
     marked_only = import_preview(provider, store, state_store, include_unmarked=False)
-    assert marked_only["total"] == 2
+    assert marked_only["total"] == 1
     assert "unmarked-1" not in {item["remoteId"] for item in marked_only["items"]}
 
     state = state_store.load()
@@ -288,8 +288,8 @@ def test_import_preview_apply_adopt_and_skip(tmp_path):
         provider,
         store,
         state_store,
-        event_ids=["managed-1", "unmarked-1", "legacy-1"],
-        actions={"legacy-1": "link"},
+        event_ids=["managed-1", "unmarked-1", "matched-1"],
+        actions={"matched-1": "link"},
         now=NOW,
         today=TODAY,
     )
@@ -301,9 +301,9 @@ def test_import_preview_apply_adopt_and_skip(tmp_path):
     assert entries["orphan-cloud-id"]["name"] == "Cloud"
     state = state_store.load()
     assert state["needsImportReview"] is False
-    legacy_link = state["links"][existing["id"]]
-    assert legacy_link["eventId"] == "legacy-1"
-    assert legacy_link["adopted"] is True
+    matched_link = state["links"][existing["id"]]
+    assert matched_link["eventId"] == "matched-1"
+    assert matched_link["adopted"] is True
     managed_link = state["links"]["orphan-cloud-id"]
     assert managed_link["eventId"] == "managed-1"
     assert not managed_link.get("adopted")
@@ -313,7 +313,7 @@ def test_import_preview_apply_adopt_and_skip(tmp_path):
     assert state_store.load()["conflicts"] == []
     assert "adopted" not in link_of(state_store, existing["id"])
     assert "adopted" not in link_of(state_store, result["ids"][1])
-    assert provider.records["legacy-1"].subscription_id == existing["id"]
+    assert provider.records["matched-1"].subscription_id == existing["id"]
     assert provider.records["unmarked-1"].subscription_id == result["ids"][1]
 
 
@@ -491,24 +491,34 @@ def test_corrupt_state_file_is_quarantined_to_defaults(tmp_path):
     assert loaded["needsImportReview"] is False
 
 
-def test_switch_calendar_move_deletes_old_and_gates_review(tmp_path):
+def test_switch_calendar_move_deletes_old_events_and_resets_state(tmp_path):
     entry = make_entry()
     store, provider, state_store = make_env(tmp_path, [entry])
     sync(provider, store, state_store)
     assert len(provider.events) == 1
-    provider.add_candidate("new-ev", "legacy", snap(name="New"))
     result = switch_calendar(provider, store, state_store, "cal-2", mode="move", now=NOW, today=TODAY)
     assert result["deleted"] == 1
     assert result["calendar"]["id"] == "cal-2"
-    assert "new-ev" in provider.events
-    assert len([eid for eid in provider.events if eid != "new-ev"]) == 0
+    assert provider.events == {}
     state = state_store.load()
     assert state["calendar"]["id"] == "cal-2"
     assert state["links"] == {}
     assert state["tombstones"] == []
     assert state["conflicts"] == []
     assert state["syncToken"] is None
-    assert state["needsImportReview"] is True
+    assert state["needsImportReview"] is False
+
+
+def test_switch_calendar_gates_review_on_managed_candidate(tmp_path):
+    entry = make_entry()
+    store, provider, state_store = make_env(tmp_path, [entry])
+    sync(provider, store, state_store)
+    fields = snap(name="Orphan")
+    fields["id"] = "orphan-id"
+    provider.add_candidate("orphan-ev", "managed", fields)
+    result = switch_calendar(provider, store, state_store, "cal-2", mode="leave", now=NOW, today=TODAY)
+    assert result["deleted"] == 0
+    assert state_store.load()["needsImportReview"] is True
 
 
 def test_switch_calendar_leave_keeps_old_events(tmp_path):

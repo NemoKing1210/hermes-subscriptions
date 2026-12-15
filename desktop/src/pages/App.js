@@ -20,7 +20,6 @@ import { getApi } from '../api.js'
 import { ConfirmDelete } from '../components/dialogs/ConfirmDelete.js'
 import { ConflictDialog } from '../components/dialogs/ConflictDialog.js'
 import { ImportDialog } from '../components/dialogs/ImportDialog.js'
-import { LegacyDialog } from '../components/dialogs/LegacyDialog.js'
 import { SyncDialog } from '../components/dialogs/SyncDialog.js'
 import { SubscriptionEditor } from '../components/dialogs/SubscriptionEditor.js'
 import { ErrorBoundary } from '../components/ErrorBoundary.js'
@@ -36,7 +35,6 @@ import {
   $editing,
   $horizon,
   $importOpen,
-  $legacyOpen,
   $month,
   $removing,
   $syncOpen,
@@ -91,11 +89,6 @@ export function App({ ctx }) {
     queryKey: [ID, 'conflicts'],
     queryFn: () => api.googleConflicts(),
     staleTime: 10_000,
-  })
-  const legacy = useQuery({
-    queryKey: [ID, 'legacy'],
-    queryFn: () => api.legacyPreview(),
-    staleTime: 60_000,
   })
 
   const refreshAll = useCallback(async () => {
@@ -394,23 +387,6 @@ export function App({ ctx }) {
                   ),
                 })
               : null,
-            legacy.data?.found && (legacy.data.total || 0) > 0
-              ? jsxs(Panel, {
-                  children: [
-                    jsx('h2', { className: 'hs-card__title', children: t('legacyBannerTitle') }),
-                    jsx('p', {
-                      className: 'hs-note',
-                      children: t('legacyBanner', { count: legacy.data.total || 0 }),
-                    }),
-                    jsx(Button, {
-                      onClick: () => $legacyOpen.set(true),
-                      size: 'sm',
-                      variant: 'secondary',
-                      children: t('legacyOpen'),
-                    }),
-                  ],
-                })
-              : null,
             showWelcome
               ? jsxs(Panel, {
                   children: [
@@ -475,7 +451,6 @@ export function App({ ctx }) {
       jsx(ConflictDialog, { t }),
       jsx(ImportDialog, { t }),
       jsx(SyncDialog, { t }),
-      jsx(LegacyDialog, { t }),
     ],
   })
 }
