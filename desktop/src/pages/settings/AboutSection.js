@@ -1,8 +1,8 @@
-import { Button, host, useQuery } from '@hermes/plugin-sdk'
+import { Button, ListRow, host, useQuery } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
+import { Section } from '../../components/ui.js'
 import { ID } from '../../const.js'
-import { ListRow } from '@hermes/plugin-sdk'
 
 const REPO = 'https://github.com/NemoKing1210/hermes-subscriptions'
 
@@ -13,8 +13,7 @@ export function AboutSection({ t }) {
     queryFn: () => api.diagnostics(),
     staleTime: 30_000,
   })
-  return jsxs('div', {
-    className: 'hs-settings-section',
+  return jsxs(Section, {
     children: [
       jsx(ListRow, {
         title: t('about_version'),
@@ -45,7 +44,9 @@ export function AboutSection({ t }) {
           jsx('div', { className: 'hs-note', children: t('about_diagnosticsHint') }),
           jsx('pre', {
             className: 'hs-pre',
-            children: diagnostics.data ? JSON.stringify(diagnostics.data, null, 2) : t('appLoading'),
+            children: diagnostics.data
+              ? JSON.stringify(diagnostics.data, null, 2)
+              : t('appLoading'),
           }),
         ],
       }),

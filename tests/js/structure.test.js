@@ -319,6 +319,17 @@ test('calendar settings use flat sections and native rows', () => {
   assert.match(read('components/settings/GoogleWizard.js'), /hs-step/)
 })
 
+test('data and about sections use flat sections and list rows', () => {
+  for (const path of ['pages/settings/DataSection.js', 'pages/settings/AboutSection.js']) {
+    const source = read(path)
+    assert.match(source, /Section/)
+    assert.match(source, /ListRow/)
+    assert.doesNotMatch(source, /hs-card|\bPanel\b|hs-chip/)
+  }
+  assert.match(read('pages/settings/DataSection.js'), /hs-path-row/)
+  assert.match(read('pages/settings/AboutSection.js'), /hs-pre/)
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []

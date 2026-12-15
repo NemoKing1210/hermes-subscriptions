@@ -1,6 +1,7 @@
 import { Button, ListRow, host, useQuery, queryClient } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
+import { Section } from '../../components/ui.js'
 import { ID } from '../../const.js'
 import { errorText } from '../../lib/ui.js'
 
@@ -24,14 +25,13 @@ export function DataSection({ t }) {
 
   const paths = diagnostics.data?.paths || {}
 
-  return jsxs('div', {
-    className: 'hs-settings-section',
+  return jsxs(Section, {
     children: [
       jsx(ListRow, {
         title: t('settings_export'),
         description: t('settings_exportHint'),
         action: jsxs('div', {
-          className: 'hs-header__actions',
+          style: { display: 'flex', gap: 8, flexWrap: 'wrap' },
           children: [
             jsx(Button, {
               onClick: () => window.open(api.exportUrl('json'), '_blank', 'noopener,noreferrer'),
@@ -63,18 +63,17 @@ export function DataSection({ t }) {
         description: diagnostics.data?.data_dir || '—',
       }),
       jsxs('div', {
-        className: 'hs-stack hs-stack--sm',
+        className: 'hs-paths',
         children: [
           jsx('div', { className: 'hs-note', children: t('settings_paths') }),
           ...Object.entries(paths).map(([key, value]) =>
             jsxs(
               'div',
               {
-                className: 'hs-note hs-code',
-                style: { display: 'flex', gap: 8 },
+                className: 'hs-path-row hs-code',
                 children: [
-                  jsx('span', { style: { flexShrink: 0, minWidth: 140 }, children: key }),
-                  jsx('span', { children: value }),
+                  jsx('span', { className: 'hs-path-row__key', children: key }),
+                  jsx('span', { className: 'hs-path-row__value', children: value }),
                 ],
               },
               key
