@@ -35,9 +35,7 @@ def test_required_docs_exist():
 def test_required_docs_are_tracked():
     if shutil.which("git") is None:
         pytest.skip("git is not available")
-    listed = subprocess.run(
-        ["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True
-    )
+    listed = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True)
     tracked = set(listed.stdout.split("\0"))
     for name in REQUIRED_DOCS:
         assert name in tracked, f"{name} is required by this test but is not tracked by git"
@@ -119,7 +117,7 @@ def test_workflows_contain_required_commands_and_parse():
     ):
         assert needle in ci, needle
     for needle in (
-        "tags: [\"v*\"]",
+        'tags: ["v*"]',
         'pip install -e ".[dev]"',
         "npm ci",
         "python -m pytest -q",
@@ -164,5 +162,16 @@ def test_github_templates_and_dependabot_exist():
 
 def test_justfile_has_contributor_targets():
     text = (ROOT / "Justfile").read_text(encoding="utf-8")
-    for target in ("setup", "build", "build-check", "test-py", "test-js", "test", "lint", "fmt", "i18n", "ci"):
+    for target in (
+        "setup",
+        "build",
+        "build-check",
+        "test-py",
+        "test-js",
+        "test",
+        "lint",
+        "fmt",
+        "i18n",
+        "ci",
+    ):
         assert f"{target}:" in text, target

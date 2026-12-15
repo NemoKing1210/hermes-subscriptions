@@ -15,7 +15,9 @@ def test_data_paths_follow_hermes_home(tmp_path, monkeypatch):
     assert paths.google_credentials_path() == root / "integrations" / "google" / "credentials.json"
     assert paths.google_settings_path() == root / "integrations" / "google" / "settings.json"
     assert paths.google_state_path() == root / "integrations" / "google" / "state.json"
-    assert paths.legacy_subscriptions_path() == tmp_path / "workspace" / "subscriptions" / "subscriptions.json"
+    assert (
+        paths.legacy_subscriptions_path() == tmp_path / "workspace" / "subscriptions" / "subscriptions.json"
+    )
 
 
 def test_plugin_id_is_stable():
