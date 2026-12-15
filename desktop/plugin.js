@@ -1,6 +1,6 @@
 // desktop/src/index.js
 import {
-  Button as Button18,
+  Button as Button19,
   COMPOSER_AREAS,
   PALETTE_AREA,
   ROUTES_AREA,
@@ -12,7 +12,7 @@ import {
   usePluginI18n as usePluginI18n3,
   useQuery as useQuery13
 } from "@hermes/plugin-sdk";
-import { jsx as jsx31 } from "react/jsx-runtime";
+import { jsx as jsx32 } from "react/jsx-runtime";
 
 // desktop/src/const.js
 var ID = "hermes-subscriptions";
@@ -21,6 +21,7 @@ var EXPORT_BASE_URL = "/api/plugins/hermes-subscriptions";
 var TABS = [
   { id: "overview", labelKey: "tabOverview", icon: "BarChart3" },
   { id: "month", labelKey: "tabMonth", icon: "Clock" },
+  { id: "calendar", labelKey: "tabCalendar", icon: "Calendar" },
   { id: "upcoming", labelKey: "tabUpcoming", icon: "Send" },
   { id: "year", labelKey: "tabYear", icon: "CreditCard" },
   { id: "all", labelKey: "tabAll", icon: "Layers3" }
@@ -535,7 +536,8 @@ var ar_default = {
     upcoming: "الاشتراكات: المدفوعات القادمة",
     year: "الاشتراكات: السنة والرسوم البيانية",
     sync: "الاشتراكات: مزامنة التقويم",
-    settings: "الاشتراكات: الإعدادات"
+    settings: "الاشتراكات: الإعدادات",
+    calendar: "الاشتراكات: التقويم"
   },
   composer: {
     subscriptions: "الاشتراكات"
@@ -556,7 +558,8 @@ var ar_default = {
   settings_calendars: "التقويمات",
   settings_data: "البيانات",
   settings_about: "حول",
-  moreActions: "المزيد من الإجراءات"
+  moreActions: "المزيد من الإجراءات",
+  tabCalendar: "التقويم"
 };
 
 // locales/de.json
@@ -965,7 +968,8 @@ var de_default = {
     upcoming: "Abonnements: bevorstehende Zahlungen",
     year: "Abonnements: Jahr und Diagramme",
     sync: "Abonnements: Kalender synchronisieren",
-    settings: "Abonnements: Einstellungen"
+    settings: "Abonnements: Einstellungen",
+    calendar: "Abonnements: Kalender"
   },
   composer: {
     subscriptions: "Abonnements"
@@ -986,7 +990,8 @@ var de_default = {
   settings_calendars: "Kalender",
   settings_data: "Daten",
   settings_about: "Über",
-  moreActions: "Weitere Aktionen"
+  moreActions: "Weitere Aktionen",
+  tabCalendar: "Kalender"
 };
 
 // locales/en.json
@@ -1395,7 +1400,8 @@ var en_default = {
     upcoming: "Subscriptions: upcoming charges",
     year: "Subscriptions: year and charts",
     sync: "Subscriptions: sync calendar",
-    settings: "Subscriptions: settings"
+    settings: "Subscriptions: settings",
+    calendar: "Subscriptions: calendar"
   },
   composer: {
     subscriptions: "Subscriptions"
@@ -1416,7 +1422,8 @@ var en_default = {
   settings_calendars: "Calendars",
   settings_data: "Data",
   settings_about: "About",
-  moreActions: "More actions"
+  moreActions: "More actions",
+  tabCalendar: "Calendar"
 };
 
 // locales/es.json
@@ -1825,7 +1832,8 @@ var es_default = {
     upcoming: "Suscripciones: próximos cargos",
     year: "Suscripciones: año y gráficos",
     sync: "Suscripciones: sincronizar calendario",
-    settings: "Suscripciones: configuración"
+    settings: "Suscripciones: configuración",
+    calendar: "Suscripciones: calendario"
   },
   composer: {
     subscriptions: "Suscripciones"
@@ -1846,7 +1854,8 @@ var es_default = {
   settings_calendars: "Calendarios",
   settings_data: "Datos",
   settings_about: "Acerca de",
-  moreActions: "Más acciones"
+  moreActions: "Más acciones",
+  tabCalendar: "Calendario"
 };
 
 // locales/fr.json
@@ -2255,7 +2264,8 @@ var fr_default = {
     upcoming: "Abonnements : prochains débits",
     year: "Abonnements : année et graphiques",
     sync: "Abonnements : synchroniser le calendrier",
-    settings: "Abonnements : paramètres"
+    settings: "Abonnements : paramètres",
+    calendar: "Abonnements : calendrier"
   },
   composer: {
     subscriptions: "Abonnements"
@@ -2276,7 +2286,8 @@ var fr_default = {
   settings_calendars: "Calendriers",
   settings_data: "Données",
   settings_about: "À propos",
-  moreActions: "Plus d’actions"
+  moreActions: "Plus d’actions",
+  tabCalendar: "Calendrier"
 };
 
 // locales/it.json
@@ -2685,7 +2696,8 @@ var it_default = {
     upcoming: "Abbonamenti: prossimi addebiti",
     year: "Abbonamenti: anno e grafici",
     sync: "Abbonamenti: sincronizza calendario",
-    settings: "Abbonamenti: impostazioni"
+    settings: "Abbonamenti: impostazioni",
+    calendar: "Abbonamenti: calendario"
   },
   composer: {
     subscriptions: "Abbonamenti"
@@ -2706,7 +2718,8 @@ var it_default = {
   settings_calendars: "Calendari",
   settings_data: "Dati",
   settings_about: "Informazioni",
-  moreActions: "Altre azioni"
+  moreActions: "Altre azioni",
+  tabCalendar: "Calendario"
 };
 
 // locales/ja.json
@@ -3115,7 +3128,8 @@ var ja_default = {
     upcoming: "サブスクリプション：今後の請求",
     year: "サブスクリプション：年とグラフ",
     sync: "サブスクリプション：カレンダーを同期",
-    settings: "サブスクリプション：設定"
+    settings: "サブスクリプション：設定",
+    calendar: "サブスクリプション: カレンダー"
   },
   composer: {
     subscriptions: "サブスクリプション"
@@ -3136,7 +3150,8 @@ var ja_default = {
   settings_calendars: "カレンダー",
   settings_data: "データ",
   settings_about: "概要",
-  moreActions: "その他の操作"
+  moreActions: "その他の操作",
+  tabCalendar: "カレンダー"
 };
 
 // locales/ko.json
@@ -3545,7 +3560,8 @@ var ko_default = {
     upcoming: "구독: 예정 결제",
     year: "구독: 연간 및 차트",
     sync: "구독: 캘린더 동기화",
-    settings: "구독: 설정"
+    settings: "구독: 설정",
+    calendar: "구독: 캘린더"
   },
   composer: {
     subscriptions: "구독"
@@ -3566,7 +3582,8 @@ var ko_default = {
   settings_calendars: "캘린더",
   settings_data: "데이터",
   settings_about: "정보",
-  moreActions: "추가 작업"
+  moreActions: "추가 작업",
+  tabCalendar: "캘린더"
 };
 
 // locales/pt.json
@@ -3975,7 +3992,8 @@ var pt_default = {
     upcoming: "Assinaturas: próximas cobranças",
     year: "Assinaturas: ano e gráficos",
     sync: "Assinaturas: sincronizar calendário",
-    settings: "Assinaturas: configurações"
+    settings: "Assinaturas: configurações",
+    calendar: "Assinaturas: calendário"
   },
   composer: {
     subscriptions: "Assinaturas"
@@ -3996,7 +4014,8 @@ var pt_default = {
   settings_calendars: "Calendários",
   settings_data: "Dados",
   settings_about: "Sobre",
-  moreActions: "Mais ações"
+  moreActions: "Mais ações",
+  tabCalendar: "Calendário"
 };
 
 // locales/ru.json
@@ -4405,7 +4424,8 @@ var ru_default = {
     upcoming: "Подписки: ближайшие списания",
     year: "Подписки: год и графики",
     sync: "Подписки: синхронизировать календарь",
-    settings: "Подписки: настройки"
+    settings: "Подписки: настройки",
+    calendar: "Подписки: календарь"
   },
   composer: {
     subscriptions: "Подписки"
@@ -4426,7 +4446,8 @@ var ru_default = {
   settings_calendars: "Календари",
   settings_data: "Данные",
   settings_about: "О программе",
-  moreActions: "Ещё действия"
+  moreActions: "Ещё действия",
+  tabCalendar: "Календарь"
 };
 
 // locales/tr.json
@@ -4835,7 +4856,8 @@ var tr_default = {
     upcoming: "Abonelikler: yaklaşan ödemeler",
     year: "Abonelikler: yıl ve grafikler",
     sync: "Abonelikler: takvimi senkronize et",
-    settings: "Abonelikler: ayarlar"
+    settings: "Abonelikler: ayarlar",
+    calendar: "Abonelikler: takvim"
   },
   composer: {
     subscriptions: "Abonelikler"
@@ -4856,7 +4878,8 @@ var tr_default = {
   settings_calendars: "Takvimler",
   settings_data: "Veriler",
   settings_about: "Hakkında",
-  moreActions: "Daha fazla işlem"
+  moreActions: "Daha fazla işlem",
+  tabCalendar: "Takvim"
 };
 
 // locales/uk.json
@@ -5265,7 +5288,8 @@ var uk_default = {
     upcoming: "Підписки: найближчі списання",
     year: "Підписки: рік і графіки",
     sync: "Підписки: синхронізувати календар",
-    settings: "Підписки: налаштування"
+    settings: "Підписки: налаштування",
+    calendar: "Підписки: календар"
   },
   composer: {
     subscriptions: "Підписки"
@@ -5286,7 +5310,8 @@ var uk_default = {
   settings_calendars: "Календарі",
   settings_data: "Дані",
   settings_about: "Про програму",
-  moreActions: "Більше дій"
+  moreActions: "Більше дій",
+  tabCalendar: "Календар"
 };
 
 // locales/zh.json
@@ -5695,7 +5720,8 @@ var zh_default = {
     upcoming: "订阅：即将扣费",
     year: "订阅：年份和图表",
     sync: "订阅：同步日历",
-    settings: "订阅：设置"
+    settings: "订阅：设置",
+    calendar: "订阅：日历"
   },
   composer: {
     subscriptions: "订阅"
@@ -5716,7 +5742,8 @@ var zh_default = {
   settings_calendars: "日历",
   settings_data: "数据",
   settings_about: "关于",
-  moreActions: "更多操作"
+  moreActions: "更多操作",
+  tabCalendar: "日历"
 };
 
 // locales/zh-hant.json
@@ -6125,7 +6152,8 @@ var zh_hant_default = {
     upcoming: "訂閱：即將扣款",
     year: "訂閱：年度與圖表",
     sync: "訂閱：同步行事曆",
-    settings: "訂閱：設定"
+    settings: "訂閱：設定",
+    calendar: "訂閱：日曆"
   },
   composer: {
     subscriptions: "訂閱"
@@ -6146,7 +6174,8 @@ var zh_hant_default = {
   settings_calendars: "日曆",
   settings_data: "資料",
   settings_about: "關於",
-  moreActions: "更多操作"
+  moreActions: "更多操作",
+  tabCalendar: "日曆"
 };
 
 // desktop/src/i18n.js
@@ -6196,6 +6225,7 @@ function tp(t, key, locale, n, params = {}) {
 var TAB_KEYS = {
   overview: "tabOverview",
   month: "tabMonth",
+  calendar: "tabCalendar",
   upcoming: "tabUpcoming",
   year: "tabYear",
   all: "tabAll"
@@ -6242,7 +6272,8 @@ function injectStyles(doc, css) {
 // desktop/src/pages/App.js
 import {
   Badge as Badge6,
-  Button as Button12,
+  Button as Button13,
+  Codicon,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -6260,10 +6291,10 @@ import {
   useI18n,
   usePluginI18n,
   useQuery as useQuery5,
-  useValue as useValue7
+  useValue as useValue8
 } from "@hermes/plugin-sdk";
-import { useCallback, useEffect as useEffect5, useRef, useState as useState5 } from "react";
-import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
+import { useCallback, useEffect as useEffect6, useRef, useState as useState6 } from "react";
+import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
 
 // desktop/src/components/dialogs/ConfirmDelete.js
 import { ConfirmDialog, host, queryClient } from "@hermes/plugin-sdk";
@@ -6623,6 +6654,7 @@ var FALLBACK = {
   syncUpdated: "Updated",
   tabAll: "All subscriptions",
   tabMonth: "Month",
+  tabCalendar: "Calendar",
   tabOverview: "Overview",
   tabUpcoming: "Upcoming",
   tabYear: "Year",
@@ -6647,6 +6679,7 @@ var FALLBACK = {
   "nav.subscriptions": "Subscriptions",
   "palette.open": "Subscriptions: open page",
   "palette.month": "Subscriptions: this month",
+  "palette.calendar": "Subscriptions: calendar",
   "palette.upcoming": "Subscriptions: upcoming charges",
   "palette.year": "Subscriptions: year and charts",
   "palette.sync": "Subscriptions: sync calendar",
@@ -8283,10 +8316,9 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
   });
 }
 
-// desktop/src/pages/MonthView.js
+// desktop/src/pages/CalendarView.js
 import {
   Button as Button11,
-  EmptyState as EmptyState2,
   Select as Select3,
   SelectContent as SelectContent3,
   SelectItem as SelectItem3,
@@ -8294,6 +8326,7 @@ import {
   SelectValue as SelectValue3,
   useValue as useValue5
 } from "@hermes/plugin-sdk";
+import { useEffect as useEffect5, useMemo as useMemo2, useState as useState5 } from "react";
 import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
 
 // desktop/src/components/rows/ChargeRow.js
@@ -8333,13 +8366,91 @@ function ChargeRow({ charge, busy, t, locale, onTogglePaid, onEdit }) {
   });
 }
 
-// desktop/src/pages/MonthView.js
-function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit }) {
-  const selected = useValue5($month) || data.timeline[0] && data.timeline[0].label;
-  const month = data.timeline.find((item) => item.label === selected) || data.timeline[0];
-  const allPaid = month.charges.length > 0 && month.charges.every((charge) => charge.paid);
+// desktop/src/lib/calendar.js
+function weekStartFor(locale) {
+  try {
+    const tag = String(locale || "en");
+    if (!Intl.DateTimeFormat.supportedLocalesOf([tag]).length) return 1;
+    const resolved = new Intl.Locale(tag);
+    const info = typeof resolved.getWeekInfo === "function" ? resolved.getWeekInfo() : resolved.weekInfo;
+    const firstDay = info && Number(info.firstDay);
+    if (Number.isInteger(firstDay) && firstDay >= 1 && firstDay <= 7) {
+      return firstDay === 7 ? 0 : firstDay;
+    }
+  } catch {
+  }
+  return 1;
+}
+function weekdayLabels(locale, weekStart) {
+  const start = Number.isInteger(weekStart) ? weekStart : 1;
+  const formatter = (() => {
+    try {
+      return new Intl.DateTimeFormat(locale || "en", { weekday: "short" });
+    } catch {
+      return new Intl.DateTimeFormat("en", { weekday: "short" });
+    }
+  })();
+  const labels = [];
+  for (let index = 0; index < 7; index += 1) {
+    const day = (start + index) % 7;
+    labels.push(formatter.format(new Date(2024, 0, 7 + day)));
+  }
+  return labels;
+}
+function isoDate(year, month, day) {
+  return `${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+function buildMonthCells(year, month, weekStart) {
+  const firstDay = new Date(year, month - 1, 1).getDay();
+  const start = Number.isInteger(weekStart) ? weekStart : 1;
+  const offset = (firstDay - start + 7) % 7;
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const cells = new Array(offset).fill(null);
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    cells.push({ day, date: isoDate(year, month, day) });
+  }
+  while (cells.length % 7 !== 0) cells.push(null);
+  return cells;
+}
+function chargesByDate(charges) {
+  const map = /* @__PURE__ */ new Map();
+  for (const charge of charges || []) {
+    const date = charge && charge.date;
+    if (!date) continue;
+    if (!map.has(date)) map.set(date, []);
+    map.get(date).push(charge);
+  }
+  return map;
+}
+function defaultSelectedDate(month, today) {
+  if (!month || !month.is_current) return null;
+  return typeof today === "string" && today ? today : null;
+}
+
+// desktop/src/pages/CalendarView.js
+function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit }) {
+  const timeline = data.timeline || [];
+  const selected = useValue5($month) || timeline[0] && timeline[0].label;
+  const month = timeline.find((item) => item.label === selected) || timeline[0];
   const base = data.base_currency;
-  const entryById = new Map((data.entries || []).map((entry) => [entry.id, entry]));
+  const [selectedDate, setSelectedDate] = useState5(() => defaultSelectedDate(month, data.today));
+  useEffect5(() => {
+    setSelectedDate(defaultSelectedDate(month, data.today));
+  }, [month && month.label, month && month.is_current, data.today]);
+  const weekStart = useMemo2(() => weekStartFor(locale), [locale]);
+  const labels = useMemo2(() => weekdayLabels(locale, weekStart), [locale, weekStart]);
+  const cells = useMemo2(
+    () => month ? buildMonthCells(month.year, month.month, weekStart) : [],
+    [month && month.year, month && month.month, weekStart]
+  );
+  const byDate = useMemo2(() => chargesByDate(month ? month.charges : []), [month && month.charges]);
+  const entryById = useMemo2(
+    () => new Map((data.entries || []).map((entry) => [entry.id, entry])),
+    [data.entries]
+  );
+  if (!month) return null;
+  const allPaid = month.charges.length > 0 && month.charges.every((charge) => charge.paid);
+  const dayCharges = selectedDate ? byDate.get(selectedDate) || [] : [];
   const editCharge = onEdit ? (charge) => onEdit(entryById.get(charge.id) || charge) : void 0;
   return jsxs11("div", {
     style: { display: "flex", flexDirection: "column", gap: 24 },
@@ -8357,7 +8468,7 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit })
                 children: jsx15(SelectValue3, {})
               }),
               jsx15(SelectContent3, {
-                children: data.timeline.map(
+                children: timeline.map(
                   (item) => jsx15(
                     SelectItem3,
                     {
@@ -8369,34 +8480,17 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit })
                 )
               })
             ]
-          })
-        ]
-      }),
-      jsxs11("div", {
-        className: "hs-summary",
-        children: [
-          jsx15(Metric, {
-            emphasis: true,
-            label: t("monthTotal"),
-            sub: `${month.charges.length} · ${currencyLine(month.by_currency, locale)}`,
-            value: formatMoney(month.total.value, base, locale)
           }),
-          jsx15(Metric, {
-            extra: jsx15(Progress, {
-              labels: { paid: t("paid"), planned: t("planned") },
-              locale,
-              paid: month.paid_total.value,
-              total: month.total.value
-            }),
-            label: t("statPaidAhead"),
-            sub: currencyLine(month.paid_by_currency, locale),
-            tone: "var(--ui-green)",
-            value: formatMoney(month.paid_total.value, base, locale)
-          }),
-          jsx15(Metric, {
-            label: t("statPlanned"),
-            sub: currencyLine(month.unpaid_by_currency, locale),
-            value: formatMoney(month.unpaid_total.value, base, locale)
+          jsxs11("span", {
+            className: "hs-toolbar__meta hs-note",
+            children: [
+              jsx15("span", {
+                children: `${t("totalShort")}: ${formatMoney(month.total.value, base, locale)}`
+              }),
+              month.paid_total.value ? jsx15("span", {
+                children: ` · ${t("paid")}: ${formatMoney(month.paid_total.value, base, locale)}`
+              }) : null
+            ].filter(Boolean)
           })
         ]
       }),
@@ -8411,16 +8505,205 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit })
         hint: month.is_current ? t("thisMonthHint") : t("monthHint"),
         title: monthLabel(month.year, month.month, locale),
         children: [
-          month.charges.length ? jsx15("div", {
+          jsxs11("div", {
+            className: "hs-calendar",
+            children: [
+              jsx15("div", {
+                className: "hs-calendar__weekdays",
+                children: labels.map(
+                  (label, index) => jsx15("span", { className: "hs-calendar__weekday", children: label }, `${label}-${index}`)
+                )
+              }),
+              jsx15("div", {
+                className: "hs-calendar__grid",
+                role: "grid",
+                children: cells.map((cell, index) => {
+                  if (!cell) {
+                    return jsx15(
+                      "div",
+                      { className: "hs-calendar__cell hs-calendar__cell--blank", role: "gridcell" },
+                      `blank-${index}`
+                    );
+                  }
+                  const dayCharges2 = byDate.get(cell.date) || [];
+                  const isSelected = selectedDate === cell.date;
+                  const isToday = cell.date === data.today;
+                  return jsxs11(
+                    "div",
+                    {
+                      className: `hs-calendar__cell${isSelected ? " is-selected" : ""}${isToday ? " is-today" : ""}`,
+                      role: "gridcell",
+                      children: [
+                        jsx15("button", {
+                          "aria-label": formatDate(cell.date, locale),
+                          "aria-pressed": isSelected,
+                          className: "hs-calendar__day",
+                          onClick: () => setSelectedDate(cell.date),
+                          type: "button",
+                          children: cell.day
+                        }),
+                        jsx15("div", {
+                          className: "hs-calendar__events",
+                          children: dayCharges2.map(
+                            (charge) => jsxs11(
+                              "button",
+                              {
+                                "aria-label": `${charge.name}: ${formatMoney(charge.amount, charge.currency, locale)}`,
+                                className: `hs-calendar__event${charge.paid ? " hs-calendar__event--paid" : ""}${charge.passed && !charge.paid ? " hs-calendar__event--passed" : ""}`,
+                                onClick: () => setSelectedDate(cell.date),
+                                type: "button",
+                                children: [
+                                  jsx15("span", {
+                                    className: "hs-calendar__event-name",
+                                    children: charge.name
+                                  }),
+                                  jsx15("span", {
+                                    className: "hs-calendar__event-amount hs-num",
+                                    children: formatMoney(charge.amount, charge.currency, locale)
+                                  })
+                                ]
+                              },
+                              `${charge.id || charge.name}-${charge.date}`
+                            )
+                          )
+                        })
+                      ].filter(Boolean)
+                    },
+                    cell.date
+                  );
+                })
+              })
+            ]
+          }),
+          (month.charges || []).length === 0 ? jsx15("div", { className: "hs-note", children: t("emptyMonthHint") }) : null,
+          selectedDate && dayCharges.length ? jsxs11("div", {
+            className: "hs-calendar__detail",
+            children: [
+              jsx15("h3", {
+                className: "hs-calendar__detail-title",
+                children: formatDate(selectedDate, locale, {
+                  weekday: "long",
+                  day: "numeric",
+                  month: "long"
+                })
+              }),
+              jsx15("div", {
+                className: "hs-list",
+                children: dayCharges.map(
+                  (charge) => jsx15(
+                    ChargeRow,
+                    { busy, charge, locale, onEdit: editCharge, onTogglePaid, t },
+                    `${charge.id || charge.name}-${charge.date}`
+                  )
+                )
+              })
+            ]
+          }) : null
+        ].filter(Boolean)
+      })
+    ]
+  });
+}
+
+// desktop/src/pages/MonthView.js
+import {
+  Button as Button12,
+  EmptyState as EmptyState2,
+  Select as Select4,
+  SelectContent as SelectContent4,
+  SelectItem as SelectItem4,
+  SelectTrigger as SelectTrigger4,
+  SelectValue as SelectValue4,
+  useValue as useValue6
+} from "@hermes/plugin-sdk";
+import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
+function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit }) {
+  const selected = useValue6($month) || data.timeline[0] && data.timeline[0].label;
+  const month = data.timeline.find((item) => item.label === selected) || data.timeline[0];
+  const allPaid = month.charges.length > 0 && month.charges.every((charge) => charge.paid);
+  const base = data.base_currency;
+  const entryById = new Map((data.entries || []).map((entry) => [entry.id, entry]));
+  const editCharge = onEdit ? (charge) => onEdit(entryById.get(charge.id) || charge) : void 0;
+  return jsxs12("div", {
+    style: { display: "flex", flexDirection: "column", gap: 24 },
+    children: [
+      jsxs12("div", {
+        className: "hs-toolbar",
+        children: [
+          jsx16("span", { className: "hs-toolbar__label", children: t("monthCol") }),
+          jsxs12(Select4, {
+            onValueChange: (value) => $month.set(value),
+            value: month.label,
+            children: [
+              jsx16(SelectTrigger4, {
+                className: "hs-select-trigger",
+                children: jsx16(SelectValue4, {})
+              }),
+              jsx16(SelectContent4, {
+                children: data.timeline.map(
+                  (item) => jsx16(
+                    SelectItem4,
+                    {
+                      value: item.label,
+                      children: `${monthLabel(item.year, item.month, locale)}${item.total.value ? ` · ${formatMoney(item.total.value, base, locale)}` : ""}`
+                    },
+                    item.label
+                  )
+                )
+              })
+            ]
+          })
+        ]
+      }),
+      jsxs12("div", {
+        className: "hs-summary",
+        children: [
+          jsx16(Metric, {
+            emphasis: true,
+            label: t("monthTotal"),
+            sub: `${month.charges.length} · ${currencyLine(month.by_currency, locale)}`,
+            value: formatMoney(month.total.value, base, locale)
+          }),
+          jsx16(Metric, {
+            extra: jsx16(Progress, {
+              labels: { paid: t("paid"), planned: t("planned") },
+              locale,
+              paid: month.paid_total.value,
+              total: month.total.value
+            }),
+            label: t("statPaidAhead"),
+            sub: currencyLine(month.paid_by_currency, locale),
+            tone: "var(--ui-green)",
+            value: formatMoney(month.paid_total.value, base, locale)
+          }),
+          jsx16(Metric, {
+            label: t("statPlanned"),
+            sub: currencyLine(month.unpaid_by_currency, locale),
+            value: formatMoney(month.unpaid_total.value, base, locale)
+          })
+        ]
+      }),
+      jsxs12(Section, {
+        aside: jsx16(Button12, {
+          disabled: busy,
+          onClick: () => onMonthPaid && onMonthPaid(month.label, !allPaid),
+          size: "sm",
+          variant: "secondary",
+          children: allPaid ? t("unmarkWholeMonth") : t("markWholeMonth")
+        }),
+        hint: month.is_current ? t("thisMonthHint") : t("monthHint"),
+        title: monthLabel(month.year, month.month, locale),
+        children: [
+          month.charges.length ? jsx16("div", {
             className: "hs-list",
             children: month.charges.map(
-              (charge) => jsx15(
+              (charge) => jsx16(
                 ChargeRow,
                 { busy, charge, locale, onEdit: editCharge, onTogglePaid, t },
                 `${charge.id || charge.name}-${charge.date}`
               )
             )
-          }) : jsx15(EmptyState2, { description: t("emptyMonthHint"), title: t("empty") })
+          }) : jsx16(EmptyState2, { description: t("emptyMonthHint"), title: t("empty") })
         ]
       })
     ]
@@ -8429,10 +8712,10 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit })
 
 // desktop/src/pages/OverviewView.js
 import { Badge as Badge4, icons as icons5 } from "@hermes/plugin-sdk";
-import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
+import { jsx as jsx19, jsxs as jsxs15 } from "react/jsx-runtime";
 
 // desktop/src/components/charts/Donut.js
-import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
+import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
 function arcPath(cx, cy, outer, inner, start, end) {
   const point = (radius, angle) => [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
   const span = Math.min(end - start, Math.PI * 2 - 1e-4);
@@ -8453,7 +8736,7 @@ function arcPath(cx, cy, outer, inner, start, end) {
 function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
   const total = slices.reduce((sum, slice) => sum + (Number(slice.value) || 0), 0);
   if (!total) {
-    return jsx16("div", {
+    return jsx17("div", {
       className: "hs-chart-empty hs-note",
       children: emptyLabel
     });
@@ -8464,7 +8747,7 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
   const cy = size / 2;
   const paths = slices.map((slice, index) => {
     const span = (Number(slice.value) || 0) / total * Math.PI * 2;
-    const path = jsx16(
+    const path = jsx17(
       "path",
       {
         d: arcPath(cx, cy, 76, 50, angle, angle + span),
@@ -8476,17 +8759,17 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
     angle += span;
     return path;
   });
-  return jsxs12("div", {
+  return jsxs13("div", {
     className: "hs-donut",
     children: [
-      jsxs12("svg", {
+      jsxs13("svg", {
         "aria-hidden": true,
         height: size,
         viewBox: `0 0 ${size} ${size}`,
         width: size,
         children: [
           ...paths,
-          jsx16("text", {
+          jsx17("text", {
             fill: "var(--ui-text-secondary)",
             fontSize: 15,
             fontWeight: 600,
@@ -8495,7 +8778,7 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
             y: cy - 2,
             children: center
           }),
-          jsx16("text", {
+          jsx17("text", {
             fill: "var(--ui-text-tertiary)",
             fontSize: 10.5,
             textAnchor: "middle",
@@ -8505,28 +8788,28 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
           })
         ]
       }),
-      jsx16("div", {
+      jsx17("div", {
         className: "hs-donut__legend",
         children: slices.map(
-          (slice, index) => jsxs12(
+          (slice, index) => jsxs13(
             "div",
             {
               className: "hs-donut__item hs-note",
               children: [
-                jsx16("span", {
+                jsx17("span", {
                   className: "hs-donut__swatch",
                   style: { background: PALETTE[index % PALETTE.length] }
                 }),
-                jsx16("span", {
+                jsx17("span", {
                   className: "hs-donut__label",
                   title: slice.title || slice.label,
                   children: slice.label
                 }),
-                jsx16("span", {
+                jsx17("span", {
                   className: "hs-donut__value hs-num",
                   children: formatNumber(slice.value, locale, { maximumFractionDigits: 2 })
                 }),
-                jsx16("span", {
+                jsx17("span", {
                   className: "hs-donut__share hs-num",
                   children: `${Math.round((Number(slice.value) || 0) / total * 100)}%`
                 })
@@ -8541,13 +8824,13 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
 }
 
 // desktop/src/components/charts/MonthBars.js
-import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
+import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
 function LegendItem({ color, label }) {
-  return jsxs13("span", {
+  return jsxs14("span", {
     className: "hs-chart__legend-item",
     children: [
-      jsx17("span", { className: "hs-chart__swatch", style: { background: color } }),
-      jsx17("span", { children: label })
+      jsx18("span", { className: "hs-chart__swatch", style: { background: color } }),
+      jsx18("span", { children: label })
     ]
   });
 }
@@ -8561,17 +8844,17 @@ function monthShort(year, month, locale) {
 function MonthBars({ timeline = [], selected, labels, locale = "en", onPick }) {
   const values = timeline.map((month) => Number(month.total?.value ?? month.rub?.value) || 0);
   const max = Math.max(1, ...values);
-  return jsxs13("div", {
+  return jsxs14("div", {
     className: "hs-chart",
     children: [
-      jsxs13("div", {
+      jsxs14("div", {
         className: "hs-chart__legend hs-note",
         children: [
-          jsx17(LegendItem, { color: "var(--ui-green)", label: labels?.paid || "Paid" }),
-          jsx17(LegendItem, { color: "var(--ui-accent)", label: labels?.planned || "Planned" })
+          jsx18(LegendItem, { color: "var(--ui-green)", label: labels?.paid || "Paid" }),
+          jsx18(LegendItem, { color: "var(--ui-accent)", label: labels?.planned || "Planned" })
         ]
       }),
-      jsx17("div", {
+      jsx18("div", {
         className: "hs-chart__plot",
         children: timeline.map((month) => {
           const total = Number(month.total?.value ?? month.rub?.value) || 0;
@@ -8581,7 +8864,7 @@ function MonthBars({ timeline = [], selected, labels, locale = "en", onPick }) {
           const active = selected === month.label;
           const label = `${month.label}: ${formatNumber(total, locale, { maximumFractionDigits: 2 })}`;
           const barClass = `hs-chart__bar${active ? " hs-chart__bar--active" : ""}${onPick ? " hs-chart__bar--pick" : ""}`;
-          return jsxs13(
+          return jsxs14(
             "button",
             {
               "aria-label": label,
@@ -8590,25 +8873,25 @@ function MonthBars({ timeline = [], selected, labels, locale = "en", onPick }) {
               onClick: () => onPick && onPick(month.label),
               type: "button",
               children: [
-                jsx17("span", {
+                jsx18("span", {
                   className: "hs-chart__value hs-note hs-num",
                   children: total ? formatNumber(total, locale, { maximumFractionDigits: 0 }) : ""
                 }),
-                jsxs13("span", {
+                jsxs14("span", {
                   className: "hs-chart__stack",
                   style: { height: `${height}%` },
                   children: [
-                    paidShare ? jsx17("span", {
+                    paidShare ? jsx18("span", {
                       className: "hs-chart__paid",
                       style: { height: `${paidShare}%` }
                     }) : null,
-                    jsx17("span", {
+                    jsx18("span", {
                       className: `hs-chart__planned${month.is_current ? "" : " hs-chart__planned--muted"}`,
                       style: { height: `${100 - paidShare}%` }
                     })
                   ]
                 }),
-                jsx17("span", {
+                jsx18("span", {
                   className: month.is_current ? "hs-chart__label hs-chart__label--current hs-num" : "hs-chart__label hs-note hs-num",
                   children: monthShort(month.year, month.month, locale)
                 })
@@ -8633,15 +8916,15 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
     title: `${category.category || t("other")}: ${currencyLine(category.by_currency, locale)}`,
     value: category.total.value
   }));
-  return jsxs14("div", {
+  return jsxs15("div", {
     style: { display: "flex", flexDirection: "column", gap: 24 },
     children: [
-      jsxs14("div", {
+      jsxs15("div", {
         className: "hs-summary",
         children: [
-          jsx18(Metric, {
+          jsx19(Metric, {
             emphasis: true,
-            extra: jsx18(Progress, {
+            extra: jsx19(Progress, {
               labels: { paid: t("paid"), planned: t("planned") },
               locale,
               paid: month.paid.total.value,
@@ -8652,26 +8935,26 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
             sub: `${month.charges.length} · ${currencyLine(month.by_currency, locale)}`,
             value: formatMoney(month.total.value, base, locale)
           }),
-          jsx18(Metric, {
+          jsx19(Metric, {
             icon: icons5.CheckCircle2,
             label: t("statPaidAhead"),
             sub: currencyLine(month.paid.by_currency, locale),
             tone: "var(--ui-green)",
             value: formatMoney(month.paid.total.value, base, locale)
           }),
-          jsx18(Metric, {
+          jsx19(Metric, {
             icon: icons5.Clock,
             label: t("statRemaining"),
             sub: currencyLine(month.remaining.by_currency, locale),
             value: formatMoney(month.remaining.total.value, base, locale)
           }),
-          jsx18(Metric, {
+          jsx19(Metric, {
             icon: icons5.BarChart3,
             label: t("statYear"),
             sub: `${t("perDay")}: ${formatMoney(insights.per_day, base, locale)} · ${t("perMonth")}: ${formatMoney(insights.per_month, base, locale)}`,
             value: formatMoney(yearly.total.value, base, locale)
           }),
-          insights.frozen_count ? jsx18(Metric, {
+          insights.frozen_count ? jsx19(Metric, {
             icon: icons5.Archive,
             label: t("statFrozen"),
             sub: `${t("perMonth")}: ${formatMoney(insights.frozen_per_month, base, locale)}`,
@@ -8680,14 +8963,14 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
           }) : null
         ].filter(Boolean)
       }),
-      jsxs14("div", {
+      jsxs15("div", {
         className: "hs-columns",
         children: [
-          jsxs14(Section, {
+          jsxs15(Section, {
             hint: t("structureHint"),
             title: t("structure"),
             children: [
-              jsx18(Donut, {
+              jsx19(Donut, {
                 center: formatMoney(data.yearly.total.value, base, locale),
                 centerHint: t("perYearTotal"),
                 emptyLabel: t("emptyHint"),
@@ -8696,12 +8979,12 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
               })
             ]
           }),
-          jsxs14(Section, {
-            aside: jsx18("span", { className: "hs-note", children: t("clickMonth") }),
+          jsxs15(Section, {
+            aside: jsx19("span", { className: "hs-note", children: t("clickMonth") }),
             hint: t("timelineHint"),
             title: t("timeline"),
             children: [
-              jsx18(MonthBars, {
+              jsx19(MonthBars, {
                 labels: { paid: t("paid"), planned: t("planned") },
                 locale,
                 onPick: (label) => onOpenMonth && onOpenMonth(label),
@@ -8711,27 +8994,27 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
           })
         ]
       }),
-      jsxs14("div", {
+      jsxs15("div", {
         className: "hs-columns",
         children: [
-          jsxs14(Section, {
+          jsxs15(Section, {
             hint: t("topHint"),
             title: t("top"),
             children: [
-              jsx18("div", {
+              jsx19("div", {
                 className: "hs-list",
                 children: (insights.top || []).map(
-                  (item) => jsxs14(
+                  (item) => jsxs15(
                     "div",
                     {
                       className: "hs-row",
                       children: [
-                        jsx18("span", { className: "hs-row__name", children: item.name }),
-                        jsx18("span", {
+                        jsx19("span", { className: "hs-row__name", children: item.name }),
+                        jsx19("span", {
                           className: "hs-row__meta",
                           children: t(`periods.${item.period || "monthly"}`)
                         }),
-                        jsx18("span", {
+                        jsx19("span", {
                           className: "hs-row__amount",
                           children: formatMoney(item.base_year, base, locale)
                         })
@@ -8743,26 +9026,26 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
               })
             ]
           }),
-          jsxs14(Section, {
+          jsxs15(Section, {
             hint: data.horizon ? `${data.horizon.days} ${t("daysShort")}` : "",
             title: t("upcoming"),
             children: [
-              jsx18("div", {
+              jsx19("div", {
                 className: "hs-list",
                 children: (data.upcoming || []).slice(0, 5).map(
-                  (entry) => jsxs14(
+                  (entry) => jsxs15(
                     "div",
                     {
                       className: "hs-row",
                       children: [
-                        jsx18("span", { className: "hs-row__date", children: entry.next_charge }),
-                        jsx18("span", { className: "hs-row__name", children: entry.name }),
-                        entry.paid_this_month ? jsx18(Badge4, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
-                        jsx18("span", {
+                        jsx19("span", { className: "hs-row__date", children: entry.next_charge }),
+                        jsx19("span", { className: "hs-row__name", children: entry.name }),
+                        entry.paid_this_month ? jsx19(Badge4, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+                        jsx19("span", {
                           className: "hs-row__meta",
                           children: daysLabel(entry.days_left, t, locale)
                         }),
-                        jsx18("span", {
+                        jsx19("span", {
                           className: "hs-row__amount",
                           children: formatMoney(entry.amount, entry.currency, locale)
                         })
@@ -8776,27 +9059,27 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
           })
         ]
       }),
-      jsxs14("div", {
+      jsxs15("div", {
         className: "hs-columns",
         children: [
-          jsxs14(Section, {
+          jsxs15(Section, {
             hint: t("insightsHint"),
             title: t("insights"),
             children: [
-              jsxs14("div", {
+              jsxs15("div", {
                 style: { display: "flex", flexDirection: "column", gap: 6 },
                 children: [
-                  jsx18(Line, { label: t("perDay"), value: formatMoney(insights.per_day, base, locale) }),
-                  jsx18(Line, { label: t("perMonth"), value: formatMoney(insights.per_month, base, locale) }),
-                  jsx18(Line, {
+                  jsx19(Line, { label: t("perDay"), value: formatMoney(insights.per_day, base, locale) }),
+                  jsx19(Line, { label: t("perMonth"), value: formatMoney(insights.per_month, base, locale) }),
+                  jsx19(Line, {
                     label: t("perYear"),
                     value: formatMoney(yearly.total.value + yearly.one_off_total.value, base, locale)
                   }),
-                  jsx18(Line, {
+                  jsx19(Line, {
                     label: t("currencyShare"),
                     value: Object.entries(insights.currency_share || {}).sort((a, b) => b[1] - a[1]).map(([currency, share]) => `${currency} ${formatNumber(share, locale)}%`).join(" · ") || "—"
                   }),
-                  jsx18(Line, {
+                  jsx19(Line, {
                     label: t("paid"),
                     value: `${formatMoney(insights.paid_ahead ? insights.paid_ahead.total.value : 0, base, locale)} · ${t("statPlanned")}: ${formatMoney(insights.unpaid ? insights.unpaid.total.value : 0, base, locale)}`
                   })
@@ -8804,36 +9087,36 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
               })
             ]
           }),
-          data.frozen && data.frozen.count ? jsxs14(Section, {
-            aside: jsx18("span", {
+          data.frozen && data.frozen.count ? jsxs15(Section, {
+            aside: jsx19("span", {
               className: "hs-note hs-num",
               children: `${t("perMonth")}: ${formatMoney(data.frozen.yearly.per_month, base, locale)} · ${t("perYear")}: ${formatMoney(data.frozen.yearly.total.value, base, locale)}`
             }),
             hint: t("frozenHint"),
             title: t("frozenPanel"),
             children: [
-              jsx18("div", {
+              jsx19("div", {
                 className: "hs-list",
                 children: data.frozen.entries.map(
-                  (entry) => jsxs14(
+                  (entry) => jsxs15(
                     "div",
                     {
                       className: "hs-row",
                       children: [
-                        jsx18("span", { className: "hs-row__name", children: entry.name }),
-                        entry.frozen_since ? jsx18("span", {
+                        jsx19("span", { className: "hs-row__name", children: entry.name }),
+                        entry.frozen_since ? jsx19("span", {
                           className: "hs-row__meta",
                           children: `${t("frozenSince")} ${entry.frozen_since}`
                         }) : null,
-                        jsx18("span", {
+                        jsx19("span", {
                           className: "hs-row__meta hs-num",
                           children: entry.per_year ? formatMoney(entry.per_year, entry.currency, locale) : "—"
                         }),
-                        jsx18("span", {
+                        jsx19("span", {
                           className: "hs-row__amount",
                           children: formatMoney(entry.base_year, base, locale)
                         }),
-                        jsx18(FreezeButton, {
+                        jsx19(FreezeButton, {
                           disabled: busy,
                           frozen: true,
                           onToggle: (next) => onToggleFrozen && onToggleFrozen(entry, next),
@@ -8854,12 +9137,12 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
 }
 
 // desktop/src/pages/UpcomingView.js
-import { Badge as Badge5, EmptyState as EmptyState3, SegmentedControl as SegmentedControl4, useValue as useValue6 } from "@hermes/plugin-sdk";
-import { useMemo as useMemo2 } from "react";
-import { jsx as jsx19, jsxs as jsxs15 } from "react/jsx-runtime";
+import { Badge as Badge5, EmptyState as EmptyState3, SegmentedControl as SegmentedControl4, useValue as useValue7 } from "@hermes/plugin-sdk";
+import { useMemo as useMemo3 } from "react";
+import { jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
 function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
-  const horizon = useValue6($horizon);
-  const groups = useMemo2(() => {
+  const horizon = useValue7($horizon);
+  const groups = useMemo3(() => {
     const buckets = /* @__PURE__ */ new Map();
     for (const entry of data.upcoming_all || []) {
       if (entry.days_left === null || entry.days_left === void 0 || entry.days_left > horizon) {
@@ -8875,24 +9158,24 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
   const base = data.base_currency;
   const total = rows.reduce((sum, entry) => sum + (entry.base_next || 0), 0);
   const totalPaid = rows.filter((entry) => entry.next_paid).reduce((sum, entry) => sum + (entry.base_next || 0), 0);
-  return jsxs15("div", {
+  return jsxs16("div", {
     style: { display: "flex", flexDirection: "column", gap: 24 },
     children: [
-      jsxs15("div", {
+      jsxs16("div", {
         className: "hs-toolbar",
         children: [
-          jsx19(SegmentedControl4, {
+          jsx20(SegmentedControl4, {
             onChange: (value) => $horizon.set(Number(value)),
             options: HORIZONS.map((days) => ({ id: String(days), label: `${days} ${t("daysShort")}` })),
             value: String(horizon)
           }),
-          jsxs15("span", {
+          jsxs16("span", {
             className: "hs-note",
             children: [
-              jsx19("span", {
+              jsx20("span", {
                 children: `${t("totalShort")}: ${formatMoney(total, base, locale)}`
               }),
-              totalPaid ? jsx19("span", {
+              totalPaid ? jsx20("span", {
                 children: ` · ${t("paid")}: ${formatMoney(totalPaid, base, locale)}`
               }) : null
             ].filter(Boolean)
@@ -8906,38 +9189,38 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
           return acc;
         }, {});
         const monthBase = items.reduce((sum, entry) => sum + (entry.base_next || 0), 0);
-        return jsx19(
+        return jsx20(
           Section,
           {
-            aside: jsx19("span", {
+            aside: jsx20("span", {
               className: "hs-note hs-num",
               children: `${currencyLine(byCurrency, locale)} · ${formatMoney(monthBase, base, locale)}`
             }),
             title: monthLabel(Number(key.slice(0, 4)), Number(key.slice(5, 7)), locale),
-            children: jsx19("div", {
+            children: jsx20("div", {
               className: "hs-list",
               children: items.map(
-                (entry) => jsxs15(
+                (entry) => jsxs16(
                   "div",
                   {
                     className: "hs-row",
                     children: [
-                      jsx19("span", { className: "hs-row__date", children: entry.next_charge }),
-                      jsx19("span", {
+                      jsx20("span", { className: "hs-row__date", children: entry.next_charge }),
+                      jsx20("span", {
                         className: "hs-row__days",
                         children: daysLabel(entry.days_left, t, locale)
                       }),
-                      jsx19("span", { className: "hs-row__name", children: entry.name }),
-                      entry.next_paid ? jsx19(Badge5, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
-                      jsx19("span", {
+                      jsx20("span", { className: "hs-row__name", children: entry.name }),
+                      entry.next_paid ? jsx20(Badge5, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+                      jsx20("span", {
                         className: "hs-row__amount",
                         children: formatMoney(entry.amount, entry.currency, locale)
                       }),
-                      jsx19("span", {
+                      jsx20("span", {
                         className: "hs-row__base hs-num",
                         children: entry.base_next ? `≈ ${formatMoney(entry.base_next, base, locale)}` : "—"
                       }),
-                      entry.next_month ? jsx19(PaidButton, {
+                      entry.next_month ? jsx20(PaidButton, {
                         disabled: busy,
                         onToggle: (next) => onTogglePaid && onTogglePaid(entry.id, entry.next_month, next),
                         paid: !!entry.next_paid,
@@ -8952,9 +9235,9 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
           },
           key
         );
-      }) : jsx19(Section, {
+      }) : jsx20(Section, {
         title: t("upcoming"),
-        children: jsx19(EmptyState3, { description: t("emptyHorizonHint"), title: t("empty") })
+        children: jsx20(EmptyState3, { description: t("emptyHorizonHint"), title: t("empty") })
       })
     ]
   });
@@ -8962,7 +9245,7 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
 
 // desktop/src/pages/YearView.js
 import { RowButton, icons as icons6 } from "@hermes/plugin-sdk";
-import { jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
+import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
 function YearView({ data, t, locale }) {
   const base = data.base_currency;
   const yearly = data.yearly;
@@ -8970,25 +9253,25 @@ function YearView({ data, t, locale }) {
     $month.set(label);
     $tab.set("month");
   };
-  return jsxs16("div", {
+  return jsxs17("div", {
     style: { display: "flex", flexDirection: "column", gap: 24 },
     children: [
-      jsxs16("div", {
+      jsxs17("div", {
         className: "hs-summary",
         children: [
-          jsx20(Metric, {
+          jsx21(Metric, {
             icon: icons6.RefreshCw,
             label: t("statYearRecurring"),
             sub: currencyLine(yearly.by_currency, locale),
             value: formatMoney(yearly.total.value, base, locale)
           }),
-          jsx20(Metric, {
+          jsx21(Metric, {
             icon: icons6.Send,
             label: t("statOneOff"),
             sub: currencyLine(yearly.one_off_by_currency, locale),
             value: formatMoney(yearly.one_off_total.value, base, locale)
           }),
-          jsx20(Metric, {
+          jsx21(Metric, {
             emphasis: true,
             icon: icons6.CreditCard,
             label: t("statYearAll"),
@@ -8997,10 +9280,10 @@ function YearView({ data, t, locale }) {
           })
         ]
       }),
-      jsx20(Section, {
+      jsx21(Section, {
         hint: t("timelineHint"),
         title: t("timeline"),
-        children: jsx20(MonthBars, {
+        children: jsx21(MonthBars, {
           labels: { paid: t("paid"), planned: t("planned") },
           locale,
           onPick: openMonth,
@@ -9008,48 +9291,48 @@ function YearView({ data, t, locale }) {
           timeline: data.timeline
         })
       }),
-      jsx20(Section, {
+      jsx21(Section, {
         hint: t("monthTableHint"),
         title: t("monthTable"),
-        children: jsx20("div", {
+        children: jsx21("div", {
           className: "hs-table",
           children: [
-            jsxs16("div", {
+            jsxs17("div", {
               className: "hs-table__head",
               role: "row",
               children: [
-                jsx20("span", { className: "hs-table__cell hs-col--grow", children: t("monthCol") }),
-                jsx20("span", { className: "hs-table__cell hs-col--count", children: t("countCol") }),
-                jsx20("span", { className: "hs-table__cell hs-col--money", children: t("totalCol") }),
-                jsx20("span", { className: "hs-table__cell hs-col--money", children: t("paidCol") }),
-                jsx20("span", { className: "hs-table__cell hs-col--money", children: t("plannedCol") })
+                jsx21("span", { className: "hs-table__cell hs-col--grow", children: t("monthCol") }),
+                jsx21("span", { className: "hs-table__cell hs-col--count", children: t("countCol") }),
+                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("totalCol") }),
+                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("paidCol") }),
+                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("plannedCol") })
               ]
             }),
             ...data.timeline.map(
-              (month) => jsxs16(
+              (month) => jsxs17(
                 RowButton,
                 {
                   "aria-label": `${monthLabel(month.year, month.month, locale)}: ${formatMoney(month.total.value, base, locale)}`,
                   className: "hs-table__row",
                   onClick: () => openMonth(month.label),
                   children: [
-                    jsx20("span", {
+                    jsx21("span", {
                       className: `hs-table__cell hs-col--grow${month.is_current ? " hs-table__cell--current" : ""}`,
                       children: monthLabel(month.year, month.month, locale)
                     }),
-                    jsx20("span", {
+                    jsx21("span", {
                       className: "hs-table__cell hs-col--count hs-num",
                       children: month.charges.length
                     }),
-                    jsx20("span", {
+                    jsx21("span", {
                       className: "hs-table__cell hs-col--money hs-num",
                       children: formatMoney(month.total.value, base, locale)
                     }),
-                    jsx20("span", {
+                    jsx21("span", {
                       className: "hs-table__cell hs-col--money hs-num hs-tone-success",
                       children: month.paid_total.value ? formatMoney(month.paid_total.value, base, locale) : "—"
                     }),
-                    jsx20("span", {
+                    jsx21("span", {
                       className: "hs-table__cell hs-col--money hs-num hs-row__meta",
                       children: formatMoney(month.unpaid_total.value, base, locale)
                     })
@@ -9068,7 +9351,11 @@ function YearView({ data, t, locale }) {
 // desktop/src/pages/App.js
 var SETTINGS_PATH = "/settings?tab=plugins&plugin=hermes-subscriptions";
 var CALENDARS_PATH = `${SETTINGS_PATH}&ppage=calendars`;
+function CalendarTabIcon({ size = 13 }) {
+  return jsx22(Codicon, { name: "calendar", size });
+}
 var TAB_ICONS = {
+  Calendar: CalendarTabIcon,
   BarChart3: icons7.BarChart3,
   Clock: icons7.Clock,
   Send: icons7.Send,
@@ -9079,12 +9366,12 @@ function App({ ctx }) {
   const t = makeT(usePluginI18n(ID));
   const { locale } = useI18n();
   const api = getApi();
-  const tab = useValue7($tab);
-  const horizon = useValue7($horizon);
-  const editing = useValue7($editing);
-  const removing = useValue7($removing);
-  const [busy, setBusy] = useState5("");
-  const [copied, setCopied] = useState5(false);
+  const tab = useValue8($tab);
+  const horizon = useValue8($horizon);
+  const editing = useValue8($editing);
+  const removing = useValue8($removing);
+  const [busy, setBusy] = useState6("");
+  const [copied, setCopied] = useState6(false);
   const configQuery = useQuery5({
     queryKey: [ID, "config"],
     queryFn: () => api.config(),
@@ -9126,19 +9413,19 @@ function App({ ctx }) {
   const google = googleQuery.data;
   const conflictCount = conflicts.data?.items?.length ?? google?.conflicts_count ?? health?.conflicts ?? 0;
   const configApplied = useRef(false);
-  useEffect5(() => {
+  useEffect6(() => {
     const general = configQuery.data?.general;
     if (!general || configApplied.current) return;
     configApplied.current = true;
     if (general.horizonDays) $horizon.set(Number(general.horizonDays));
     if (general.defaultTab) $tab.set(general.defaultTab);
   }, [configQuery.data]);
-  useEffect5(() => {
+  useEffect6(() => {
     api.setClientLocale(locale).catch(() => {
     });
   }, [api, locale]);
   const autoSyncTried = useRef(false);
-  useEffect5(() => {
+  useEffect6(() => {
     if (!google?.connected || google?.needs_import_review || autoSyncTried.current) return;
     const autoSync = google?.policies?.autoSync;
     const lastSyncAt = google?.last_sync?.at;
@@ -9212,17 +9499,17 @@ function App({ ctx }) {
     setTimeout(() => setCopied(false), 2e3);
   };
   if (overviewQuery.isPending && !data) {
-    return jsxs17("div", {
+    return jsxs18("div", {
       style: { display: "flex", flexDirection: "column", gap: 12, padding: 16 },
       children: [
-        jsx21(Skeleton3, { style: { height: 36, width: "100%" } }),
-        jsx21(Skeleton3, { style: { height: 96, width: "100%" } }),
-        jsx21(Skeleton3, { style: { height: 200, width: "100%" } })
+        jsx22(Skeleton3, { style: { height: 36, width: "100%" } }),
+        jsx22(Skeleton3, { style: { height: 96, width: "100%" } }),
+        jsx22(Skeleton3, { style: { height: 200, width: "100%" } })
       ]
     });
   }
   if (overviewQuery.error) {
-    return jsx21(ErrorView, {
+    return jsx22(ErrorView, {
       error: overviewQuery.error,
       onRetry: () => overviewQuery.refetch?.(),
       t
@@ -9231,6 +9518,7 @@ function App({ ctx }) {
   if (!data) return null;
   const views = {
     all: AllView,
+    calendar: CalendarView,
     month: MonthView,
     overview: OverviewView,
     upcoming: UpcomingView,
@@ -9238,54 +9526,54 @@ function App({ ctx }) {
   };
   const View = views[tab] || OverviewView;
   const showWelcome = (data.entries || []).length === 0 && !editing;
-  return jsxs17("div", {
+  return jsxs18("div", {
     className: "hs-page",
     children: [
-      jsx21(PageHeader, {
-        children: jsxs17("header", {
+      jsx22(PageHeader, {
+        children: jsxs18("header", {
           className: "hs-header",
           children: [
-            jsx21("h1", { className: "hs-header__title", children: t("pageTitle") }),
-            jsx21(Badge6, {
+            jsx22("h1", { className: "hs-header__title", children: t("pageTitle") }),
+            jsx22(Badge6, {
               className: "hs-header__count hs-num",
               variant: "muted",
               children: data.entries.length
             }),
-            jsx21("span", {
+            jsx22("span", {
               className: "hs-note hs-header__meta",
               children: `${t("updated")} ${data.generated_at.replace("T", " ")}`
             }),
-            jsxs17("div", {
+            jsxs18("div", {
               className: "hs-header__actions",
               children: [
-                jsx21(Tip5, {
+                jsx22(Tip5, {
                   label: t("google_status"),
-                  children: jsxs17(Button12, {
+                  children: jsxs18(Button13, {
                     "aria-label": t("google_status"),
                     className: "hs-header__action",
                     onClick: () => host4.navigate(CALENDARS_PATH),
                     size: "sm",
                     variant: "secondary",
                     children: [
-                      jsx21(icons7.Cloud, { size: 13 }),
-                      jsx21("span", { className: "hs-btn-label", children: t("google_status") })
+                      jsx22(icons7.Cloud, { size: 13 }),
+                      jsx22("span", { className: "hs-btn-label", children: t("google_status") })
                     ]
                   })
                 }),
-                jsx21(Tip5, {
+                jsx22(Tip5, {
                   label: t("palette.settings"),
-                  children: jsx21(Button12, {
+                  children: jsx22(Button13, {
                     "aria-label": t("palette.settings"),
                     className: "hs-header__action",
                     onClick: () => host4.navigate(SETTINGS_PATH),
                     size: "icon-xs",
                     variant: "ghost",
-                    children: jsx21(icons7.Settings, { size: 13 })
+                    children: jsx22(icons7.Settings, { size: 13 })
                   })
                 }),
-                google?.connected ? jsx21(Tip5, {
+                google?.connected ? jsx22(Tip5, {
                   label: t("sync"),
-                  children: jsxs17(Button12, {
+                  children: jsxs18(Button13, {
                     "aria-label": t("sync"),
                     className: "hs-header__action",
                     disabled: busy === "sync",
@@ -9293,71 +9581,71 @@ function App({ ctx }) {
                     size: "sm",
                     variant: "secondary",
                     children: [
-                      jsx21(icons7.RefreshCw, {
+                      jsx22(icons7.RefreshCw, {
                         className: busy === "sync" ? "animate-spin" : "",
                         size: 13
                       }),
-                      jsx21("span", { className: "hs-btn-label", children: t("sync") })
+                      jsx22("span", { className: "hs-btn-label", children: t("sync") })
                     ]
                   })
                 }) : null,
-                conflictCount ? jsx21(Tip5, {
+                conflictCount ? jsx22(Tip5, {
                   label: t("conflictsTitle"),
-                  children: jsxs17(Button12, {
+                  children: jsxs18(Button13, {
                     "aria-label": `${t("conflictsTitle")}: ${conflictCount}`,
                     className: "hs-header__action",
                     onClick: () => $conflictOpen.set(true),
                     size: "sm",
                     variant: "secondary",
                     children: [
-                      jsx21(icons7.AlertTriangle, { size: 13 }),
-                      jsx21("span", { children: conflictCount })
+                      jsx22(icons7.AlertTriangle, { size: 13 }),
+                      jsx22("span", { children: conflictCount })
                     ]
                   })
                 }) : null,
-                jsxs17(DropdownMenu, {
+                jsxs18(DropdownMenu, {
                   children: [
-                    jsx21(DropdownMenuTrigger, {
+                    jsx22(DropdownMenuTrigger, {
                       asChild: true,
-                      children: jsx21(Button12, {
+                      children: jsx22(Button13, {
                         "aria-label": t("moreActions"),
                         className: "hs-header__action",
                         size: "icon-xs",
                         variant: "ghost",
-                        children: jsx21(icons7.MoreHorizontal, { size: 13 })
+                        children: jsx22(icons7.MoreHorizontal, { size: 13 })
                       })
                     }),
-                    jsxs17(DropdownMenuContent, {
+                    jsxs18(DropdownMenuContent, {
                       align: "end",
                       children: [
-                        jsxs17(DropdownMenuItem, {
+                        jsxs18(DropdownMenuItem, {
                           onSelect: () => void refreshAll(),
                           children: [
-                            jsx21(icons7.RefreshCw, { size: 12 }),
-                            jsx21("span", { children: t("refresh") })
+                            jsx22(icons7.RefreshCw, { size: 12 }),
+                            jsx22("span", { children: t("refresh") })
                           ]
                         }),
-                        jsxs17(DropdownMenuItem, {
+                        jsxs18(DropdownMenuItem, {
                           onSelect: () => void copySummary(),
                           children: [
-                            jsx21(icons7.Copy, { size: 12 }),
-                            jsx21("span", { children: copied ? t("copied") : t("copySummary") })
+                            jsx22(icons7.Copy, { size: 12 }),
+                            jsx22("span", { children: copied ? t("copied") : t("copySummary") })
                           ]
                         })
                       ]
                     })
                   ]
                 }),
-                jsx21(Tip5, {
+                jsx22(Tip5, {
                   label: t("add"),
-                  children: jsxs17(Button12, {
+                  children: jsxs18(Button13, {
                     "aria-label": t("add"),
                     className: "hs-header__action",
                     onClick: () => $editing.set({}),
                     size: "sm",
                     children: [
-                      jsx21(icons7.Plus, { size: 13 }),
-                      jsx21("span", { className: "hs-btn-label", children: t("add") })
+                      jsx22(icons7.Plus, { size: 13 }),
+                      jsx22("span", { className: "hs-btn-label", children: t("add") })
                     ]
                   })
                 })
@@ -9366,21 +9654,21 @@ function App({ ctx }) {
           ]
         })
       }),
-      jsx21("div", {
+      jsx22("div", {
         className: "hs-tabs-bar",
-        children: jsx21(Tabs, {
+        children: jsx22(Tabs, {
           onValueChange: (value) => $tab.set(value),
           value: tab,
-          children: jsx21(TabsList, {
+          children: jsx22(TabsList, {
             className: "hs-tabs-list",
             children: TABS.map((item) => {
               const Icon = TAB_ICONS[item.icon] || icons7.CreditCard;
-              return jsxs17(
+              return jsxs18(
                 TabsTrigger,
                 {
                   className: "hs-tabs-trigger",
                   value: item.id,
-                  children: [jsx21(Icon, { size: 13 }), jsx21("span", { children: t(item.labelKey) })]
+                  children: [jsx22(Icon, { size: 13 }), jsx22("span", { children: t(item.labelKey) })]
                 },
                 item.id
               );
@@ -9388,13 +9676,13 @@ function App({ ctx }) {
           })
         })
       }),
-      jsx21(Separator, {}),
-      jsx21(ScrollArea, {
+      jsx22(Separator, {}),
+      jsx22(ScrollArea, {
         style: { flex: 1, minHeight: 0 },
-        children: jsxs17("div", {
+        children: jsxs18("div", {
           className: "hs-body",
           children: [
-            data.rates && data.convert !== false ? jsx21("div", {
+            data.rates && data.convert !== false ? jsx22("div", {
               className: "hs-note",
               children: data.rates.error ? t("errors.fx_unavailable") : t("chat.rate_line", {
                 date: data.rates.date || "—",
@@ -9402,11 +9690,11 @@ function App({ ctx }) {
                 source: data.rates.source || ""
               })
             }) : null,
-            data.convert !== false && (data.month?.total && data.month.total.complete === false || data.yearly?.total && data.yearly.total.complete === false) ? jsx21("div", { className: "hs-note", children: t("ratesIncomplete") }) : null,
-            (data.warnings || []).length ? jsx21("div", {
+            data.convert !== false && (data.month?.total && data.month.total.complete === false || data.yearly?.total && data.yearly.total.complete === false) ? jsx22("div", { className: "hs-note", children: t("ratesIncomplete") }) : null,
+            (data.warnings || []).length ? jsx22("div", {
               className: "hs-stack hs-stack--sm",
               children: data.warnings.map(
-                (warning) => jsx21(
+                (warning) => jsx22(
                   Notice,
                   {
                     tone: "warn",
@@ -9421,19 +9709,19 @@ function App({ ctx }) {
                 )
               )
             }) : null,
-            showWelcome ? jsxs17(Section, {
+            showWelcome ? jsxs18(Section, {
               title: t("welcomeTitle"),
               children: [
-                jsx21("p", { className: "hs-note", children: t("welcomeBody") }),
-                jsxs17("div", {
+                jsx22("p", { className: "hs-note", children: t("welcomeBody") }),
+                jsxs18("div", {
                   style: { display: "flex", gap: 8, flexWrap: "wrap" },
                   children: [
-                    jsxs17(Button12, {
+                    jsxs18(Button13, {
                       onClick: () => $editing.set({}),
                       size: "sm",
-                      children: [jsx21(icons7.Plus, { size: 13 }), jsx21("span", { children: t("add") })]
+                      children: [jsx22(icons7.Plus, { size: 13 }), jsx22("span", { children: t("add") })]
                     }),
-                    google?.connected ? jsx21(Button12, {
+                    google?.connected ? jsx22(Button13, {
                       onClick: () => $importOpen.set(true),
                       size: "sm",
                       variant: "secondary",
@@ -9443,9 +9731,9 @@ function App({ ctx }) {
                 })
               ]
             }) : null,
-            jsx21(ErrorBoundary, {
+            jsx22(ErrorBoundary, {
               t,
-              children: jsx21(View, {
+              children: jsx22(View, {
                 busy,
                 data,
                 locale,
@@ -9465,22 +9753,22 @@ function App({ ctx }) {
           ].filter(Boolean)
         })
       }),
-      jsx21(SubscriptionEditor, {
+      jsx22(SubscriptionEditor, {
         entry: editing,
         locale,
         onClose: () => $editing.set(null),
         open: !!editing,
         t
       }),
-      jsx21(ConfirmDelete, {
+      jsx22(ConfirmDelete, {
         entry: removing,
         onClose: () => $removing.set(null),
         open: !!removing,
         t
       }),
-      jsx21(ConflictDialog, { t }),
-      jsx21(ImportDialog, { t }),
-      jsx21(SyncDialog, { t })
+      jsx22(ConflictDialog, { t }),
+      jsx22(ImportDialog, { t }),
+      jsx22(SyncDialog, { t })
     ]
   });
 }
@@ -9495,8 +9783,8 @@ import {
   usePluginI18n as usePluginI18n2,
   useQuery as useQuery12
 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback2, useEffect as useEffect7, useRef as useRef2, useState as useState9 } from "react";
-import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
+import { useCallback as useCallback2, useEffect as useEffect8, useRef as useRef2, useState as useState10 } from "react";
+import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
 function mergeDeep(base, patch) {
@@ -9517,8 +9805,8 @@ var AUTO_SYNC = ["off", "6h", "daily", "weekly"];
 var SETTINGS_SECTIONS = ["general", "calendars", "data", "about"];
 
 // desktop/src/pages/settings/AboutSection.js
-import { Button as Button13, ListRow, host as host5, useQuery as useQuery6 } from "@hermes/plugin-sdk";
-import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
+import { Button as Button14, ListRow, host as host5, useQuery as useQuery6 } from "@hermes/plugin-sdk";
+import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
 var REPO = "https://github.com/NemoKing1210/hermes-subscriptions";
 function AboutSection({ t }) {
   const api = getApi();
@@ -9527,36 +9815,36 @@ function AboutSection({ t }) {
     queryFn: () => api.diagnostics(),
     staleTime: 3e4
   });
-  return jsxs18(Section, {
+  return jsxs19(Section, {
     children: [
-      jsx22(ListRow, {
+      jsx23(ListRow, {
         title: t("about_version"),
         description: diagnostics.data?.version || "—"
       }),
-      jsx22(ListRow, {
+      jsx23(ListRow, {
         title: t("about_repository"),
         description: REPO,
-        action: jsx22(Button13, {
+        action: jsx23(Button14, {
           onClick: () => host5.openExternal?.(REPO),
           size: "xs",
           variant: "secondary",
           children: t("about_openRepository")
         })
       }),
-      jsx22(ListRow, { title: t("about_license"), description: "MIT" }),
-      jsx22(ListRow, {
+      jsx23(ListRow, { title: t("about_license"), description: "MIT" }),
+      jsx23(ListRow, {
         title: t("about_outbound"),
         description: t("about_outboundHosts")
       }),
-      jsx22(ListRow, {
+      jsx23(ListRow, {
         title: t("about_dataPath"),
         description: diagnostics.data?.data_dir || "—"
       }),
-      jsxs18("div", {
+      jsxs19("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx22("div", { className: "hs-note", children: t("about_diagnosticsHint") }),
-          jsx22("pre", {
+          jsx23("div", { className: "hs-note", children: t("about_diagnosticsHint") }),
+          jsx23("pre", {
             className: "hs-pre",
             children: diagnostics.data ? JSON.stringify(diagnostics.data, null, 2) : t("appLoading")
           })
@@ -9569,7 +9857,7 @@ function AboutSection({ t }) {
 // desktop/src/pages/settings/CalendarsSection.js
 import {
   Badge as Badge9,
-  Button as Button16,
+  Button as Button17,
   ConfirmDialog as ConfirmDialog3,
   ListRow as ListRow5,
   Switch as Switch3,
@@ -9577,13 +9865,13 @@ import {
   queryClient as queryClient10,
   useQuery as useQuery10
 } from "@hermes/plugin-sdk";
-import { useState as useState8 } from "react";
-import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
+import { useState as useState9 } from "react";
+import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
 
 // desktop/src/components/settings/CalendarPicker.js
-import { Badge as Badge7, Button as Button14, Input as Input2, ListRow as ListRow2, queryClient as queryClient7, useQuery as useQuery7 } from "@hermes/plugin-sdk";
-import { useState as useState6 } from "react";
-import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
+import { Badge as Badge7, Button as Button15, Input as Input2, ListRow as ListRow2, queryClient as queryClient7, useQuery as useQuery7 } from "@hermes/plugin-sdk";
+import { useState as useState7 } from "react";
+import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
 function CalendarPicker({ t }) {
   const api = getApi();
   const status = useQuery7({
@@ -9596,9 +9884,9 @@ function CalendarPicker({ t }) {
     queryFn: () => api.googleCalendars(),
     staleTime: 3e4
   });
-  const [summary, setSummary] = useState6("");
-  const [pending, setPending] = useState6(null);
-  const [error, setError] = useState6("");
+  const [summary, setSummary] = useState7("");
+  const [pending, setPending] = useState7(null);
+  const [error, setError] = useState7("");
   const current = status.data?.calendar || null;
   const apply = async (body) => {
     setError("");
@@ -9627,19 +9915,19 @@ function CalendarPicker({ t }) {
   };
   const items = calendars.data?.items || [];
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  return jsxs19(Section, {
+  return jsxs20(Section, {
     hint: current ? `${current.summary} · ${current.id}` : t("calendar_none"),
     title: t("calendar_title"),
     children: [
-      jsx23("div", {
+      jsx24("div", {
         className: "hs-settings-section",
         children: items.map(
-          (item) => jsx23(
+          (item) => jsx24(
             ListRow2,
             {
               title: item.summary,
               description: `${item.timeZone || "UTC"} · ${item.accessRole || ""}`,
-              action: item.id === current?.id ? jsx23(Badge7, { variant: "success", children: t("calendar_selected") }) : jsx23(Button14, {
+              action: item.id === current?.id ? jsx24(Badge7, { variant: "success", children: t("calendar_selected") }) : jsx24(Button15, {
                 disabled: !status.data?.connected && !status.data?.auth?.has_token,
                 onClick: () => select2(item.id),
                 size: "xs",
@@ -9651,16 +9939,16 @@ function CalendarPicker({ t }) {
           )
         )
       }),
-      pending ? jsx23(Notice, {
+      pending ? jsx24(Notice, {
         tone: "info",
-        children: jsxs19("div", {
+        children: jsxs20("div", {
           className: "hs-stack hs-stack--sm",
           children: [
-            jsx23("span", { children: t("calendar_switchPrompt") }),
-            jsxs19("div", {
+            jsx24("span", { children: t("calendar_switchPrompt") }),
+            jsxs20("div", {
               style: { display: "flex", gap: 8, flexWrap: "wrap" },
               children: [
-                jsx23(Button14, {
+                jsx24(Button15, {
                   onClick: () => {
                     if (pending.action === "create") {
                       void apply({ ...pending, switchMode: "move" });
@@ -9673,7 +9961,7 @@ function CalendarPicker({ t }) {
                   variant: "secondary",
                   children: t("calendar_switchMove")
                 }),
-                jsx23(Button14, {
+                jsx24(Button15, {
                   onClick: () => {
                     if (pending.action === "create") {
                       void apply({ ...pending, switchMode: "leave" });
@@ -9686,7 +9974,7 @@ function CalendarPicker({ t }) {
                   variant: "ghost",
                   children: t("calendar_switchLeave")
                 }),
-                jsx23(Button14, {
+                jsx24(Button15, {
                   onClick: () => setPending(null),
                   size: "xs",
                   variant: "ghost",
@@ -9697,18 +9985,18 @@ function CalendarPicker({ t }) {
           ]
         })
       }) : null,
-      jsx23(ListRow2, {
+      jsx24(ListRow2, {
         title: t("calendar_create"),
         description: t("calendar_createHint", { timeZone }),
-        action: jsxs19("div", {
+        action: jsxs20("div", {
           style: { display: "flex", gap: 8, flexWrap: "wrap" },
           children: [
-            jsx23(Input2, {
+            jsx24(Input2, {
               onChange: (event) => setSummary(event.target.value),
               placeholder: t("calendar_createPlaceholder"),
               value: summary
             }),
-            jsx23(Button14, {
+            jsx24(Button15, {
               disabled: !summary.trim(),
               onClick: create,
               size: "xs",
@@ -9717,15 +10005,15 @@ function CalendarPicker({ t }) {
           ]
         })
       }),
-      error ? jsx23("p", { className: "hs-error", children: error }) : null
+      error ? jsx24("p", { className: "hs-error", children: error }) : null
     ].filter(Boolean)
   });
 }
 
 // desktop/src/components/settings/GoogleWizard.js
-import { Badge as Badge8, Button as Button15, Input as Input3, ListRow as ListRow3, Textarea as Textarea2, host as host6, queryClient as queryClient8, useQuery as useQuery8 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect6, useState as useState7 } from "react";
-import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
+import { Badge as Badge8, Button as Button16, Input as Input3, ListRow as ListRow3, Textarea as Textarea2, host as host6, queryClient as queryClient8, useQuery as useQuery8 } from "@hermes/plugin-sdk";
+import { useEffect as useEffect7, useState as useState8 } from "react";
+import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
 var GOOGLE_LINKS = {
   credentials: "https://console.cloud.google.com/apis/credentials",
   audience: "https://console.cloud.google.com/auth/audience",
@@ -9745,13 +10033,13 @@ function GoogleWizard({ t, ctx }) {
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
   });
-  const [clientJson, setClientJson] = useState7("");
-  const [tokenJson, setTokenJson] = useState7("");
-  const [authUrl, setAuthUrl] = useState7("");
-  const [authState, setAuthState] = useState7("idle");
-  const [code, setCode] = useState7("");
-  const [busy, setBusy] = useState7("");
-  const [message, setMessage] = useState7("");
+  const [clientJson, setClientJson] = useState8("");
+  const [tokenJson, setTokenJson] = useState8("");
+  const [authUrl, setAuthUrl] = useState8("");
+  const [authState, setAuthState] = useState8("idle");
+  const [code, setCode] = useState8("");
+  const [busy, setBusy] = useState8("");
+  const [message, setMessage] = useState8("");
   const openExternal = (url) => {
     if (!url) return;
     if (ctx?.os?.openExternal) ctx.os.openExternal(url);
@@ -9774,7 +10062,7 @@ function GoogleWizard({ t, ctx }) {
       setBusy("");
     }
   };
-  useEffect6(() => {
+  useEffect7(() => {
     if (authState !== "pending") return void 0;
     if (ctx?.setInterval) {
       const dispose = ctx.setInterval(
@@ -9816,52 +10104,52 @@ function GoogleWizard({ t, ctx }) {
   const data = status.data;
   const auth = data?.auth || {};
   const state = data?.state || "not_configured";
-  return jsxs20(Section, {
+  return jsxs21(Section, {
     hint: t("google_statusHint"),
-    meta: jsx24(Badge8, { variant: stateTone(state), children: t(`googleState_${state}`) }),
+    meta: jsx25(Badge8, { variant: stateTone(state), children: t(`googleState_${state}`) }),
     title: t("google_status"),
     children: [
-      jsxs20("div", {
+      jsxs21("div", {
         className: "hs-settings-section",
         children: [
-          jsx24(ListRow3, {
+          jsx25(ListRow3, {
             title: t("google_client"),
             description: auth.has_client ? t("google_clientReady") : t("google_clientMissing")
           }),
-          jsx24(ListRow3, {
+          jsx25(ListRow3, {
             title: t("google_token"),
             description: auth.has_token ? t("google_tokenReady") : t("google_tokenMissing")
           }),
-          auth.client_id ? jsx24(ListRow3, { title: t("google_clientId"), description: auth.client_id }) : null,
-          auth.scopes?.length ? jsx24(ListRow3, { title: t("google_scopes"), description: auth.scopes.join(", ") }) : null
+          auth.client_id ? jsx25(ListRow3, { title: t("google_clientId"), description: auth.client_id }) : null,
+          auth.scopes?.length ? jsx25(ListRow3, { title: t("google_scopes"), description: auth.scopes.join(", ") }) : null
         ].filter(Boolean)
       }),
-      jsxs20("div", {
+      jsxs21("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx24("div", { className: "hs-note", children: t("google_links") }),
-          jsxs20("div", {
+          jsx25("div", { className: "hs-note", children: t("google_links") }),
+          jsxs21("div", {
             style: { display: "flex", flexWrap: "wrap", gap: 8 },
             children: [
-              jsx24(Button15, {
+              jsx25(Button16, {
                 onClick: () => openExternal(GOOGLE_LINKS.credentials),
                 size: "xs",
                 variant: "secondary",
                 children: t("google_openCredentials")
               }),
-              jsx24(Button15, {
+              jsx25(Button16, {
                 onClick: () => openExternal(GOOGLE_LINKS.audience),
                 size: "xs",
                 variant: "ghost",
                 children: t("google_openAudience")
               }),
-              jsx24(Button15, {
+              jsx25(Button16, {
                 onClick: () => openExternal(GOOGLE_LINKS.library),
                 size: "xs",
                 variant: "ghost",
                 children: t("google_openLibrary")
               }),
-              jsx24(Button15, {
+              jsx25(Button16, {
                 onClick: () => openExternal(GOOGLE_LINKS.docs),
                 size: "xs",
                 variant: "ghost",
@@ -9871,17 +10159,17 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs20("div", {
+      jsxs21("div", {
         className: "hs-step",
         children: [
-          jsx24("div", { className: "hs-step__title", children: t("google_stepClient") }),
-          jsx24(Textarea2, {
+          jsx25("div", { className: "hs-step__title", children: t("google_stepClient") }),
+          jsx25(Textarea2, {
             onChange: (event) => setClientJson(event.target.value),
             placeholder: t("google_clientPlaceholder"),
             style: { fontFamily: "var(--font-mono)", fontSize: "0.75rem", minHeight: 70 },
             value: clientJson
           }),
-          jsx24(Button15, {
+          jsx25(Button16, {
             disabled: busy === "client" || !clientJson.trim(),
             onClick: () => void saveClient(),
             size: "xs",
@@ -9890,17 +10178,17 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs20("div", {
+      jsxs21("div", {
         className: "hs-step",
         children: [
-          jsx24("div", { className: "hs-step__title", children: t("google_stepToken") }),
-          jsx24(Textarea2, {
+          jsx25("div", { className: "hs-step__title", children: t("google_stepToken") }),
+          jsx25(Textarea2, {
             onChange: (event) => setTokenJson(event.target.value),
             placeholder: t("google_tokenPlaceholder"),
             style: { fontFamily: "var(--font-mono)", fontSize: "0.75rem", minHeight: 70 },
             value: tokenJson
           }),
-          jsx24(Button15, {
+          jsx25(Button16, {
             disabled: busy === "token" || !tokenJson.trim(),
             onClick: () => void saveToken(),
             size: "xs",
@@ -9909,26 +10197,26 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs20("div", {
+      jsxs21("div", {
         className: "hs-step",
         children: [
-          jsx24("div", { className: "hs-step__title", children: t("google_stepAuth") }),
-          jsxs20("div", {
+          jsx25("div", { className: "hs-step__title", children: t("google_stepAuth") }),
+          jsxs21("div", {
             style: { display: "flex", flexWrap: "wrap", gap: 8 },
             children: [
-              jsx24(Button15, {
+              jsx25(Button16, {
                 disabled: busy === "start" || !auth.has_client,
                 onClick: () => void startAuth(),
                 size: "xs",
                 children: t("google_startAuth")
               }),
-              authUrl ? jsx24(Button15, {
+              authUrl ? jsx25(Button16, {
                 onClick: () => openExternal(authUrl),
                 size: "xs",
                 variant: "secondary",
                 children: t("google_openAuth")
               }) : null,
-              authState === "pending" ? jsx24(Button15, {
+              authState === "pending" ? jsx25(Button16, {
                 onClick: () => void cancelAuth(),
                 size: "xs",
                 variant: "ghost",
@@ -9936,20 +10224,20 @@ function GoogleWizard({ t, ctx }) {
               }) : null
             ].filter(Boolean)
           }),
-          authState === "pending" ? jsx24("div", { className: "hs-note", role: "status", children: t("google_authPending") }) : null,
-          authState === "done" ? jsx24("div", {
+          authState === "pending" ? jsx25("div", { className: "hs-note", role: "status", children: t("google_authPending") }) : null,
+          authState === "done" ? jsx25("div", {
             className: "hs-note hs-tone-success",
             children: t("google_authDone")
           }) : null,
-          jsxs20("div", {
+          jsxs21("div", {
             style: { display: "flex", gap: 8, flexWrap: "wrap" },
             children: [
-              jsx24(Input3, {
+              jsx25(Input3, {
                 onChange: (event) => setCode(event.target.value),
                 placeholder: t("google_codePlaceholder"),
                 value: code
               }),
-              jsx24(Button15, {
+              jsx25(Button16, {
                 disabled: busy === "code" || !code.trim(),
                 onClick: () => void submitCode(),
                 size: "xs",
@@ -9960,32 +10248,32 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      message ? jsx24("p", { className: "hs-error", role: "alert", children: message }) : null
+      message ? jsx25("p", { className: "hs-error", role: "alert", children: message }) : null
     ].filter(Boolean)
   });
 }
 
 // desktop/src/components/settings/PolicyControls.js
 import { ListRow as ListRow4, ToggleRow, host as host7, queryClient as queryClient9, useQuery as useQuery9 } from "@hermes/plugin-sdk";
-import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
+import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/controls.js
-import { Input as Input4, Select as Select4, SelectContent as SelectContent4, SelectItem as SelectItem4, SelectTrigger as SelectTrigger4, SelectValue as SelectValue4 } from "@hermes/plugin-sdk";
-import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
+import { Input as Input4, Select as Select5, SelectContent as SelectContent5, SelectItem as SelectItem5, SelectTrigger as SelectTrigger5, SelectValue as SelectValue5 } from "@hermes/plugin-sdk";
+import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
 function select(value, options, onChange) {
-  return jsxs21(Select4, {
+  return jsxs22(Select5, {
     value,
     onValueChange: onChange,
     children: [
-      jsx25(SelectTrigger4, { className: "hs-select-trigger", children: jsx25(SelectValue4, {}) }),
-      jsx25(SelectContent4, {
-        children: options.map(([id, label]) => jsx25(SelectItem4, { value: id, children: label }, id))
+      jsx26(SelectTrigger5, { className: "hs-select-trigger", children: jsx26(SelectValue5, {}) }),
+      jsx26(SelectContent5, {
+        children: options.map(([id, label]) => jsx26(SelectItem5, { value: id, children: label }, id))
       })
     ]
   });
 }
 function numberInput({ value, min, max, onChange }) {
-  return jsx25(Input4, {
+  return jsx26(Input4, {
     type: "number",
     min,
     max,
@@ -10018,11 +10306,11 @@ function PolicyControls({ t }) {
       host7.notify({ kind: "error", message: errorText(t, err) });
     }
   };
-  return jsx26(Section, {
-    children: jsxs22("div", {
+  return jsx27(Section, {
+    children: jsxs23("div", {
       className: "hs-settings-section",
       children: [
-        jsx26(ListRow4, {
+        jsx27(ListRow4, {
           title: t("policy_conflict"),
           description: t("policy_conflictHint"),
           action: select(
@@ -10035,13 +10323,13 @@ function PolicyControls({ t }) {
             (value) => void save({ conflictPolicy: value })
           )
         }),
-        jsx26(ToggleRow, {
+        jsx27(ToggleRow, {
           checked: policies.syncOnChange !== false,
           description: t("policy_syncOnChangeHint"),
           label: t("policy_syncOnChange"),
           onChange: (value) => void save({ syncOnChange: !!value })
         }),
-        jsx26(ListRow4, {
+        jsx27(ListRow4, {
           title: t("policy_autoSync"),
           action: select(
             policies.autoSync || "off",
@@ -10049,7 +10337,7 @@ function PolicyControls({ t }) {
             (value) => void save({ autoSync: value })
           )
         }),
-        jsx26(ListRow4, {
+        jsx27(ListRow4, {
           title: t("policy_syncDebounceMs"),
           description: t("policy_syncDebounceMsHint"),
           action: numberInput({
@@ -10072,10 +10360,10 @@ function CalendarsSection({ t, ctx }) {
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
   });
-  const [disconnectOpen, setDisconnectOpen] = useState8(false);
-  const [removeEvents, setRemoveEvents] = useState8(true);
-  const [revoke, setRevoke] = useState8(true);
-  const [error, setError] = useState8("");
+  const [disconnectOpen, setDisconnectOpen] = useState9(false);
+  const [removeEvents, setRemoveEvents] = useState9(true);
+  const [revoke, setRevoke] = useState9(true);
+  const [error, setError] = useState9("");
   const data = status.data;
   const startSync = async () => {
     setError("");
@@ -10098,53 +10386,53 @@ function CalendarsSection({ t, ctx }) {
       setError(errorText(t, err));
     }
   };
-  return jsxs23("div", {
+  return jsxs24("div", {
     className: "hs-stack",
     style: { gap: 24 },
     children: [
-      jsx27(Section, {
-        aside: jsxs23("div", {
+      jsx28(Section, {
+        aside: jsxs24("div", {
           className: "hs-toolbar",
           children: [
-            data?.connected ? jsx27(Button16, {
+            data?.connected ? jsx28(Button17, {
               onClick: () => void startSync(),
               size: "xs",
               variant: "secondary",
               children: t("sync")
             }) : null,
-            data?.connected ? jsx27(Button16, {
+            data?.connected ? jsx28(Button17, {
               onClick: () => $importOpen.set(true),
               size: "xs",
               variant: "secondary",
               children: t("importOpen")
             }) : null,
-            data?.conflicts_count ? jsxs23(Button16, {
+            data?.conflicts_count ? jsxs24(Button17, {
               onClick: () => $conflictOpen.set(true),
               size: "xs",
               variant: "secondary",
               children: [
-                jsx27("span", { children: t("conflictsTitle") }),
-                jsx27("span", { children: data.conflicts_count })
+                jsx28("span", { children: t("conflictsTitle") }),
+                jsx28("span", { children: data.conflicts_count })
               ]
             }) : null
           ].filter(Boolean)
         }),
-        meta: jsx27(Badge9, {
+        meta: jsx28(Badge9, {
           variant: data?.connected ? "success" : "muted",
           children: data?.connected ? t("google_connected") : t("google_disconnectedState")
         }),
         title: t("google_title"),
-        children: jsxs23("div", {
+        children: jsxs24("div", {
           className: "hs-settings-section",
           children: [
-            jsx27(ListRow5, {
+            jsx28(ListRow5, {
               title: t("google_lastSync"),
               description: data?.last_sync?.at ? `${data.last_sync.at} · ${data.last_sync.status || ""}` : t("google_neverSynced")
             }),
-            data?.needs_import_review ? jsx27(ListRow5, {
+            data?.needs_import_review ? jsx28(ListRow5, {
               title: t("google_importGate"),
               description: t("google_importGateHint"),
-              action: jsx27(Button16, {
+              action: jsx28(Button17, {
                 onClick: () => $importOpen.set(true),
                 size: "xs",
                 children: t("importOpen")
@@ -10153,15 +10441,15 @@ function CalendarsSection({ t, ctx }) {
           ].filter(Boolean)
         })
       }),
-      jsx27(GoogleWizard, { ctx, t }),
-      data?.auth?.has_token ? jsx27(CalendarPicker, { t }) : null,
-      data?.auth?.has_token ? jsx27(PolicyControls, { t }) : null,
-      data?.auth?.has_token ? jsxs23(Section, {
+      jsx28(GoogleWizard, { ctx, t }),
+      data?.auth?.has_token ? jsx28(CalendarPicker, { t }) : null,
+      data?.auth?.has_token ? jsx28(PolicyControls, { t }) : null,
+      data?.auth?.has_token ? jsxs24(Section, {
         className: "hs-danger-section",
         title: t("google_disconnectTitle"),
         children: [
-          jsx27("p", { className: "hs-note", children: t("google_disconnectHint") }),
-          jsx27(Button16, {
+          jsx28("p", { className: "hs-note", children: t("google_disconnectHint") }),
+          jsx28(Button17, {
             onClick: () => setDisconnectOpen(true),
             size: "xs",
             variant: "destructive",
@@ -10169,8 +10457,8 @@ function CalendarsSection({ t, ctx }) {
           })
         ]
       }) : null,
-      error ? jsx27("p", { className: "hs-error", role: "alert", children: error }) : null,
-      jsx27(ConfirmDialog3, {
+      error ? jsx28("p", { className: "hs-error", role: "alert", children: error }) : null,
+      jsx28(ConfirmDialog3, {
         confirmLabel: t("google_disconnect"),
         description: t("google_disconnectConfirm"),
         destructive: true,
@@ -10178,31 +10466,31 @@ function CalendarsSection({ t, ctx }) {
         onConfirm: disconnect,
         open: disconnectOpen,
         title: t("google_disconnectTitle"),
-        children: jsxs23("div", {
+        children: jsxs24("div", {
           className: "hs-stack hs-stack--sm",
           children: [
-            jsxs23("div", {
+            jsxs24("div", {
               className: "hs-row",
               children: [
-                jsx27(Switch3, {
+                jsx28(Switch3, {
                   "aria-label": t("google_disconnectRemoveEvents"),
                   checked: removeEvents,
                   onCheckedChange: (value) => setRemoveEvents(!!value),
                   size: "xs"
                 }),
-                jsx27("span", { className: "hs-note", children: t("google_disconnectRemoveEvents") })
+                jsx28("span", { className: "hs-note", children: t("google_disconnectRemoveEvents") })
               ]
             }),
-            jsxs23("div", {
+            jsxs24("div", {
               className: "hs-row",
               children: [
-                jsx27(Switch3, {
+                jsx28(Switch3, {
                   "aria-label": t("google_disconnectRevoke"),
                   checked: revoke,
                   onCheckedChange: (value) => setRevoke(!!value),
                   size: "xs"
                 }),
-                jsx27("span", { className: "hs-note", children: t("google_disconnectRevoke") })
+                jsx28("span", { className: "hs-note", children: t("google_disconnectRevoke") })
               ]
             })
           ]
@@ -10213,8 +10501,8 @@ function CalendarsSection({ t, ctx }) {
 }
 
 // desktop/src/pages/settings/DataSection.js
-import { Button as Button17, ListRow as ListRow6, host as host9, useQuery as useQuery11, queryClient as queryClient11 } from "@hermes/plugin-sdk";
-import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
+import { Button as Button18, ListRow as ListRow6, host as host9, useQuery as useQuery11, queryClient as queryClient11 } from "@hermes/plugin-sdk";
+import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
 function DataSection({ t }) {
   const api = getApi();
   const diagnostics = useQuery11({
@@ -10232,21 +10520,21 @@ function DataSection({ t }) {
     }
   };
   const paths = diagnostics.data?.paths || {};
-  return jsxs24(Section, {
+  return jsxs25(Section, {
     children: [
-      jsx28(ListRow6, {
+      jsx29(ListRow6, {
         title: t("settings_export"),
         description: t("settings_exportHint"),
-        action: jsxs24("div", {
+        action: jsxs25("div", {
           style: { display: "flex", gap: 8, flexWrap: "wrap" },
           children: [
-            jsx28(Button17, {
+            jsx29(Button18, {
               onClick: () => window.open(api.exportUrl("json"), "_blank", "noopener,noreferrer"),
               size: "xs",
               variant: "secondary",
               children: "JSON"
             }),
-            jsx28(Button17, {
+            jsx29(Button18, {
               onClick: () => window.open(api.exportUrl("csv"), "_blank", "noopener,noreferrer"),
               size: "xs",
               variant: "secondary",
@@ -10255,32 +10543,32 @@ function DataSection({ t }) {
           ]
         })
       }),
-      jsx28(ListRow6, {
+      jsx29(ListRow6, {
         title: t("settings_rates"),
         description: t("settings_ratesHint"),
-        action: jsx28(Button17, {
+        action: jsx29(Button18, {
           onClick: () => void clearRates(),
           size: "xs",
           variant: "secondary",
           children: t("settings_clearRates")
         })
       }),
-      jsx28(ListRow6, {
+      jsx29(ListRow6, {
         title: t("settings_dataPath"),
         description: diagnostics.data?.data_dir || "—"
       }),
-      jsxs24("div", {
+      jsxs25("div", {
         className: "hs-paths",
         children: [
-          jsx28("div", { className: "hs-note", children: t("settings_paths") }),
+          jsx29("div", { className: "hs-note", children: t("settings_paths") }),
           ...Object.entries(paths).map(
-            ([key, value]) => jsxs24(
+            ([key, value]) => jsxs25(
               "div",
               {
                 className: "hs-path-row hs-code",
                 children: [
-                  jsx28("span", { className: "hs-path-row__key", children: key }),
-                  jsx28("span", { className: "hs-path-row__value", children: value })
+                  jsx29("span", { className: "hs-path-row__key", children: key }),
+                  jsx29("span", { className: "hs-path-row__value", children: value })
                 ]
               },
               key
@@ -10294,15 +10582,15 @@ function DataSection({ t }) {
 
 // desktop/src/pages/settings/GeneralSection.js
 import { Input as Input5, ListRow as ListRow7, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
-import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
+import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
 function GeneralSection({ config, save, t }) {
   const general = config?.general ?? {};
   const patch = (values) => save({ general: values });
   const remindValue = (general.defaultRemindDays || [3, 1]).join(",");
-  return jsxs25("div", {
+  return jsxs26("div", {
     className: "hs-settings-section",
     children: [
-      jsx29(ListRow7, {
+      jsx30(ListRow7, {
         title: t("settings_baseCurrency"),
         description: t("settings_baseCurrencyHint"),
         action: select(
@@ -10311,13 +10599,13 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ baseCurrency: value })
         )
       }),
-      jsx29(ToggleRow2, {
+      jsx30(ToggleRow2, {
         checked: general.convert !== false,
         description: t("settings_convertHint"),
         label: t("settings_convert"),
         onChange: (value) => patch({ convert: !!value })
       }),
-      jsx29(ListRow7, {
+      jsx30(ListRow7, {
         title: t("settings_defaultTab"),
         action: select(
           general.defaultTab ?? "overview",
@@ -10325,7 +10613,7 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ defaultTab: value })
         )
       }),
-      jsx29(ListRow7, {
+      jsx30(ListRow7, {
         title: t("settings_horizonDays"),
         action: select(
           String(general.horizonDays ?? 30),
@@ -10333,10 +10621,10 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ horizonDays: Number(value) })
         )
       }),
-      jsx29(ListRow7, {
+      jsx30(ListRow7, {
         title: t("settings_remindDays"),
         description: t("settings_remindDaysHint"),
-        action: jsx29(Input5, {
+        action: jsx30(Input5, {
           className: "hs-input--num",
           defaultValue: remindValue,
           key: remindValue,
@@ -10357,7 +10645,7 @@ function GeneralSection({ config, save, t }) {
           }
         })
       }),
-      jsx29(ToggleRow2, {
+      jsx30(ToggleRow2, {
         checked: general.chatButton !== false,
         label: t("settings_chatButton"),
         onChange: (value) => patch({ chatButton: !!value })
@@ -10375,12 +10663,12 @@ var TITLES = {
 };
 function SettingsPage({ section = "general", ctx }) {
   const t = makeT(usePluginI18n2(ID));
-  const [activeSection, setActiveSection] = useState9(section);
+  const [activeSection, setActiveSection] = useState10(section);
   const api = getApi();
   const config = useQuery12({ queryKey: [ID, "config"], queryFn: () => api.config() });
   const pending = useRef2({});
   const timer = useRef2(null);
-  const [status, setStatus] = useState9("idle");
+  const [status, setStatus] = useState10("idle");
   const flush = useCallback2(async () => {
     const patch = pending.current;
     pending.current = {};
@@ -10406,45 +10694,45 @@ function SettingsPage({ section = "general", ctx }) {
     },
     [flush]
   );
-  useEffect7(() => {
+  useEffect8(() => {
     setActiveSection(section);
   }, [section]);
-  useEffect7(() => {
+  useEffect8(() => {
     return () => {
       clearTimeout(timer.current);
       if (Object.keys(pending.current).length) void flush();
     };
   }, [flush]);
   if (config.error) {
-    return jsx30(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
+    return jsx31(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
   }
   const renderSection = () => {
     if (config.isPending) {
-      return jsxs26("div", {
+      return jsxs27("div", {
         className: "hs-stack",
         children: [
-          jsx30(Skeleton4, { style: { height: 56, width: "100%" } }),
-          jsx30(Skeleton4, { style: { height: 56, width: "100%" } }),
-          jsx30(Skeleton4, { style: { height: 56, width: "100%" } })
+          jsx31(Skeleton4, { style: { height: 56, width: "100%" } }),
+          jsx31(Skeleton4, { style: { height: 56, width: "100%" } }),
+          jsx31(Skeleton4, { style: { height: 56, width: "100%" } })
         ]
       });
     }
     const shared = { api, config: config.data, t, ctx, save };
-    if (activeSection === "calendars") return jsx30(CalendarsSection, shared);
-    if (activeSection === "data") return jsx30(DataSection, shared);
-    if (activeSection === "about") return jsx30(AboutSection, shared);
-    return jsx30(GeneralSection, shared);
+    if (activeSection === "calendars") return jsx31(CalendarsSection, shared);
+    if (activeSection === "data") return jsx31(DataSection, shared);
+    if (activeSection === "about") return jsx31(AboutSection, shared);
+    return jsx31(GeneralSection, shared);
   };
-  return jsxs26("div", {
+  return jsxs27("div", {
     className: "hs-settings-section",
     children: [
-      jsx30(Tabs2, {
+      jsx31(Tabs2, {
         onValueChange: (value) => setActiveSection(value),
         value: activeSection,
-        children: jsx30(TabsList2, {
+        children: jsx31(TabsList2, {
           className: "hs-settings__tabs",
           children: SETTINGS_SECTIONS.map(
-            (id) => jsx30(
+            (id) => jsx31(
               TabsTrigger2,
               {
                 value: id,
@@ -10455,16 +10743,16 @@ function SettingsPage({ section = "general", ctx }) {
           )
         })
       }),
-      status !== "idle" ? jsx30("div", {
+      status !== "idle" ? jsx31("div", {
         className: `hs-settings__status${status === "error" ? " hs-settings__error" : ""}`,
         "aria-live": "polite",
         role: "status",
         children: status === "error" ? t("settings_saveFailed") : status === "saving" ? t("settings_saving") : t("settings_saved")
       }) : null,
       renderSection(),
-      jsx30(ConflictDialog, { t }),
-      jsx30(ImportDialog, { t }),
-      jsx30(SyncDialog, { t })
+      jsx31(ConflictDialog, { t }),
+      jsx31(ImportDialog, { t }),
+      jsx31(SyncDialog, { t })
     ]
   });
 }
@@ -10474,11 +10762,11 @@ function settingsPage(ctx, pick) {
     title: pick("meta.name", "Subscriptions"),
     icon: "credit-card",
     order: 49,
-    render: () => jsx30(SettingsPage, { section: "general", ctx }),
+    render: () => jsx31(SettingsPage, { section: "general", ctx }),
     children: SETTINGS_SECTIONS.map((id) => ({
       id,
       title: pick(TITLES[id], id),
-      render: () => jsx30(SettingsPage, { section: id, ctx })
+      render: () => jsx31(SettingsPage, { section: id, ctx })
     }))
   };
 }
@@ -10494,14 +10782,14 @@ function ComposerButton({ label }) {
     staleTime: 6e4
   });
   if (config.data?.general?.chatButton === false) return null;
-  return jsx31(Tip6, {
+  return jsx32(Tip6, {
     label,
-    children: jsx31(Button18, {
+    children: jsx32(Button19, {
       "aria-label": label,
       onClick: () => host10.navigate(PAGE_PATH),
       size: "icon-sm",
       variant: "ghost",
-      children: jsx31(icons8.CreditCard, { size: 14 })
+      children: jsx32(icons8.CreditCard, { size: 14 })
     })
   });
 }
@@ -10509,9 +10797,9 @@ function SubscriptionsChip(props) {
   const t = usePluginI18n3(ID);
   const attrs = parseChipAttrs(props?.attrs || {});
   const text = chipText(attrs, t);
-  return jsx31(Tip6, {
+  return jsx32(Tip6, {
     label: t("openPageTip"),
-    children: jsx31(Button18, {
+    children: jsx32(Button19, {
       "aria-label": text,
       onClick: () => {
         if (attrs.filter) $filter.set(attrs.filter);
@@ -10541,7 +10829,7 @@ function contributions(ctx) {
       id: "page",
       area: ROUTES_AREA,
       data: { path: PAGE_PATH },
-      render: () => jsx31(App, { ctx })
+      render: () => jsx32(App, { ctx })
     },
     {
       id: "nav",
@@ -10571,6 +10859,16 @@ function contributions(ctx) {
         label: pick("palette.month", "Subscriptions: this month"),
         keywords: ["subscriptions", "month"],
         run: open("month")
+      }
+    },
+    {
+      id: "open-calendar",
+      area: PALETTE_AREA,
+      data: {
+        id: "hermes-subscriptions.calendar",
+        label: pick("palette.calendar", "Subscriptions: calendar"),
+        keywords: ["subscriptions", "calendar", "month"],
+        run: open("calendar")
       }
     },
     {
@@ -10616,17 +10914,17 @@ function contributions(ctx) {
     {
       id: "composer",
       area: COMPOSER_AREAS.actions,
-      render: () => jsx31(ComposerButton, { label: pick("composer.subscriptions", "Subscriptions") })
+      render: () => jsx32(ComposerButton, { label: pick("composer.subscriptions", "Subscriptions") })
     },
     {
       id: "directive",
       area: TRANSCRIPT_DIRECTIVE_AREA,
-      data: { name: "subscriptions", render: (props) => jsx31(SubscriptionsChip, props) }
+      data: { name: "subscriptions", render: (props) => jsx32(SubscriptionsChip, props) }
     },
     {
       id: "directive-subs",
       area: TRANSCRIPT_DIRECTIVE_AREA,
-      data: { name: "subs", render: (props) => jsx31(SubscriptionsChip, props) }
+      data: { name: "subs", render: (props) => jsx32(SubscriptionsChip, props) }
     }
   ];
 }

@@ -3,6 +3,7 @@ import { FILTERS, TAB_IDS } from '../const.js'
 const TAB_KEYS = {
   overview: 'tabOverview',
   month: 'tabMonth',
+  calendar: 'tabCalendar',
   upcoming: 'tabUpcoming',
   year: 'tabYear',
   all: 'tabAll',

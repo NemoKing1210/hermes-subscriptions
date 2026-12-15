@@ -403,7 +403,8 @@
     "upcoming": "訂閱：即將扣款",
     "year": "訂閱：年度與圖表",
     "sync": "訂閱：同步行事曆",
-    "settings": "訂閱：設定"
+    "settings": "訂閱：設定",
+    "calendar": "訂閱：日曆"
   },
   "composer": {
     "subscriptions": "訂閱"
@@ -424,5 +425,6 @@
   "settings_calendars": "日曆",
   "settings_data": "資料",
   "settings_about": "關於",
-  "moreActions": "更多操作"
+  "moreActions": "更多操作",
+  "tabCalendar": "日曆"
 }

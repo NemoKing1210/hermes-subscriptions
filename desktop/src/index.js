@@ -112,6 +112,16 @@ function contributions(ctx) {
       },
     },
     {
+      id: 'open-calendar',
+      area: PALETTE_AREA,
+      data: {
+        id: 'hermes-subscriptions.calendar',
+        label: pick('palette.calendar', 'Subscriptions: calendar'),
+        keywords: ['subscriptions', 'calendar', 'month'],
+        run: open('calendar'),
+      },
+    },
+    {
       id: 'open-upcoming',
       area: PALETTE_AREA,
       data: {

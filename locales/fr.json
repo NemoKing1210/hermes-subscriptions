@@ -403,7 +403,8 @@
     "upcoming": "Abonnements : prochains débits",
     "year": "Abonnements : année et graphiques",
     "sync": "Abonnements : synchroniser le calendrier",
-    "settings": "Abonnements : paramètres"
+    "settings": "Abonnements : paramètres",
+    "calendar": "Abonnements : calendrier"
   },
   "composer": {
     "subscriptions": "Abonnements"
@@ -424,5 +425,6 @@
   "settings_calendars": "Calendriers",
   "settings_data": "Données",
   "settings_about": "À propos",
-  "moreActions": "Plus d’actions"
+  "moreActions": "Plus d’actions",
+  "tabCalendar": "Calendrier"
 }

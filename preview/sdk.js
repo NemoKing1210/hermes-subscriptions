@@ -84,6 +84,33 @@ function makeIcon(name) {
 
 export const icons = Object.fromEntries(Object.keys(ICON_PATHS).map((name) => [name, makeIcon(name)]))
 
+const CALENDAR_PATHS = [
+  'M8 2v4',
+  'M16 2v4',
+  'M3 10h18',
+  'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+]
+
+export function Codicon({ name, size = 14, className, style, ...rest }) {
+  const paths = name === 'calendar' ? CALENDAR_PATHS : ICON_PATHS.CircleIcon
+  return jsx('svg', {
+    'aria-hidden': 'true',
+    className: cx('pv-codicon', className),
+    fill: 'none',
+    height: size,
+    stroke: 'currentColor',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    strokeWidth: 1.8,
+    style,
+    viewBox: '0 0 24 24',
+    width: size,
+    xmlns: 'http://www.w3.org/2000/svg',
+    ...rest,
+    children: paths.map((d) => jsx('path', { d }, d)),
+  })
+}
+
 // -- query layer ------------------------------------------------------------
 
 const queryCache = new Map()

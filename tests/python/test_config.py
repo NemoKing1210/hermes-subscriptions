@@ -86,3 +86,8 @@ def test_non_dict_patch_raises_bad_request(tmp_path):
         with pytest.raises(PluginError) as caught:
             save_config(path, bad)
         assert caught.value.code == "bad_request"
+
+
+def test_default_tab_accepts_calendar():
+    config = normalize_config({"general": {"defaultTab": "calendar"}})
+    assert config["general"]["defaultTab"] == "calendar"

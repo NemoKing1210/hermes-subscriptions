@@ -6,6 +6,7 @@ export const EXPORT_BASE_URL = '/api/plugins/hermes-subscriptions'
 export const TABS = [
   { id: 'overview', labelKey: 'tabOverview', icon: 'BarChart3' },
   { id: 'month', labelKey: 'tabMonth', icon: 'Clock' },
+  { id: 'calendar', labelKey: 'tabCalendar', icon: 'Calendar' },
   { id: 'upcoming', labelKey: 'tabUpcoming', icon: 'Send' },
   { id: 'year', labelKey: 'tabYear', icon: 'CreditCard' },
   { id: 'all', labelKey: 'tabAll', icon: 'Layers3' },

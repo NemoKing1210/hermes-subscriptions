@@ -403,7 +403,8 @@
     "upcoming": "サブスクリプション：今後の請求",
     "year": "サブスクリプション：年とグラフ",
     "sync": "サブスクリプション：カレンダーを同期",
-    "settings": "サブスクリプション：設定"
+    "settings": "サブスクリプション：設定",
+    "calendar": "サブスクリプション: カレンダー"
   },
   "composer": {
     "subscriptions": "サブスクリプション"
@@ -424,5 +425,6 @@
   "settings_calendars": "カレンダー",
   "settings_data": "データ",
   "settings_about": "概要",
-  "moreActions": "その他の操作"
+  "moreActions": "その他の操作",
+  "tabCalendar": "カレンダー"
 }

@@ -403,7 +403,8 @@
     "upcoming": "Abonelikler: yaklaşan ödemeler",
     "year": "Abonelikler: yıl ve grafikler",
     "sync": "Abonelikler: takvimi senkronize et",
-    "settings": "Abonelikler: ayarlar"
+    "settings": "Abonelikler: ayarlar",
+    "calendar": "Abonelikler: takvim"
   },
   "composer": {
     "subscriptions": "Abonelikler"
@@ -424,5 +425,6 @@
   "settings_calendars": "Takvimler",
   "settings_data": "Veriler",
   "settings_about": "Hakkında",
-  "moreActions": "Daha fazla işlem"
+  "moreActions": "Daha fazla işlem",
+  "tabCalendar": "Takvim"
 }

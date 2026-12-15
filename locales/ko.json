@@ -403,7 +403,8 @@
     "upcoming": "구독: 예정 결제",
     "year": "구독: 연간 및 차트",
     "sync": "구독: 캘린더 동기화",
-    "settings": "구독: 설정"
+    "settings": "구독: 설정",
+    "calendar": "구독: 캘린더"
   },
   "composer": {
     "subscriptions": "구독"
@@ -424,5 +425,6 @@
   "settings_calendars": "캘린더",
   "settings_data": "데이터",
   "settings_about": "정보",
-  "moreActions": "추가 작업"
+  "moreActions": "추가 작업",
+  "tabCalendar": "캘린더"
 }

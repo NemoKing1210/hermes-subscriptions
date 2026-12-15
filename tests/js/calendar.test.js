@@ -63,12 +63,6 @@ test('chargesByDate groups charges by ISO date', () => {
 })
 
 test('defaultSelectedDate selects today only in the current month', () => {
-  assert.equal(
-    defaultSelectedDate({ is_current: true, year: 2026, month: 12 }, '2026-12-15'),
-    '2026-12-15'
-  )
-  assert.equal(
-    defaultSelectedDate({ is_current: false, year: 2027, month: 1 }, '2026-12-15'),
-    null
-  )
+  assert.equal(defaultSelectedDate({ is_current: true, year: 2026, month: 12 }, '2026-12-15'), '2026-12-15')
+  assert.equal(defaultSelectedDate({ is_current: false, year: 2027, month: 1 }, '2026-12-15'), null)
 })

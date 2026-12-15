@@ -403,7 +403,8 @@
     "upcoming": "Підписки: найближчі списання",
     "year": "Підписки: рік і графіки",
     "sync": "Підписки: синхронізувати календар",
-    "settings": "Підписки: налаштування"
+    "settings": "Підписки: налаштування",
+    "calendar": "Підписки: календар"
   },
   "composer": {
     "subscriptions": "Підписки"
@@ -424,5 +425,6 @@
   "settings_calendars": "Календарі",
   "settings_data": "Дані",
   "settings_about": "Про програму",
-  "moreActions": "Більше дій"
+  "moreActions": "Більше дій",
+  "tabCalendar": "Календар"
 }

@@ -1,6 +1,7 @@
 import {
   Badge,
   Button,
+  Codicon,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -47,6 +48,7 @@ import {
   $tab,
 } from '../state.js'
 import { AllView } from './AllView.js'
+import { CalendarView } from './CalendarView.js'
 import { MonthView } from './MonthView.js'
 import { OverviewView } from './OverviewView.js'
 import { UpcomingView } from './UpcomingView.js'
@@ -55,7 +57,12 @@ import { YearView } from './YearView.js'
 const SETTINGS_PATH = '/settings?tab=plugins&plugin=hermes-subscriptions'
 const CALENDARS_PATH = `${SETTINGS_PATH}&ppage=calendars`
 
+function CalendarTabIcon({ size = 13 }) {
+  return jsx(Codicon, { name: 'calendar', size })
+}
+
 const TAB_ICONS = {
+  Calendar: CalendarTabIcon,
   BarChart3: icons.BarChart3,
   Clock: icons.Clock,
   Send: icons.Send,
@@ -237,6 +244,7 @@ export function App({ ctx }) {
 
   const views = {
     all: AllView,
+    calendar: CalendarView,
     month: MonthView,
     overview: OverviewView,
     upcoming: UpcomingView,

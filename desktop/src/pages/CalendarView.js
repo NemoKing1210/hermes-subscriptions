@@ -109,11 +109,7 @@ export function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid,
               jsx('div', {
                 className: 'hs-calendar__weekdays',
                 children: labels.map((label, index) =>
-                  jsx(
-                    'span',
-                    { className: 'hs-calendar__weekday', children: label },
-                    `${label}-${index}`
-                  )
+                  jsx('span', { className: 'hs-calendar__weekday', children: label }, `${label}-${index}`)
                 ),
               }),
               jsx('div', {

@@ -403,7 +403,8 @@
     "upcoming": "订阅：即将扣费",
     "year": "订阅：年份和图表",
     "sync": "订阅：同步日历",
-    "settings": "订阅：设置"
+    "settings": "订阅：设置",
+    "calendar": "订阅：日历"
   },
   "composer": {
     "subscriptions": "订阅"
@@ -424,5 +425,6 @@
   "settings_calendars": "日历",
   "settings_data": "数据",
   "settings_about": "关于",
-  "moreActions": "更多操作"
+  "moreActions": "更多操作",
+  "tabCalendar": "日历"
 }

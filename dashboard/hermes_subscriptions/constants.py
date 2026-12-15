@@ -21,7 +21,7 @@ CONFLICT_POLICIES: tuple[str, ...] = ("ask", "local", "remote")
 
 AUTO_SYNC: tuple[str, ...] = ("off", "6h", "daily", "weekly")
 
-TABS: tuple[str, ...] = ("overview", "month", "upcoming", "year", "all")
+TABS: tuple[str, ...] = ("overview", "month", "calendar", "upcoming", "year", "all")
 
 STORE_VERSION = 1
 CONFIG_VERSION = 1

@@ -403,7 +403,8 @@
     "upcoming": "Subscriptions: upcoming charges",
     "year": "Subscriptions: year and charts",
     "sync": "Subscriptions: sync calendar",
-    "settings": "Subscriptions: settings"
+    "settings": "Subscriptions: settings",
+    "calendar": "Subscriptions: calendar"
   },
   "composer": {
     "subscriptions": "Subscriptions"
@@ -424,5 +425,6 @@
   "settings_calendars": "Calendars",
   "settings_data": "Data",
   "settings_about": "About",
-  "moreActions": "More actions"
+  "moreActions": "More actions",
+  "tabCalendar": "Calendar"
 }

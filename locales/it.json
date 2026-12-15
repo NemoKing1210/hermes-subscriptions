@@ -403,7 +403,8 @@
     "upcoming": "Abbonamenti: prossimi addebiti",
     "year": "Abbonamenti: anno e grafici",
     "sync": "Abbonamenti: sincronizza calendario",
-    "settings": "Abbonamenti: impostazioni"
+    "settings": "Abbonamenti: impostazioni",
+    "calendar": "Abbonamenti: calendario"
   },
   "composer": {
     "subscriptions": "Abbonamenti"
@@ -424,5 +425,6 @@
   "settings_calendars": "Calendari",
   "settings_data": "Dati",
   "settings_about": "Informazioni",
-  "moreActions": "Altre azioni"
+  "moreActions": "Altre azioni",
+  "tabCalendar": "Calendario"
 }

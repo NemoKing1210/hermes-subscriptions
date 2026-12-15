@@ -403,7 +403,8 @@
     "upcoming": "Abonnements: bevorstehende Zahlungen",
     "year": "Abonnements: Jahr und Diagramme",
     "sync": "Abonnements: Kalender synchronisieren",
-    "settings": "Abonnements: Einstellungen"
+    "settings": "Abonnements: Einstellungen",
+    "calendar": "Abonnements: Kalender"
   },
   "composer": {
     "subscriptions": "Abonnements"
@@ -424,5 +425,6 @@
   "settings_calendars": "Kalender",
   "settings_data": "Daten",
   "settings_about": "Über",
-  "moreActions": "Weitere Aktionen"
+  "moreActions": "Weitere Aktionen",
+  "tabCalendar": "Kalender"
 }

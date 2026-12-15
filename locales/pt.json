@@ -403,7 +403,8 @@
     "upcoming": "Assinaturas: próximas cobranças",
     "year": "Assinaturas: ano e gráficos",
     "sync": "Assinaturas: sincronizar calendário",
-    "settings": "Assinaturas: configurações"
+    "settings": "Assinaturas: configurações",
+    "calendar": "Assinaturas: calendário"
   },
   "composer": {
     "subscriptions": "Assinaturas"
@@ -424,5 +425,6 @@
   "settings_calendars": "Calendários",
   "settings_data": "Dados",
   "settings_about": "Sobre",
-  "moreActions": "Mais ações"
+  "moreActions": "Mais ações",
+  "tabCalendar": "Calendário"
 }

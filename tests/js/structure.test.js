@@ -383,6 +383,26 @@ test('calendar view builds a month grid with day details and edit actions', () =
   assert.match(charge, /aria-label/)
 })
 
+test('calendar tab is registered across tabs, palette and chips', () => {
+  const consts = read('const.js')
+  assert.match(consts, /id:\s*'calendar'/)
+  assert.match(consts, /labelKey:\s*'tabCalendar'/)
+  assert.match(consts, /icon:\s*'Calendar'/)
+  const app = read('pages/App.js')
+  assert.match(app, /CalendarView/)
+  assert.match(app, /Codicon/)
+  assert.match(app, /Calendar:/)
+  const chips = read('lib/chips.js')
+  assert.match(chips, /calendar:\s*'tabCalendar'/)
+  const index = read('index.js')
+  assert.match(index, /palette\.calendar/)
+  assert.match(index, /hermes-subscriptions\.calendar/)
+  assert.match(index, /open\('calendar'\)/)
+  const fallback = read('lib/ui.js')
+  assert.match(fallback, /tabCalendar:/)
+  assert.match(fallback, /'palette\.calendar':/)
+})
+
 test('settings page also hosts plugin dialogs', () => {
   const page = read('pages/SettingsPage.js')
   for (const name of ['ConflictDialog', 'ImportDialog', 'SyncDialog']) {

@@ -403,7 +403,8 @@
     "upcoming": "Suscripciones: próximos cargos",
     "year": "Suscripciones: año y gráficos",
     "sync": "Suscripciones: sincronizar calendario",
-    "settings": "Suscripciones: configuración"
+    "settings": "Suscripciones: configuración",
+    "calendar": "Suscripciones: calendario"
   },
   "composer": {
     "subscriptions": "Suscripciones"
@@ -424,5 +425,6 @@
   "settings_calendars": "Calendarios",
   "settings_data": "Datos",
   "settings_about": "Acerca de",
-  "moreActions": "Más acciones"
+  "moreActions": "Más acciones",
+  "tabCalendar": "Calendario"
 }
