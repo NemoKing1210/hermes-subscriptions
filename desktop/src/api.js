@@ -65,6 +65,7 @@ export function createApi(rest) {
     googleAuthCancel: () => post('/integrations/google/auth/cancel'),
     googleCalendars: () => get('/integrations/google/calendars'),
     googleCalendar: (body) => post('/integrations/google/calendar', body),
+    updateGooglePolicy: (body) => post('/integrations/google/policy', body),
     googleImportPreview: (body = {}) => post('/integrations/google/import/preview', body),
     googleImportApply: (body) => post('/integrations/google/import/apply', body),
     googleImportSkip: () => post('/integrations/google/import/skip'),

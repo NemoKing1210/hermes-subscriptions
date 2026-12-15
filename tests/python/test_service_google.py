@@ -374,3 +374,24 @@ def test_disconnect_confirmation_remove_events_and_leave_events(tmp_path, monkey
     assert len(provider2.events) == 1
     assert len(service2.store.load_subscriptions()) == 1
     assert state2.load()["links"] == {}
+
+
+def test_update_google_policy_validates_and_persists(tmp_path, monkeypatch):
+    service, _provider, state_store = make_service(tmp_path, monkeypatch, connected=False)
+    policy = service.update_google_policy(
+        {"conflictPolicy": "local", "syncOnChange": False, "autoSync": "daily", "syncDebounceMs": 0}
+    )
+    assert policy["conflictPolicy"] == "local"
+    assert policy["syncOnChange"] is False
+    assert policy["autoSync"] == "daily"
+    assert policy["syncDebounceMs"] == 0
+    assert state_store.load()["policy"] == policy
+    for bad in (
+        {"conflictPolicy": "bogus"},
+        {"syncOnChange": "yes"},
+        {"autoSync": "hourly"},
+        {"syncDebounceMs": "soon"},
+    ):
+        with pytest.raises(PluginError) as caught:
+            service.update_google_policy(bad)
+        assert caught.value.code == "bad_request"

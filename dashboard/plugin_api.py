@@ -246,6 +246,11 @@ async def google_calendar(body: dict = Body(default_factory=dict)):
     return await _run(lambda: get_service().google_change_calendar(_require_dict(body)))
 
 
+@router.post("/integrations/google/policy")
+async def google_policy(body: dict = Body(default_factory=dict)):
+    return await _run(lambda: get_service().update_google_policy(_require_dict(body)))
+
+
 @router.post("/integrations/google/import/preview")
 async def google_import_preview(body: dict = Body(default_factory=dict)):
     def apply():

@@ -149,3 +149,17 @@ def test_import_sync_conflicts_and_disconnect_routes(tmp_path, monkeypatch):
     assert disconnected.json()["disconnected"] is True
     assert provider.current_calendar is None
     assert len(service.store.load_subscriptions()) == 1
+
+
+def test_policy_route_validates_and_saves(tmp_path, monkeypatch):
+    client, _service, _provider, state_store = make_client(tmp_path, monkeypatch, connected=False)
+    response = client.post(
+        "/integrations/google/policy",
+        json={"conflictPolicy": "remote", "syncOnChange": True, "autoSync": "weekly"},
+    )
+    assert response.status_code == 200
+    assert response.json()["conflictPolicy"] == "remote"
+    assert state_store.load()["policy"]["autoSync"] == "weekly"
+    bad = client.post("/integrations/google/policy", json={"conflictPolicy": "nope"})
+    assert bad.status_code == 400
+    assert bad.json()["code"] == "bad_request"

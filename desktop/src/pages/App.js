@@ -14,10 +14,14 @@ import {
   useQuery,
   useValue,
 } from '@hermes/plugin-sdk'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
 import { ConfirmDelete } from '../components/dialogs/ConfirmDelete.js'
+import { ConflictDialog } from '../components/dialogs/ConflictDialog.js'
+import { ImportDialog } from '../components/dialogs/ImportDialog.js'
+import { LegacyDialog } from '../components/dialogs/LegacyDialog.js'
+import { SyncDialog } from '../components/dialogs/SyncDialog.js'
 import { SubscriptionEditor } from '../components/dialogs/SubscriptionEditor.js'
 import { ErrorBoundary } from '../components/ErrorBoundary.js'
 import { ErrorView } from '../components/ErrorView.js'
@@ -25,8 +29,9 @@ import { PageHeader } from '../components/PageHeader.js'
 import { Panel } from '../components/ui.js'
 import { ID, TABS } from '../const.js'
 import { currencyLine, formatMoney, monthLabel } from '../format.js'
+import { syncDue } from '../lib/labels.js'
 import { makeT, toastError } from '../lib/ui.js'
-import { $editing, $month, $removing, $tab } from '../state.js'
+import { $conflictOpen, $editing, $legacyOpen, $month, $removing, $syncOpen, $tab } from '../state.js'
 import { AllView } from './AllView.js'
 import { MonthView } from './MonthView.js'
 import { OverviewView } from './OverviewView.js'
@@ -66,15 +71,34 @@ export function App({ ctx }) {
     queryFn: () => api.googleStatus(),
     staleTime: 10_000,
   })
-  const conflictsQuery = useQuery({
+  const conflicts = useQuery({
     queryKey: [ID, 'conflicts'],
     queryFn: () => api.googleConflicts(),
     staleTime: 10_000,
+  })
+  const legacy = useQuery({
+    queryKey: [ID, 'legacy'],
+    queryFn: () => api.legacyPreview(),
+    staleTime: 60_000,
   })
 
   useEffect(() => {
     api.setClientLocale(locale).catch(() => {})
   }, [api, locale])
+
+  const autoSyncTried = useRef(false)
+  useEffect(() => {
+    if (!google?.connected || google?.needs_import_review || autoSyncTried.current) return
+    const autoSync = google?.policies?.autoSync
+    const lastSyncAt = google?.last_sync?.at
+    if (syncDue(autoSync, lastSyncAt, Date.now())) {
+      autoSyncTried.current = true
+      api
+        .sync()
+        .then(() => refreshAll())
+        .catch(() => {})
+    }
+  }, [api, google, refreshAll])
 
   const refreshAll = useCallback(async () => {
     await queryClient.invalidateQueries?.({ queryKey: [ID] })
@@ -92,8 +116,7 @@ export function App({ ctx }) {
   const data = overviewQuery.data
   const health = healthQuery.data
   const google = googleQuery.data
-  const conflictCount =
-    conflictsQuery.data?.items?.length ?? google?.conflicts_count ?? health?.conflicts ?? 0
+  const conflictCount = conflicts.data?.items?.length ?? google?.conflicts_count ?? health?.conflicts ?? 0
 
   const onTogglePaid = async (id, month, paid) => {
     try {
@@ -126,11 +149,13 @@ export function App({ ctx }) {
   }
 
   const doSync = async () => {
+    $syncOpen.set(true)
     try {
       await run('sync', () => api.sync())
       host.notify({ kind: 'info', message: t('syncStarted') })
       await refreshAll()
     } catch (err) {
+      $syncOpen.set(false)
       toastError(host, t, err)
     }
   }
@@ -235,10 +260,7 @@ export function App({ ctx }) {
                   : null,
                 conflictCount
                   ? jsxs(Button, {
-                      onClick: () => {
-                        // conflicts dialog is wired in Settings/Page by the integration UI
-                        host.notify({ kind: 'info', message: t('conflicts', { count: conflictCount }) })
-                      },
+                      onClick: () => $conflictOpen.set(true),
                       size: 'sm',
                       title: t('conflictsTitle'),
                       variant: 'secondary',
@@ -326,6 +348,23 @@ export function App({ ctx }) {
                   ),
                 })
               : null,
+            legacy.data?.found && (legacy.data.total || 0) > 0
+              ? jsxs(Panel, {
+                  children: [
+                    jsx('h2', { className: 'hs-card__title', children: t('legacyBannerTitle') }),
+                    jsx('p', {
+                      className: 'hs-note',
+                      children: t('legacyBanner', { count: legacy.data.total || 0 }),
+                    }),
+                    jsx(Button, {
+                      onClick: () => $legacyOpen.set(true),
+                      size: 'sm',
+                      variant: 'secondary',
+                      children: t('legacyOpen'),
+                    }),
+                  ],
+                })
+              : null,
             showWelcome
               ? jsxs(Panel, {
                   children: [
@@ -377,6 +416,10 @@ export function App({ ctx }) {
         open: !!removing,
         t,
       }),
+      jsx(ConflictDialog, { t }),
+      jsx(ImportDialog, { t }),
+      jsx(SyncDialog, { t }),
+      jsx(LegacyDialog, { t }),
     ],
   })
 }

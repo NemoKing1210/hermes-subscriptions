@@ -1,0 +1,113 @@
+import { usePluginI18n, useQuery, queryClient } from '@hermes/plugin-sdk'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { jsx, jsxs } from 'react/jsx-runtime'
+import { getApi } from '../api.js'
+import { ErrorView } from '../components/ErrorView.js'
+import { ID } from '../const.js'
+import { mergeDeep } from '../lib/settings.js'
+import { makeT } from '../lib/ui.js'
+import { SETTINGS_SECTIONS } from '../lib/options.js'
+import { AboutSection } from './settings/AboutSection.js'
+import { CalendarsSection } from './settings/CalendarsSection.js'
+import { DataSection } from './settings/DataSection.js'
+import { GeneralSection } from './settings/GeneralSection.js'
+
+const TITLES = {
+  general: 'settings_general',
+  calendars: 'settings_calendars',
+  data: 'settings_data',
+  about: 'settings_about',
+}
+
+export function SettingsPage({ section = 'general', ctx }) {
+  const t = makeT(usePluginI18n(ID))
+  const api = getApi()
+  const config = useQuery({ queryKey: [ID, 'config'], queryFn: () => api.config() })
+  const pending = useRef({})
+  const timer = useRef(null)
+  const [status, setStatus] = useState('idle')
+
+  const flush = useCallback(async () => {
+    const patch = pending.current
+    pending.current = {}
+    if (!Object.keys(patch).length) return
+    try {
+      const updated = await api.saveConfig(patch)
+      if (!Object.keys(pending.current).length) {
+        queryClient.setQueryData?.([ID, 'config'], updated)
+      }
+      setStatus('saved')
+    } catch {
+      queryClient.invalidateQueries?.({ queryKey: [ID, 'config'] })
+      setStatus('error')
+    }
+  }, [api])
+
+  const save = useCallback(
+    (patch) => {
+      pending.current = mergeDeep(pending.current, patch)
+      queryClient.setQueryData?.([ID, 'config'], (current) => mergeDeep(current ?? {}, patch))
+      setStatus('saving')
+      clearTimeout(timer.current)
+      timer.current = setTimeout(() => void flush(), 400)
+    },
+    [flush]
+  )
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(timer.current)
+      if (Object.keys(pending.current).length) void flush()
+    }
+  }, [flush])
+
+  if (config.error) {
+    return jsx(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t })
+  }
+
+  const renderSection = () => {
+    if (config.isPending) {
+      return jsx('p', { className: 'hs-note', children: t('appLoading') })
+    }
+    const shared = { api, config: config.data, t, ctx, save }
+    if (section === 'calendars') return jsx(CalendarsSection, shared)
+    if (section === 'data') return jsx(DataSection, shared)
+    if (section === 'about') return jsx(AboutSection, shared)
+    return jsx(GeneralSection, shared)
+  }
+
+  return jsxs('div', {
+    className: 'hs-settings-section',
+    children: [
+      status !== 'idle'
+        ? jsx('div', {
+            className: `hs-settings__status${status === 'error' ? ' hs-settings__error' : ''}`,
+            'aria-live': 'polite',
+            role: 'status',
+            children:
+              status === 'error'
+                ? t('settings_saveFailed')
+                : status === 'saving'
+                  ? t('settings_saving')
+                  : t('settings_saved'),
+          })
+        : null,
+      renderSection(),
+    ],
+  })
+}
+
+export function settingsPage(ctx, pick) {
+  return {
+    id: 'settings',
+    title: pick('meta.name', 'Subscriptions'),
+    icon: 'credit-card',
+    order: 49,
+    render: () => jsx(SettingsPage, { section: 'general', ctx }),
+    children: SETTINGS_SECTIONS.map((id) => ({
+      id,
+      title: pick(TITLES[id], id),
+      render: () => jsx(SettingsPage, { section: id, ctx }),
+    })),
+  }
+}

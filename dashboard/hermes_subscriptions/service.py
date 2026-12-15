@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import chat, i18n, migrate, paths
 from . import overview as overview_module
-from .constants import STORE_VERSION
+from .constants import AUTO_SYNC, CONFLICT_POLICIES, STORE_VERSION
 from .currency import RatesService, resolve_base_currency
 from .errors import PluginError, error
 from .http import HttpClient
@@ -543,6 +543,37 @@ class Service:
             "mode": "select",
             "needsImportReview": state["needsImportReview"],
         }
+
+    def update_google_policy(self, payload: dict) -> dict:
+        if not isinstance(payload, dict):
+            raise error("bad_request", status=400)
+        state_store = self._google_state_store()
+        state = state_store.load()
+        policy = dict(state.get("policy") or {})
+        if "conflictPolicy" in payload:
+            value = payload.get("conflictPolicy")
+            if value not in CONFLICT_POLICIES:
+                raise error("bad_request", status=400, field="conflictPolicy")
+            policy["conflictPolicy"] = value
+        if "syncOnChange" in payload:
+            value = payload.get("syncOnChange")
+            if not isinstance(value, bool):
+                raise error("bad_request", status=400, field="syncOnChange")
+            policy["syncOnChange"] = value
+        if "autoSync" in payload:
+            value = payload.get("autoSync")
+            if value not in AUTO_SYNC:
+                raise error("bad_request", status=400, field="autoSync")
+            policy["autoSync"] = value
+        if "syncDebounceMs" in payload:
+            try:
+                value = int(payload.get("syncDebounceMs"))
+            except (TypeError, ValueError):
+                raise error("bad_request", status=400, field="syncDebounceMs") from None
+            policy["syncDebounceMs"] = max(0, min(10000, value))
+        state["policy"] = policy
+        state_store.save(state)
+        return policy
 
     def google_import_preview(self, include_unmarked: bool = False) -> dict:
         return engine_module.import_preview(
