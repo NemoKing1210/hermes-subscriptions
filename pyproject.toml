@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-subscriptions"
+version = "1.0.0"
+description = "Subscriptions tracker plugin for Hermes Agent"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "NemoKing1210" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+  "pyyaml>=6",
+  "fastapi>=0.110",
+  "httpx>=0.27",
+]
+
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+pythonpath = ["dashboard"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint.isort]
+known-first-party = ["hermes_subscriptions"]
+
+[tool.ruff.lint.per-file-ignores]
+"dashboard/plugin_api.py" = ["B008"]  # FastAPI depends on Body(...) in defaults
+"__init__.py" = ["N999"]  # Hermes plugin root: the directory name is the plugin id
