@@ -354,6 +354,15 @@ test('dialogs use flat groups and native segmented choices', () => {
   assert.match(sync, /Progress/)
 })
 
+test('charts avoid native title tooltips on controls', () => {
+  const bars = read('components/charts/MonthBars.js')
+  assert.match(bars, /aria-label/)
+  assert.doesNotMatch(bars, /^\s*title,\s*$/m)
+  assert.doesNotMatch(bars, /\btitle:\s/)
+  const donut = read('components/charts/Donut.js')
+  assert.doesNotMatch(donut, /hs-card/)
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []

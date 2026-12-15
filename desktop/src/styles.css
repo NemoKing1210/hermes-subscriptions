@@ -724,6 +724,143 @@
   gap: 8px;
 }
 
+.hs-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hs-chart__legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hs-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hs-chart__swatch {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.hs-chart__plot {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 176px;
+}
+
+.hs-chart__bar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  height: 100%;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: default;
+}
+
+.hs-chart__bar--pick {
+  cursor: pointer;
+}
+
+.hs-chart__bar--active {
+  background: var(--ui-control-active-background);
+}
+
+.hs-chart__value {
+  height: 12px;
+  font-size: 0.65625rem;
+}
+
+.hs-chart__stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.hs-chart__paid {
+  background: var(--ui-green);
+}
+
+.hs-chart__planned {
+  background: var(--ui-accent);
+}
+
+.hs-chart__planned--muted {
+  opacity: 0.6;
+}
+
+.hs-chart__label {
+  font-size: 0.65625rem;
+}
+
+.hs-chart__label--current {
+  font-weight: 600;
+  color: var(--ui-text-primary);
+}
+
+.hs-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 160px;
+}
+
+.hs-donut {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hs-donut__legend {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 200px;
+}
+
+.hs-donut__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hs-donut__swatch {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.hs-donut__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hs-donut__share {
+  width: 40px;
+  text-align: right;
+}
+
 .hs-input--num {
   width: 96px;
 }

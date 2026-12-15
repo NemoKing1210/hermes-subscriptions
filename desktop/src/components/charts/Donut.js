@@ -24,8 +24,7 @@ export function Donut({ slices = [], center, centerHint, emptyLabel, locale = 'e
   const total = slices.reduce((sum, slice) => sum + (Number(slice.value) || 0), 0)
   if (!total) {
     return jsx('div', {
-      className: 'hs-note',
-      style: { alignItems: 'center', display: 'flex', height: 160, justifyContent: 'center' },
+      className: 'hs-chart-empty hs-note',
       children: emptyLabel,
     })
   }
@@ -48,7 +47,7 @@ export function Donut({ slices = [], center, centerHint, emptyLabel, locale = 'e
     return path
   })
   return jsxs('div', {
-    style: { alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 16 },
+    className: 'hs-donut',
     children: [
       jsxs('svg', {
         'aria-hidden': true,
@@ -68,7 +67,7 @@ export function Donut({ slices = [], center, centerHint, emptyLabel, locale = 'e
           }),
           jsx('text', {
             fill: 'var(--ui-text-tertiary)',
-            fontSize: 9,
+            fontSize: 10.5,
             textAnchor: 'middle',
             x: cx,
             y: cy + 13,
@@ -77,36 +76,28 @@ export function Donut({ slices = [], center, centerHint, emptyLabel, locale = 'e
         ],
       }),
       jsx('div', {
-        style: { display: 'flex', flex: 1, flexDirection: 'column', gap: 6, minWidth: 200 },
+        className: 'hs-donut__legend',
         children: slices.map((slice, index) =>
           jsxs(
             'div',
             {
-              className: 'hs-note',
-              style: { alignItems: 'center', display: 'flex', gap: 8 },
+              className: 'hs-donut__item hs-note',
               children: [
                 jsx('span', {
-                  style: {
-                    background: PALETTE[index % PALETTE.length],
-                    borderRadius: 999,
-                    flexShrink: 0,
-                    height: 8,
-                    width: 8,
-                  },
+                  className: 'hs-donut__swatch',
+                  style: { background: PALETTE[index % PALETTE.length] },
                 }),
                 jsx('span', {
-                  className: 'truncate',
-                  style: { flex: 1, minWidth: 0 },
+                  className: 'hs-donut__label',
                   title: slice.title || slice.label,
                   children: slice.label,
                 }),
                 jsx('span', {
-                  className: 'hs-num',
+                  className: 'hs-donut__value hs-num',
                   children: formatNumber(slice.value, locale, { maximumFractionDigits: 2 }),
                 }),
                 jsx('span', {
-                  className: 'hs-num',
-                  style: { textAlign: 'right', width: 40 },
+                  className: 'hs-donut__share hs-num',
                   children: `${Math.round(((Number(slice.value) || 0) / total) * 100)}%`,
                 }),
               ],

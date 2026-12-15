@@ -61,7 +61,8 @@ test('MonthBars renders paid/planned bars and handles empty timeline', () => {
   )
   assert.match(html, /Paid/)
   assert.match(html, /Planned/)
-  assert.match(html, /aria-label|title=/)
+  assert.match(html, /aria-label/)
+  assert.doesNotMatch(html, /\btitle="/)
   assert.match(html, /40%/)
   const empty = renderToStaticMarkup(
     createElement(MonthBars, { timeline: [], labels: { paid: 'Paid', planned: 'Planned' }, locale: 'en' })
