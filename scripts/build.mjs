@@ -10,6 +10,7 @@ const options = {
   format: 'esm',
   platform: 'browser',
   target: 'es2022',
+  charset: 'utf8',
   jsx: 'automatic',
   loader: { '.css': 'text' },
   external: ['@hermes/plugin-sdk', 'react', 'react/jsx-runtime'],

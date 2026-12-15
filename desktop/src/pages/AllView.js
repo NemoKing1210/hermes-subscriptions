@@ -47,9 +47,8 @@ export function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, o
   const visible = useMemo(() => {
     const filtered = (data.entries || []).filter((entry) => {
       if (!filterMatch(entry, filter, !!entry.paid_this_month)) return false
-      if (query && !`${entry.name} ${entry.category} ${entry.note || ''}`.toLowerCase().includes(query)) {
-        return false
-      }
+      const haystack = `${entry.name} ${entry.category} ${entry.note || ''}`.toLowerCase()
+      if (query && !haystack.includes(query)) return false
       return true
     })
     return sortEntries(filtered, sort)

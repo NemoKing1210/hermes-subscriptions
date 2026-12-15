@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { draftFromEntry } from '../../desktop/src/lib/validation.js'
 import { monthKeyFromLabel } from '../../desktop/src/lib/labels.js'
 
@@ -43,4 +43,26 @@ test('settings and calendar picker apply the review fixes', () => {
   const upcoming = read('pages/UpcomingView.js')
   assert.match(upcoming, /entry\.next_paid/)
   assert.match(upcoming, /entry\.next_month/)
+})
+
+test('desktop sources avoid scanner inline-shell false positive', () => {
+  const files = []
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const url = new URL(name, dir)
+      if (statSync(url).isDirectory()) walk(new URL(`${name}/`, dir))
+      else if (name.endsWith('.js')) files.push(url)
+    }
+  }
+  walk(new URL('../../desktop/src/', import.meta.url))
+  for (const file of files) {
+    const source = readFileSync(file, 'utf8')
+    assert.doesNotMatch(source, /!`/, file.pathname)
+  }
+})
+
+test('committed bundle keeps UTF-8 text unescaped', () => {
+  const bundle = readFileSync(new URL('../../desktop/plugin.js', import.meta.url), 'utf8')
+  assert.match(bundle, /Подписки/)
+  assert.doesNotMatch(bundle, /\u[0-9a-fA-F]{4}/)
 })
