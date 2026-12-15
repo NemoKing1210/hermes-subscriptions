@@ -1,9 +1,9 @@
-import { icons } from '@hermes/plugin-sdk'
+import { Badge, icons } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { Donut } from '../components/charts/Donut.js'
 import { MonthBars } from '../components/charts/MonthBars.js'
 import { FreezeButton } from '../components/rows/FreezeButton.js'
-import { Chip, Line, Panel, Progress, SectionTitle, StatCard } from '../components/ui.js'
+import { Line, Metric, Progress, Section } from '../components/ui.js'
 import { currencyLine, daysLabel, formatMoney, formatNumber } from '../format.js'
 
 export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
@@ -20,12 +20,13 @@ export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFroze
     }))
 
   return jsxs('div', {
-    style: { display: 'flex', flexDirection: 'column', gap: 16 },
+    style: { display: 'flex', flexDirection: 'column', gap: 24 },
     children: [
       jsxs('div', {
-        className: 'hs-grid',
+        className: 'hs-summary',
         children: [
-          jsx(StatCard, {
+          jsx(Metric, {
+            emphasis: true,
             extra: jsx(Progress, {
               labels: { paid: t('paid'), planned: t('planned') },
               locale,
@@ -37,27 +38,27 @@ export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFroze
             sub: `${month.charges.length} · ${currencyLine(month.by_currency, locale)}`,
             value: formatMoney(month.total.value, base, locale),
           }),
-          jsx(StatCard, {
+          jsx(Metric, {
             icon: icons.CheckCircle2,
             label: t('statPaidAhead'),
             sub: currencyLine(month.paid.by_currency, locale),
             tone: 'var(--ui-green)',
             value: formatMoney(month.paid.total.value, base, locale),
           }),
-          jsx(StatCard, {
+          jsx(Metric, {
             icon: icons.Clock,
             label: t('statRemaining'),
             sub: currencyLine(month.remaining.by_currency, locale),
             value: formatMoney(month.remaining.total.value, base, locale),
           }),
-          jsx(StatCard, {
+          jsx(Metric, {
             icon: icons.BarChart3,
             label: t('statYear'),
             sub: `${t('perDay')}: ${formatMoney(insights.per_day, base, locale)} · ${t('perMonth')}: ${formatMoney(insights.per_month, base, locale)}`,
             value: formatMoney(yearly.total.value, base, locale),
           }),
           insights.frozen_count
-            ? jsx(StatCard, {
+            ? jsx(Metric, {
                 icon: icons.Archive,
                 label: t('statFrozen'),
                 sub: `${t('perMonth')}: ${formatMoney(insights.frozen_per_month, base, locale)}`,
@@ -68,11 +69,12 @@ export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFroze
         ].filter(Boolean),
       }),
       jsxs('div', {
-        className: 'hs-grid hs-grid--wide',
+        className: 'hs-columns',
         children: [
-          jsxs(Panel, {
+          jsxs(Section, {
+            hint: t('structureHint'),
+            title: t('structure'),
             children: [
-              jsx(SectionTitle, { hint: t('structureHint'), title: t('structure') }),
               jsx(Donut, {
                 center: formatMoney(data.yearly.total.value, base, locale),
                 centerHint: t('perYearTotal'),
@@ -82,13 +84,11 @@ export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFroze
               }),
             ],
           }),
-          jsxs(Panel, {
+          jsxs(Section, {
+            aside: jsx('span', { className: 'hs-note', children: t('clickMonth') }),
+            hint: t('timelineHint'),
+            title: t('timeline'),
             children: [
-              jsx(SectionTitle, {
-                hint: t('timelineHint'),
-                right: jsx('span', { className: 'hs-note', children: t('clickMonth') }),
-                title: t('timeline'),
-              }),
               jsx(MonthBars, {
                 labels: { paid: t('paid'), planned: t('planned') },
                 locale,
@@ -100,31 +100,27 @@ export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFroze
         ],
       }),
       jsxs('div', {
-        className: 'hs-grid hs-grid--wide',
+        className: 'hs-columns',
         children: [
-          jsxs(Panel, {
+          jsxs(Section, {
+            hint: t('topHint'),
+            title: t('top'),
             children: [
-              jsx(SectionTitle, { hint: t('topHint'), title: t('top') }),
-              jsxs('div', {
-                style: { display: 'flex', flexDirection: 'column' },
+              jsx('div', {
+                className: 'hs-list',
                 children: (insights.top || []).map((item) =>
                   jsxs(
                     'div',
                     {
                       className: 'hs-row',
                       children: [
+                        jsx('span', { className: 'hs-row__name', children: item.name }),
                         jsx('span', {
-                          className: 'truncate',
-                          style: { flex: 1, minWidth: 0, fontSize: '0.75rem' },
-                          children: item.name,
-                        }),
-                        jsx('span', {
-                          className: 'hs-note',
+                          className: 'hs-row__meta',
                           children: t(`periods.${item.period || 'monthly'}`),
                         }),
                         jsx('span', {
-                          className: 'hs-num',
-                          style: { flexShrink: 0, textAlign: 'right', width: 90, fontSize: '0.75rem' },
+                          className: 'hs-row__amount',
                           children: formatMoney(item.base_year, base, locale),
                         }),
                       ],
@@ -135,9 +131,48 @@ export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFroze
               }),
             ],
           }),
-          jsxs(Panel, {
+          jsxs(Section, {
+            hint: data.horizon ? `${data.horizon.days} ${t('daysShort')}` : '',
+            title: t('upcoming'),
             children: [
-              jsx(SectionTitle, { hint: t('insightsHint'), title: t('insights') }),
+              jsx('div', {
+                className: 'hs-list',
+                children: (data.upcoming || []).slice(0, 5).map((entry) =>
+                  jsxs(
+                    'div',
+                    {
+                      className: 'hs-row',
+                      children: [
+                        jsx('span', { className: 'hs-row__date', children: entry.next_charge }),
+                        jsx('span', { className: 'hs-row__name', children: entry.name }),
+                        entry.paid_this_month
+                          ? jsx(Badge, { variant: 'success', size: 'xs', children: t('paidBadge') })
+                          : null,
+                        jsx('span', {
+                          className: 'hs-row__meta',
+                          children: daysLabel(entry.days_left, t, locale),
+                        }),
+                        jsx('span', {
+                          className: 'hs-row__amount',
+                          children: formatMoney(entry.amount, entry.currency, locale),
+                        }),
+                      ].filter(Boolean),
+                    },
+                    `${entry.id || entry.name}-${entry.next_charge}`
+                  )
+                ),
+              }),
+            ],
+          }),
+        ],
+      }),
+      jsxs('div', {
+        className: 'hs-columns',
+        children: [
+          jsxs(Section, {
+            hint: t('insightsHint'),
+            title: t('insights'),
+            children: [
               jsxs('div', {
                 style: { display: 'flex', flexDirection: 'column', gap: 6 },
                 children: [
@@ -164,46 +199,37 @@ export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFroze
             ],
           }),
           data.frozen && data.frozen.count
-            ? jsxs(Panel, {
+            ? jsxs(Section, {
+                aside: jsx('span', {
+                  className: 'hs-note hs-num',
+                  children: `${t('perMonth')}: ${formatMoney(data.frozen.yearly.per_month, base, locale)} · ${t('perYear')}: ${formatMoney(data.frozen.yearly.total.value, base, locale)}`,
+                }),
+                hint: t('frozenHint'),
+                title: t('frozenPanel'),
                 children: [
-                  jsx(SectionTitle, {
-                    hint: t('frozenHint'),
-                    right: jsx('span', {
-                      className: 'hs-note hs-num',
-                      children: `${t('perMonth')}: ${formatMoney(data.frozen.yearly.per_month, base, locale)} · ${t('perYear')}: ${formatMoney(data.frozen.yearly.total.value, base, locale)}`,
-                    }),
-                    title: t('frozenPanel'),
-                  }),
-                  jsxs('div', {
-                    style: { display: 'flex', flexDirection: 'column' },
+                  jsx('div', {
+                    className: 'hs-list',
                     children: data.frozen.entries.map((entry) =>
                       jsxs(
                         'div',
                         {
                           className: 'hs-row',
-                          style: { opacity: 0.8 },
                           children: [
-                            jsx('span', {
-                              className: 'truncate',
-                              style: { flex: 1, minWidth: 0, fontSize: '0.75rem' },
-                              title: entry.frozen_note || entry.name,
-                              children: entry.name,
-                            }),
+                            jsx('span', { className: 'hs-row__name', children: entry.name }),
                             entry.frozen_since
                               ? jsx('span', {
-                                  className: 'hs-note',
+                                  className: 'hs-row__meta',
                                   children: `${t('frozenSince')} ${entry.frozen_since}`,
                                 })
                               : null,
                             jsx('span', {
-                              className: 'hs-note hs-num',
+                              className: 'hs-row__meta hs-num',
                               children: entry.per_year
                                 ? formatMoney(entry.per_year, entry.currency, locale)
                                 : '—',
                             }),
                             jsx('span', {
-                              className: 'hs-num',
-                              style: { flexShrink: 0, textAlign: 'right', width: 84, fontSize: '0.75rem' },
+                              className: 'hs-row__amount',
                               children: formatMoney(entry.base_year, base, locale),
                             }),
                             jsx(FreezeButton, {
@@ -221,49 +247,7 @@ export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFroze
                 ],
               })
             : null,
-          jsxs(Panel, {
-            children: [
-              jsx(SectionTitle, {
-                hint: data.horizon ? `${data.horizon.days} ${t('daysShort')}` : '',
-                title: t('upcoming'),
-              }),
-              jsxs('div', {
-                style: { display: 'flex', flexDirection: 'column' },
-                children: (data.upcoming || []).slice(0, 5).map((entry) =>
-                  jsxs(
-                    'div',
-                    {
-                      className: 'hs-row',
-                      children: [
-                        jsx('span', {
-                          className: 'hs-num hs-soft',
-                          style: { flexShrink: 0, width: 84, fontSize: '0.6875rem' },
-                          children: entry.next_charge,
-                        }),
-                        jsx('span', {
-                          className: 'truncate',
-                          style: { flex: 1, minWidth: 0, fontSize: '0.75rem' },
-                          children: entry.name,
-                        }),
-                        entry.paid_this_month ? jsx(Chip, { tone: 'paid', children: t('paidBadge') }) : null,
-                        jsx('span', {
-                          className: 'hs-note',
-                          children: daysLabel(entry.days_left, t, locale),
-                        }),
-                        jsx('span', {
-                          className: 'hs-num',
-                          style: { flexShrink: 0, textAlign: 'right', width: 84, fontSize: '0.75rem' },
-                          children: formatMoney(entry.amount, entry.currency, locale),
-                        }),
-                      ].filter(Boolean),
-                    },
-                    `${entry.id || entry.name}-${entry.next_charge}`
-                  )
-                ),
-              }),
-            ],
-          }),
-        ],
+        ].filter(Boolean),
       }),
     ].filter(Boolean),
   })

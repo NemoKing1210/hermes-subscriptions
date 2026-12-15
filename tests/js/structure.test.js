@@ -233,6 +233,14 @@ test('composer button and directive chip use SDK Button/Tip without native title
   assert.doesNotMatch(index, /title:/)
 })
 
+test('overview uses flat sections and summary metrics', () => {
+  const overview = read('pages/OverviewView.js')
+  for (const token of ['Section', 'Metric', 'Progress', 'Badge', 'Donut', 'MonthBars']) {
+    assert.ok(overview.includes(token), token)
+  }
+  assert.doesNotMatch(overview, /\bPanel\b|StatCard|\bChip\b|hs-card|hs-chip/)
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []
