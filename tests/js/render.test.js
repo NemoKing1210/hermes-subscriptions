@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import { Donut } from '../../desktop/src/components/charts/Donut.js'
 import { MonthBars } from '../../desktop/src/components/charts/MonthBars.js'
-import { Panel, Progress, SectionTitle, StatCard } from '../../desktop/src/components/ui.js'
+import { Line, Metric, Notice, Progress, Section } from '../../desktop/src/components/ui.js'
 
 test('Donut renders slices and legend, and handles empty data', () => {
   const html = renderToStaticMarkup(
@@ -69,27 +69,34 @@ test('MonthBars renders paid/planned bars and handles empty timeline', () => {
   assert.match(empty, /Paid/)
 })
 
-test('UI primitives render content with theme tokens', () => {
+test('flat UI primitives render content with theme tokens', () => {
   const html = renderToStaticMarkup(
     createElement(
-      Panel,
-      null,
-      createElement(SectionTitle, { title: 'Totals', hint: 'this month' }),
-      createElement(StatCard, {
+      Section,
+      { title: 'Totals', hint: 'this month', meta: '2' },
+      createElement(Metric, {
         label: 'Month',
         value: '100 USD',
         sub: '2 charges',
+        emphasis: true,
         extra: createElement(Progress, {
           paid: 50,
           total: 100,
           labels: { paid: 'Paid', planned: 'Planned' },
         }),
-      })
+      }),
+      createElement(Notice, { tone: 'warn', children: 'Check rates' }),
+      createElement(Line, { label: 'Per day', value: '3 USD' })
     )
   )
+  assert.match(html, /class="hs-section"/)
   assert.match(html, /Totals/)
   assert.match(html, /this month/)
+  assert.match(html, /hs-metric--primary/)
   assert.match(html, /100 USD/)
-  assert.match(html, /2 charges/)
   assert.match(html, /50%/)
+  assert.match(html, /hs-notice--warn/)
+  assert.match(html, /Check rates/)
+  assert.match(html, /Per day/)
+  assert.doesNotMatch(html, /hs-card/)
 })
