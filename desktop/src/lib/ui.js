@@ -394,6 +394,10 @@ export const FALLBACK = {
   sortAmount: 'Amount',
   sortName: 'Name',
   ratesIncomplete: 'Some currencies could not be converted — per-currency totals are shown instead.',
+  settings_general: 'General',
+  settings_calendars: 'Calendars',
+  settings_data: 'Data',
+  settings_about: 'About',
 }
 
 export function makeT(t) {

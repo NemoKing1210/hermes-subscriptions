@@ -419,5 +419,9 @@
   "sortYear": "Costo annuale",
   "sortAmount": "Importo",
   "sortName": "Nome",
-  "ratesIncomplete": "Alcune valute non possono essere convertite: vengono mostrati i totali per valuta."
+  "ratesIncomplete": "Alcune valute non possono essere convertite: vengono mostrati i totali per valuta.",
+  "settings_general": "Generale",
+  "settings_calendars": "Calendari",
+  "settings_data": "Dati",
+  "settings_about": "Informazioni"
 }

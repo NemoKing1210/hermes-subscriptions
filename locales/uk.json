@@ -419,5 +419,9 @@
   "sortYear": "Річна вартість",
   "sortAmount": "Сума",
   "sortName": "Назва",
-  "ratesIncomplete": "Не всі валюти вдалося перерахувати — показано підсумки за валютами."
+  "ratesIncomplete": "Не всі валюти вдалося перерахувати — показано підсумки за валютами.",
+  "settings_general": "Загальні",
+  "settings_calendars": "Календарі",
+  "settings_data": "Дані",
+  "settings_about": "Про програму"
 }

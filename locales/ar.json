@@ -419,5 +419,9 @@
   "sortYear": "التكلفة السنوية",
   "sortAmount": "المبلغ",
   "sortName": "الاسم",
-  "ratesIncomplete": "تعذر تحويل بعض العملات — يتم عرض الإجماليات لكل عملة بدلاً من ذلك."
+  "ratesIncomplete": "تعذر تحويل بعض العملات — يتم عرض الإجماليات لكل عملة بدلاً من ذلك.",
+  "settings_general": "عام",
+  "settings_calendars": "التقويمات",
+  "settings_data": "البيانات",
+  "settings_about": "حول"
 }

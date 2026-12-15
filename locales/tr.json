@@ -419,5 +419,9 @@
   "sortYear": "Yıllık maliyet",
   "sortAmount": "Tutar",
   "sortName": "Ad",
-  "ratesIncomplete": "Bazı para birimleri dönüştürülemedi — para birimi bazında toplamlar gösteriliyor."
+  "ratesIncomplete": "Bazı para birimleri dönüştürülemedi — para birimi bazında toplamlar gösteriliyor.",
+  "settings_general": "Genel",
+  "settings_calendars": "Takvimler",
+  "settings_data": "Veriler",
+  "settings_about": "Hakkında"
 }

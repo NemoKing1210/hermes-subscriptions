@@ -46,6 +46,9 @@ import { OverviewView } from './OverviewView.js'
 import { UpcomingView } from './UpcomingView.js'
 import { YearView } from './YearView.js'
 
+const SETTINGS_PATH = '/settings?tab=plugins&plugin=hermes-subscriptions'
+const CALENDARS_PATH = `${SETTINGS_PATH}&ppage=calendars`
+
 const TAB_ICONS = {
   BarChart3: icons.BarChart3,
   Clock: icons.Clock,
@@ -260,6 +263,21 @@ export function App({ ctx }) {
             jsxs('div', {
               className: 'hs-header__actions',
               children: [
+                jsxs(Button, {
+                  onClick: () => host.navigate(CALENDARS_PATH),
+                  size: 'sm',
+                  title: t('google_statusHint'),
+                  variant: 'secondary',
+                  children: [jsx(icons.Cloud, { size: 13 }), jsx('span', { children: t('google_status') })],
+                }),
+                jsx(Button, {
+                  'aria-label': t('palette.settings'),
+                  onClick: () => host.navigate(SETTINGS_PATH),
+                  size: 'icon-xs',
+                  title: t('palette.settings'),
+                  variant: 'ghost',
+                  children: jsx(icons.Settings, { size: 13 }),
+                }),
                 google?.connected
                   ? jsxs(Button, {
                       disabled: busy === 'sync',

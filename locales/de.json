@@ -419,5 +419,9 @@
   "sortYear": "Jahreskosten",
   "sortAmount": "Betrag",
   "sortName": "Name",
-  "ratesIncomplete": "Einige Währungen konnten nicht umgerechnet werden — es werden Summen pro Währung angezeigt."
+  "ratesIncomplete": "Einige Währungen konnten nicht umgerechnet werden — es werden Summen pro Währung angezeigt.",
+  "settings_general": "Allgemein",
+  "settings_calendars": "Kalender",
+  "settings_data": "Daten",
+  "settings_about": "Über"
 }

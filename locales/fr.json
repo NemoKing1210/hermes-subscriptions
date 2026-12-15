@@ -419,5 +419,9 @@
   "sortYear": "Coût annuel",
   "sortAmount": "Montant",
   "sortName": "Nom",
-  "ratesIncomplete": "Certaines devises n’ont pas pu être converties — les totaux par devise sont affichés."
+  "ratesIncomplete": "Certaines devises n’ont pas pu être converties — les totaux par devise sont affichés.",
+  "settings_general": "Général",
+  "settings_calendars": "Calendriers",
+  "settings_data": "Données",
+  "settings_about": "À propos"
 }

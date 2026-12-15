@@ -419,5 +419,9 @@
   "sortYear": "年間コスト",
   "sortAmount": "金額",
   "sortName": "名前",
-  "ratesIncomplete": "一部の通貨を換算できませんでした。通貨ごとの合計を表示しています。"
+  "ratesIncomplete": "一部の通貨を換算できませんでした。通貨ごとの合計を表示しています。",
+  "settings_general": "一般",
+  "settings_calendars": "カレンダー",
+  "settings_data": "データ",
+  "settings_about": "概要"
 }

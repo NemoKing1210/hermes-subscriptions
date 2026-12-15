@@ -419,5 +419,9 @@
   "sortYear": "Годовая стоимость",
   "sortAmount": "Сумма",
   "sortName": "Название",
-  "ratesIncomplete": "Не все валюты удалось пересчитать — показаны итоги по валютам."
+  "ratesIncomplete": "Не все валюты удалось пересчитать — показаны итоги по валютам.",
+  "settings_general": "Общие",
+  "settings_calendars": "Календари",
+  "settings_data": "Данные",
+  "settings_about": "О программе"
 }

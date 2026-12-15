@@ -419,5 +419,9 @@
   "sortYear": "年度成本",
   "sortAmount": "金額",
   "sortName": "名稱",
-  "ratesIncomplete": "部分貨幣無法換算——已改為顯示各幣種彙總。"
+  "ratesIncomplete": "部分貨幣無法換算——已改為顯示各幣種彙總。",
+  "settings_general": "一般",
+  "settings_calendars": "日曆",
+  "settings_data": "資料",
+  "settings_about": "關於"
 }

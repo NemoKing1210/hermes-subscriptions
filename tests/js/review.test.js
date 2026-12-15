@@ -31,6 +31,9 @@ test('App initializes dependencies before the auto-sync effect', () => {
   assert.match(app, /api\.setPaidBulk\(monthKeyFromLabel\(month\), paid\)/)
   assert.match(app, /general\.defaultTab/)
   assert.match(app, /general\.horizonDays/)
+  assert.match(app, /ppage=calendars/)
+  assert.match(app, /icons\.Settings/)
+  assert.match(app, /host\.navigate\(CALENDARS_PATH\)/)
 })
 
 test('settings and calendar picker apply the review fixes', () => {

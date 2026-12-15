@@ -419,5 +419,9 @@
   "sortYear": "연간 비용",
   "sortAmount": "금액",
   "sortName": "이름",
-  "ratesIncomplete": "일부 통화를 변환할 수 없어 통화별 합계를 표시합니다."
+  "ratesIncomplete": "일부 통화를 변환할 수 없어 통화별 합계를 표시합니다.",
+  "settings_general": "일반",
+  "settings_calendars": "캘린더",
+  "settings_data": "데이터",
+  "settings_about": "정보"
 }

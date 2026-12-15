@@ -419,5 +419,9 @@
   "sortYear": "年度成本",
   "sortAmount": "金额",
   "sortName": "名称",
-  "ratesIncomplete": "部分货币无法换算——已改为显示各币种汇总。"
+  "ratesIncomplete": "部分货币无法换算——已改为显示各币种汇总。",
+  "settings_general": "通用",
+  "settings_calendars": "日历",
+  "settings_data": "数据",
+  "settings_about": "关于"
 }

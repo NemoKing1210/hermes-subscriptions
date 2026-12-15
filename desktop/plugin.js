@@ -550,7 +550,11 @@ var ar_default = {
   sortYear: "التكلفة السنوية",
   sortAmount: "المبلغ",
   sortName: "الاسم",
-  ratesIncomplete: "تعذر تحويل بعض العملات — يتم عرض الإجماليات لكل عملة بدلاً من ذلك."
+  ratesIncomplete: "تعذر تحويل بعض العملات — يتم عرض الإجماليات لكل عملة بدلاً من ذلك.",
+  settings_general: "عام",
+  settings_calendars: "التقويمات",
+  settings_data: "البيانات",
+  settings_about: "حول"
 };
 
 // locales/de.json
@@ -975,7 +979,11 @@ var de_default = {
   sortYear: "Jahreskosten",
   sortAmount: "Betrag",
   sortName: "Name",
-  ratesIncomplete: "Einige Währungen konnten nicht umgerechnet werden — es werden Summen pro Währung angezeigt."
+  ratesIncomplete: "Einige Währungen konnten nicht umgerechnet werden — es werden Summen pro Währung angezeigt.",
+  settings_general: "Allgemein",
+  settings_calendars: "Kalender",
+  settings_data: "Daten",
+  settings_about: "Über"
 };
 
 // locales/en.json
@@ -1400,7 +1408,11 @@ var en_default = {
   sortYear: "Yearly cost",
   sortAmount: "Amount",
   sortName: "Name",
-  ratesIncomplete: "Some currencies could not be converted — per-currency totals are shown instead."
+  ratesIncomplete: "Some currencies could not be converted — per-currency totals are shown instead.",
+  settings_general: "General",
+  settings_calendars: "Calendars",
+  settings_data: "Data",
+  settings_about: "About"
 };
 
 // locales/es.json
@@ -1825,7 +1837,11 @@ var es_default = {
   sortYear: "Coste anual",
   sortAmount: "Importe",
   sortName: "Nombre",
-  ratesIncomplete: "No se pudieron convertir algunas monedas; se muestran los totales por moneda."
+  ratesIncomplete: "No se pudieron convertir algunas monedas; se muestran los totales por moneda.",
+  settings_general: "General",
+  settings_calendars: "Calendarios",
+  settings_data: "Datos",
+  settings_about: "Acerca de"
 };
 
 // locales/fr.json
@@ -2250,7 +2266,11 @@ var fr_default = {
   sortYear: "Coût annuel",
   sortAmount: "Montant",
   sortName: "Nom",
-  ratesIncomplete: "Certaines devises n’ont pas pu être converties — les totaux par devise sont affichés."
+  ratesIncomplete: "Certaines devises n’ont pas pu être converties — les totaux par devise sont affichés.",
+  settings_general: "Général",
+  settings_calendars: "Calendriers",
+  settings_data: "Données",
+  settings_about: "À propos"
 };
 
 // locales/it.json
@@ -2675,7 +2695,11 @@ var it_default = {
   sortYear: "Costo annuale",
   sortAmount: "Importo",
   sortName: "Nome",
-  ratesIncomplete: "Alcune valute non possono essere convertite: vengono mostrati i totali per valuta."
+  ratesIncomplete: "Alcune valute non possono essere convertite: vengono mostrati i totali per valuta.",
+  settings_general: "Generale",
+  settings_calendars: "Calendari",
+  settings_data: "Dati",
+  settings_about: "Informazioni"
 };
 
 // locales/ja.json
@@ -3100,7 +3124,11 @@ var ja_default = {
   sortYear: "年間コスト",
   sortAmount: "金額",
   sortName: "名前",
-  ratesIncomplete: "一部の通貨を換算できませんでした。通貨ごとの合計を表示しています。"
+  ratesIncomplete: "一部の通貨を換算できませんでした。通貨ごとの合計を表示しています。",
+  settings_general: "一般",
+  settings_calendars: "カレンダー",
+  settings_data: "データ",
+  settings_about: "概要"
 };
 
 // locales/ko.json
@@ -3525,7 +3553,11 @@ var ko_default = {
   sortYear: "연간 비용",
   sortAmount: "금액",
   sortName: "이름",
-  ratesIncomplete: "일부 통화를 변환할 수 없어 통화별 합계를 표시합니다."
+  ratesIncomplete: "일부 통화를 변환할 수 없어 통화별 합계를 표시합니다.",
+  settings_general: "일반",
+  settings_calendars: "캘린더",
+  settings_data: "데이터",
+  settings_about: "정보"
 };
 
 // locales/pt.json
@@ -3950,7 +3982,11 @@ var pt_default = {
   sortYear: "Custo anual",
   sortAmount: "Valor",
   sortName: "Nome",
-  ratesIncomplete: "Algumas moedas não puderam ser convertidas — os totais por moeda são exibidos."
+  ratesIncomplete: "Algumas moedas não puderam ser convertidas — os totais por moeda são exibidos.",
+  settings_general: "Geral",
+  settings_calendars: "Calendários",
+  settings_data: "Dados",
+  settings_about: "Sobre"
 };
 
 // locales/ru.json
@@ -4375,7 +4411,11 @@ var ru_default = {
   sortYear: "Годовая стоимость",
   sortAmount: "Сумма",
   sortName: "Название",
-  ratesIncomplete: "Не все валюты удалось пересчитать — показаны итоги по валютам."
+  ratesIncomplete: "Не все валюты удалось пересчитать — показаны итоги по валютам.",
+  settings_general: "Общие",
+  settings_calendars: "Календари",
+  settings_data: "Данные",
+  settings_about: "О программе"
 };
 
 // locales/tr.json
@@ -4800,7 +4840,11 @@ var tr_default = {
   sortYear: "Yıllık maliyet",
   sortAmount: "Tutar",
   sortName: "Ad",
-  ratesIncomplete: "Bazı para birimleri dönüştürülemedi — para birimi bazında toplamlar gösteriliyor."
+  ratesIncomplete: "Bazı para birimleri dönüştürülemedi — para birimi bazında toplamlar gösteriliyor.",
+  settings_general: "Genel",
+  settings_calendars: "Takvimler",
+  settings_data: "Veriler",
+  settings_about: "Hakkında"
 };
 
 // locales/uk.json
@@ -5225,7 +5269,11 @@ var uk_default = {
   sortYear: "Річна вартість",
   sortAmount: "Сума",
   sortName: "Назва",
-  ratesIncomplete: "Не всі валюти вдалося перерахувати — показано підсумки за валютами."
+  ratesIncomplete: "Не всі валюти вдалося перерахувати — показано підсумки за валютами.",
+  settings_general: "Загальні",
+  settings_calendars: "Календарі",
+  settings_data: "Дані",
+  settings_about: "Про програму"
 };
 
 // locales/zh.json
@@ -5650,7 +5698,11 @@ var zh_default = {
   sortYear: "年度成本",
   sortAmount: "金额",
   sortName: "名称",
-  ratesIncomplete: "部分货币无法换算——已改为显示各币种汇总。"
+  ratesIncomplete: "部分货币无法换算——已改为显示各币种汇总。",
+  settings_general: "通用",
+  settings_calendars: "日历",
+  settings_data: "数据",
+  settings_about: "关于"
 };
 
 // locales/zh-hant.json
@@ -6075,7 +6127,11 @@ var zh_hant_default = {
   sortYear: "年度成本",
   sortAmount: "金額",
   sortName: "名稱",
-  ratesIncomplete: "部分貨幣無法換算——已改為顯示各幣種彙總。"
+  ratesIncomplete: "部分貨幣無法換算——已改為顯示各幣種彙總。",
+  settings_general: "一般",
+  settings_calendars: "日曆",
+  settings_data: "資料",
+  settings_about: "關於"
 };
 
 // desktop/src/i18n.js
@@ -6586,7 +6642,11 @@ var FALLBACK = {
   sortYear: "Yearly cost",
   sortAmount: "Amount",
   sortName: "Name",
-  ratesIncomplete: "Some currencies could not be converted — per-currency totals are shown instead."
+  ratesIncomplete: "Some currencies could not be converted — per-currency totals are shown instead.",
+  settings_general: "General",
+  settings_calendars: "Calendars",
+  settings_data: "Data",
+  settings_about: "About"
 };
 function makeT(t) {
   const translate2 = typeof t === "function" ? t : () => "";
@@ -9069,6 +9129,8 @@ function YearView({ data, t, locale }) {
 }
 
 // desktop/src/pages/App.js
+var SETTINGS_PATH = "/settings?tab=plugins&plugin=hermes-subscriptions";
+var CALENDARS_PATH = `${SETTINGS_PATH}&ppage=calendars`;
 var TAB_ICONS = {
   BarChart3: icons7.BarChart3,
   Clock: icons7.Clock,
@@ -9263,6 +9325,21 @@ function App({ ctx }) {
             jsxs17("div", {
               className: "hs-header__actions",
               children: [
+                jsxs17(Button12, {
+                  onClick: () => host4.navigate(CALENDARS_PATH),
+                  size: "sm",
+                  title: t("google_statusHint"),
+                  variant: "secondary",
+                  children: [jsx21(icons7.Cloud, { size: 13 }), jsx21("span", { children: t("google_status") })]
+                }),
+                jsx21(Button12, {
+                  "aria-label": t("palette.settings"),
+                  onClick: () => host4.navigate(SETTINGS_PATH),
+                  size: "icon-xs",
+                  title: t("palette.settings"),
+                  variant: "ghost",
+                  children: jsx21(icons7.Settings, { size: 13 })
+                }),
                 google?.connected ? jsxs17(Button12, {
                   disabled: busy === "sync",
                   onClick: () => void doSync(),

@@ -419,5 +419,9 @@
   "sortYear": "Custo anual",
   "sortAmount": "Valor",
   "sortName": "Nome",
-  "ratesIncomplete": "Algumas moedas não puderam ser convertidas — os totais por moeda são exibidos."
+  "ratesIncomplete": "Algumas moedas não puderam ser convertidas — os totais por moeda são exibidos.",
+  "settings_general": "Geral",
+  "settings_calendars": "Calendários",
+  "settings_data": "Dados",
+  "settings_about": "Sobre"
 }
