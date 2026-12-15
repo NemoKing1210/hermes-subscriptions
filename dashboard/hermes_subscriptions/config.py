@@ -1,0 +1,132 @@
+"""Versioned configuration: defaults, normalization and atomic persistence."""
+
+from __future__ import annotations
+
+import copy
+import re
+from pathlib import Path
+
+from .constants import CONFIG_VERSION, DEFAULT_REMIND_DAYS, MAX_REMIND_DAY, TABS
+from .errors import error
+from .storage import JsonStore, write_json_atomic
+
+BASE_CURRENCY_RE = re.compile(r"^[A-Za-z]{3}$")
+
+DEFAULT_CONFIG: dict = {
+    "version": CONFIG_VERSION,
+    "general": {
+        "baseCurrency": "auto",
+        "convert": True,
+        "defaultTab": "overview",
+        "horizonDays": 30,
+        "defaultRemindDays": [3, 1],
+        "chatButton": True,
+    },
+}
+
+
+def _dict(value) -> dict:
+    return value if isinstance(value, dict) else {}
+
+
+def _base_currency(value) -> str:
+    if isinstance(value, str):
+        text = value.strip()
+        if text.lower() == "auto":
+            return "auto"
+        if BASE_CURRENCY_RE.match(text):
+            return text.upper()
+    return "auto"
+
+
+def _int(value, default: int, lo: int, hi: int) -> int:
+    if isinstance(value, bool):
+        return default
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return default
+    return max(lo, min(hi, number))
+
+
+def _bool(value, default: bool) -> bool:
+    return value if isinstance(value, bool) else default
+
+
+def _remind_days(value) -> list[int]:
+    defaults = [int(day) for day in DEFAULT_REMIND_DAYS]
+    if value is None:
+        return defaults
+    if isinstance(value, str):
+        items = [part for part in re.split(r"[,\s]+", value.strip()) if part]
+    elif isinstance(value, (list, tuple)):
+        items = list(value)
+    else:
+        return defaults
+    result: set[int] = set()
+    for item in items:
+        if isinstance(item, bool):
+            continue
+        try:
+            if isinstance(item, float) and not item.is_integer():
+                continue
+            number = int(item)
+        except (TypeError, ValueError):
+            continue
+        if 0 <= number <= MAX_REMIND_DAY:
+            result.add(number)
+    if not result and value != [] and value != ():
+        return defaults
+    return sorted(result)
+
+
+def normalize_config(raw) -> dict:
+    source = _dict(raw)
+    general = _dict(source.get("general"))
+    defaults = DEFAULT_CONFIG["general"]
+    return {
+        "version": CONFIG_VERSION,
+        "general": {
+            "baseCurrency": _base_currency(general.get("baseCurrency")),
+            "convert": _bool(general.get("convert"), defaults["convert"]),
+            "defaultTab": general.get("defaultTab")
+            if isinstance(general.get("defaultTab"), str) and general.get("defaultTab") in TABS
+            else defaults["defaultTab"],
+            "horizonDays": _int(general.get("horizonDays"), defaults["horizonDays"], 7, 730),
+            "defaultRemindDays": _remind_days(general.get("defaultRemindDays")),
+            "chatButton": _bool(general.get("chatButton"), defaults["chatButton"]),
+        },
+    }
+
+
+def load_config(path: Path) -> dict:
+    store = JsonStore(Path(path))
+    raw = store.read(None)
+    if raw is None:
+        if store.last_error:
+            store.quarantine()
+        return copy.deepcopy(DEFAULT_CONFIG)
+    if not isinstance(raw, dict):
+        store.quarantine()
+        return copy.deepcopy(DEFAULT_CONFIG)
+    return normalize_config(raw)
+
+
+def _merge(base, patch):
+    result = copy.deepcopy(base)
+    for key, value in patch.items():
+        if isinstance(value, dict) and isinstance(result.get(key), dict):
+            result[key] = _merge(result[key], value)
+        else:
+            result[key] = copy.deepcopy(value)
+    return result
+
+
+def save_config(path: Path, patch) -> dict:
+    if not isinstance(patch, dict):
+        raise error("bad_request", status=400)
+    path = Path(path)
+    current = load_config(path)
+    normalized = normalize_config(_merge(current, patch))
+    write_json_atomic(path, normalized)
+    return normalized
