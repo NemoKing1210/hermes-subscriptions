@@ -359,6 +359,30 @@ test('charts avoid native title tooltips on controls', () => {
   assert.doesNotMatch(donut, /hs-card/)
 })
 
+test('calendar view builds a month grid with day details and edit actions', () => {
+  const view = read('pages/CalendarView.js')
+  for (const token of [
+    'Section',
+    'Select',
+    'ChargeRow',
+    'buildMonthCells',
+    'weekdayLabels',
+    'weekStartFor',
+    'chargesByDate',
+    'defaultSelectedDate',
+    'emptyMonthHint',
+    'markWholeMonth',
+  ]) {
+    assert.ok(view.includes(token), token)
+  }
+  assert.doesNotMatch(view, /\bPanel\b|StatCard|\bChip\b|hs-card|hs-chip/)
+  const charge = read('components/rows/ChargeRow.js')
+  assert.match(charge, /onEdit/)
+  assert.match(charge, /Tip/)
+  assert.match(charge, /icons\.Pencil/)
+  assert.match(charge, /aria-label/)
+})
+
 test('settings page also hosts plugin dialogs', () => {
   const page = read('pages/SettingsPage.js')
   for (const name of ['ConflictDialog', 'ImportDialog', 'SyncDialog']) {

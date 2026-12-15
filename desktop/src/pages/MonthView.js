@@ -14,11 +14,13 @@ import { Metric, Progress, Section } from '../components/ui.js'
 import { currencyLine, formatMoney, monthLabel } from '../format.js'
 import { $month } from '../state.js'
 
-export function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) {
+export function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit }) {
   const selected = useValue($month) || (data.timeline[0] && data.timeline[0].label)
   const month = data.timeline.find((item) => item.label === selected) || data.timeline[0]
   const allPaid = month.charges.length > 0 && month.charges.every((charge) => charge.paid)
   const base = data.base_currency
+  const entryById = new Map((data.entries || []).map((entry) => [entry.id, entry]))
+  const editCharge = onEdit ? (charge) => onEdit(entryById.get(charge.id) || charge) : undefined
 
   return jsxs('div', {
     style: { display: 'flex', flexDirection: 'column', gap: 24 },
@@ -96,7 +98,7 @@ export function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) 
                 children: month.charges.map((charge) =>
                   jsx(
                     ChargeRow,
-                    { busy, charge, locale, onTogglePaid, t },
+                    { busy, charge, locale, onEdit: editCharge, onTogglePaid, t },
                     `${charge.id || charge.name}-${charge.date}`
                   )
                 ),

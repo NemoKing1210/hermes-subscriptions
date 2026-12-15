@@ -1,9 +1,9 @@
-import { Badge } from '@hermes/plugin-sdk'
+import { Badge, Button, Tip, icons } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { formatMoney } from '../../format.js'
 import { PaidButton } from './PaidButton.js'
 
-export function ChargeRow({ charge, busy, t, locale, onTogglePaid }) {
+export function ChargeRow({ charge, busy, t, locale, onTogglePaid, onEdit }) {
   const month = (charge.date || '').slice(0, 7)
   return jsxs('div', {
     className: 'hs-row',
@@ -25,6 +25,18 @@ export function ChargeRow({ charge, busy, t, locale, onTogglePaid }) {
             onToggle: (next) => onTogglePaid(charge.id, month, next),
             paid: charge.paid,
             t,
+          })
+        : null,
+      onEdit
+        ? jsx(Tip, {
+            label: t('edit'),
+            children: jsx(Button, {
+              'aria-label': t('edit'),
+              onClick: () => onEdit(charge),
+              size: 'icon-xs',
+              variant: 'ghost',
+              children: jsx(icons.Pencil, { size: 12 }),
+            }),
           })
         : null,
     ].filter(Boolean),
