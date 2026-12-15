@@ -207,17 +207,13 @@ test('page header uses native SDK actions and an overflow menu', () => {
   }
   assert.match(app, /refreshAll/)
   assert.match(app, /copySummary/)
-  assert.doesNotMatch(app, /title:\s*t\('(?:google_statusHint|palette\.settings|syncHint|conflictsTitle|refresh|copySummaryHint)'\)/)
+  assert.doesNotMatch(
+    app,
+    /title:\s*t\('(?:google_statusHint|palette\.settings|syncHint|conflictsTitle|refresh|copySummaryHint)'\)/
+  )
   assert.match(app, /Notice/)
   assert.doesNotMatch(app, /\bPanel\b/)
-  for (const label of [
-    'google_status',
-    'palette.settings',
-    'sync',
-    'conflictsTitle',
-    'moreActions',
-    'add',
-  ]) {
+  for (const label of ['google_status', 'palette.settings', 'sync', 'conflictsTitle', 'moreActions', 'add']) {
     assert.match(app, new RegExp(label.replace('.', '\\.')))
   }
   const css = read('styles.css')

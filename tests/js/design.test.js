@@ -1,0 +1,77 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const SRC = fileURLToPath(new URL('../../desktop/src/', import.meta.url))
+
+function sources(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name)
+    if (statSync(path).isDirectory()) return sources(path)
+    return /\.(js|css)$/.test(name) ? [path] : []
+  })
+}
+
+function read(path) {
+  return readFileSync(join(SRC, path), 'utf8')
+}
+
+test('no boxed card or custom chip styling remains', () => {
+  for (const path of sources(SRC)) {
+    const text = readFileSync(path, 'utf8')
+    assert.doesNotMatch(text, /hs-card|hs-chip/, path.slice(SRC.length))
+  }
+})
+
+test('all views and settings use flat Section and native controls', () => {
+  for (const path of [
+    'pages/OverviewView.js',
+    'pages/MonthView.js',
+    'pages/UpcomingView.js',
+    'pages/YearView.js',
+    'pages/AllView.js',
+  ]) {
+    const source = read(path)
+    assert.match(source, /Section/, path)
+    assert.doesNotMatch(source, /\bPanel\b|StatCard|\bChip\b/, path)
+  }
+})
+
+test('ui.js exports only flat primitives', () => {
+  const ui = read('components/ui.js')
+  for (const name of ['Section', 'Metric', 'Progress', 'Notice', 'Line']) {
+    assert.ok(ui.includes(`export function ${name}`), name)
+  }
+  for (const name of ['Panel', 'SectionTitle', 'StatCard', 'Chip']) {
+    assert.doesNotMatch(ui, new RegExp(`export function ${name}`), name)
+  }
+})
+
+test('styles keep the header container and responsive columns', () => {
+  const css = read('styles.css')
+  assert.match(css, /\[data-panel-page-header\]\s*>\s*\[data-slot='pane-tab'\]/)
+  assert.match(css, /\.hs-page-header\s*\{[^}]*container-type:\s*inline-size/)
+  assert.match(css, /@container[^{]*\{[^@]*\.hs-columns/s)
+})
+
+test('icon/dialog/header controls have no native title props', () => {
+  const app = read('pages/App.js')
+  assert.doesNotMatch(
+    app,
+    /title:\s*t\('(?:google_statusHint|palette\.settings|syncHint|conflictsTitle|refresh|copySummaryHint)'\)/
+  )
+  for (const path of [
+    'index.js',
+    'components/rows/PaidButton.js',
+    'components/rows/FreezeButton.js',
+    'components/rows/SubRow.js',
+    'components/charts/MonthBars.js',
+  ]) {
+    assert.doesNotMatch(read(path), /title:/, path)
+  }
+  for (const path of ['components/rows/PaidButton.js', 'components/rows/FreezeButton.js', 'index.js']) {
+    assert.match(read(path), /aria-label/, path)
+  }
+})

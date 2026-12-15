@@ -44,9 +44,7 @@ export function AboutSection({ t }) {
           jsx('div', { className: 'hs-note', children: t('about_diagnosticsHint') }),
           jsx('pre', {
             className: 'hs-pre',
-            children: diagnostics.data
-              ? JSON.stringify(diagnostics.data, null, 2)
-              : t('appLoading'),
+            children: diagnostics.data ? JSON.stringify(diagnostics.data, null, 2) : t('appLoading'),
           }),
         ],
       }),

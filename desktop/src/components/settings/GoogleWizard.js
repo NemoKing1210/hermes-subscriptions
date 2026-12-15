@@ -1,13 +1,4 @@
-import {
-  Badge,
-  Button,
-  Input,
-  ListRow,
-  Textarea,
-  host,
-  queryClient,
-  useQuery,
-} from '@hermes/plugin-sdk'
+import { Badge, Button, Input, ListRow, Textarea, host, queryClient, useQuery } from '@hermes/plugin-sdk'
 import { useEffect, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
@@ -135,9 +126,7 @@ export function GoogleWizard({ t, ctx }) {
             title: t('google_token'),
             description: auth.has_token ? t('google_tokenReady') : t('google_tokenMissing'),
           }),
-          auth.client_id
-            ? jsx(ListRow, { title: t('google_clientId'), description: auth.client_id })
-            : null,
+          auth.client_id ? jsx(ListRow, { title: t('google_clientId'), description: auth.client_id }) : null,
           auth.scopes?.length
             ? jsx(ListRow, { title: t('google_scopes'), description: auth.scopes.join(', ') })
             : null,

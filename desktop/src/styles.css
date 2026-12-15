@@ -289,60 +289,11 @@
   grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
 }
 
-.hs-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid var(--ui-stroke-secondary);
-  border-radius: var(--radius-md);
-  background: var(--ui-bg-secondary);
-}
-
-.hs-card__head {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.hs-card__title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--ui-text-primary);
-}
-
 .hs-muted {
   color: var(--ui-text-tertiary);
 }
 
 .hs-soft {
-  color: var(--ui-text-secondary);
-}
-
-.hs-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--ui-bg-quaternary);
-  color: var(--ui-text-tertiary);
-  font-size: 0.625rem;
-}
-
-.hs-chip--paid {
-  background: color-mix(in srgb, var(--ui-green) 22%, transparent);
-  color: var(--ui-text-secondary);
-}
-
-.hs-chip--frozen {
-  background: color-mix(in srgb, var(--ui-orange) 22%, transparent);
-  color: var(--ui-text-secondary);
-}
-
-.hs-chip--danger {
-  background: color-mix(in srgb, var(--ui-red) 22%, transparent);
   color: var(--ui-text-secondary);
 }
 
@@ -475,19 +426,6 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-}
-
-.hs-settings-group {
-  margin-bottom: 16px;
-}
-
-.hs-settings-group__title {
-  margin-bottom: 6px;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  color: var(--ui-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .hs-settings__status {
@@ -920,49 +858,6 @@
 
 .hs-conflict-diff__label {
   color: var(--ui-text-tertiary);
-}
-
-.hs-wizard-step {
-  display: flex;
-  gap: 10px;
-}
-
-.hs-wizard-step__num {
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  line-height: 18px;
-  text-align: center;
-  border-radius: 999px;
-  background: var(--ui-bg-quaternary);
-  color: var(--ui-text-tertiary);
-  font-size: 0.625rem;
-}
-
-.hs-upcoming-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
-  border-radius: var(--radius-sm);
-}
-
-.hs-upcoming-row:hover {
-  background: var(--ui-row-hover-background);
-}
-
-.hs-import-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 8px;
-  border: 1px solid var(--ui-stroke-secondary);
-  border-radius: var(--radius-sm);
-}
-
-.hs-danger-zone {
-  border-color: color-mix(in srgb, var(--ui-red) 40%, var(--ui-stroke-secondary));
 }
 
 @container (max-width: 720px) {

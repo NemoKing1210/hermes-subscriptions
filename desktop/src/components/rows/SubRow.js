@@ -18,18 +18,14 @@ export function SubRow({ entry, busy, t, locale, onTogglePaid, onToggleFrozen, o
             className: 'hs-subrow__title',
             children: [
               jsx('span', { className: 'hs-subrow__name', children: entry.name }),
-              entry.category
-                ? jsx(Badge, { variant: 'muted', size: 'xs', children: entry.category })
-                : null,
+              entry.category ? jsx(Badge, { variant: 'muted', size: 'xs', children: entry.category }) : null,
               entry.reminder_only
                 ? jsx(Badge, { variant: 'muted', size: 'xs', children: t('reminderOnly') })
                 : null,
               entry.paid_this_month
                 ? jsx(Badge, { variant: 'success', size: 'xs', children: t('paidBadge') })
                 : null,
-              entry.frozen
-                ? jsx(Badge, { variant: 'warn', size: 'xs', children: t('frozenBadge') })
-                : null,
+              entry.frozen ? jsx(Badge, { variant: 'warn', size: 'xs', children: t('frozenBadge') }) : null,
             ].filter(Boolean),
           }),
           jsxs('div', {

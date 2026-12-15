@@ -53,62 +53,6 @@ export function Notice({ tone = 'info', icon: Icon, role, children }) {
   })
 }
 
-export function Panel({ children, style, className }) {
-  return jsx('div', {
-    className: `hs-card${className ? ` ${className}` : ''}`,
-    style,
-    children,
-  })
-}
-
-export function SectionTitle({ title, hint, right }) {
-  return jsxs('div', {
-    className: 'hs-card__head',
-    children: [
-      jsx('h2', { className: 'hs-card__title', children: title }),
-      hint ? jsx('span', { className: 'hs-note', children: hint }) : null,
-      right ? jsx('div', { style: { marginLeft: 'auto' }, children: right }) : null,
-    ].filter(Boolean),
-  })
-}
-
-export function StatCard({ label, value, sub, extra, icon: Icon, tone }) {
-  return jsxs('div', {
-    className: 'hs-card',
-    style: { gap: 4 },
-    children: [
-      jsxs('div', {
-        className: 'hs-note',
-        style: { alignItems: 'center', display: 'flex', gap: 6 },
-        children: [Icon ? jsx(Icon, { size: 12 }) : null, jsx('span', { children: label })].filter(Boolean),
-      }),
-      jsx('div', {
-        className: 'hs-num',
-        style: {
-          color: tone || 'var(--ui-text-primary)',
-          fontSize: '1rem',
-          fontWeight: 600,
-        },
-        children: value,
-      }),
-      extra || null,
-      sub ? jsx('div', { className: 'hs-note', children: sub }) : null,
-    ].filter(Boolean),
-  })
-}
-
-export function Chip({ children, tone, title }) {
-  const className =
-    tone === 'paid'
-      ? 'hs-chip hs-chip--paid'
-      : tone === 'frozen'
-        ? 'hs-chip hs-chip--frozen'
-        : tone === 'danger'
-          ? 'hs-chip hs-chip--danger'
-          : 'hs-chip'
-  return jsx('span', { className, title, children })
-}
-
 export function Progress({ paid, total, labels, locale }) {
   const share = total ? Math.max(0, Math.min(100, Math.round((paid / total) * 100))) : 0
   return jsxs('div', {

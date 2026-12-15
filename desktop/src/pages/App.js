@@ -356,7 +356,10 @@ export function App({ ctx }) {
                   className: 'hs-header__action',
                   onClick: () => $editing.set({}),
                   size: 'sm',
-                  children: [jsx(icons.Plus, { size: 13 }), jsx('span', { className: 'hs-btn-label', children: t('add') })],
+                  children: [
+                    jsx(icons.Plus, { size: 13 }),
+                    jsx('span', { className: 'hs-btn-label', children: t('add') }),
+                  ],
                 }),
               ].filter(Boolean),
             }),

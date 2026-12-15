@@ -30,13 +30,3 @@ export function numberInput({ value, min, max, onChange }) {
     },
   })
 }
-
-export function Group({ title, children }) {
-  return jsxs('section', {
-    className: 'hs-settings-group',
-    children: [
-      jsx('h3', { className: 'hs-settings-group__title', children: title }),
-      jsx('div', { className: 'hs-settings-section', children }),
-    ],
-  })
-}

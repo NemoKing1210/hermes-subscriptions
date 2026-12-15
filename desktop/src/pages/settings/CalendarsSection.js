@@ -84,7 +84,10 @@ export function CalendarsSection({ t, ctx }) {
                   onClick: () => $conflictOpen.set(true),
                   size: 'xs',
                   variant: 'secondary',
-                  children: [jsx('span', { children: t('conflictsTitle') }), jsx('span', { children: data.conflicts_count, })],
+                  children: [
+                    jsx('span', { children: t('conflictsTitle') }),
+                    jsx('span', { children: data.conflicts_count }),
+                  ],
                 })
               : null,
           ].filter(Boolean),

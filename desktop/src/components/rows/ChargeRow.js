@@ -10,9 +10,7 @@ export function ChargeRow({ charge, busy, t, locale, onTogglePaid }) {
     children: [
       jsx('span', { className: 'hs-row__date', children: charge.date }),
       jsx('span', { className: 'hs-row__name', children: charge.name }),
-      charge.category
-        ? jsx(Badge, { variant: 'muted', size: 'xs', children: charge.category })
-        : null,
+      charge.category ? jsx(Badge, { variant: 'muted', size: 'xs', children: charge.category }) : null,
       charge.paid ? jsx(Badge, { variant: 'success', size: 'xs', children: t('paidBadge') }) : null,
       charge.passed && !charge.paid
         ? jsx(Badge, { variant: 'muted', size: 'xs', children: t('passed') })
