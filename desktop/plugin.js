@@ -6241,7 +6241,7 @@ function injectStyles(doc, css) {
 
 // desktop/src/pages/App.js
 import {
-  Badge as Badge2,
+  Badge as Badge3,
   Button as Button12,
   DropdownMenu,
   DropdownMenuContent,
@@ -8323,33 +8323,33 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
 }
 
 // desktop/src/pages/MonthView.js
-import { Button as Button11, EmptyState as EmptyState2, useValue as useValue5 } from "@hermes/plugin-sdk";
+import {
+  Button as Button11,
+  EmptyState as EmptyState2,
+  Select as Select3,
+  SelectContent as SelectContent3,
+  SelectItem as SelectItem3,
+  SelectTrigger as SelectTrigger3,
+  SelectValue as SelectValue3,
+  useValue as useValue5
+} from "@hermes/plugin-sdk";
 import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
 
 // desktop/src/components/rows/ChargeRow.js
+import { Badge } from "@hermes/plugin-sdk";
 import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 function ChargeRow({ charge, busy, t, locale, onTogglePaid }) {
   const month = (charge.date || "").slice(0, 7);
   return jsxs10("div", {
     className: "hs-row",
     children: [
-      jsx14("div", {
-        className: "hs-num hs-soft",
-        style: { flexShrink: 0, width: 92, fontSize: "0.6875rem" },
-        children: charge.date
-      }),
-      jsx14("div", {
-        className: "truncate",
-        style: { flex: 1, minWidth: 0, fontSize: "0.75rem" },
-        title: charge.name,
-        children: charge.name
-      }),
-      charge.category ? jsx14(Chip, { children: charge.category }) : null,
-      charge.paid ? jsx14(Chip, { tone: "paid", children: t("paidBadge") }) : null,
-      charge.passed && !charge.paid ? jsx14(Chip, { children: t("passed") }) : null,
-      jsx14("div", {
-        className: "hs-num",
-        style: { flexShrink: 0, textAlign: "right", width: 92, fontSize: "0.75rem", fontWeight: 500 },
+      jsx14("span", { className: "hs-row__date", children: charge.date }),
+      jsx14("span", { className: "hs-row__name", children: charge.name }),
+      charge.category ? jsx14(Badge, { variant: "muted", size: "xs", children: charge.category }) : null,
+      charge.paid ? jsx14(Badge, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+      charge.passed && !charge.paid ? jsx14(Badge, { variant: "muted", size: "xs", children: t("passed") }) : null,
+      jsx14("span", {
+        className: "hs-row__amount",
         children: formatMoney(charge.amount, charge.currency, locale)
       }),
       onTogglePaid ? jsx14(PaidButton, {
@@ -8369,43 +8369,46 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) {
   const allPaid = month.charges.length > 0 && month.charges.every((charge) => charge.paid);
   const base = data.base_currency;
   return jsxs11("div", {
-    style: { display: "flex", flexDirection: "column", gap: 16 },
+    style: { display: "flex", flexDirection: "column", gap: 24 },
     children: [
-      jsx15("div", {
-        style: { alignItems: "center", display: "flex", flexWrap: "wrap", gap: 6 },
-        children: data.timeline.map((item) => {
-          const active = item.label === month.label;
-          return jsx15(
-            "button",
-            {
-              "aria-pressed": active,
-              onClick: () => $month.set(item.label),
-              style: {
-                background: active ? "var(--ui-control-active-background)" : "var(--ui-bg-quaternary)",
-                border: "none",
-                borderRadius: 999,
-                color: active ? "var(--ui-text-primary)" : "var(--ui-text-secondary)",
-                cursor: "pointer",
-                fontSize: "0.6875rem",
-                padding: "3px 10px"
-              },
-              type: "button",
-              children: `${monthLabel(item.year, item.month, locale)}${item.total.value ? ` · ${formatMoney(item.total.value, base, locale)}` : ""}`
-            },
-            item.label
-          );
-        })
+      jsxs11("div", {
+        className: "hs-toolbar",
+        children: [
+          jsx15("span", { className: "hs-toolbar__label", children: t("monthCol") }),
+          jsxs11(Select3, {
+            onValueChange: (value) => $month.set(value),
+            value: month.label,
+            children: [
+              jsx15(SelectTrigger3, {
+                className: "hs-select-trigger",
+                children: jsx15(SelectValue3, {})
+              }),
+              jsx15(SelectContent3, {
+                children: data.timeline.map(
+                  (item) => jsx15(
+                    SelectItem3,
+                    {
+                      value: item.label,
+                      children: `${monthLabel(item.year, item.month, locale)}${item.total.value ? ` · ${formatMoney(item.total.value, base, locale)}` : ""}`
+                    },
+                    item.label
+                  )
+                )
+              })
+            ]
+          })
+        ]
       }),
       jsxs11("div", {
-        className: "hs-grid",
+        className: "hs-summary",
         children: [
-          jsx15(StatCard, {
-            icon: void 0,
+          jsx15(Metric, {
+            emphasis: true,
             label: t("monthTotal"),
             sub: `${month.charges.length} · ${currencyLine(month.by_currency, locale)}`,
             value: formatMoney(month.total.value, base, locale)
           }),
-          jsx15(StatCard, {
+          jsx15(Metric, {
             extra: jsx15(Progress, {
               labels: { paid: t("paid"), planned: t("planned") },
               locale,
@@ -8417,28 +8420,26 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) {
             tone: "var(--ui-green)",
             value: formatMoney(month.paid_total.value, base, locale)
           }),
-          jsx15(StatCard, {
+          jsx15(Metric, {
             label: t("statPlanned"),
             sub: currencyLine(month.unpaid_by_currency, locale),
             value: formatMoney(month.unpaid_total.value, base, locale)
           })
         ]
       }),
-      jsxs11(Panel, {
+      jsxs11(Section, {
+        aside: jsx15(Button11, {
+          disabled: busy,
+          onClick: () => onMonthPaid && onMonthPaid(month.label, !allPaid),
+          size: "sm",
+          variant: "secondary",
+          children: allPaid ? t("unmarkWholeMonth") : t("markWholeMonth")
+        }),
+        hint: month.is_current ? t("thisMonthHint") : t("monthHint"),
+        title: monthLabel(month.year, month.month, locale),
         children: [
-          jsx15(SectionTitle, {
-            hint: month.is_current ? t("thisMonthHint") : t("monthHint"),
-            right: jsx15(Button11, {
-              disabled: busy,
-              onClick: () => onMonthPaid && onMonthPaid(month.label, !allPaid),
-              size: "sm",
-              variant: "secondary",
-              children: allPaid ? t("unmarkWholeMonth") : t("markWholeMonth")
-            }),
-            title: monthLabel(month.year, month.month, locale)
-          }),
           month.charges.length ? jsx15("div", {
-            style: { display: "flex", flexDirection: "column" },
+            className: "hs-list",
             children: month.charges.map(
               (charge) => jsx15(
                 ChargeRow,
@@ -8454,7 +8455,7 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) {
 }
 
 // desktop/src/pages/OverviewView.js
-import { Badge, icons as icons5 } from "@hermes/plugin-sdk";
+import { Badge as Badge2, icons as icons5 } from "@hermes/plugin-sdk";
 import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
 
 // desktop/src/components/charts/Donut.js
@@ -8814,7 +8815,7 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
                       children: [
                         jsx18("span", { className: "hs-row__date", children: entry.next_charge }),
                         jsx18("span", { className: "hs-row__name", children: entry.name }),
-                        entry.paid_this_month ? jsx18(Badge, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+                        entry.paid_this_month ? jsx18(Badge2, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
                         jsx18("span", {
                           className: "hs-row__meta",
                           children: daysLabel(entry.days_left, t, locale)
@@ -9361,7 +9362,7 @@ function App({ ctx }) {
           style: { borderBottom: "none", padding: 0, flex: 1 },
           children: [
             jsx21("h1", { className: "hs-header__title", children: t("pageTitle") }),
-            jsx21(Badge2, {
+            jsx21(Badge3, {
               className: "hs-header__count hs-num",
               variant: "muted",
               children: data.entries.length
@@ -10066,16 +10067,16 @@ import { ListRow as ListRow4, Switch as Switch3, host as host7, queryClient as q
 import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/controls.js
-import { Input as Input4, Select as Select3, SelectContent as SelectContent3, SelectItem as SelectItem3, SelectTrigger as SelectTrigger3, SelectValue as SelectValue3 } from "@hermes/plugin-sdk";
+import { Input as Input4, Select as Select4, SelectContent as SelectContent4, SelectItem as SelectItem4, SelectTrigger as SelectTrigger4, SelectValue as SelectValue4 } from "@hermes/plugin-sdk";
 import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
 function select(value, options, onChange) {
-  return jsxs21(Select3, {
+  return jsxs21(Select4, {
     value,
     onValueChange: onChange,
     children: [
-      jsx25(SelectTrigger3, { className: "hs-select-trigger", children: jsx25(SelectValue3, {}) }),
-      jsx25(SelectContent3, {
-        children: options.map(([id, label]) => jsx25(SelectItem3, { value: id, children: label }, id))
+      jsx25(SelectTrigger4, { className: "hs-select-trigger", children: jsx25(SelectValue4, {}) }),
+      jsx25(SelectContent4, {
+        children: options.map(([id, label]) => jsx25(SelectItem4, { value: id, children: label }, id))
       })
     ]
   });
@@ -10581,7 +10582,7 @@ function settingsPage(ctx, pick) {
 }
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 2px 20px;\n  border-left: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-metric:first-child {\n  padding-left: 0;\n  border-left: none;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: right;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-left: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n}\n\n.hs-header {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  flex-shrink: 0;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-header__title {\n  margin: 0;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n  white-space: nowrap;\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 0 16px 4px;\n  flex-shrink: 0;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-card {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hs-card__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-card__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-chip--paid {\n  background: color-mix(in srgb, var(--ui-green) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--frozen {\n  background: color-mix(in srgb, var(--ui-orange) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--danger {\n  background: color-mix(in srgb, var(--ui-red) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: right;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.6875rem;\n}\n\n.hs-table th {\n  text-align: left;\n  padding: 4px 8px;\n  color: var(--ui-text-tertiary);\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  font-weight: 500;\n}\n\n.hs-table td {\n  padding: 6px 8px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings-group {\n  margin-bottom: 16px;\n}\n\n.hs-settings-group__title {\n  margin-bottom: 6px;\n  font-size: 0.6875rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 8px;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-secondary);\n  font-size: 0.625rem;\n  white-space: pre-wrap;\n  max-height: 220px;\n  overflow: auto;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-wizard-step {\n  display: flex;\n  gap: 10px;\n}\n\n.hs-wizard-step__num {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  line-height: 18px;\n  text-align: center;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-upcoming-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-upcoming-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-import-item {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n}\n\n.hs-danger-zone {\n  border-color: color-mix(in srgb, var(--ui-red) 40%, var(--ui-stroke-secondary));\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    padding: 8px 12px;\n  }\n\n  .hs-header__meta,\n  .hs-header__count,\n  .hs-btn-label {\n    display: none;\n  }\n\n  .hs-header__actions {\n    margin-left: 0;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-bottom: 14px;\n}\n";
+var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 2px 20px;\n  border-left: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-metric:first-child {\n  padding-left: 0;\n  border-left: none;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: right;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-left: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n}\n\n.hs-header {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  flex-shrink: 0;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-header__title {\n  margin: 0;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n  white-space: nowrap;\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 0 16px 4px;\n  flex-shrink: 0;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-card {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hs-card__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-card__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-chip--paid {\n  background: color-mix(in srgb, var(--ui-green) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--frozen {\n  background: color-mix(in srgb, var(--ui-orange) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--danger {\n  background: color-mix(in srgb, var(--ui-red) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: right;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.6875rem;\n}\n\n.hs-table th {\n  text-align: left;\n  padding: 4px 8px;\n  color: var(--ui-text-tertiary);\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  font-weight: 500;\n}\n\n.hs-table td {\n  padding: 6px 8px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings-group {\n  margin-bottom: 16px;\n}\n\n.hs-settings-group__title {\n  margin-bottom: 6px;\n  font-size: 0.6875rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.hs-toolbar__label {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 8px;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-secondary);\n  font-size: 0.625rem;\n  white-space: pre-wrap;\n  max-height: 220px;\n  overflow: auto;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-wizard-step {\n  display: flex;\n  gap: 10px;\n}\n\n.hs-wizard-step__num {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  line-height: 18px;\n  text-align: center;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-upcoming-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-upcoming-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-import-item {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n}\n\n.hs-danger-zone {\n  border-color: color-mix(in srgb, var(--ui-red) 40%, var(--ui-stroke-secondary));\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    padding: 8px 12px;\n  }\n\n  .hs-header__meta,\n  .hs-header__count,\n  .hs-btn-label {\n    display: none;\n  }\n\n  .hs-header__actions {\n    margin-left: 0;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-bottom: 14px;\n}\n";
 
 // desktop/src/index.js
 function ComposerButton({ label }) {

@@ -1,7 +1,16 @@
-import { Button, EmptyState, useValue } from '@hermes/plugin-sdk'
+import {
+  Button,
+  EmptyState,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  useValue,
+} from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { ChargeRow } from '../components/rows/ChargeRow.js'
-import { Panel, Progress, SectionTitle, StatCard } from '../components/ui.js'
+import { Metric, Progress, Section } from '../components/ui.js'
 import { currencyLine, formatMoney, monthLabel } from '../format.js'
 import { $month } from '../state.js'
 
@@ -12,43 +21,46 @@ export function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) 
   const base = data.base_currency
 
   return jsxs('div', {
-    style: { display: 'flex', flexDirection: 'column', gap: 16 },
+    style: { display: 'flex', flexDirection: 'column', gap: 24 },
     children: [
-      jsx('div', {
-        style: { alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 6 },
-        children: data.timeline.map((item) => {
-          const active = item.label === month.label
-          return jsx(
-            'button',
-            {
-              'aria-pressed': active,
-              onClick: () => $month.set(item.label),
-              style: {
-                background: active ? 'var(--ui-control-active-background)' : 'var(--ui-bg-quaternary)',
-                border: 'none',
-                borderRadius: 999,
-                color: active ? 'var(--ui-text-primary)' : 'var(--ui-text-secondary)',
-                cursor: 'pointer',
-                fontSize: '0.6875rem',
-                padding: '3px 10px',
-              },
-              type: 'button',
-              children: `${monthLabel(item.year, item.month, locale)}${item.total.value ? ` · ${formatMoney(item.total.value, base, locale)}` : ''}`,
-            },
-            item.label
-          )
-        }),
+      jsxs('div', {
+        className: 'hs-toolbar',
+        children: [
+          jsx('span', { className: 'hs-toolbar__label', children: t('monthCol') }),
+          jsxs(Select, {
+            onValueChange: (value) => $month.set(value),
+            value: month.label,
+            children: [
+              jsx(SelectTrigger, {
+                className: 'hs-select-trigger',
+                children: jsx(SelectValue, {}),
+              }),
+              jsx(SelectContent, {
+                children: data.timeline.map((item) =>
+                  jsx(
+                    SelectItem,
+                    {
+                      value: item.label,
+                      children: `${monthLabel(item.year, item.month, locale)}${item.total.value ? ` · ${formatMoney(item.total.value, base, locale)}` : ''}`,
+                    },
+                    item.label
+                  )
+                ),
+              }),
+            ],
+          }),
+        ],
       }),
       jsxs('div', {
-        className: 'hs-grid',
+        className: 'hs-summary',
         children: [
-          jsx(StatCard, {
-            icon: undefined,
+          jsx(Metric, {
+            emphasis: true,
             label: t('monthTotal'),
             sub: `${month.charges.length} · ${currencyLine(month.by_currency, locale)}`,
             value: formatMoney(month.total.value, base, locale),
           }),
-          jsx(StatCard, {
+          jsx(Metric, {
             extra: jsx(Progress, {
               labels: { paid: t('paid'), planned: t('planned') },
               locale,
@@ -60,29 +72,27 @@ export function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) 
             tone: 'var(--ui-green)',
             value: formatMoney(month.paid_total.value, base, locale),
           }),
-          jsx(StatCard, {
+          jsx(Metric, {
             label: t('statPlanned'),
             sub: currencyLine(month.unpaid_by_currency, locale),
             value: formatMoney(month.unpaid_total.value, base, locale),
           }),
         ],
       }),
-      jsxs(Panel, {
+      jsxs(Section, {
+        aside: jsx(Button, {
+          disabled: busy,
+          onClick: () => onMonthPaid && onMonthPaid(month.label, !allPaid),
+          size: 'sm',
+          variant: 'secondary',
+          children: allPaid ? t('unmarkWholeMonth') : t('markWholeMonth'),
+        }),
+        hint: month.is_current ? t('thisMonthHint') : t('monthHint'),
+        title: monthLabel(month.year, month.month, locale),
         children: [
-          jsx(SectionTitle, {
-            hint: month.is_current ? t('thisMonthHint') : t('monthHint'),
-            right: jsx(Button, {
-              disabled: busy,
-              onClick: () => onMonthPaid && onMonthPaid(month.label, !allPaid),
-              size: 'sm',
-              variant: 'secondary',
-              children: allPaid ? t('unmarkWholeMonth') : t('markWholeMonth'),
-            }),
-            title: monthLabel(month.year, month.month, locale),
-          }),
           month.charges.length
             ? jsx('div', {
-                style: { display: 'flex', flexDirection: 'column' },
+                className: 'hs-list',
                 children: month.charges.map((charge) =>
                   jsx(
                     ChargeRow,

@@ -440,6 +440,18 @@
   min-width: 160px;
 }
 
+.hs-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hs-toolbar__label {
+  font-size: 0.75rem;
+  color: var(--ui-text-tertiary);
+}
+
 .hs-input--num {
   width: 96px;
 }

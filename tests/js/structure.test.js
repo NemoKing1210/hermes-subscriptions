@@ -241,6 +241,22 @@ test('overview uses flat sections and summary metrics', () => {
   assert.doesNotMatch(overview, /\bPanel\b|StatCard|\bChip\b|hs-card|hs-chip/)
 })
 
+test('month view uses a select navigator and flat summary sections', () => {
+  const month = read('pages/MonthView.js')
+  for (const token of ['Select', 'Section', 'Metric', 'Progress']) {
+    assert.ok(month.includes(token), token)
+  }
+  assert.doesNotMatch(month, /\bPanel\b|StatCard|\bChip\b|hs-card|hs-chip/)
+  const charge = read('components/rows/ChargeRow.js')
+  assert.match(charge, /Badge/)
+  assert.doesNotMatch(charge, /\bChip\b|hs-chip/)
+  for (const path of ['components/rows/PaidButton.js', 'components/rows/FreezeButton.js']) {
+    assert.match(read(path), /Tip/)
+    assert.match(read(path), /aria-label/)
+    assert.doesNotMatch(read(path), /title:/)
+  }
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []
