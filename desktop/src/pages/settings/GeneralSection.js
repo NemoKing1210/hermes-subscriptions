@@ -1,4 +1,4 @@
-import { Input, ListRow, Switch } from '@hermes/plugin-sdk'
+import { Input, ListRow, ToggleRow } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { CURRENCIES, TAB_IDS } from '../../const.js'
 import { select } from './controls.js'
@@ -19,14 +19,11 @@ export function GeneralSection({ config, save, t }) {
           (value) => patch({ baseCurrency: value })
         ),
       }),
-      jsx(ListRow, {
-        title: t('settings_convert'),
+      jsx(ToggleRow, {
+        checked: general.convert !== false,
         description: t('settings_convertHint'),
-        action: jsx(Switch, {
-          checked: general.convert !== false,
-          onCheckedChange: (value) => patch({ convert: !!value }),
-          size: 'xs',
-        }),
+        label: t('settings_convert'),
+        onChange: (value) => patch({ convert: !!value }),
       }),
       jsx(ListRow, {
         title: t('settings_defaultTab'),
@@ -71,13 +68,10 @@ export function GeneralSection({ config, save, t }) {
           },
         }),
       }),
-      jsx(ListRow, {
-        title: t('settings_chatButton'),
-        action: jsx(Switch, {
-          checked: general.chatButton !== false,
-          onCheckedChange: (value) => patch({ chatButton: !!value }),
-          size: 'xs',
-        }),
+      jsx(ToggleRow, {
+        checked: general.chatButton !== false,
+        label: t('settings_chatButton'),
+        onChange: (value) => patch({ chatButton: !!value }),
       }),
     ],
   })

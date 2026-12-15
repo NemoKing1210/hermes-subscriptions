@@ -288,6 +288,21 @@ test('all view and subscription row use flat list primitives', () => {
   assert.doesNotMatch(row, /title:/)
 })
 
+test('settings shell uses native tabs and native toggle rows', () => {
+  const page = read('pages/SettingsPage.js')
+  for (const token of ['Tabs', 'TabsList', 'TabsTrigger', 'Skeleton', 'saveConfig']) {
+    assert.ok(page.includes(token), token)
+  }
+  assert.doesNotMatch(page, /variant:\s*'primary'/)
+  const general = read('pages/settings/GeneralSection.js')
+  for (const token of ['ToggleRow', 'ListRow', 'save']) {
+    assert.ok(general.includes(token), token)
+  }
+  assert.match(general, /convert:/)
+  assert.match(general, /chatButton:/)
+  assert.doesNotMatch(general, /hs-card|Panel/)
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []

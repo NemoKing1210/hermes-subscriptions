@@ -711,6 +711,8 @@
 .hs-settings__tabs {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-start;
   gap: 6px;
+  height: auto;
   margin-bottom: 14px;
 }

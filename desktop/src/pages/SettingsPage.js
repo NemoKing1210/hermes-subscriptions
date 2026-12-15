@@ -1,4 +1,12 @@
-import { Button, usePluginI18n, useQuery, queryClient } from '@hermes/plugin-sdk'
+import {
+  Skeleton,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  queryClient,
+  usePluginI18n,
+  useQuery,
+} from '@hermes/plugin-sdk'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
@@ -72,7 +80,14 @@ export function SettingsPage({ section = 'general', ctx }) {
 
   const renderSection = () => {
     if (config.isPending) {
-      return jsx('p', { className: 'hs-note', children: t('appLoading') })
+      return jsxs('div', {
+        className: 'hs-stack',
+        children: [
+          jsx(Skeleton, { style: { height: 56, width: '100%' } }),
+          jsx(Skeleton, { style: { height: 56, width: '100%' } }),
+          jsx(Skeleton, { style: { height: 56, width: '100%' } }),
+        ],
+      })
     }
     const shared = { api, config: config.data, t, ctx, save }
     if (activeSection === 'calendars') return jsx(CalendarsSection, shared)
@@ -84,6 +99,23 @@ export function SettingsPage({ section = 'general', ctx }) {
   return jsxs('div', {
     className: 'hs-settings-section',
     children: [
+      jsx(Tabs, {
+        onValueChange: (value) => setActiveSection(value),
+        value: activeSection,
+        children: jsx(TabsList, {
+          className: 'hs-settings__tabs',
+          children: SETTINGS_SECTIONS.map((id) =>
+            jsx(
+              TabsTrigger,
+              {
+                value: id,
+                children: t(TITLES[id]),
+              },
+              id
+            )
+          ),
+        }),
+      }),
       status !== 'idle'
         ? jsx('div', {
             className: `hs-settings__status${status === 'error' ? ' hs-settings__error' : ''}`,
@@ -97,24 +129,6 @@ export function SettingsPage({ section = 'general', ctx }) {
                   : t('settings_saved'),
           })
         : null,
-      jsx('div', {
-        className: 'hs-settings__tabs',
-        role: 'tablist',
-        children: SETTINGS_SECTIONS.map((id) =>
-          jsx(
-            Button,
-            {
-              'aria-selected': activeSection === id,
-              onClick: () => setActiveSection(id),
-              role: 'tab',
-              size: 'sm',
-              variant: activeSection === id ? 'primary' : 'ghost',
-              children: t(TITLES[id]),
-            },
-            id
-          )
-        ),
-      }),
       renderSection(),
     ],
   })
