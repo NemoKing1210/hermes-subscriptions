@@ -6241,7 +6241,7 @@ function injectStyles(doc, css) {
 
 // desktop/src/pages/App.js
 import {
-  Badge as Badge5,
+  Badge as Badge6,
   Button as Button11,
   DropdownMenu,
   DropdownMenuContent,
@@ -6768,7 +6768,7 @@ import {
   useValue
 } from "@hermes/plugin-sdk";
 import { useEffect, useState } from "react";
-import { jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
+import { jsx as jsx2, jsxs } from "react/jsx-runtime";
 
 // desktop/src/lib/conflicts.js
 var ACTIONS = {
@@ -6836,8 +6836,412 @@ var $importOpen = atom(false);
 var $syncOpen = atom(false);
 var $importIncludeUnmarked = atom(false);
 
+// desktop/src/components/dialogs/ConflictDialog.js
+var DESTRUCTIVE = /* @__PURE__ */ new Set(["delete_local", "delete_remote"]);
+function ConflictDialog({ t }) {
+  const api = getApi();
+  const open = useValue($conflictOpen);
+  const conflicts = useQuery({
+    queryKey: [ID, "conflicts"],
+    queryFn: () => api.googleConflicts(),
+    enabled: open,
+    staleTime: 0
+  });
+  const [drafts, setDrafts] = useState({});
+  const [notice, setNotice] = useState("");
+  const [confirm, setConfirm] = useState(null);
+  const items = conflicts.data?.items || [];
+  useEffect(() => {
+    if (!open) {
+      setDrafts({});
+      setNotice("");
+      setConfirm(null);
+    }
+  }, [open]);
+  const apply = async (conflict, draft) => {
+    setNotice("");
+    let resolution;
+    try {
+      resolution = buildResolution(conflict, draft);
+    } catch (err) {
+      setNotice(t(err.message === "invalid_action" ? "conflictChooseAction" : "conflictChooseField"));
+      return;
+    }
+    try {
+      await api.resolveConflict(conflict.id, resolution);
+      await queryClient2.invalidateQueries?.({ queryKey: [ID] });
+      await conflicts.refetch?.();
+    } catch (err) {
+      const text = errorText(t, err);
+      const raw = String(err?.message || "");
+      if (raw.includes("conflict_stale") || text.includes("conflict_stale")) {
+        setNotice(t("conflictStaleNotice"));
+        await conflicts.refetch?.();
+        await queryClient2.invalidateQueries?.({ queryKey: [ID, "overview"] });
+        return;
+      }
+      setNotice(text);
+    }
+  };
+  const submit = (conflict) => {
+    const draft = drafts[conflict.id];
+    if (conflict.kind === "field_conflict") {
+      void apply(conflict, draft);
+      return;
+    }
+    if (DESTRUCTIVE.has(draft)) {
+      setConfirm({ conflict, draft });
+      return;
+    }
+    void apply(conflict, draft);
+  };
+  const setChoice = (conflictId, field, value) => setDrafts((current) => ({
+    ...current,
+    [conflictId]: { ...current[conflictId] || {}, [field]: value }
+  }));
+  const setAction = (conflictId, action) => setDrafts((current) => ({ ...current, [conflictId]: action }));
+  return jsxs(Dialog, {
+    onOpenChange: (value) => !value && $conflictOpen.set(false),
+    open,
+    children: [
+      jsxs(DialogContent, {
+        children: [
+          jsxs(DialogHeader, {
+            children: [
+              jsx2(DialogTitle, { children: t("conflictsTitle") }),
+              jsx2(DialogDescription, { children: t("conflictsHint") })
+            ]
+          }),
+          notice ? jsx2("p", { className: "hs-error", role: "alert", children: notice }) : null,
+          conflicts.isPending ? jsx2(Skeleton, { style: { height: 96, width: "100%" } }) : items.length === 0 ? jsx2("p", { className: "hs-note", children: t("conflictsEmpty") }) : jsxs("div", {
+            role: "region",
+            "aria-label": t("conflictsTitle"),
+            children: items.map((conflict) => {
+              const rows = conflictFieldRows(conflict, t);
+              const actions = conflictActions(conflict.kind);
+              const draft = drafts[conflict.id];
+              return jsxs(
+                "div",
+                {
+                  className: "hs-conflict",
+                  children: [
+                    jsxs("div", {
+                      className: "hs-conflict__head",
+                      children: [
+                        jsx2("h3", {
+                          className: "hs-conflict__title",
+                          children: t(`conflictKind_${conflict.kind}`)
+                        }),
+                        conflict.eventId ? jsx2("span", { className: "hs-note hs-code", children: conflict.eventId }) : null
+                      ].filter(Boolean)
+                    }),
+                    conflict.local || conflict.remote ? jsxs("div", {
+                      className: "hs-conflict-diff",
+                      children: [
+                        jsx2("span", {
+                          className: "hs-conflict-diff__label",
+                          children: t("conflictLocal")
+                        }),
+                        jsx2("span", {
+                          className: "hs-conflict-diff__label",
+                          children: t("conflictRemote")
+                        })
+                      ]
+                    }) : null,
+                    rows.length ? rows.map(
+                      (row) => jsxs(
+                        "div",
+                        {
+                          className: "hs-stack hs-stack--sm",
+                          children: [
+                            jsx2("div", { className: "hs-note", children: row.label }),
+                            jsxs("div", {
+                              style: {
+                                alignItems: "center",
+                                display: "flex",
+                                gap: 8,
+                                flexWrap: "wrap"
+                              },
+                              children: [
+                                jsx2("span", { className: "hs-num", children: row.local }),
+                                jsx2(SegmentedControl, {
+                                  onChange: (value) => setChoice(conflict.id, row.field, value),
+                                  options: [
+                                    { id: "local", label: t("keepLocal") },
+                                    { id: "remote", label: t("keepRemote") }
+                                  ],
+                                  value: draft && draft[row.field] ? draft[row.field] : "local"
+                                }),
+                                jsx2("span", { className: "hs-num", children: row.remote })
+                              ]
+                            })
+                          ]
+                        },
+                        row.field
+                      )
+                    ) : null,
+                    actions.length ? jsx2("div", {
+                      className: "hs-conflict__actions",
+                      children: actions.map(
+                        (action) => jsx2(
+                          Button,
+                          {
+                            onClick: () => setAction(conflict.id, action),
+                            size: "xs",
+                            variant: draft === action ? "secondary" : "ghost",
+                            children: conflictActionLabel(conflict.kind, action, t)
+                          },
+                          action
+                        )
+                      )
+                    }) : null,
+                    conflict.local || conflict.remote ? jsx2("div", {
+                      className: "hs-note hs-code",
+                      children: `${t("conflictLocal")}: ${JSON.stringify(conflict.local)} · ${t("conflictRemote")}: ${JSON.stringify(conflict.remote)}`
+                    }) : null,
+                    jsx2("div", {
+                      style: { display: "flex", justifyContent: "flex-end", gap: 8 },
+                      children: jsx2(Button, {
+                        onClick: () => submit(conflict),
+                        size: "xs",
+                        children: t("conflictApply")
+                      })
+                    })
+                  ].filter(Boolean)
+                },
+                conflict.id
+              );
+            })
+          }),
+          jsx2(DialogFooter, {
+            children: jsx2(Button, {
+              onClick: () => $conflictOpen.set(false),
+              variant: "ghost",
+              children: t("close")
+            })
+          })
+        ]
+      }),
+      confirm ? jsx2(ConfirmDialog2, {
+        confirmLabel: conflictActionLabel(confirm.conflict.kind, confirm.draft, t),
+        description: t("conflictDestructiveConfirm"),
+        destructive: true,
+        onClose: () => setConfirm(null),
+        onConfirm: async () => {
+          const pending = confirm;
+          setConfirm(null);
+          await apply(pending.conflict, pending.draft);
+        },
+        open: true,
+        title: t("conflictDestructiveTitle")
+      }) : null
+    ].filter(Boolean)
+  });
+}
+
+// desktop/src/components/dialogs/ImportDialog.js
+import {
+  Badge,
+  Button as Button2,
+  Dialog as Dialog2,
+  DialogContent as DialogContent2,
+  DialogDescription as DialogDescription2,
+  DialogFooter as DialogFooter2,
+  DialogHeader as DialogHeader2,
+  DialogTitle as DialogTitle2,
+  SegmentedControl as SegmentedControl2,
+  Skeleton as Skeleton2,
+  Switch,
+  host as host2,
+  queryClient as queryClient3,
+  useQuery as useQuery2,
+  useValue as useValue2
+} from "@hermes/plugin-sdk";
+import { useEffect as useEffect2, useState as useState2 } from "react";
+import { jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
+var IMPORT_ACTIONS = ["create", "link", "skip"];
+function ImportDialog({ t }) {
+  const api = getApi();
+  const open = useValue2($importOpen);
+  const includeUnmarked = useValue2($importIncludeUnmarked);
+  const [actions, setActions] = useState2({});
+  const [busy, setBusy] = useState2("");
+  const [error, setError] = useState2("");
+  const preview = useQuery2({
+    queryKey: [ID, "import", includeUnmarked],
+    queryFn: () => api.googleImportPreview({ includeUnmarked }),
+    enabled: open,
+    staleTime: 0
+  });
+  const items = preview.data?.items || [];
+  useEffect2(() => {
+    if (!open || !preview.data) return;
+    const next = {};
+    for (const item of preview.data.items || []) {
+      if (item.matchedSubscriptionId) next[item.remoteId] = "link";
+      else next[item.remoteId] = "create";
+    }
+    setActions(next);
+    setError("");
+  }, [open, preview.data]);
+  const apply = async () => {
+    if (!items.length) {
+      $importOpen.set(false);
+      return;
+    }
+    setBusy("apply");
+    setError("");
+    try {
+      const eventIds = items.map((item) => item.remoteId).filter((id) => actions[id] !== "skip");
+      const result = await api.googleImportApply({ eventIds, actions });
+      host2.notify({ kind: "info", message: t("importDone", { count: result.imported + result.linked }) });
+      await queryClient3.invalidateQueries?.({ queryKey: [ID] });
+      $importOpen.set(false);
+    } catch (err) {
+      setError(errorText(t, err));
+    } finally {
+      setBusy("");
+    }
+  };
+  const skip = async () => {
+    setBusy("skip");
+    setError("");
+    try {
+      await api.googleImportSkip();
+      await queryClient3.invalidateQueries?.({ queryKey: [ID] });
+      $importOpen.set(false);
+    } catch (err) {
+      setError(errorText(t, err));
+    } finally {
+      setBusy("");
+    }
+  };
+  return jsx3(Dialog2, {
+    onOpenChange: (value) => !value && $importOpen.set(false),
+    open,
+    children: jsxs2(DialogContent2, {
+      children: [
+        jsxs2(DialogHeader2, {
+          children: [
+            jsx3(DialogTitle2, { children: t("importTitle") }),
+            jsx3(DialogDescription2, { children: t("importHint") })
+          ]
+        }),
+        jsxs2("div", {
+          className: "hs-row",
+          children: [
+            jsx3(Switch, {
+              "aria-label": t("importIncludeUnmarked"),
+              checked: includeUnmarked,
+              onCheckedChange: (value) => $importIncludeUnmarked.set(!!value),
+              size: "xs"
+            }),
+            jsx3("span", { className: "hs-note", children: t("importIncludeUnmarked") })
+          ]
+        }),
+        error ? jsx3("p", { className: "hs-error", role: "alert", children: error }) : null,
+        preview.isPending ? jsx3(Skeleton2, { style: { height: 120, width: "100%" } }) : items.length === 0 ? jsx3("p", { className: "hs-note", children: t("importEmpty") }) : jsx3("div", {
+          className: "hs-import-list",
+          children: items.map(
+            (item) => jsxs2(
+              "div",
+              {
+                className: "hs-import-row",
+                children: [
+                  jsxs2("div", {
+                    className: "hs-import-row__head",
+                    children: [
+                      jsx3("span", {
+                        className: "hs-import-row__name",
+                        children: item.fields?.name || item.rawSummary || item.remoteId
+                      }),
+                      jsx3(Badge, {
+                        variant: "muted",
+                        size: "xs",
+                        children: t(`importSource_${item.source}`)
+                      }),
+                      jsx3(Badge, {
+                        variant: "outline",
+                        size: "xs",
+                        children: t(`importConfidence_${item.confidence}`)
+                      }),
+                      item.matchedSubscriptionId ? jsx3(Badge, {
+                        variant: "success",
+                        size: "xs",
+                        children: t("importMatched")
+                      }) : null,
+                      item.duplicateOf ? jsx3(Badge, {
+                        variant: "warn",
+                        size: "xs",
+                        children: t("importDuplicate")
+                      }) : null
+                    ].filter(Boolean)
+                  }),
+                  jsx3("div", {
+                    className: "hs-note hs-code",
+                    children: item.rawSummary || item.remoteId
+                  }),
+                  jsxs2("div", {
+                    className: "hs-import-row__actions",
+                    children: [
+                      jsx3(SegmentedControl2, {
+                        onChange: (action) => setActions((current) => ({ ...current, [item.remoteId]: action })),
+                        options: IMPORT_ACTIONS.map((action) => ({
+                          id: action,
+                          label: t(`importAction_${action}`)
+                        })),
+                        value: actions[item.remoteId] || "create"
+                      })
+                    ]
+                  })
+                ]
+              },
+              item.remoteId
+            )
+          )
+        }),
+        jsxs2(DialogFooter2, {
+          children: [
+            jsx3(Button2, {
+              disabled: busy === "skip",
+              onClick: () => void skip(),
+              variant: "ghost",
+              children: t("importSkip")
+            }),
+            jsx3(Button2, {
+              onClick: () => $importOpen.set(false),
+              variant: "ghost",
+              children: t("cancel")
+            }),
+            jsx3(Button2, {
+              disabled: busy === "apply" || items.length === 0,
+              onClick: () => void apply(),
+              children: t("importApply")
+            })
+          ]
+        })
+      ]
+    })
+  });
+}
+
+// desktop/src/components/dialogs/SyncDialog.js
+import {
+  Button as Button3,
+  Dialog as Dialog3,
+  DialogContent as DialogContent3,
+  DialogDescription as DialogDescription3,
+  DialogFooter as DialogFooter3,
+  DialogHeader as DialogHeader3,
+  DialogTitle as DialogTitle3,
+  queryClient as queryClient4,
+  useQuery as useQuery3,
+  useValue as useValue3
+} from "@hermes/plugin-sdk";
+import { jsx as jsx5, jsxs as jsxs4 } from "react/jsx-runtime";
+
 // desktop/src/components/ui.js
-import { jsx as jsx2, jsxs } from "react/jsx-runtime";
+import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
 
 // desktop/src/format.js
 var SYMBOLS = {
@@ -6920,17 +7324,17 @@ function currencyLine(byCurrency, locale = "en") {
 // desktop/src/components/ui.js
 function Section({ icon: Icon, title, hint, meta, aside, className, children }) {
   const hasHead = Icon || title || hint || meta || aside;
-  return jsxs("section", {
+  return jsxs3("section", {
     className: `hs-section${className ? ` ${className}` : ""}`,
     children: [
-      hasHead ? jsxs("div", {
+      hasHead ? jsxs3("div", {
         className: "hs-section__head",
         children: [
-          Icon ? jsx2(Icon, { className: "hs-section__icon", size: 13 }) : null,
-          title ? jsx2("h2", { className: "hs-section__title", children: title }) : null,
-          hint ? jsx2("span", { className: "hs-section__hint", children: hint }) : null,
-          meta ? jsx2("span", { className: "hs-section__meta", children: meta }) : null,
-          aside ? jsx2("div", { className: "hs-section__aside", children: aside }) : null
+          Icon ? jsx4(Icon, { className: "hs-section__icon", size: 13 }) : null,
+          title ? jsx4("h2", { className: "hs-section__title", children: title }) : null,
+          hint ? jsx4("span", { className: "hs-section__hint", children: hint }) : null,
+          meta ? jsx4("span", { className: "hs-section__meta", children: meta }) : null,
+          aside ? jsx4("div", { className: "hs-section__aside", children: aside }) : null
         ].filter(Boolean)
       }) : null,
       children
@@ -6938,484 +7342,72 @@ function Section({ icon: Icon, title, hint, meta, aside, className, children }) 
   });
 }
 function Metric({ label, value, sub, extra, icon: Icon, tone, emphasis }) {
-  return jsxs("div", {
+  return jsxs3("div", {
     className: `hs-metric${emphasis ? " hs-metric--primary" : ""}`,
     children: [
-      jsxs("div", {
+      jsxs3("div", {
         className: "hs-metric__label",
-        children: [Icon ? jsx2(Icon, { size: 12 }) : null, jsx2("span", { children: label })].filter(Boolean)
+        children: [Icon ? jsx4(Icon, { size: 12 }) : null, jsx4("span", { children: label })].filter(Boolean)
       }),
-      jsx2("div", {
+      jsx4("div", {
         className: "hs-metric__value hs-num",
         style: tone ? { color: tone } : void 0,
         children: value
       }),
       extra || null,
-      sub ? jsx2("div", { className: "hs-metric__sub hs-note", children: sub }) : null
+      sub ? jsx4("div", { className: "hs-metric__sub hs-note", children: sub }) : null
     ].filter(Boolean)
   });
 }
 function Notice({ tone = "info", icon: Icon, role, children }) {
-  return jsxs("div", {
+  return jsxs3("div", {
     className: `hs-notice hs-notice--${tone}`,
     role,
     children: [
-      Icon ? jsx2(Icon, { size: 12, className: "hs-notice__icon" }) : null,
-      jsx2("span", { className: "hs-notice__body", children })
-    ].filter(Boolean)
-  });
-}
-function Panel({ children, style, className }) {
-  return jsx2("div", {
-    className: `hs-card${className ? ` ${className}` : ""}`,
-    style,
-    children
-  });
-}
-function SectionTitle({ title, hint, right }) {
-  return jsxs("div", {
-    className: "hs-card__head",
-    children: [
-      jsx2("h2", { className: "hs-card__title", children: title }),
-      hint ? jsx2("span", { className: "hs-note", children: hint }) : null,
-      right ? jsx2("div", { style: { marginLeft: "auto" }, children: right }) : null
+      Icon ? jsx4(Icon, { size: 12, className: "hs-notice__icon" }) : null,
+      jsx4("span", { className: "hs-notice__body", children })
     ].filter(Boolean)
   });
 }
 function Progress({ paid, total, labels, locale }) {
   const share = total ? Math.max(0, Math.min(100, Math.round(paid / total * 100))) : 0;
-  return jsxs("div", {
+  return jsxs3("div", {
     style: { display: "flex", flexDirection: "column", gap: 4 },
     children: [
-      jsx2("div", {
+      jsx4("div", {
         className: "hs-progress",
-        children: jsx2("div", {
+        children: jsx4("div", {
           className: "hs-progress__bar",
           style: { width: `${share}%` }
         })
       }),
-      jsxs("div", {
-        className: "hs-note",
+      labels ? jsxs3("div", {
+        className: "hs-note hs-progress__labels",
         children: [
-          jsx2("span", {
-            children: `${labels?.paid || "Paid"}: ${formatNumber(paid, locale)} · ${share}%`
+          jsx4("span", {
+            children: `${labels.paid || "Paid"}: ${formatNumber(paid, locale)} · ${share}%`
           }),
-          jsx2("span", { children: " · " }),
-          jsx2("span", {
-            children: `${labels?.planned || "Planned"}: ${formatNumber(Math.max(0, total - paid), locale)}`
+          jsx4("span", { children: " · " }),
+          jsx4("span", {
+            children: `${labels.planned || "Planned"}: ${formatNumber(Math.max(0, total - paid), locale)}`
           })
         ]
-      })
-    ]
-  });
-}
-function Line({ label, value }) {
-  return jsxs("div", {
-    className: "hs-note",
-    style: { alignItems: "baseline", display: "flex", gap: 8 },
-    children: [
-      jsx2("span", { style: { flex: 1, minWidth: 0 }, children: label }),
-      jsx2("span", { className: "hs-num", children: value })
-    ]
-  });
-}
-
-// desktop/src/components/dialogs/ConflictDialog.js
-var DESTRUCTIVE = /* @__PURE__ */ new Set(["delete_local", "delete_remote"]);
-function ConflictDialog({ t }) {
-  const api = getApi();
-  const open = useValue($conflictOpen);
-  const conflicts = useQuery({
-    queryKey: [ID, "conflicts"],
-    queryFn: () => api.googleConflicts(),
-    enabled: open,
-    staleTime: 0
-  });
-  const [drafts, setDrafts] = useState({});
-  const [notice, setNotice] = useState("");
-  const [confirm, setConfirm] = useState(null);
-  const items = conflicts.data?.items || [];
-  useEffect(() => {
-    if (!open) {
-      setDrafts({});
-      setNotice("");
-      setConfirm(null);
-    }
-  }, [open]);
-  const apply = async (conflict, draft) => {
-    setNotice("");
-    let resolution;
-    try {
-      resolution = buildResolution(conflict, draft);
-    } catch (err) {
-      setNotice(t(err.message === "invalid_action" ? "conflictChooseAction" : "conflictChooseField"));
-      return;
-    }
-    try {
-      await api.resolveConflict(conflict.id, resolution);
-      await queryClient2.invalidateQueries?.({ queryKey: [ID] });
-      await conflicts.refetch?.();
-    } catch (err) {
-      const text = errorText(t, err);
-      const raw = String(err?.message || "");
-      if (raw.includes("conflict_stale") || text.includes("conflict_stale")) {
-        setNotice(t("conflictStaleNotice"));
-        await conflicts.refetch?.();
-        await queryClient2.invalidateQueries?.({ queryKey: [ID, "overview"] });
-        return;
-      }
-      setNotice(text);
-    }
-  };
-  const submit = (conflict) => {
-    const draft = drafts[conflict.id];
-    if (conflict.kind === "field_conflict") {
-      void apply(conflict, draft);
-      return;
-    }
-    if (DESTRUCTIVE.has(draft)) {
-      setConfirm({ conflict, draft });
-      return;
-    }
-    void apply(conflict, draft);
-  };
-  const setChoice = (conflictId, field, value) => setDrafts((current) => ({
-    ...current,
-    [conflictId]: { ...current[conflictId] || {}, [field]: value }
-  }));
-  const setAction = (conflictId, action) => setDrafts((current) => ({ ...current, [conflictId]: action }));
-  return jsxs2(Dialog, {
-    onOpenChange: (value) => !value && $conflictOpen.set(false),
-    open,
-    children: [
-      jsxs2(DialogContent, {
-        children: [
-          jsxs2(DialogHeader, {
-            children: [
-              jsx3(DialogTitle, { children: t("conflictsTitle") }),
-              jsx3(DialogDescription, { children: t("conflictsHint") })
-            ]
-          }),
-          notice ? jsx3("p", { className: "hs-error", role: "alert", children: notice }) : null,
-          conflicts.isPending ? jsx3(Skeleton, { style: { height: 96, width: "100%" } }) : items.length === 0 ? jsx3("p", { className: "hs-note", children: t("conflictsEmpty") }) : jsx3("div", {
-            role: "region",
-            "aria-label": t("conflictsTitle"),
-            className: "hs-stack",
-            children: items.map((conflict) => {
-              const rows = conflictFieldRows(conflict, t);
-              const actions = conflictActions(conflict.kind);
-              const draft = drafts[conflict.id];
-              return jsxs2(
-                Panel,
-                {
-                  children: [
-                    jsx3(SectionTitle, {
-                      hint: conflict.eventId || "",
-                      title: t(`conflictKind_${conflict.kind}`)
-                    }),
-                    conflict.local || conflict.remote ? jsxs2("div", {
-                      className: "hs-conflict-diff",
-                      children: [
-                        jsx3("span", {
-                          className: "hs-conflict-diff__label",
-                          children: t("conflictLocal")
-                        }),
-                        jsx3("span", {
-                          className: "hs-conflict-diff__label",
-                          children: t("conflictRemote")
-                        })
-                      ]
-                    }) : null,
-                    rows.length ? rows.map(
-                      (row) => jsxs2(
-                        "div",
-                        {
-                          className: "hs-stack hs-stack--sm",
-                          children: [
-                            jsx3("div", { className: "hs-note", children: row.label }),
-                            jsxs2("div", {
-                              style: {
-                                alignItems: "center",
-                                display: "flex",
-                                gap: 8,
-                                flexWrap: "wrap"
-                              },
-                              children: [
-                                jsx3("span", { className: "hs-num", children: row.local }),
-                                jsx3(SegmentedControl, {
-                                  onChange: (value) => setChoice(conflict.id, row.field, value),
-                                  options: [
-                                    { id: "local", label: t("keepLocal") },
-                                    { id: "remote", label: t("keepRemote") }
-                                  ],
-                                  value: draft && draft[row.field] ? draft[row.field] : "local"
-                                }),
-                                jsx3("span", { className: "hs-num", children: row.remote })
-                              ]
-                            })
-                          ]
-                        },
-                        row.field
-                      )
-                    ) : null,
-                    actions.length ? jsx3("div", {
-                      style: { display: "flex", flexWrap: "wrap", gap: 8 },
-                      children: actions.map(
-                        (action) => jsx3(
-                          Button,
-                          {
-                            onClick: () => setAction(conflict.id, action),
-                            size: "xs",
-                            variant: draft === action ? "secondary" : "ghost",
-                            children: conflictActionLabel(conflict.kind, action, t)
-                          },
-                          action
-                        )
-                      )
-                    }) : null,
-                    conflict.local || conflict.remote ? jsx3("div", {
-                      className: "hs-note",
-                      style: { display: "flex", flexDirection: "column", gap: 2 },
-                      children: jsxs2("span", {
-                        children: `${t("conflictLocal")}: ${JSON.stringify(conflict.local)} · ${t("conflictRemote")}: ${JSON.stringify(conflict.remote)}`
-                      })
-                    }) : null,
-                    jsx3("div", {
-                      style: { display: "flex", justifyContent: "flex-end", gap: 8 },
-                      children: jsx3(Button, {
-                        onClick: () => submit(conflict),
-                        size: "xs",
-                        children: t("conflictApply")
-                      })
-                    })
-                  ]
-                },
-                conflict.id
-              );
-            })
-          }),
-          jsx3(DialogFooter, {
-            children: jsx3(Button, {
-              onClick: () => $conflictOpen.set(false),
-              variant: "ghost",
-              children: t("close")
-            })
-          })
-        ]
-      }),
-      confirm ? jsx3(ConfirmDialog2, {
-        confirmLabel: conflictActionLabel(confirm.conflict.kind, confirm.draft, t),
-        description: t("conflictDestructiveConfirm"),
-        destructive: true,
-        onClose: () => setConfirm(null),
-        onConfirm: async () => {
-          const pending = confirm;
-          setConfirm(null);
-          await apply(pending.conflict, pending.draft);
-        },
-        open: true,
-        title: t("conflictDestructiveTitle")
       }) : null
     ].filter(Boolean)
   });
 }
-
-// desktop/src/components/dialogs/ImportDialog.js
-import {
-  Button as Button2,
-  Dialog as Dialog2,
-  DialogContent as DialogContent2,
-  DialogDescription as DialogDescription2,
-  DialogFooter as DialogFooter2,
-  DialogHeader as DialogHeader2,
-  DialogTitle as DialogTitle2,
-  Skeleton as Skeleton2,
-  Switch,
-  host as host2,
-  queryClient as queryClient3,
-  useQuery as useQuery2,
-  useValue as useValue2
-} from "@hermes/plugin-sdk";
-import { useEffect as useEffect2, useState as useState2 } from "react";
-import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
-function ImportDialog({ t }) {
-  const api = getApi();
-  const open = useValue2($importOpen);
-  const includeUnmarked = useValue2($importIncludeUnmarked);
-  const [actions, setActions] = useState2({});
-  const [busy, setBusy] = useState2("");
-  const [error, setError] = useState2("");
-  const preview = useQuery2({
-    queryKey: [ID, "import", includeUnmarked],
-    queryFn: () => api.googleImportPreview({ includeUnmarked }),
-    enabled: open,
-    staleTime: 0
-  });
-  const items = preview.data?.items || [];
-  useEffect2(() => {
-    if (!open || !preview.data) return;
-    const next = {};
-    for (const item of preview.data.items || []) {
-      if (item.matchedSubscriptionId) next[item.remoteId] = "link";
-      else next[item.remoteId] = "create";
-    }
-    setActions(next);
-    setError("");
-  }, [open, preview.data]);
-  const apply = async () => {
-    if (!items.length) {
-      $importOpen.set(false);
-      return;
-    }
-    setBusy("apply");
-    setError("");
-    try {
-      const eventIds = items.map((item) => item.remoteId).filter((id) => actions[id] !== "skip");
-      const result = await api.googleImportApply({ eventIds, actions });
-      host2.notify({ kind: "info", message: t("importDone", { count: result.imported + result.linked }) });
-      await queryClient3.invalidateQueries?.({ queryKey: [ID] });
-      $importOpen.set(false);
-    } catch (err) {
-      setError(errorText(t, err));
-    } finally {
-      setBusy("");
-    }
-  };
-  const skip = async () => {
-    setBusy("skip");
-    setError("");
-    try {
-      await api.googleImportSkip();
-      await queryClient3.invalidateQueries?.({ queryKey: [ID] });
-      $importOpen.set(false);
-    } catch (err) {
-      setError(errorText(t, err));
-    } finally {
-      setBusy("");
-    }
-  };
-  return jsx4(Dialog2, {
-    onOpenChange: (value) => !value && $importOpen.set(false),
-    open,
-    children: jsxs3(DialogContent2, {
-      children: [
-        jsxs3(DialogHeader2, {
-          children: [
-            jsx4(DialogTitle2, { children: t("importTitle") }),
-            jsx4(DialogDescription2, { children: t("importHint") })
-          ]
-        }),
-        jsxs3("div", {
-          style: { alignItems: "center", display: "flex", gap: 8 },
-          children: [
-            jsx4(Switch, {
-              checked: includeUnmarked,
-              onCheckedChange: (value) => $importIncludeUnmarked.set(!!value),
-              size: "xs"
-            }),
-            jsx4("span", { className: "hs-note", children: t("importIncludeUnmarked") })
-          ]
-        }),
-        error ? jsx4("p", { className: "hs-error", role: "alert", children: error }) : null,
-        preview.isPending ? jsx4(Skeleton2, { style: { height: 120, width: "100%" } }) : items.length === 0 ? jsx4("p", { className: "hs-note", children: t("importEmpty") }) : jsx4("div", {
-          className: "hs-stack",
-          style: { maxHeight: 360, overflowY: "auto" },
-          children: items.map(
-            (item) => jsxs3(
-              "div",
-              {
-                className: "hs-import-item",
-                children: [
-                  jsxs3("div", {
-                    style: { alignItems: "center", display: "flex", gap: 8, flexWrap: "wrap" },
-                    children: [
-                      jsx4("span", {
-                        className: "hs-note",
-                        style: { color: "var(--ui-text-primary)" },
-                        children: item.fields?.name || item.rawSummary || item.remoteId
-                      }),
-                      jsx4("span", { className: "hs-chip", children: t(`importSource_${item.source}`) }),
-                      jsx4("span", {
-                        className: "hs-chip",
-                        children: t(`importConfidence_${item.confidence}`)
-                      }),
-                      item.matchedSubscriptionId ? jsx4("span", {
-                        className: "hs-chip hs-chip--paid",
-                        children: t("importMatched")
-                      }) : null,
-                      item.duplicateOf ? jsx4("span", {
-                        className: "hs-chip hs-chip--frozen",
-                        children: t("importDuplicate")
-                      }) : null
-                    ].filter(Boolean)
-                  }),
-                  jsx4("div", {
-                    className: "hs-note hs-code",
-                    children: item.rawSummary || item.remoteId
-                  }),
-                  jsxs3("div", {
-                    style: { alignItems: "center", display: "flex", gap: 8, flexWrap: "wrap" },
-                    children: [
-                      jsx4("span", { className: "hs-note", children: t("importAction") }),
-                      ...["create", "link", "skip"].map(
-                        (action) => jsx4(
-                          Button2,
-                          {
-                            onClick: () => setActions((current) => ({ ...current, [item.remoteId]: action })),
-                            size: "xs",
-                            variant: (actions[item.remoteId] || "create") === action ? "secondary" : "ghost",
-                            children: t(`importAction_${action}`)
-                          },
-                          action
-                        )
-                      )
-                    ]
-                  })
-                ]
-              },
-              item.remoteId
-            )
-          )
-        }),
-        jsxs3(DialogFooter2, {
-          children: [
-            jsx4(Button2, {
-              disabled: busy === "skip",
-              onClick: () => void skip(),
-              variant: "ghost",
-              children: t("importSkip")
-            }),
-            jsx4(Button2, {
-              onClick: () => $importOpen.set(false),
-              variant: "ghost",
-              children: t("cancel")
-            }),
-            jsx4(Button2, {
-              disabled: busy === "apply" || items.length === 0,
-              onClick: () => void apply(),
-              children: t("importApply")
-            })
-          ]
-        })
-      ]
-    })
+function Line({ label, value }) {
+  return jsxs3("div", {
+    className: "hs-note",
+    style: { alignItems: "baseline", display: "flex", gap: 8 },
+    children: [
+      jsx4("span", { style: { flex: 1, minWidth: 0 }, children: label }),
+      jsx4("span", { className: "hs-num", children: value })
+    ]
   });
 }
 
 // desktop/src/components/dialogs/SyncDialog.js
-import {
-  Button as Button3,
-  Dialog as Dialog3,
-  DialogContent as DialogContent3,
-  DialogDescription as DialogDescription3,
-  DialogFooter as DialogFooter3,
-  DialogHeader as DialogHeader3,
-  DialogTitle as DialogTitle3,
-  queryClient as queryClient4,
-  useQuery as useQuery3,
-  useValue as useValue3
-} from "@hermes/plugin-sdk";
-import { jsx as jsx5, jsxs as jsxs4 } from "react/jsx-runtime";
 function SyncDialog({ t }) {
   const api = getApi();
   const open = useValue3($syncOpen);
@@ -7438,6 +7430,8 @@ function SyncDialog({ t }) {
     $syncOpen.set(false);
     await queryClient4.invalidateQueries?.({ queryKey: [ID] });
   };
+  const total = Number(data.total) || 0;
+  const processed = Number(data.processed) || 0;
   return jsx5(Dialog3, {
     onOpenChange: (value) => !value && void close(),
     open,
@@ -7460,8 +7454,9 @@ function SyncDialog({ t }) {
             }),
             jsx5("div", {
               className: "hs-note",
-              children: `${t("syncPhase")}: ${data.phase || "idle"} · ${data.processed || 0}/${data.total || 0}`
+              children: `${t("syncPhase")}: ${data.phase || "idle"} · ${processed}/${total}`
             }),
+            total ? jsx5(Progress, { paid: processed, total }) : null,
             jsxs4("div", {
               className: "hs-note hs-num",
               children: [
@@ -7487,7 +7482,7 @@ function SyncDialog({ t }) {
                 `${warning.code}-${index}`
               )
             )
-          ]
+          ].filter(Boolean)
         }),
         jsxs4(DialogFooter3, {
           children: [
@@ -7497,7 +7492,7 @@ function SyncDialog({ t }) {
               children: t("syncCancel")
             }) : null,
             jsx5(Button3, { onClick: () => void close(), children: t("close") })
-          ]
+          ].filter(Boolean)
         })
       ]
     })
@@ -7658,11 +7653,14 @@ function weekdayName(locale, index) {
 }
 function Field({ label, hint, children }) {
   return jsxs5("div", {
-    style: { display: "flex", flexDirection: "column", gap: 4 },
+    className: "hs-field",
     children: [
-      jsxs5("label", {
-        className: "hs-note",
-        children: [jsx6("span", { children: label }), hint ? jsx6("span", { children: ` · ${hint}` }) : null]
+      jsx6("span", {
+        className: "hs-field__label",
+        children: [
+          jsx6("span", { children: label }),
+          hint ? jsx6("span", { className: "hs-field__hint", children: ` · ${hint}` }) : null
+        ].filter(Boolean)
       }),
       children
     ]
@@ -7723,163 +7721,179 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
           ]
         }),
         jsxs5("div", {
-          style: { display: "flex", flexDirection: "column", gap: 12, padding: "8px 0" },
+          className: "hs-form",
           children: [
-            jsx6(Field, {
-              label: t("fieldName"),
-              children: jsx6(Input, {
-                autoFocus: isNew,
-                onChange: (event) => set("name")(event.target.value),
-                placeholder: t("nameHint"),
-                value: draft.name || ""
-              })
-            }),
             jsxs5("div", {
-              style: { display: "flex", gap: 12 },
+              className: "hs-form__group",
               children: [
                 jsx6(Field, {
-                  label: t("fieldAmount"),
+                  label: t("fieldName"),
                   children: jsx6(Input, {
-                    inputMode: "decimal",
-                    onChange: (event) => set("amount")(event.target.value),
-                    placeholder: "649",
-                    value: draft.amount || ""
+                    autoFocus: isNew,
+                    onChange: (event) => set("name")(event.target.value),
+                    placeholder: t("nameHint"),
+                    value: draft.name || ""
                   })
                 }),
+                jsxs5("div", {
+                  className: "hs-form__row",
+                  children: [
+                    jsx6(Field, {
+                      label: t("fieldAmount"),
+                      children: jsx6(Input, {
+                        inputMode: "decimal",
+                        onChange: (event) => set("amount")(event.target.value),
+                        placeholder: "649",
+                        value: draft.amount || ""
+                      })
+                    }),
+                    jsx6(Field, {
+                      label: t("fieldCurrency"),
+                      children: jsxs5(Select, {
+                        onValueChange: set("currency"),
+                        value: draft.currency,
+                        children: [
+                          jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
+                          jsx6(SelectContent, {
+                            children: currencies.map(
+                              (currency) => jsx6(SelectItem, { value: currency, children: currency }, currency)
+                            )
+                          })
+                        ]
+                      })
+                    })
+                  ]
+                })
+              ]
+            }),
+            jsxs5("div", {
+              className: "hs-form__group",
+              children: [
                 jsx6(Field, {
-                  label: t("fieldCurrency"),
+                  label: t("fieldPeriod"),
                   children: jsxs5(Select, {
-                    onValueChange: set("currency"),
-                    value: draft.currency,
+                    onValueChange: set("period"),
+                    value: period,
                     children: [
                       jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
                       jsx6(SelectContent, {
-                        children: currencies.map(
-                          (currency) => jsx6(SelectItem, { value: currency, children: currency }, currency)
+                        children: PERIODS.map(
+                          (value) => jsx6(SelectItem, { value, children: t(`periods.${value}`) }, value)
                         )
                       })
                     ]
                   })
-                })
-              ]
-            }),
-            jsx6(Field, {
-              label: t("fieldPeriod"),
-              children: jsxs5(Select, {
-                onValueChange: set("period"),
-                value: period,
-                children: [
-                  jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
-                  jsx6(SelectContent, {
-                    children: PERIODS.map(
-                      (value) => jsx6(SelectItem, { value, children: t(`periods.${value}`) }, value)
-                    )
-                  })
-                ]
-              })
-            }),
-            period === "once" ? jsx6(Field, {
-              label: t("fieldDate"),
-              children: jsx6(Input, {
-                onChange: (event) => set("date")(event.target.value),
-                placeholder: "2027-06-23",
-                value: draft.date || ""
-              })
-            }) : null,
-            period === "weekly" ? jsx6(Field, {
-              label: t("fieldWeekday"),
-              children: jsxs5(Select, {
-                onValueChange: set("weekday"),
-                value: String(draft.weekday ?? "0"),
-                children: [
-                  jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
-                  jsx6(SelectContent, {
-                    children: [0, 1, 2, 3, 4, 5, 6].map(
-                      (index) => jsx6(
-                        SelectItem,
-                        { value: String(index), children: weekdayName(locale, index) },
-                        String(index)
-                      )
-                    )
-                  })
-                ]
-              })
-            }) : null,
-            needsDay ? jsxs5("div", {
-              style: { display: "flex", gap: 12 },
-              children: [
-                jsx6(Field, {
-                  label: t("fieldDay"),
-                  children: jsx6(Input, {
-                    inputMode: "numeric",
-                    onChange: (event) => set("day")(event.target.value),
-                    placeholder: "20",
-                    value: draft.day || ""
-                  })
                 }),
-                needsMonth ? jsx6(Field, {
-                  label: t("fieldMonth"),
+                period === "once" ? jsx6(Field, {
+                  label: t("fieldDate"),
+                  children: jsx6(Input, {
+                    onChange: (event) => set("date")(event.target.value),
+                    placeholder: "2027-06-23",
+                    value: draft.date || ""
+                  })
+                }) : null,
+                period === "weekly" ? jsx6(Field, {
+                  label: t("fieldWeekday"),
                   children: jsxs5(Select, {
-                    onValueChange: set("month"),
-                    value: String(draft.month ?? "1"),
+                    onValueChange: set("weekday"),
+                    value: String(draft.weekday ?? "0"),
                     children: [
                       jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
                       jsx6(SelectContent, {
-                        children: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(
-                          (month) => jsx6(
+                        children: [0, 1, 2, 3, 4, 5, 6].map(
+                          (index) => jsx6(
                             SelectItem,
-                            { value: String(month), children: t(`months.${month}`) },
-                            String(month)
+                            { value: String(index), children: weekdayName(locale, index) },
+                            String(index)
                           )
                         )
                       })
                     ]
                   })
+                }) : null,
+                needsDay ? jsxs5("div", {
+                  className: "hs-form__row",
+                  children: [
+                    jsx6(Field, {
+                      label: t("fieldDay"),
+                      children: jsx6(Input, {
+                        inputMode: "numeric",
+                        onChange: (event) => set("day")(event.target.value),
+                        placeholder: "20",
+                        value: draft.day || ""
+                      })
+                    }),
+                    needsMonth ? jsx6(Field, {
+                      label: t("fieldMonth"),
+                      children: jsxs5(Select, {
+                        onValueChange: set("month"),
+                        value: String(draft.month ?? "1"),
+                        children: [
+                          jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
+                          jsx6(SelectContent, {
+                            children: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(
+                              (month) => jsx6(
+                                SelectItem,
+                                { value: String(month), children: t(`months.${month}`) },
+                                String(month)
+                              )
+                            )
+                          })
+                        ]
+                      })
+                    }) : null
+                  ].filter(Boolean)
                 }) : null
               ]
-            }) : null,
+            }),
             jsxs5("div", {
-              style: { display: "flex", gap: 12 },
+              className: "hs-form__group",
               children: [
-                jsx6(Field, {
-                  label: t("fieldRemind"),
-                  children: jsx6(Input, {
-                    onChange: (event) => set("remind_days")(event.target.value),
-                    placeholder: "3,1",
-                    value: draft.remind_days || ""
-                  })
+                jsxs5("div", {
+                  className: "hs-form__row",
+                  children: [
+                    jsx6(Field, {
+                      label: t("fieldRemind"),
+                      children: jsx6(Input, {
+                        onChange: (event) => set("remind_days")(event.target.value),
+                        placeholder: "3,1",
+                        value: draft.remind_days || ""
+                      })
+                    }),
+                    jsx6(Field, {
+                      label: t("fieldCategory"),
+                      children: jsx6(Input, {
+                        onChange: (event) => set("category")(event.target.value),
+                        placeholder: t("categoryHint"),
+                        value: draft.category || ""
+                      })
+                    })
+                  ]
                 }),
                 jsx6(Field, {
-                  label: t("fieldCategory"),
-                  children: jsx6(Input, {
-                    onChange: (event) => set("category")(event.target.value),
-                    placeholder: t("categoryHint"),
-                    value: draft.category || ""
+                  label: t("fieldNote"),
+                  children: jsx6(Textarea, {
+                    onChange: (event) => set("note")(event.target.value),
+                    style: { minHeight: 80 },
+                    value: draft.note || ""
                   })
                 })
               ]
             }),
-            jsx6(Field, {
-              label: t("fieldNote"),
-              children: jsx6(Textarea, {
-                onChange: (event) => set("note")(event.target.value),
-                style: { minHeight: 80 },
-                value: draft.note || ""
-              })
-            }),
             jsxs5("div", {
-              style: { alignItems: "center", display: "flex", gap: 8 },
+              className: "hs-form__switch",
               children: [
                 jsx6(Switch2, {
+                  "aria-label": t("fieldFrozen"),
                   checked: !!draft.frozen,
                   onCheckedChange: (value) => set("frozen")(!!value),
                   size: "xs"
                 }),
                 jsxs5("div", {
-                  style: { display: "flex", flexDirection: "column" },
+                  style: { display: "flex", flexDirection: "column", gap: 2 },
                   children: [
-                    jsx6("span", { className: "hs-note", children: t("fieldFrozen") }),
-                    jsx6("span", { className: "hs-note", children: t("fieldFrozenHint") })
+                    jsx6("span", { className: "hs-field__label", children: t("fieldFrozen") }),
+                    jsx6("span", { className: "hs-field__hint", children: t("fieldFrozenHint") })
                   ]
                 })
               ]
@@ -8039,7 +8053,7 @@ function monthKeyFromLabel(label) {
 import {
   EmptyState,
   SearchField,
-  SegmentedControl as SegmentedControl2,
+  SegmentedControl as SegmentedControl3,
   Select as Select2,
   SelectContent as SelectContent2,
   SelectItem as SelectItem2,
@@ -8051,7 +8065,7 @@ import { useEffect as useEffect4, useMemo, useState as useState4 } from "react";
 import { jsx as jsx13, jsxs as jsxs9 } from "react/jsx-runtime";
 
 // desktop/src/components/rows/SubRow.js
-import { Badge, Button as Button9, Tip as Tip3, icons as icons3 } from "@hermes/plugin-sdk";
+import { Badge as Badge2, Button as Button9, Tip as Tip3, icons as icons3 } from "@hermes/plugin-sdk";
 import { jsx as jsx12, jsxs as jsxs8 } from "react/jsx-runtime";
 
 // desktop/src/components/rows/FreezeButton.js
@@ -8104,10 +8118,10 @@ function SubRow({ entry, busy, t, locale, onTogglePaid, onToggleFrozen, onEdit, 
             className: "hs-subrow__title",
             children: [
               jsx12("span", { className: "hs-subrow__name", children: entry.name }),
-              entry.category ? jsx12(Badge, { variant: "muted", size: "xs", children: entry.category }) : null,
-              entry.reminder_only ? jsx12(Badge, { variant: "muted", size: "xs", children: t("reminderOnly") }) : null,
-              entry.paid_this_month ? jsx12(Badge, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
-              entry.frozen ? jsx12(Badge, { variant: "warn", size: "xs", children: t("frozenBadge") }) : null
+              entry.category ? jsx12(Badge2, { variant: "muted", size: "xs", children: entry.category }) : null,
+              entry.reminder_only ? jsx12(Badge2, { variant: "muted", size: "xs", children: t("reminderOnly") }) : null,
+              entry.paid_this_month ? jsx12(Badge2, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+              entry.frozen ? jsx12(Badge2, { variant: "warn", size: "xs", children: t("frozenBadge") }) : null
             ].filter(Boolean)
           }),
           jsxs8("div", {
@@ -8210,7 +8224,7 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
       jsxs9("div", {
         className: "hs-toolbar",
         children: [
-          jsx13(SegmentedControl2, {
+          jsx13(SegmentedControl3, {
             onChange: (value) => $filter.set(value),
             options: FILTERS.map((id) => ({ id, label: t(FILTER_KEYS2[id]) })),
             value: filter
@@ -8283,7 +8297,7 @@ import {
 import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
 
 // desktop/src/components/rows/ChargeRow.js
-import { Badge as Badge2 } from "@hermes/plugin-sdk";
+import { Badge as Badge3 } from "@hermes/plugin-sdk";
 import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 function ChargeRow({ charge, busy, t, locale, onTogglePaid }) {
   const month = (charge.date || "").slice(0, 7);
@@ -8292,9 +8306,9 @@ function ChargeRow({ charge, busy, t, locale, onTogglePaid }) {
     children: [
       jsx14("span", { className: "hs-row__date", children: charge.date }),
       jsx14("span", { className: "hs-row__name", children: charge.name }),
-      charge.category ? jsx14(Badge2, { variant: "muted", size: "xs", children: charge.category }) : null,
-      charge.paid ? jsx14(Badge2, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
-      charge.passed && !charge.paid ? jsx14(Badge2, { variant: "muted", size: "xs", children: t("passed") }) : null,
+      charge.category ? jsx14(Badge3, { variant: "muted", size: "xs", children: charge.category }) : null,
+      charge.paid ? jsx14(Badge3, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+      charge.passed && !charge.paid ? jsx14(Badge3, { variant: "muted", size: "xs", children: t("passed") }) : null,
       jsx14("span", {
         className: "hs-row__amount",
         children: formatMoney(charge.amount, charge.currency, locale)
@@ -8402,7 +8416,7 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid }) {
 }
 
 // desktop/src/pages/OverviewView.js
-import { Badge as Badge3, icons as icons4 } from "@hermes/plugin-sdk";
+import { Badge as Badge4, icons as icons4 } from "@hermes/plugin-sdk";
 import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
 
 // desktop/src/components/charts/Donut.js
@@ -8762,7 +8776,7 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
                       children: [
                         jsx18("span", { className: "hs-row__date", children: entry.next_charge }),
                         jsx18("span", { className: "hs-row__name", children: entry.name }),
-                        entry.paid_this_month ? jsx18(Badge3, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+                        entry.paid_this_month ? jsx18(Badge4, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
                         jsx18("span", {
                           className: "hs-row__meta",
                           children: daysLabel(entry.days_left, t, locale)
@@ -8859,7 +8873,7 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
 }
 
 // desktop/src/pages/UpcomingView.js
-import { Badge as Badge4, EmptyState as EmptyState3, SegmentedControl as SegmentedControl3, useValue as useValue6 } from "@hermes/plugin-sdk";
+import { Badge as Badge5, EmptyState as EmptyState3, SegmentedControl as SegmentedControl4, useValue as useValue6 } from "@hermes/plugin-sdk";
 import { useMemo as useMemo2 } from "react";
 import { jsx as jsx19, jsxs as jsxs15 } from "react/jsx-runtime";
 function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
@@ -8886,7 +8900,7 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
       jsxs15("div", {
         className: "hs-toolbar",
         children: [
-          jsx19(SegmentedControl3, {
+          jsx19(SegmentedControl4, {
             onChange: (value) => $horizon.set(Number(value)),
             options: HORIZONS.map((days) => ({ id: String(days), label: `${days} ${t("daysShort")}` })),
             value: String(horizon)
@@ -8933,7 +8947,7 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
                         children: daysLabel(entry.days_left, t, locale)
                       }),
                       jsx19("span", { className: "hs-row__name", children: entry.name }),
-                      entry.next_paid ? jsx19(Badge4, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+                      entry.next_paid ? jsx19(Badge5, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
                       jsx19("span", {
                         className: "hs-row__amount",
                         children: formatMoney(entry.amount, entry.currency, locale)
@@ -9252,7 +9266,7 @@ function App({ ctx }) {
           style: { borderBottom: "none", padding: 0, flex: 1 },
           children: [
             jsx21("h1", { className: "hs-header__title", children: t("pageTitle") }),
-            jsx21(Badge5, {
+            jsx21(Badge6, {
               className: "hs-header__count hs-num",
               variant: "muted",
               children: data.entries.length
@@ -9559,7 +9573,7 @@ function AboutSection({ t }) {
 
 // desktop/src/pages/settings/CalendarsSection.js
 import {
-  Badge as Badge8,
+  Badge as Badge9,
   Button as Button15,
   ConfirmDialog as ConfirmDialog3,
   ListRow as ListRow5,
@@ -9572,7 +9586,7 @@ import { useState as useState8 } from "react";
 import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
 
 // desktop/src/components/settings/CalendarPicker.js
-import { Badge as Badge6, Button as Button13, Input as Input2, ListRow as ListRow2, queryClient as queryClient7, useQuery as useQuery7 } from "@hermes/plugin-sdk";
+import { Badge as Badge7, Button as Button13, Input as Input2, ListRow as ListRow2, queryClient as queryClient7, useQuery as useQuery7 } from "@hermes/plugin-sdk";
 import { useState as useState6 } from "react";
 import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
 function CalendarPicker({ t }) {
@@ -9630,7 +9644,7 @@ function CalendarPicker({ t }) {
             {
               title: item.summary,
               description: `${item.timeZone || "UTC"} · ${item.accessRole || ""}`,
-              action: item.id === current?.id ? jsx23(Badge6, { variant: "success", children: t("calendar_selected") }) : jsx23(Button13, {
+              action: item.id === current?.id ? jsx23(Badge7, { variant: "success", children: t("calendar_selected") }) : jsx23(Button13, {
                 disabled: !status.data?.connected && !status.data?.auth?.has_token,
                 onClick: () => select2(item.id),
                 size: "xs",
@@ -9715,7 +9729,7 @@ function CalendarPicker({ t }) {
 
 // desktop/src/components/settings/GoogleWizard.js
 import {
-  Badge as Badge7,
+  Badge as Badge8,
   Button as Button14,
   Input as Input3,
   ListRow as ListRow3,
@@ -9818,7 +9832,7 @@ function GoogleWizard({ t, ctx }) {
   const state = data?.state || "not_configured";
   return jsxs20(Section, {
     hint: t("google_statusHint"),
-    meta: jsx24(Badge7, { variant: stateTone(state), children: t(`googleState_${state}`) }),
+    meta: jsx24(Badge8, { variant: stateTone(state), children: t(`googleState_${state}`) }),
     title: t("google_status"),
     children: [
       jsxs20("div", {
@@ -10126,7 +10140,7 @@ function CalendarsSection({ t, ctx }) {
             }) : null
           ].filter(Boolean)
         }),
-        meta: jsx27(Badge8, {
+        meta: jsx27(Badge9, {
           variant: data?.connected ? "success" : "muted",
           children: data?.connected ? t("google_connected") : t("google_disconnectedState")
         }),
@@ -10478,7 +10492,7 @@ function settingsPage(ctx, pick) {
 }
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 2px 20px;\n  border-left: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-metric:first-child {\n  padding-left: 0;\n  border-left: none;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: right;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__days {\n  flex-shrink: 0;\n  width: 96px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__base {\n  flex-shrink: 0;\n  width: 90px;\n  text-align: right;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-left: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n}\n\n.hs-header {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  flex-shrink: 0;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-header__title {\n  margin: 0;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n  white-space: nowrap;\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 0 16px 4px;\n  flex-shrink: 0;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-card {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hs-card__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-card__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-chip--paid {\n  background: color-mix(in srgb, var(--ui-green) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--frozen {\n  background: color-mix(in srgb, var(--ui-orange) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--danger {\n  background: color-mix(in srgb, var(--ui-red) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: right;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  display: flex;\n  flex-direction: column;\n  font-size: 0.8125rem;\n}\n\n.hs-table__head,\n.hs-table__row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px;\n  text-align: left;\n}\n\n.hs-table__head {\n  color: var(--ui-text-tertiary);\n  font-size: 0.75rem;\n  font-weight: 500;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-table__row {\n  width: 100%;\n  border: none;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  cursor: pointer;\n}\n\n.hs-table__row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hs-table__row:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-table__cell {\n  min-width: 0;\n}\n\n.hs-table__cell--current {\n  color: var(--ui-text-primary);\n  font-weight: 600;\n}\n\n.hs-col--grow {\n  flex: 1;\n}\n\n.hs-col--count {\n  width: 44px;\n  text-align: right;\n}\n\n.hs-col--money {\n  width: 96px;\n  text-align: right;\n}\n\n.hs-tone-success {\n  color: var(--ui-green);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings-group {\n  margin-bottom: 16px;\n}\n\n.hs-settings-group__title {\n  margin-bottom: 6px;\n  font-size: 0.6875rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.hs-toolbar__label {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-toolbar__right {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-search {\n  width: 13rem;\n  max-width: 100%;\n}\n\n.hs-row--muted .hs-subrow__name {\n  color: var(--ui-text-secondary);\n}\n\n.hs-subrow__main {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-subrow__title {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-subrow__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-subrow__meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  gap: 4px;\n}\n\n.hs-tone-warn {\n  color: var(--ui-orange);\n}\n\n.hs-step {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-step__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n}\n\n.hs-danger-section {\n  padding-top: 16px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-tertiary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font-size: 0.75rem;\n  white-space: pre-wrap;\n  max-height: 240px;\n  overflow: auto;\n}\n\n.hs-paths {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding-top: 4px;\n}\n\n.hs-path-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-path-row__key {\n  flex-shrink: 0;\n  min-width: 140px;\n  color: var(--ui-text-secondary);\n}\n\n.hs-path-row__value {\n  min-width: 0;\n  word-break: break-all;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-wizard-step {\n  display: flex;\n  gap: 10px;\n}\n\n.hs-wizard-step__num {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  line-height: 18px;\n  text-align: center;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-upcoming-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-upcoming-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-import-item {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n}\n\n.hs-danger-zone {\n  border-color: color-mix(in srgb, var(--ui-red) 40%, var(--ui-stroke-secondary));\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    padding: 8px 12px;\n  }\n\n  .hs-header__meta,\n  .hs-header__count,\n  .hs-btn-label {\n    display: none;\n  }\n\n  .hs-header__actions {\n    margin-left: 0;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 6px;\n  height: auto;\n  margin-bottom: 14px;\n}\n";
+var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 2px 20px;\n  border-left: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-metric:first-child {\n  padding-left: 0;\n  border-left: none;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: right;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__days {\n  flex-shrink: 0;\n  width: 96px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__base {\n  flex-shrink: 0;\n  width: 90px;\n  text-align: right;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-left: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n}\n\n.hs-header {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  flex-shrink: 0;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-header__title {\n  margin: 0;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n  white-space: nowrap;\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 0 16px 4px;\n  flex-shrink: 0;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-card {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hs-card__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-card__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-chip--paid {\n  background: color-mix(in srgb, var(--ui-green) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--frozen {\n  background: color-mix(in srgb, var(--ui-orange) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--danger {\n  background: color-mix(in srgb, var(--ui-red) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: right;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  display: flex;\n  flex-direction: column;\n  font-size: 0.8125rem;\n}\n\n.hs-table__head,\n.hs-table__row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px;\n  text-align: left;\n}\n\n.hs-table__head {\n  color: var(--ui-text-tertiary);\n  font-size: 0.75rem;\n  font-weight: 500;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-table__row {\n  width: 100%;\n  border: none;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  cursor: pointer;\n}\n\n.hs-table__row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hs-table__row:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-table__cell {\n  min-width: 0;\n}\n\n.hs-table__cell--current {\n  color: var(--ui-text-primary);\n  font-weight: 600;\n}\n\n.hs-col--grow {\n  flex: 1;\n}\n\n.hs-col--count {\n  width: 44px;\n  text-align: right;\n}\n\n.hs-col--money {\n  width: 96px;\n  text-align: right;\n}\n\n.hs-tone-success {\n  color: var(--ui-green);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings-group {\n  margin-bottom: 16px;\n}\n\n.hs-settings-group__title {\n  margin-bottom: 6px;\n  font-size: 0.6875rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.hs-toolbar__label {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-toolbar__right {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-search {\n  width: 13rem;\n  max-width: 100%;\n}\n\n.hs-row--muted .hs-subrow__name {\n  color: var(--ui-text-secondary);\n}\n\n.hs-subrow__main {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-subrow__title {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-subrow__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-subrow__meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  gap: 4px;\n}\n\n.hs-tone-warn {\n  color: var(--ui-orange);\n}\n\n.hs-step {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-step__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n}\n\n.hs-danger-section {\n  padding-top: 16px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 4px 0;\n}\n\n.hs-form__group {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form__group:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-form__row {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 12px;\n}\n\n.hs-field {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-field__label {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-secondary);\n}\n\n.hs-field__hint {\n  font-weight: 400;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-form__switch {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-conflict__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-conflict__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-conflict__actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-list {\n  display: flex;\n  flex-direction: column;\n  max-height: 360px;\n  overflow-y: auto;\n}\n\n.hs-import-row {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-import-row:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-import-row__head {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-row__name {\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-import-row__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-tertiary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font-size: 0.75rem;\n  white-space: pre-wrap;\n  max-height: 240px;\n  overflow: auto;\n}\n\n.hs-paths {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding-top: 4px;\n}\n\n.hs-path-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-path-row__key {\n  flex-shrink: 0;\n  min-width: 140px;\n  color: var(--ui-text-secondary);\n}\n\n.hs-path-row__value {\n  min-width: 0;\n  word-break: break-all;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-wizard-step {\n  display: flex;\n  gap: 10px;\n}\n\n.hs-wizard-step__num {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  line-height: 18px;\n  text-align: center;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-upcoming-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-upcoming-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-import-item {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n}\n\n.hs-danger-zone {\n  border-color: color-mix(in srgb, var(--ui-red) 40%, var(--ui-stroke-secondary));\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    padding: 8px 12px;\n  }\n\n  .hs-header__meta,\n  .hs-header__count,\n  .hs-btn-label {\n    display: none;\n  }\n\n  .hs-header__actions {\n    margin-left: 0;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 6px;\n  height: auto;\n  margin-bottom: 14px;\n}\n";
 
 // desktop/src/index.js
 function ComposerButton({ label }) {

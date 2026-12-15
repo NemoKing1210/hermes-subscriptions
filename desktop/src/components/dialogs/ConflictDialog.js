@@ -25,7 +25,6 @@ import {
 } from '../../lib/conflicts.js'
 import { errorText } from '../../lib/ui.js'
 import { $conflictOpen } from '../../state.js'
-import { Panel, SectionTitle } from '../ui.js'
 
 const DESTRUCTIVE = new Set(['delete_local', 'delete_remote'])
 
@@ -115,21 +114,29 @@ export function ConflictDialog({ t }) {
             ? jsx(Skeleton, { style: { height: 96, width: '100%' } })
             : items.length === 0
               ? jsx('p', { className: 'hs-note', children: t('conflictsEmpty') })
-              : jsx('div', {
+              : jsxs('div', {
                   role: 'region',
                   'aria-label': t('conflictsTitle'),
-                  className: 'hs-stack',
                   children: items.map((conflict) => {
                     const rows = conflictFieldRows(conflict, t)
                     const actions = conflictActions(conflict.kind)
                     const draft = drafts[conflict.id]
                     return jsxs(
-                      Panel,
+                      'div',
                       {
+                        className: 'hs-conflict',
                         children: [
-                          jsx(SectionTitle, {
-                            hint: conflict.eventId || '',
-                            title: t(`conflictKind_${conflict.kind}`),
+                          jsxs('div', {
+                            className: 'hs-conflict__head',
+                            children: [
+                              jsx('h3', {
+                                className: 'hs-conflict__title',
+                                children: t(`conflictKind_${conflict.kind}`),
+                              }),
+                              conflict.eventId
+                                ? jsx('span', { className: 'hs-note hs-code', children: conflict.eventId })
+                                : null,
+                            ].filter(Boolean),
                           }),
                           conflict.local || conflict.remote
                             ? jsxs('div', {
@@ -182,7 +189,7 @@ export function ConflictDialog({ t }) {
                             : null,
                           actions.length
                             ? jsx('div', {
-                                style: { display: 'flex', flexWrap: 'wrap', gap: 8 },
+                                className: 'hs-conflict__actions',
                                 children: actions.map((action) =>
                                   jsx(
                                     Button,
@@ -199,11 +206,8 @@ export function ConflictDialog({ t }) {
                             : null,
                           conflict.local || conflict.remote
                             ? jsx('div', {
-                                className: 'hs-note',
-                                style: { display: 'flex', flexDirection: 'column', gap: 2 },
-                                children: jsxs('span', {
-                                  children: `${t('conflictLocal')}: ${JSON.stringify(conflict.local)} · ${t('conflictRemote')}: ${JSON.stringify(conflict.remote)}`,
-                                }),
+                                className: 'hs-note hs-code',
+                                children: `${t('conflictLocal')}: ${JSON.stringify(conflict.local)} · ${t('conflictRemote')}: ${JSON.stringify(conflict.remote)}`,
                               })
                             : null,
                           jsx('div', {
@@ -214,7 +218,7 @@ export function ConflictDialog({ t }) {
                               children: t('conflictApply'),
                             }),
                           }),
-                        ],
+                        ].filter(Boolean),
                       },
                       conflict.id
                     )

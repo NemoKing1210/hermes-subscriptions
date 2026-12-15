@@ -121,19 +121,21 @@ export function Progress({ paid, total, labels, locale }) {
           style: { width: `${share}%` },
         }),
       }),
-      jsxs('div', {
-        className: 'hs-note',
-        children: [
-          jsx('span', {
-            children: `${labels?.paid || 'Paid'}: ${formatNumber(paid, locale)} · ${share}%`,
-          }),
-          jsx('span', { children: ' · ' }),
-          jsx('span', {
-            children: `${labels?.planned || 'Planned'}: ${formatNumber(Math.max(0, total - paid), locale)}`,
-          }),
-        ],
-      }),
-    ],
+      labels
+        ? jsxs('div', {
+            className: 'hs-note hs-progress__labels',
+            children: [
+              jsx('span', {
+                children: `${labels.paid || 'Paid'}: ${formatNumber(paid, locale)} · ${share}%`,
+              }),
+              jsx('span', { children: ' · ' }),
+              jsx('span', {
+                children: `${labels.planned || 'Planned'}: ${formatNumber(Math.max(0, total - paid), locale)}`,
+              }),
+            ],
+          })
+        : null,
+    ].filter(Boolean),
   })
 }
 

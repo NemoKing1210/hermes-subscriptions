@@ -1,4 +1,5 @@
 import {
+  Badge,
   Button,
   Dialog,
   DialogContent,
@@ -6,6 +7,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  SegmentedControl,
   Skeleton,
   Switch,
   host,
@@ -19,6 +21,8 @@ import { getApi } from '../../api.js'
 import { ID } from '../../const.js'
 import { errorText } from '../../lib/ui.js'
 import { $importIncludeUnmarked, $importOpen } from '../../state.js'
+
+const IMPORT_ACTIONS = ['create', 'link', 'skip']
 
 export function ImportDialog({ t }) {
   const api = getApi()
@@ -92,9 +96,10 @@ export function ImportDialog({ t }) {
           ],
         }),
         jsxs('div', {
-          style: { alignItems: 'center', display: 'flex', gap: 8 },
+          className: 'hs-row',
           children: [
             jsx(Switch, {
+              'aria-label': t('importIncludeUnmarked'),
               checked: includeUnmarked,
               onCheckedChange: (value) => $importIncludeUnmarked.set(!!value),
               size: 'xs',
@@ -108,36 +113,41 @@ export function ImportDialog({ t }) {
           : items.length === 0
             ? jsx('p', { className: 'hs-note', children: t('importEmpty') })
             : jsx('div', {
-                className: 'hs-stack',
-                style: { maxHeight: 360, overflowY: 'auto' },
+                className: 'hs-import-list',
                 children: items.map((item) =>
                   jsxs(
                     'div',
                     {
-                      className: 'hs-import-item',
+                      className: 'hs-import-row',
                       children: [
                         jsxs('div', {
-                          style: { alignItems: 'center', display: 'flex', gap: 8, flexWrap: 'wrap' },
+                          className: 'hs-import-row__head',
                           children: [
                             jsx('span', {
-                              className: 'hs-note',
-                              style: { color: 'var(--ui-text-primary)' },
+                              className: 'hs-import-row__name',
                               children: item.fields?.name || item.rawSummary || item.remoteId,
                             }),
-                            jsx('span', { className: 'hs-chip', children: t(`importSource_${item.source}`) }),
-                            jsx('span', {
-                              className: 'hs-chip',
+                            jsx(Badge, {
+                              variant: 'muted',
+                              size: 'xs',
+                              children: t(`importSource_${item.source}`),
+                            }),
+                            jsx(Badge, {
+                              variant: 'outline',
+                              size: 'xs',
                               children: t(`importConfidence_${item.confidence}`),
                             }),
                             item.matchedSubscriptionId
-                              ? jsx('span', {
-                                  className: 'hs-chip hs-chip--paid',
+                              ? jsx(Badge, {
+                                  variant: 'success',
+                                  size: 'xs',
                                   children: t('importMatched'),
                                 })
                               : null,
                             item.duplicateOf
-                              ? jsx('span', {
-                                  className: 'hs-chip hs-chip--frozen',
+                              ? jsx(Badge, {
+                                  variant: 'warn',
+                                  size: 'xs',
                                   children: t('importDuplicate'),
                                 })
                               : null,
@@ -148,23 +158,17 @@ export function ImportDialog({ t }) {
                           children: item.rawSummary || item.remoteId,
                         }),
                         jsxs('div', {
-                          style: { alignItems: 'center', display: 'flex', gap: 8, flexWrap: 'wrap' },
+                          className: 'hs-import-row__actions',
                           children: [
-                            jsx('span', { className: 'hs-note', children: t('importAction') }),
-                            ...['create', 'link', 'skip'].map((action) =>
-                              jsx(
-                                Button,
-                                {
-                                  onClick: () =>
-                                    setActions((current) => ({ ...current, [item.remoteId]: action })),
-                                  size: 'xs',
-                                  variant:
-                                    (actions[item.remoteId] || 'create') === action ? 'secondary' : 'ghost',
-                                  children: t(`importAction_${action}`),
-                                },
-                                action
-                              )
-                            ),
+                            jsx(SegmentedControl, {
+                              onChange: (action) =>
+                                setActions((current) => ({ ...current, [item.remoteId]: action })),
+                              options: IMPORT_ACTIONS.map((action) => ({
+                                id: action,
+                                label: t(`importAction_${action}`),
+                              })),
+                              value: actions[item.remoteId] || 'create',
+                            }),
                           ],
                         }),
                       ],

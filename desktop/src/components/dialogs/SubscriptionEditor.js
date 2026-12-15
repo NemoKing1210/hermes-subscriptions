@@ -35,11 +35,14 @@ function weekdayName(locale, index) {
 
 function Field({ label, hint, children }) {
   return jsxs('div', {
-    style: { display: 'flex', flexDirection: 'column', gap: 4 },
+    className: 'hs-field',
     children: [
-      jsxs('label', {
-        className: 'hs-note',
-        children: [jsx('span', { children: label }), hint ? jsx('span', { children: ` · ${hint}` }) : null],
+      jsx('span', {
+        className: 'hs-field__label',
+        children: [
+          jsx('span', { children: label }),
+          hint ? jsx('span', { className: 'hs-field__hint', children: ` · ${hint}` }) : null,
+        ].filter(Boolean),
       }),
       children,
     ],
@@ -108,171 +111,187 @@ export function SubscriptionEditor({ open, entry, onClose, t, locale = 'en' }) {
           ],
         }),
         jsxs('div', {
-          style: { display: 'flex', flexDirection: 'column', gap: 12, padding: '8px 0' },
+          className: 'hs-form',
           children: [
-            jsx(Field, {
-              label: t('fieldName'),
-              children: jsx(Input, {
-                autoFocus: isNew,
-                onChange: (event) => set('name')(event.target.value),
-                placeholder: t('nameHint'),
-                value: draft.name || '',
-              }),
-            }),
             jsxs('div', {
-              style: { display: 'flex', gap: 12 },
+              className: 'hs-form__group',
               children: [
                 jsx(Field, {
-                  label: t('fieldAmount'),
+                  label: t('fieldName'),
                   children: jsx(Input, {
-                    inputMode: 'decimal',
-                    onChange: (event) => set('amount')(event.target.value),
-                    placeholder: '649',
-                    value: draft.amount || '',
+                    autoFocus: isNew,
+                    onChange: (event) => set('name')(event.target.value),
+                    placeholder: t('nameHint'),
+                    value: draft.name || '',
                   }),
                 }),
-                jsx(Field, {
-                  label: t('fieldCurrency'),
-                  children: jsxs(Select, {
-                    onValueChange: set('currency'),
-                    value: draft.currency,
-                    children: [
-                      jsx(SelectTrigger, { children: jsx(SelectValue, {}) }),
-                      jsx(SelectContent, {
-                        children: currencies.map((currency) =>
-                          jsx(SelectItem, { value: currency, children: currency }, currency)
-                        ),
-                      }),
-                    ],
-                  }),
-                }),
-              ],
-            }),
-            jsx(Field, {
-              label: t('fieldPeriod'),
-              children: jsxs(Select, {
-                onValueChange: set('period'),
-                value: period,
-                children: [
-                  jsx(SelectTrigger, { children: jsx(SelectValue, {}) }),
-                  jsx(SelectContent, {
-                    children: PERIODS.map((value) =>
-                      jsx(SelectItem, { value, children: t(`periods.${value}`) }, value)
-                    ),
-                  }),
-                ],
-              }),
-            }),
-            period === 'once'
-              ? jsx(Field, {
-                  label: t('fieldDate'),
-                  children: jsx(Input, {
-                    onChange: (event) => set('date')(event.target.value),
-                    placeholder: '2027-06-23',
-                    value: draft.date || '',
-                  }),
-                })
-              : null,
-            period === 'weekly'
-              ? jsx(Field, {
-                  label: t('fieldWeekday'),
-                  children: jsxs(Select, {
-                    onValueChange: set('weekday'),
-                    value: String(draft.weekday ?? '0'),
-                    children: [
-                      jsx(SelectTrigger, { children: jsx(SelectValue, {}) }),
-                      jsx(SelectContent, {
-                        children: [0, 1, 2, 3, 4, 5, 6].map((index) =>
-                          jsx(
-                            SelectItem,
-                            { value: String(index), children: weekdayName(locale, index) },
-                            String(index)
-                          )
-                        ),
-                      }),
-                    ],
-                  }),
-                })
-              : null,
-            needsDay
-              ? jsxs('div', {
-                  style: { display: 'flex', gap: 12 },
+                jsxs('div', {
+                  className: 'hs-form__row',
                   children: [
                     jsx(Field, {
-                      label: t('fieldDay'),
+                      label: t('fieldAmount'),
                       children: jsx(Input, {
-                        inputMode: 'numeric',
-                        onChange: (event) => set('day')(event.target.value),
-                        placeholder: '20',
-                        value: draft.day || '',
+                        inputMode: 'decimal',
+                        onChange: (event) => set('amount')(event.target.value),
+                        placeholder: '649',
+                        value: draft.amount || '',
                       }),
                     }),
-                    needsMonth
-                      ? jsx(Field, {
-                          label: t('fieldMonth'),
-                          children: jsxs(Select, {
-                            onValueChange: set('month'),
-                            value: String(draft.month ?? '1'),
-                            children: [
-                              jsx(SelectTrigger, { children: jsx(SelectValue, {}) }),
-                              jsx(SelectContent, {
-                                children: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((month) =>
-                                  jsx(
-                                    SelectItem,
-                                    { value: String(month), children: t(`months.${month}`) },
-                                    String(month)
-                                  )
-                                ),
-                              }),
-                            ],
+                    jsx(Field, {
+                      label: t('fieldCurrency'),
+                      children: jsxs(Select, {
+                        onValueChange: set('currency'),
+                        value: draft.currency,
+                        children: [
+                          jsx(SelectTrigger, { children: jsx(SelectValue, {}) }),
+                          jsx(SelectContent, {
+                            children: currencies.map((currency) =>
+                              jsx(SelectItem, { value: currency, children: currency }, currency)
+                            ),
                           }),
-                        })
-                      : null,
+                        ],
+                      }),
+                    }),
                   ],
-                })
-              : null,
+                }),
+              ],
+            }),
             jsxs('div', {
-              style: { display: 'flex', gap: 12 },
+              className: 'hs-form__group',
               children: [
                 jsx(Field, {
-                  label: t('fieldRemind'),
-                  children: jsx(Input, {
-                    onChange: (event) => set('remind_days')(event.target.value),
-                    placeholder: '3,1',
-                    value: draft.remind_days || '',
+                  label: t('fieldPeriod'),
+                  children: jsxs(Select, {
+                    onValueChange: set('period'),
+                    value: period,
+                    children: [
+                      jsx(SelectTrigger, { children: jsx(SelectValue, {}) }),
+                      jsx(SelectContent, {
+                        children: PERIODS.map((value) =>
+                          jsx(SelectItem, { value, children: t(`periods.${value}`) }, value)
+                        ),
+                      }),
+                    ],
                   }),
                 }),
+                period === 'once'
+                  ? jsx(Field, {
+                      label: t('fieldDate'),
+                      children: jsx(Input, {
+                        onChange: (event) => set('date')(event.target.value),
+                        placeholder: '2027-06-23',
+                        value: draft.date || '',
+                      }),
+                    })
+                  : null,
+                period === 'weekly'
+                  ? jsx(Field, {
+                      label: t('fieldWeekday'),
+                      children: jsxs(Select, {
+                        onValueChange: set('weekday'),
+                        value: String(draft.weekday ?? '0'),
+                        children: [
+                          jsx(SelectTrigger, { children: jsx(SelectValue, {}) }),
+                          jsx(SelectContent, {
+                            children: [0, 1, 2, 3, 4, 5, 6].map((index) =>
+                              jsx(
+                                SelectItem,
+                                { value: String(index), children: weekdayName(locale, index) },
+                                String(index)
+                              )
+                            ),
+                          }),
+                        ],
+                      }),
+                    })
+                  : null,
+                needsDay
+                  ? jsxs('div', {
+                      className: 'hs-form__row',
+                      children: [
+                        jsx(Field, {
+                          label: t('fieldDay'),
+                          children: jsx(Input, {
+                            inputMode: 'numeric',
+                            onChange: (event) => set('day')(event.target.value),
+                            placeholder: '20',
+                            value: draft.day || '',
+                          }),
+                        }),
+                        needsMonth
+                          ? jsx(Field, {
+                              label: t('fieldMonth'),
+                              children: jsxs(Select, {
+                                onValueChange: set('month'),
+                                value: String(draft.month ?? '1'),
+                                children: [
+                                  jsx(SelectTrigger, { children: jsx(SelectValue, {}) }),
+                                  jsx(SelectContent, {
+                                    children: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((month) =>
+                                      jsx(
+                                        SelectItem,
+                                        { value: String(month), children: t(`months.${month}`) },
+                                        String(month)
+                                      )
+                                    ),
+                                  }),
+                                ],
+                              }),
+                            })
+                          : null,
+                      ].filter(Boolean),
+                    })
+                  : null,
+              ],
+            }),
+            jsxs('div', {
+              className: 'hs-form__group',
+              children: [
+                jsxs('div', {
+                  className: 'hs-form__row',
+                  children: [
+                    jsx(Field, {
+                      label: t('fieldRemind'),
+                      children: jsx(Input, {
+                        onChange: (event) => set('remind_days')(event.target.value),
+                        placeholder: '3,1',
+                        value: draft.remind_days || '',
+                      }),
+                    }),
+                    jsx(Field, {
+                      label: t('fieldCategory'),
+                      children: jsx(Input, {
+                        onChange: (event) => set('category')(event.target.value),
+                        placeholder: t('categoryHint'),
+                        value: draft.category || '',
+                      }),
+                    }),
+                  ],
+                }),
                 jsx(Field, {
-                  label: t('fieldCategory'),
-                  children: jsx(Input, {
-                    onChange: (event) => set('category')(event.target.value),
-                    placeholder: t('categoryHint'),
-                    value: draft.category || '',
+                  label: t('fieldNote'),
+                  children: jsx(Textarea, {
+                    onChange: (event) => set('note')(event.target.value),
+                    style: { minHeight: 80 },
+                    value: draft.note || '',
                   }),
                 }),
               ],
             }),
-            jsx(Field, {
-              label: t('fieldNote'),
-              children: jsx(Textarea, {
-                onChange: (event) => set('note')(event.target.value),
-                style: { minHeight: 80 },
-                value: draft.note || '',
-              }),
-            }),
             jsxs('div', {
-              style: { alignItems: 'center', display: 'flex', gap: 8 },
+              className: 'hs-form__switch',
               children: [
                 jsx(Switch, {
+                  'aria-label': t('fieldFrozen'),
                   checked: !!draft.frozen,
                   onCheckedChange: (value) => set('frozen')(!!value),
                   size: 'xs',
                 }),
                 jsxs('div', {
-                  style: { display: 'flex', flexDirection: 'column' },
+                  style: { display: 'flex', flexDirection: 'column', gap: 2 },
                   children: [
-                    jsx('span', { className: 'hs-note', children: t('fieldFrozen') }),
-                    jsx('span', { className: 'hs-note', children: t('fieldFrozenHint') }),
+                    jsx('span', { className: 'hs-field__label', children: t('fieldFrozen') }),
+                    jsx('span', { className: 'hs-field__hint', children: t('fieldFrozenHint') }),
                   ],
                 }),
               ],

@@ -330,6 +330,30 @@ test('data and about sections use flat sections and list rows', () => {
   assert.match(read('pages/settings/AboutSection.js'), /hs-pre/)
 })
 
+test('dialogs use flat groups and native segmented choices', () => {
+  for (const path of [
+    'components/dialogs/SubscriptionEditor.js',
+    'components/dialogs/ConflictDialog.js',
+    'components/dialogs/ImportDialog.js',
+    'components/dialogs/SyncDialog.js',
+  ]) {
+    assert.doesNotMatch(read(path), /\bPanel\b|hs-card|hs-chip/, path)
+  }
+  const editor = read('components/dialogs/SubscriptionEditor.js')
+  assert.match(editor, /hs-form/)
+  assert.match(editor, /hs-field/)
+  const conflict = read('components/dialogs/ConflictDialog.js')
+  assert.match(conflict, /hs-conflict/)
+  assert.match(conflict, /SegmentedControl/)
+  assert.match(conflict, /ConfirmDialog/)
+  const importer = read('components/dialogs/ImportDialog.js')
+  assert.match(importer, /SegmentedControl/)
+  assert.match(importer, /hs-import-row/)
+  for (const action of ["'create'", "'link'", "'skip'"]) assert.ok(importer.includes(action), action)
+  const sync = read('components/dialogs/SyncDialog.js')
+  assert.match(sync, /Progress/)
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []

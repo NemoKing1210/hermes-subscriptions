@@ -15,6 +15,7 @@ import { getApi } from '../../api.js'
 import { ID } from '../../const.js'
 import { errorText } from '../../lib/ui.js'
 import { $syncOpen } from '../../state.js'
+import { Progress } from '../ui.js'
 
 export function SyncDialog({ t }) {
   const api = getApi()
@@ -39,6 +40,8 @@ export function SyncDialog({ t }) {
     $syncOpen.set(false)
     await queryClient.invalidateQueries?.({ queryKey: [ID] })
   }
+  const total = Number(data.total) || 0
+  const processed = Number(data.processed) || 0
   return jsx(Dialog, {
     onOpenChange: (value) => !value && void close(),
     open,
@@ -61,8 +64,9 @@ export function SyncDialog({ t }) {
             }),
             jsx('div', {
               className: 'hs-note',
-              children: `${t('syncPhase')}: ${data.phase || 'idle'} · ${data.processed || 0}/${data.total || 0}`,
+              children: `${t('syncPhase')}: ${data.phase || 'idle'} · ${processed}/${total}`,
             }),
+            total ? jsx(Progress, { paid: processed, total }) : null,
             jsxs('div', {
               className: 'hs-note hs-num',
               children: [
@@ -90,7 +94,7 @@ export function SyncDialog({ t }) {
                 `${warning.code}-${index}`
               )
             ),
-          ],
+          ].filter(Boolean),
         }),
         jsxs(DialogFooter, {
           children: [
@@ -102,7 +106,7 @@ export function SyncDialog({ t }) {
                 })
               : null,
             jsx(Button, { onClick: () => void close(), children: t('close') }),
-          ],
+          ].filter(Boolean),
         }),
       ],
     }),
