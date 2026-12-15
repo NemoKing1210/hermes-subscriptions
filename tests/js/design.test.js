@@ -56,6 +56,35 @@ test('styles keep the header container and responsive columns', () => {
   assert.match(css, /@container[^{]*\{[^@]*\.hs-columns/s)
 })
 
+test('header actions keep accessible names when labels collapse', () => {
+  const app = read('pages/App.js')
+  for (const key of ['google_status', 'sync', 'add', 'palette.settings', 'moreActions']) {
+    assert.match(app, new RegExp(`'aria-label':\\s*t\\('${key}'\\)`), key)
+  }
+  assert.match(app, /'aria-label':\s*`\$\{t\('conflictsTitle'\)\}/)
+  assert.ok((app.match(/jsx\(Tip/g) || []).length >= 5)
+  const css = read('styles.css')
+  assert.match(css, /\.hs-header\s*\{[^}]*flex-wrap:\s*nowrap/)
+  assert.match(css, /\.hs-header__actions\s*\{[^}]*flex-wrap:\s*nowrap/)
+  assert.match(css, /@container \(max-width: 820px\)[\s\S]*?\.hs-btn-label[\s\S]*?display:\s*none/)
+})
+
+test('header and tab layout does not use inline style overrides', () => {
+  const app = read('pages/App.js')
+  assert.doesNotMatch(app, /borderBottom:\s*'none'/)
+  assert.doesNotMatch(app, /justifyContent:\s*'flex-start'/)
+  const css = read('styles.css')
+  assert.match(css, /\.hs-tabs-list/)
+  assert.match(css, /\.hs-tabs-trigger/)
+})
+
+test('narrow panes collapse dense row metadata', () => {
+  const css = read('styles.css')
+  assert.match(css, /@container \(max-width: 620px\)[\s\S]*?\.hs-row__days[\s\S]*?display:\s*none/)
+  assert.match(css, /@container \(max-width: 620px\)[\s\S]*?\.hs-row__base[\s\S]*?display:\s*none/)
+  assert.match(css, /@container \(max-width: 620px\)[\s\S]*?\.hs-list \.hs-row[\s\S]*?flex-wrap:\s*wrap/)
+})
+
 test('icon/dialog/header controls have no native title props', () => {
   const app = read('pages/App.js')
   assert.doesNotMatch(

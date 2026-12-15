@@ -251,7 +251,6 @@ export function App({ ctx }) {
       jsx(PageHeader, {
         children: jsxs('header', {
           className: 'hs-header',
-          style: { borderBottom: 'none', padding: 0, flex: 1 },
           children: [
             jsx('h1', { className: 'hs-header__title', children: t('pageTitle') }),
             jsx(Badge, {
@@ -266,15 +265,19 @@ export function App({ ctx }) {
             jsxs('div', {
               className: 'hs-header__actions',
               children: [
-                jsxs(Button, {
-                  className: 'hs-header__action',
-                  onClick: () => host.navigate(CALENDARS_PATH),
-                  size: 'sm',
-                  variant: 'secondary',
-                  children: [
-                    jsx(icons.Cloud, { size: 13 }),
-                    jsx('span', { className: 'hs-btn-label', children: t('google_status') }),
-                  ],
+                jsx(Tip, {
+                  label: t('google_status'),
+                  children: jsxs(Button, {
+                    'aria-label': t('google_status'),
+                    className: 'hs-header__action',
+                    onClick: () => host.navigate(CALENDARS_PATH),
+                    size: 'sm',
+                    variant: 'secondary',
+                    children: [
+                      jsx(icons.Cloud, { size: 13 }),
+                      jsx('span', { className: 'hs-btn-label', children: t('google_status') }),
+                    ],
+                  }),
                 }),
                 jsx(Tip, {
                   label: t('palette.settings'),
@@ -288,19 +291,23 @@ export function App({ ctx }) {
                   }),
                 }),
                 google?.connected
-                  ? jsxs(Button, {
-                      className: 'hs-header__action',
-                      disabled: busy === 'sync',
-                      onClick: () => void doSync(),
-                      size: 'sm',
-                      variant: 'secondary',
-                      children: [
-                        jsx(icons.RefreshCw, {
-                          className: busy === 'sync' ? 'animate-spin' : '',
-                          size: 13,
-                        }),
-                        jsx('span', { className: 'hs-btn-label', children: t('sync') }),
-                      ],
+                  ? jsx(Tip, {
+                      label: t('sync'),
+                      children: jsxs(Button, {
+                        'aria-label': t('sync'),
+                        className: 'hs-header__action',
+                        disabled: busy === 'sync',
+                        onClick: () => void doSync(),
+                        size: 'sm',
+                        variant: 'secondary',
+                        children: [
+                          jsx(icons.RefreshCw, {
+                            className: busy === 'sync' ? 'animate-spin' : '',
+                            size: 13,
+                          }),
+                          jsx('span', { className: 'hs-btn-label', children: t('sync') }),
+                        ],
+                      }),
                     })
                   : null,
                 conflictCount
@@ -352,14 +359,18 @@ export function App({ ctx }) {
                     }),
                   ],
                 }),
-                jsxs(Button, {
-                  className: 'hs-header__action',
-                  onClick: () => $editing.set({}),
-                  size: 'sm',
-                  children: [
-                    jsx(icons.Plus, { size: 13 }),
-                    jsx('span', { className: 'hs-btn-label', children: t('add') }),
-                  ],
+                jsx(Tip, {
+                  label: t('add'),
+                  children: jsxs(Button, {
+                    'aria-label': t('add'),
+                    className: 'hs-header__action',
+                    onClick: () => $editing.set({}),
+                    size: 'sm',
+                    children: [
+                      jsx(icons.Plus, { size: 13 }),
+                      jsx('span', { className: 'hs-btn-label', children: t('add') }),
+                    ],
+                  }),
                 }),
               ].filter(Boolean),
             }),
@@ -372,13 +383,13 @@ export function App({ ctx }) {
           onValueChange: (value) => $tab.set(value),
           value: tab,
           children: jsx(TabsList, {
-            style: { flexWrap: 'wrap', height: 'auto', justifyContent: 'flex-start' },
+            className: 'hs-tabs-list',
             children: TABS.map((item) => {
               const Icon = TAB_ICONS[item.icon] || icons.CreditCard
               return jsxs(
                 TabsTrigger,
                 {
-                  style: { alignItems: 'center', display: 'inline-flex', gap: 6 },
+                  className: 'hs-tabs-trigger',
                   value: item.id,
                   children: [jsx(Icon, { size: 13 }), jsx('span', { children: t(item.labelKey) })],
                 },
