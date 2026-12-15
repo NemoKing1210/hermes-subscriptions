@@ -7,9 +7,19 @@ command so subscriptions can be read from chat in any UI language.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+_DASHBOARD = Path(__file__).resolve().parent / "dashboard"
+if str(_DASHBOARD) not in sys.path:
+    sys.path.insert(0, str(_DASHBOARD))
+
 
 def handle_subscriptions(raw_args: str) -> str:
-    return "Subscriptions"
+    """`/subscriptions [status|upcoming [days]|month [YYYY-MM]|sync|lang <code>|<search>]`."""
+    from hermes_subscriptions.service import get_service
+
+    return get_service().chat_reply(raw_args or "")
 
 
 def register(ctx) -> None:

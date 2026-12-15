@@ -1,0 +1,140 @@
+import json
+from datetime import UTC, datetime
+
+import plugin_api
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+from hermes_subscriptions.service import Service
+
+NOW = datetime(2026, 12, 15, 10, 0, 0, tzinfo=UTC)
+
+
+def make_client(tmp_path, monkeypatch):
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    data_dir = tmp_path / "data"
+    service = Service(data_dir=data_dir, now_fn=lambda: NOW)
+    service.update_config({"general": {"baseCurrency": "RUB"}})
+    rates = data_dir / "cache" / "rates.json"
+    rates.parent.mkdir(parents=True, exist_ok=True)
+    rates.write_text(
+        json.dumps({"RUB": {"fetched_at": NOW.timestamp(), "date": "2026-12-15", "rates": {"USD": 90.0}}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(plugin_api, "get_service", lambda: service)
+    app = FastAPI()
+    app.include_router(plugin_api.router)
+    return TestClient(app), service
+
+
+def monthly(**overrides):
+    payload = {
+        "name": "Streaming",
+        "amount": 10,
+        "currency": "USD",
+        "period": "monthly",
+        "day": 15,
+    }
+    payload.update(overrides)
+    return payload
+
+
+def test_health_config_and_locale_routes(tmp_path, monkeypatch):
+    client, _service = make_client(tmp_path, monkeypatch)
+    health = client.get("/health")
+    assert health.status_code == 200
+    assert health.json()["version"] == "1.0.0"
+    assert client.get("/config").json()["general"]["baseCurrency"] == "RUB"
+    updated = client.put("/config", json={"patch": {"general": {"defaultTab": "year"}}})
+    assert updated.status_code == 200
+    assert updated.json()["general"]["defaultTab"] == "year"
+    bad = client.put("/config", json={"patch": "nope"})
+    assert bad.status_code == 400
+    assert bad.json()["code"] == "bad_request"
+    locale = client.post("/client-locale", json={"locale": "pt-BR"})
+    assert locale.status_code == 200
+    assert locale.json() == {"locale": "pt"}
+    bad_locale = client.post("/client-locale", json={"locale": 5})
+    assert bad_locale.status_code == 400
+    assert bad_locale.json()["code"] == "bad_request"
+
+
+def test_subscription_crud_paid_freeze_routes(tmp_path, monkeypatch):
+    client, _service = make_client(tmp_path, monkeypatch)
+    created = client.post("/subscriptions", json=monthly())
+    assert created.status_code == 200
+    entry = created.json()["entry"]
+    assert entry["name"] == "Streaming"
+    listed = client.get("/subscriptions")
+    assert listed.status_code == 200
+    assert len(listed.json()["items"]) == 1
+
+    update = client.post("/subscriptions", json={"id": entry["id"], "amount": 20})
+    assert update.status_code == 200
+    assert update.json()["entry"]["amount"] == 20
+    invalid = client.post("/subscriptions", json={"name": ""})
+    assert invalid.status_code == 400
+    assert invalid.json()["code"] == "invalid_name"
+
+    freeze = client.post(f"/subscriptions/{entry['id']}/freeze", json={"frozen": True, "note": "pause"})
+    assert freeze.status_code == 200
+    assert freeze.json()["entry"]["frozen"] is True
+    unfreeze = client.post(f"/subscriptions/{entry['id']}/freeze", json={"frozen": False})
+    assert unfreeze.json()["entry"]["frozen"] is False
+
+    paid = client.post("/paid", json={"id": entry["id"], "month": "2026-12", "paid": True})
+    assert paid.status_code == 200
+    assert paid.json()["entry"]["paid_months"] == ["2026-12"]
+    bulk = client.post("/paid/bulk", json={"month": "2026-12", "paid": False})
+    assert bulk.status_code == 200
+    assert bulk.json()["touched"] == [entry["id"]]
+
+    missing = client.delete(f"/subscriptions/{entry['id']}")
+    assert missing.status_code == 400
+    assert missing.json()["code"] == "bad_request"
+    deleted = client.delete(f"/subscriptions/{entry['id']}?confirm=true")
+    assert deleted.status_code == 200
+    gone = client.delete(f"/subscriptions/{entry['id']}?confirm=true")
+    assert gone.status_code == 404
+    assert gone.json()["code"] == "subscription_not_found"
+
+
+def test_overview_legacy_cache_export_diagnostics_routes(tmp_path, monkeypatch):
+    client, service = make_client(tmp_path, monkeypatch)
+    service.save_subscription(monthly())
+    overview = client.get("/overview?days=30&months=12")
+    assert overview.status_code == 200
+    data = overview.json()
+    assert data["month"]["by_currency"] == {"USD": 10}
+    assert data["integration"]["connected"] is False
+
+    preview = client.get("/legacy/preview")
+    assert preview.status_code == 200
+    assert preview.json()["found"] is False
+    legacy_denied = client.post("/legacy/import", json={})
+    assert legacy_denied.status_code == 400
+    assert legacy_denied.json()["code"] == "bad_request"
+
+    cleared = client.post("/cache/clear", json={"kind": "rates"})
+    assert cleared.status_code == 200
+    assert cleared.json() == {"cleared": ["rates"]}
+    bad_clear = client.post("/cache/clear", json={"kind": "bogus"})
+    assert bad_clear.status_code == 400
+    assert bad_clear.json()["code"] == "bad_request"
+
+    csv_response = client.get("/export?format=csv")
+    assert csv_response.status_code == 200
+    assert (
+        'attachment; filename="subscriptions-2026-12-15.csv"' == csv_response.headers["content-disposition"]
+    )
+    assert csv_response.text.startswith("id,name,amount,currency,period")
+    json_response = client.get("/export?format=json")
+    assert json_response.status_code == 200
+    assert json.loads(json_response.text)["subscriptions"][0]["name"] == "Streaming"
+    bad_export = client.get("/export?format=xml")
+    assert bad_export.status_code == 400
+    assert bad_export.json()["code"] == "bad_request"
+
+    diagnostics = client.get("/diagnostics")
+    assert diagnostics.status_code == 200
+    assert diagnostics.json()["version"] == "1.0.0"
