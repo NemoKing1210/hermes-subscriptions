@@ -144,6 +144,7 @@ npm run build:check         # fail if the bundle is stale
 npm run lint                # eslint
 npm run format:check        # prettier
 npm run i18n:check          # locale parity
+npm run preview             # browser preview sandbox with demo data
 ```
 
 `desktop/plugin.js` is a committed build artifact. Change `desktop/src/`, run `npm run build`, and

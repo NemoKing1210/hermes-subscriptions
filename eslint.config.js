@@ -13,6 +13,8 @@ export default [
       globals: {
         console: 'readonly',
         document: 'readonly',
+        localStorage: 'readonly',
+        navigator: 'readonly',
         window: 'readonly',
         globalThis: 'readonly',
         setTimeout: 'readonly',

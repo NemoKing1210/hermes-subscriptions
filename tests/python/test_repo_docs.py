@@ -185,7 +185,15 @@ def test_no_legacy_plugin_references():
         r"workspace/subscriptions|LegacyDialog|legacyPreview|legacyImport|migrate\.py",
         re.IGNORECASE,
     )
-    skip_dirs = {".git", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache", ".superpowers"}
+    skip_dirs = {
+        ".git",
+        "node_modules",
+        "__pycache__",
+        ".pytest_cache",
+        ".ruff_cache",
+        ".superpowers",
+        ".preview-data",
+    }
     offenders = []
     for path in root.rglob("*"):
         if not path.is_file():
@@ -193,7 +201,7 @@ def test_no_legacy_plugin_references():
         rel = path.relative_to(root).as_posix()
         if any(part in skip_dirs for part in path.relative_to(root).parts):
             continue
-        if rel.startswith("docs/superpowers/"):
+        if rel.startswith(("docs/superpowers/", "preview/.build/")):
             continue
         if rel == "tests/python/test_repo_docs.py":
             continue

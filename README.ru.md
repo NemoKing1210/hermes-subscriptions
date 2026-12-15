@@ -133,6 +133,7 @@ npm run build:check
 npm run lint
 npm run format:check
 npm run i18n:check
+npm run preview             # браузерная песочница с тестовыми данными
 ```
 
 `desktop/plugin.js` — коммитируемый артефакт сборки: меняйте `desktop/src/`, запускайте

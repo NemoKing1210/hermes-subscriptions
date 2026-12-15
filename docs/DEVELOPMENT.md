@@ -32,6 +32,7 @@ the router; the runtime itself is standard library only).
 | `just lint` | `ruff check .` + `eslint` |
 | `just fmt` | `ruff format .` + `prettier --write` |
 | `just i18n` | `npm run i18n:check` |
+| `just preview` | `npm run preview` — browser preview sandbox |
 | `just ci` | build-check, lint, i18n, tests — exactly what CI runs |
 
 Without `just`, run: `python -m pytest -q`, `npm test`, `npm run build`, `npm run lint`,
@@ -79,6 +80,22 @@ node --test tests/js/conflicts.test.js
 
 Node's built-in runner, no framework. Tests cover pure helpers (`lib/`), locale parity, bundle shape,
 theme-token/colour scans and server-rendered SDK-free components (`react-dom/server`).
+
+### Browser preview sandbox
+
+For quick UI and behaviour checks without Hermes:
+
+```bash
+npm run preview        # http://127.0.0.1:4173, live-reloads on desktop/src edits
+npm run preview:open   # same, opening the default browser
+```
+
+The sandbox bundles the real desktop page and settings with a mock `@hermes/plugin-sdk`
+(`preview/sdk.js`), runs the real stdlib Python service over a small local API (`preview/api.py`)
+against git-ignored `.preview-data/`, and simulates Google Calendar. Switch scenarios (demo,
+frozen & warnings, calendar conflicts & import, empty/onboarding), locale, light/dark theme and
+pane width from the toolbar; `Reset data` restores the seeded scenario. See
+[preview/README.md](../preview/README.md) for details.
 
 ### Manual checks in the desktop
 

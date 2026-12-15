@@ -8,11 +8,13 @@
     "build": "node scripts/build.mjs",
     "build:check": "node scripts/build.mjs --check",
     "test": "node scripts/test-js.mjs",
-    "lint": "eslint \"desktop/src/**/*.js\" \"scripts/**/*.mjs\" \"tests/js/**/*.js\" --no-error-on-unmatched-pattern",
-    "format": "prettier --write \"desktop/src/**\" \"scripts/**\" \"tests/js/**\" \"locales/*.json\" \"package.json\"",
-    "format:check": "prettier --check \"desktop/src/**\" \"scripts/**\" \"tests/js/**\" \"locales/*.json\"",
+    "lint": "eslint \"desktop/src/**/*.js\" \"preview/*.js\" \"scripts/**/*.mjs\" \"tests/js/**/*.js\" --no-error-on-unmatched-pattern",
+    "format": "prettier --write \"desktop/src/**\" \"preview/*.js\" \"preview/*.css\" \"preview/*.html\" \"scripts/**\" \"tests/js/**\" \"locales/*.json\" \"package.json\"",
+    "format:check": "prettier --check \"desktop/src/**\" \"preview/*.js\" \"preview/*.css\" \"preview/*.html\" \"scripts/**\" \"tests/js/**\" \"locales/*.json\"",
     "i18n:check": "node scripts/i18n-check.mjs",
-    "i18n:report": "node scripts/i18n-check.mjs --report"
+    "i18n:report": "node scripts/i18n-check.mjs --report",
+    "preview": "node scripts/preview.mjs",
+    "preview:open": "node scripts/preview.mjs --open"
   },
   "devDependencies": {
     "@eslint/js": "^9.12.0",

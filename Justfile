@@ -29,4 +29,7 @@ fmt:
 i18n:
     npm run i18n:check
 
+preview:
+    npm run preview
+
 ci: build-check lint i18n test
