@@ -74,5 +74,6 @@ test('settings page exposes in-page section tabs', () => {
   const page = read('pages/SettingsPage.js')
   assert.match(page, /activeSection/)
   assert.match(page, /SETTINGS_SECTIONS\.map/)
-  assert.match(page, /role: 'tablist'/)
+  assert.match(page, /TabsList/)
+  assert.match(page, /TabsTrigger/)
 })
