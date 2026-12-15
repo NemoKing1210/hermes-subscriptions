@@ -71,7 +71,8 @@
 
 .hs-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px 20px;
   align-items: start;
 }
 
@@ -80,13 +81,7 @@
   flex-direction: column;
   gap: 6px;
   min-width: 0;
-  padding: 2px 20px;
-  border-left: 1px solid var(--ui-stroke-tertiary);
-}
-
-.hs-metric:first-child {
-  padding-left: 0;
-  border-left: none;
+  padding: 0;
 }
 
 .hs-metric--primary {

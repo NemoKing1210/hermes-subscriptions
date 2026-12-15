@@ -359,6 +359,13 @@ test('charts avoid native title tooltips on controls', () => {
   assert.doesNotMatch(donut, /hs-card/)
 })
 
+test('settings page also hosts plugin dialogs', () => {
+  const page = read('pages/SettingsPage.js')
+  for (const name of ['ConflictDialog', 'ImportDialog', 'SyncDialog']) {
+    assert.ok(page.includes(name), name)
+  }
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []

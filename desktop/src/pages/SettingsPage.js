@@ -10,6 +10,9 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
+import { ConflictDialog } from '../components/dialogs/ConflictDialog.js'
+import { ImportDialog } from '../components/dialogs/ImportDialog.js'
+import { SyncDialog } from '../components/dialogs/SyncDialog.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { ID } from '../const.js'
 import { mergeDeep } from '../lib/settings.js'
@@ -130,6 +133,9 @@ export function SettingsPage({ section = 'general', ctx }) {
           })
         : null,
       renderSection(),
+      jsx(ConflictDialog, { t }),
+      jsx(ImportDialog, { t }),
+      jsx(SyncDialog, { t }),
     ],
   })
 }
