@@ -273,11 +273,15 @@
     "tomorrow": "tomorrow",
     "days_overdue": {
       "one": "{count} day overdue",
-      "other": "{count} days overdue"
+      "other": "{count} days overdue",
+      "few": "{count} days overdue",
+      "many": "{count} days overdue"
     },
     "days_in": {
       "one": "in {count} day",
-      "other": "in {count} days"
+      "other": "in {count} days",
+      "few": "in {count} days",
+      "many": "in {count} days"
     }
   },
   "legacyBanner": "Old plugin file found with {count} subscriptions.",
@@ -420,5 +424,14 @@
     "subscriptions": "Subscriptions"
   },
   "openPage": "Open subscriptions",
-  "openPageTip": "Open the Subscriptions page"
+  "openPageTip": "Open the Subscriptions page",
+  "filterAll": "All",
+  "filterRecurring": "Recurring",
+  "filterOneOff": "One-off",
+  "filterPaid": "Paid",
+  "filterFrozen": "Frozen",
+  "sortDate": "Next charge",
+  "sortYear": "Yearly cost",
+  "sortAmount": "Amount",
+  "sortName": "Name"
 }
