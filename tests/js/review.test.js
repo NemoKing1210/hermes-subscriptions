@@ -64,5 +64,5 @@ test('desktop sources avoid scanner inline-shell false positive', () => {
 test('committed bundle keeps UTF-8 text unescaped', () => {
   const bundle = readFileSync(new URL('../../desktop/plugin.js', import.meta.url), 'utf8')
   assert.match(bundle, /Подписки/)
-  assert.doesNotMatch(bundle, /\u[0-9a-fA-F]{4}/)
+  assert.doesNotMatch(bundle, /\\u[0-9a-fA-F]{4}/)
 })
