@@ -384,6 +384,7 @@ export const FALLBACK = {
   'composer.subscriptions': 'Subscriptions',
   openPage: 'Open subscriptions',
   openPageTip: 'Open the Subscriptions page',
+  moreActions: 'More actions',
   filterAll: 'All',
   filterRecurring: 'Recurring',
   filterOneOff: 'One-off',

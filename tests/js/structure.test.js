@@ -191,6 +191,48 @@ test('index registers every desktop surface and cleans up', () => {
   assert.match(index, /chatButton/)
 })
 
+test('page header uses native SDK actions and an overflow menu', () => {
+  const app = read('pages/App.js')
+  for (const token of [
+    'DropdownMenu',
+    'DropdownMenuTrigger',
+    'DropdownMenuContent',
+    'DropdownMenuItem',
+    'MoreHorizontal',
+    'moreActions',
+    'Tip',
+    'Badge',
+  ]) {
+    assert.ok(app.includes(token), token)
+  }
+  assert.match(app, /refreshAll/)
+  assert.match(app, /copySummary/)
+  assert.doesNotMatch(app, /title:\s*t\('(?:google_statusHint|palette\.settings|syncHint|conflictsTitle|refresh|copySummaryHint)'\)/)
+  assert.match(app, /Notice/)
+  assert.doesNotMatch(app, /\bPanel\b/)
+  for (const label of [
+    'google_status',
+    'palette.settings',
+    'sync',
+    'conflictsTitle',
+    'moreActions',
+    'add',
+  ]) {
+    assert.match(app, new RegExp(label.replace('.', '\\.')))
+  }
+  const css = read('styles.css')
+  assert.match(css, /\.hs-page-header\s*\{[^}]*container-type:\s*inline-size/)
+  assert.match(css, /\.hs-btn-label/)
+})
+
+test('composer button and directive chip use SDK Button/Tip without native title', () => {
+  const index = read('index.js')
+  assert.match(index, /Tip/)
+  assert.match(index, /variant:\s*'secondary'/)
+  assert.doesNotMatch(index, /hs-chip/)
+  assert.doesNotMatch(index, /title:/)
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []

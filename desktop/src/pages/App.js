@@ -1,11 +1,17 @@
 import {
+  Badge,
   Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
   ScrollArea,
   Separator,
   Skeleton,
   Tabs,
   TabsList,
   TabsTrigger,
+  Tip,
   host,
   icons,
   queryClient,
@@ -25,7 +31,7 @@ import { SubscriptionEditor } from '../components/dialogs/SubscriptionEditor.js'
 import { ErrorBoundary } from '../components/ErrorBoundary.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { PageHeader } from '../components/PageHeader.js'
-import { Panel } from '../components/ui.js'
+import { Notice, Section } from '../components/ui.js'
 import { ID, TABS } from '../const.js'
 import { currencyLine, formatMoney, monthLabel } from '../format.js'
 import { monthKeyFromLabel, syncDue } from '../lib/labels.js'
@@ -247,85 +253,110 @@ export function App({ ctx }) {
           className: 'hs-header',
           style: { borderBottom: 'none', padding: 0, flex: 1 },
           children: [
-            jsx('h1', {
-              className: 'text-sm font-semibold',
-              style: { color: 'var(--ui-text-primary)' },
-              children: t('pageTitle'),
-            }),
-            jsx('span', {
-              className: 'hs-chip hs-num',
+            jsx('h1', { className: 'hs-header__title', children: t('pageTitle') }),
+            jsx(Badge, {
+              className: 'hs-header__count hs-num',
+              variant: 'muted',
               children: data.entries.length,
             }),
             jsx('span', {
-              className: 'hs-note',
+              className: 'hs-note hs-header__meta',
               children: `${t('updated')} ${data.generated_at.replace('T', ' ')}`,
             }),
             jsxs('div', {
               className: 'hs-header__actions',
               children: [
                 jsxs(Button, {
+                  className: 'hs-header__action',
                   onClick: () => host.navigate(CALENDARS_PATH),
                   size: 'sm',
-                  title: t('google_statusHint'),
                   variant: 'secondary',
-                  children: [jsx(icons.Cloud, { size: 13 }), jsx('span', { children: t('google_status') })],
+                  children: [
+                    jsx(icons.Cloud, { size: 13 }),
+                    jsx('span', { className: 'hs-btn-label', children: t('google_status') }),
+                  ],
                 }),
-                jsx(Button, {
-                  'aria-label': t('palette.settings'),
-                  onClick: () => host.navigate(SETTINGS_PATH),
-                  size: 'icon-xs',
-                  title: t('palette.settings'),
-                  variant: 'ghost',
-                  children: jsx(icons.Settings, { size: 13 }),
+                jsx(Tip, {
+                  label: t('palette.settings'),
+                  children: jsx(Button, {
+                    'aria-label': t('palette.settings'),
+                    className: 'hs-header__action',
+                    onClick: () => host.navigate(SETTINGS_PATH),
+                    size: 'icon-xs',
+                    variant: 'ghost',
+                    children: jsx(icons.Settings, { size: 13 }),
+                  }),
                 }),
                 google?.connected
                   ? jsxs(Button, {
+                      className: 'hs-header__action',
                       disabled: busy === 'sync',
                       onClick: () => void doSync(),
                       size: 'sm',
-                      title: t('syncHint'),
                       variant: 'secondary',
                       children: [
                         jsx(icons.RefreshCw, {
                           className: busy === 'sync' ? 'animate-spin' : '',
                           size: 13,
                         }),
-                        jsx('span', { children: t('sync') }),
+                        jsx('span', { className: 'hs-btn-label', children: t('sync') }),
                       ],
                     })
                   : null,
                 conflictCount
-                  ? jsxs(Button, {
-                      onClick: () => $conflictOpen.set(true),
-                      size: 'sm',
-                      title: t('conflictsTitle'),
-                      variant: 'secondary',
-                      children: [
-                        jsx(icons.AlertTriangle, { size: 13 }),
-                        jsx('span', { children: conflictCount }),
-                      ],
+                  ? jsx(Tip, {
+                      label: t('conflictsTitle'),
+                      children: jsxs(Button, {
+                        'aria-label': `${t('conflictsTitle')}: ${conflictCount}`,
+                        className: 'hs-header__action',
+                        onClick: () => $conflictOpen.set(true),
+                        size: 'sm',
+                        variant: 'secondary',
+                        children: [
+                          jsx(icons.AlertTriangle, { size: 13 }),
+                          jsx('span', { children: conflictCount }),
+                        ],
+                      }),
                     })
                   : null,
-                jsx(Button, {
-                  'aria-label': t('refresh'),
-                  onClick: () => void refreshAll(),
-                  size: 'icon-xs',
-                  title: t('refresh'),
-                  variant: 'ghost',
-                  children: jsx(icons.RefreshCw, { size: 13 }),
-                }),
-                jsx(Button, {
-                  'aria-label': copied ? t('copied') : t('copySummary'),
-                  onClick: () => void copySummary(),
-                  size: 'icon-xs',
-                  title: copied ? t('copied') : t('copySummaryHint'),
-                  variant: 'ghost',
-                  children: jsx(icons.Copy, { size: 13 }),
+                jsxs(DropdownMenu, {
+                  children: [
+                    jsx(DropdownMenuTrigger, {
+                      asChild: true,
+                      children: jsx(Button, {
+                        'aria-label': t('moreActions'),
+                        className: 'hs-header__action',
+                        size: 'icon-xs',
+                        variant: 'ghost',
+                        children: jsx(icons.MoreHorizontal, { size: 13 }),
+                      }),
+                    }),
+                    jsxs(DropdownMenuContent, {
+                      align: 'end',
+                      children: [
+                        jsxs(DropdownMenuItem, {
+                          onSelect: () => void refreshAll(),
+                          children: [
+                            jsx(icons.RefreshCw, { size: 12 }),
+                            jsx('span', { children: t('refresh') }),
+                          ],
+                        }),
+                        jsxs(DropdownMenuItem, {
+                          onSelect: () => void copySummary(),
+                          children: [
+                            jsx(icons.Copy, { size: 12 }),
+                            jsx('span', { children: copied ? t('copied') : t('copySummary') }),
+                          ],
+                        }),
+                      ],
+                    }),
+                  ],
                 }),
                 jsxs(Button, {
+                  className: 'hs-header__action',
                   onClick: () => $editing.set({}),
                   size: 'sm',
-                  children: [jsx(icons.Plus, { size: 13 }), jsx('span', { children: t('add') })],
+                  children: [jsx(icons.Plus, { size: 13 }), jsx('span', { className: 'hs-btn-label', children: t('add') })],
                 }),
               ].filter(Boolean),
             }),
@@ -378,27 +409,19 @@ export function App({ ctx }) {
               ? jsx('div', { className: 'hs-note', children: t('ratesIncomplete') })
               : null,
             (data.warnings || []).length
-              ? jsx(Panel, {
-                  style: { borderColor: 'var(--ui-orange)' },
+              ? jsx('div', {
+                  className: 'hs-stack hs-stack--sm',
                   children: data.warnings.map((warning) =>
-                    jsxs(
-                      'div',
+                    jsx(
+                      Notice,
                       {
-                        className: 'hs-note',
-                        style: { alignItems: 'center', display: 'flex', gap: 6 },
-                        children: [
-                          jsx(icons.AlertTriangle, {
-                            size: 12,
-                            style: { color: 'var(--ui-orange)' },
-                          }),
-                          jsx('span', {
-                            children: (() => {
-                              const key = `warnings.${warning.code}`
-                              const text = t(key, warning.params || {})
-                              return text !== key ? text : t(`errors.${warning.code}`, warning.params || {})
-                            })(),
-                          }),
-                        ],
+                        tone: 'warn',
+                        icon: icons.AlertTriangle,
+                        children: (() => {
+                          const key = `warnings.${warning.code}`
+                          const text = t(key, warning.params || {})
+                          return text !== key ? text : t(`errors.${warning.code}`, warning.params || {})
+                        })(),
                       },
                       `${warning.code}-${JSON.stringify(warning.params || {})}`
                     )
@@ -406,9 +429,9 @@ export function App({ ctx }) {
                 })
               : null,
             showWelcome
-              ? jsxs(Panel, {
+              ? jsxs(Section, {
+                  title: t('welcomeTitle'),
                   children: [
-                    jsx('h2', { className: 'hs-card__title', children: t('welcomeTitle') }),
                     jsx('p', { className: 'hs-note', children: t('welcomeBody') }),
                     jsxs('div', {
                       style: { display: 'flex', gap: 8, flexWrap: 'wrap' },

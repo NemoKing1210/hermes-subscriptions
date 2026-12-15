@@ -4,6 +4,7 @@ import {
   PALETTE_AREA,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
+  Tip,
   TRANSCRIPT_DIRECTIVE_AREA,
   host,
   icons,
@@ -28,13 +29,15 @@ function ComposerButton({ label }) {
     staleTime: 60_000,
   })
   if (config.data?.general?.chatButton === false) return null
-  return jsx(Button, {
-    'aria-label': label,
-    onClick: () => host.navigate(PAGE_PATH),
-    size: 'icon-sm',
-    title: label,
-    variant: 'ghost',
-    children: jsx(icons.CreditCard, { size: 14 }),
+  return jsx(Tip, {
+    label,
+    children: jsx(Button, {
+      'aria-label': label,
+      onClick: () => host.navigate(PAGE_PATH),
+      size: 'icon-sm',
+      variant: 'ghost',
+      children: jsx(icons.CreditCard, { size: 14 }),
+    }),
   })
 }
 
@@ -42,17 +45,19 @@ function SubscriptionsChip(props) {
   const t = usePluginI18n(ID)
   const attrs = parseChipAttrs(props?.attrs || {})
   const text = chipText(attrs, t)
-  return jsx('button', {
-    'aria-label': text,
-    className: 'hs-chip',
-    onClick: () => {
-      if (attrs.filter) $filter.set(attrs.filter)
-      $tab.set(attrs.view || (attrs.filter ? 'all' : 'overview'))
-      host.navigate(PAGE_PATH)
-    },
-    title: t('openPageTip'),
-    type: 'button',
-    children: text,
+  return jsx(Tip, {
+    label: t('openPageTip'),
+    children: jsx(Button, {
+      'aria-label': text,
+      onClick: () => {
+        if (attrs.filter) $filter.set(attrs.filter)
+        $tab.set(attrs.view || (attrs.filter ? 'all' : 'overview'))
+        host.navigate(PAGE_PATH)
+      },
+      size: 'xs',
+      variant: 'secondary',
+      children: text,
+    }),
   })
 }
 

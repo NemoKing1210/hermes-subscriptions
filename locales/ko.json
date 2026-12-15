@@ -423,5 +423,6 @@
   "settings_general": "일반",
   "settings_calendars": "캘린더",
   "settings_data": "데이터",
-  "settings_about": "정보"
+  "settings_about": "정보",
+  "moreActions": "추가 작업"
 }

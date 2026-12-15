@@ -5,6 +5,7 @@ import {
   PALETTE_AREA,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
+  Tip as Tip4,
   TRANSCRIPT_DIRECTIVE_AREA,
   host as host10,
   icons as icons8,
@@ -554,7 +555,8 @@ var ar_default = {
   settings_general: "عام",
   settings_calendars: "التقويمات",
   settings_data: "البيانات",
-  settings_about: "حول"
+  settings_about: "حول",
+  moreActions: "المزيد من الإجراءات"
 };
 
 // locales/de.json
@@ -983,7 +985,8 @@ var de_default = {
   settings_general: "Allgemein",
   settings_calendars: "Kalender",
   settings_data: "Daten",
-  settings_about: "Über"
+  settings_about: "Über",
+  moreActions: "Weitere Aktionen"
 };
 
 // locales/en.json
@@ -1412,7 +1415,8 @@ var en_default = {
   settings_general: "General",
   settings_calendars: "Calendars",
   settings_data: "Data",
-  settings_about: "About"
+  settings_about: "About",
+  moreActions: "More actions"
 };
 
 // locales/es.json
@@ -1841,7 +1845,8 @@ var es_default = {
   settings_general: "General",
   settings_calendars: "Calendarios",
   settings_data: "Datos",
-  settings_about: "Acerca de"
+  settings_about: "Acerca de",
+  moreActions: "Más acciones"
 };
 
 // locales/fr.json
@@ -2270,7 +2275,8 @@ var fr_default = {
   settings_general: "Général",
   settings_calendars: "Calendriers",
   settings_data: "Données",
-  settings_about: "À propos"
+  settings_about: "À propos",
+  moreActions: "Plus d’actions"
 };
 
 // locales/it.json
@@ -2699,7 +2705,8 @@ var it_default = {
   settings_general: "Generale",
   settings_calendars: "Calendari",
   settings_data: "Dati",
-  settings_about: "Informazioni"
+  settings_about: "Informazioni",
+  moreActions: "Altre azioni"
 };
 
 // locales/ja.json
@@ -3128,7 +3135,8 @@ var ja_default = {
   settings_general: "一般",
   settings_calendars: "カレンダー",
   settings_data: "データ",
-  settings_about: "概要"
+  settings_about: "概要",
+  moreActions: "その他の操作"
 };
 
 // locales/ko.json
@@ -3557,7 +3565,8 @@ var ko_default = {
   settings_general: "일반",
   settings_calendars: "캘린더",
   settings_data: "데이터",
-  settings_about: "정보"
+  settings_about: "정보",
+  moreActions: "추가 작업"
 };
 
 // locales/pt.json
@@ -3986,7 +3995,8 @@ var pt_default = {
   settings_general: "Geral",
   settings_calendars: "Calendários",
   settings_data: "Dados",
-  settings_about: "Sobre"
+  settings_about: "Sobre",
+  moreActions: "Mais ações"
 };
 
 // locales/ru.json
@@ -4415,7 +4425,8 @@ var ru_default = {
   settings_general: "Общие",
   settings_calendars: "Календари",
   settings_data: "Данные",
-  settings_about: "О программе"
+  settings_about: "О программе",
+  moreActions: "Ещё действия"
 };
 
 // locales/tr.json
@@ -4844,7 +4855,8 @@ var tr_default = {
   settings_general: "Genel",
   settings_calendars: "Takvimler",
   settings_data: "Veriler",
-  settings_about: "Hakkında"
+  settings_about: "Hakkında",
+  moreActions: "Daha fazla işlem"
 };
 
 // locales/uk.json
@@ -5273,7 +5285,8 @@ var uk_default = {
   settings_general: "Загальні",
   settings_calendars: "Календарі",
   settings_data: "Дані",
-  settings_about: "Про програму"
+  settings_about: "Про програму",
+  moreActions: "Більше дій"
 };
 
 // locales/zh.json
@@ -5702,7 +5715,8 @@ var zh_default = {
   settings_general: "通用",
   settings_calendars: "日历",
   settings_data: "数据",
-  settings_about: "关于"
+  settings_about: "关于",
+  moreActions: "更多操作"
 };
 
 // locales/zh-hant.json
@@ -6131,7 +6145,8 @@ var zh_hant_default = {
   settings_general: "一般",
   settings_calendars: "日曆",
   settings_data: "資料",
-  settings_about: "關於"
+  settings_about: "關於",
+  moreActions: "更多操作"
 };
 
 // desktop/src/i18n.js
@@ -6226,13 +6241,19 @@ function injectStyles(doc, css) {
 
 // desktop/src/pages/App.js
 import {
+  Badge,
   Button as Button12,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
   ScrollArea,
   Separator,
   Skeleton as Skeleton3,
   Tabs,
   TabsList,
   TabsTrigger,
+  Tip as Tip3,
   host as host4,
   icons as icons7,
   queryClient as queryClient6,
@@ -6633,6 +6654,7 @@ var FALLBACK = {
   "composer.subscriptions": "Subscriptions",
   openPage: "Open subscriptions",
   openPageTip: "Open the Subscriptions page",
+  moreActions: "More actions",
   filterAll: "All",
   filterRecurring: "Recurring",
   filterOneOff: "One-off",
@@ -6896,6 +6918,35 @@ function currencyLine(byCurrency, locale = "en") {
 }
 
 // desktop/src/components/ui.js
+function Section({ icon: Icon, title, hint, meta, aside, className, children }) {
+  const hasHead = Icon || title || hint || meta || aside;
+  return jsxs("section", {
+    className: `hs-section${className ? ` ${className}` : ""}`,
+    children: [
+      hasHead ? jsxs("div", {
+        className: "hs-section__head",
+        children: [
+          Icon ? jsx2(Icon, { className: "hs-section__icon", size: 13 }) : null,
+          title ? jsx2("h2", { className: "hs-section__title", children: title }) : null,
+          hint ? jsx2("span", { className: "hs-section__hint", children: hint }) : null,
+          meta ? jsx2("span", { className: "hs-section__meta", children: meta }) : null,
+          aside ? jsx2("div", { className: "hs-section__aside", children: aside }) : null
+        ].filter(Boolean)
+      }) : null,
+      children
+    ].filter(Boolean)
+  });
+}
+function Notice({ tone = "info", icon: Icon, role, children }) {
+  return jsxs("div", {
+    className: `hs-notice hs-notice--${tone}`,
+    role,
+    children: [
+      Icon ? jsx2(Icon, { size: 12, className: "hs-notice__icon" }) : null,
+      jsx2("span", { className: "hs-notice__body", children })
+    ].filter(Boolean)
+  });
+}
 function Panel({ children, style, className }) {
   return jsx2("div", {
     className: `hs-card${className ? ` ${className}` : ""}`,
@@ -9309,81 +9360,106 @@ function App({ ctx }) {
           className: "hs-header",
           style: { borderBottom: "none", padding: 0, flex: 1 },
           children: [
-            jsx21("h1", {
-              className: "text-sm font-semibold",
-              style: { color: "var(--ui-text-primary)" },
-              children: t("pageTitle")
-            }),
-            jsx21("span", {
-              className: "hs-chip hs-num",
+            jsx21("h1", { className: "hs-header__title", children: t("pageTitle") }),
+            jsx21(Badge, {
+              className: "hs-header__count hs-num",
+              variant: "muted",
               children: data.entries.length
             }),
             jsx21("span", {
-              className: "hs-note",
+              className: "hs-note hs-header__meta",
               children: `${t("updated")} ${data.generated_at.replace("T", " ")}`
             }),
             jsxs17("div", {
               className: "hs-header__actions",
               children: [
                 jsxs17(Button12, {
+                  className: "hs-header__action",
                   onClick: () => host4.navigate(CALENDARS_PATH),
                   size: "sm",
-                  title: t("google_statusHint"),
                   variant: "secondary",
-                  children: [jsx21(icons7.Cloud, { size: 13 }), jsx21("span", { children: t("google_status") })]
+                  children: [
+                    jsx21(icons7.Cloud, { size: 13 }),
+                    jsx21("span", { className: "hs-btn-label", children: t("google_status") })
+                  ]
                 }),
-                jsx21(Button12, {
-                  "aria-label": t("palette.settings"),
-                  onClick: () => host4.navigate(SETTINGS_PATH),
-                  size: "icon-xs",
-                  title: t("palette.settings"),
-                  variant: "ghost",
-                  children: jsx21(icons7.Settings, { size: 13 })
+                jsx21(Tip3, {
+                  label: t("palette.settings"),
+                  children: jsx21(Button12, {
+                    "aria-label": t("palette.settings"),
+                    className: "hs-header__action",
+                    onClick: () => host4.navigate(SETTINGS_PATH),
+                    size: "icon-xs",
+                    variant: "ghost",
+                    children: jsx21(icons7.Settings, { size: 13 })
+                  })
                 }),
                 google?.connected ? jsxs17(Button12, {
+                  className: "hs-header__action",
                   disabled: busy === "sync",
                   onClick: () => void doSync(),
                   size: "sm",
-                  title: t("syncHint"),
                   variant: "secondary",
                   children: [
                     jsx21(icons7.RefreshCw, {
                       className: busy === "sync" ? "animate-spin" : "",
                       size: 13
                     }),
-                    jsx21("span", { children: t("sync") })
+                    jsx21("span", { className: "hs-btn-label", children: t("sync") })
                   ]
                 }) : null,
-                conflictCount ? jsxs17(Button12, {
-                  onClick: () => $conflictOpen.set(true),
-                  size: "sm",
-                  title: t("conflictsTitle"),
-                  variant: "secondary",
+                conflictCount ? jsx21(Tip3, {
+                  label: t("conflictsTitle"),
+                  children: jsxs17(Button12, {
+                    "aria-label": `${t("conflictsTitle")}: ${conflictCount}`,
+                    className: "hs-header__action",
+                    onClick: () => $conflictOpen.set(true),
+                    size: "sm",
+                    variant: "secondary",
+                    children: [
+                      jsx21(icons7.AlertTriangle, { size: 13 }),
+                      jsx21("span", { children: conflictCount })
+                    ]
+                  })
+                }) : null,
+                jsxs17(DropdownMenu, {
                   children: [
-                    jsx21(icons7.AlertTriangle, { size: 13 }),
-                    jsx21("span", { children: conflictCount })
+                    jsx21(DropdownMenuTrigger, {
+                      asChild: true,
+                      children: jsx21(Button12, {
+                        "aria-label": t("moreActions"),
+                        className: "hs-header__action",
+                        size: "icon-xs",
+                        variant: "ghost",
+                        children: jsx21(icons7.MoreHorizontal, { size: 13 })
+                      })
+                    }),
+                    jsxs17(DropdownMenuContent, {
+                      align: "end",
+                      children: [
+                        jsxs17(DropdownMenuItem, {
+                          onSelect: () => void refreshAll(),
+                          children: [
+                            jsx21(icons7.RefreshCw, { size: 12 }),
+                            jsx21("span", { children: t("refresh") })
+                          ]
+                        }),
+                        jsxs17(DropdownMenuItem, {
+                          onSelect: () => void copySummary(),
+                          children: [
+                            jsx21(icons7.Copy, { size: 12 }),
+                            jsx21("span", { children: copied ? t("copied") : t("copySummary") })
+                          ]
+                        })
+                      ]
+                    })
                   ]
-                }) : null,
-                jsx21(Button12, {
-                  "aria-label": t("refresh"),
-                  onClick: () => void refreshAll(),
-                  size: "icon-xs",
-                  title: t("refresh"),
-                  variant: "ghost",
-                  children: jsx21(icons7.RefreshCw, { size: 13 })
-                }),
-                jsx21(Button12, {
-                  "aria-label": copied ? t("copied") : t("copySummary"),
-                  onClick: () => void copySummary(),
-                  size: "icon-xs",
-                  title: copied ? t("copied") : t("copySummaryHint"),
-                  variant: "ghost",
-                  children: jsx21(icons7.Copy, { size: 13 })
                 }),
                 jsxs17(Button12, {
+                  className: "hs-header__action",
                   onClick: () => $editing.set({}),
                   size: "sm",
-                  children: [jsx21(icons7.Plus, { size: 13 }), jsx21("span", { children: t("add") })]
+                  children: [jsx21(icons7.Plus, { size: 13 }), jsx21("span", { className: "hs-btn-label", children: t("add") })]
                 })
               ].filter(Boolean)
             })
@@ -9427,35 +9503,27 @@ function App({ ctx }) {
               })
             }) : null,
             data.convert !== false && (data.month?.total && data.month.total.complete === false || data.yearly?.total && data.yearly.total.complete === false) ? jsx21("div", { className: "hs-note", children: t("ratesIncomplete") }) : null,
-            (data.warnings || []).length ? jsx21(Panel, {
-              style: { borderColor: "var(--ui-orange)" },
+            (data.warnings || []).length ? jsx21("div", {
+              className: "hs-stack hs-stack--sm",
               children: data.warnings.map(
-                (warning) => jsxs17(
-                  "div",
+                (warning) => jsx21(
+                  Notice,
                   {
-                    className: "hs-note",
-                    style: { alignItems: "center", display: "flex", gap: 6 },
-                    children: [
-                      jsx21(icons7.AlertTriangle, {
-                        size: 12,
-                        style: { color: "var(--ui-orange)" }
-                      }),
-                      jsx21("span", {
-                        children: (() => {
-                          const key = `warnings.${warning.code}`;
-                          const text = t(key, warning.params || {});
-                          return text !== key ? text : t(`errors.${warning.code}`, warning.params || {});
-                        })()
-                      })
-                    ]
+                    tone: "warn",
+                    icon: icons7.AlertTriangle,
+                    children: (() => {
+                      const key = `warnings.${warning.code}`;
+                      const text = t(key, warning.params || {});
+                      return text !== key ? text : t(`errors.${warning.code}`, warning.params || {});
+                    })()
                   },
                   `${warning.code}-${JSON.stringify(warning.params || {})}`
                 )
               )
             }) : null,
-            showWelcome ? jsxs17(Panel, {
+            showWelcome ? jsxs17(Section, {
+              title: t("welcomeTitle"),
               children: [
-                jsx21("h2", { className: "hs-card__title", children: t("welcomeTitle") }),
                 jsx21("p", { className: "hs-note", children: t("welcomeBody") }),
                 jsxs17("div", {
                   style: { display: "flex", gap: 8, flexWrap: "wrap" },
@@ -10513,7 +10581,7 @@ function settingsPage(ctx, pick) {
 }
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  container-type: inline-size;\n}\n\n.hs-header {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  flex-shrink: 0;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-tabs-bar {\n  padding: 0 16px 4px;\n  flex-shrink: 0;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 16px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-card {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hs-card__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-card__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-chip--paid {\n  background: color-mix(in srgb, var(--ui-green) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--frozen {\n  background: color-mix(in srgb, var(--ui-orange) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--danger {\n  background: color-mix(in srgb, var(--ui-red) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: right;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.6875rem;\n}\n\n.hs-table th {\n  text-align: left;\n  padding: 4px 8px;\n  color: var(--ui-text-tertiary);\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  font-weight: 500;\n}\n\n.hs-table td {\n  padding: 6px 8px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings-group {\n  margin-bottom: 16px;\n}\n\n.hs-settings-group__title {\n  margin-bottom: 6px;\n  font-size: 0.6875rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 8px;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-secondary);\n  font-size: 0.625rem;\n  white-space: pre-wrap;\n  max-height: 220px;\n  overflow: auto;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-wizard-step {\n  display: flex;\n  gap: 10px;\n}\n\n.hs-wizard-step__num {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  line-height: 18px;\n  text-align: center;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-upcoming-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-upcoming-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-import-item {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n}\n\n.hs-danger-zone {\n  border-color: color-mix(in srgb, var(--ui-red) 40%, var(--ui-stroke-secondary));\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    padding: 8px 12px;\n  }\n\n  .hs-header__actions {\n    margin-left: 0;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-bottom: 14px;\n}\n";
+var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 2px 20px;\n  border-left: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-metric:first-child {\n  padding-left: 0;\n  border-left: none;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-left: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n}\n\n.hs-header {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  flex-shrink: 0;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-header__title {\n  margin: 0;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n  white-space: nowrap;\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 0 16px 4px;\n  flex-shrink: 0;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-card {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hs-card__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-card__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-chip--paid {\n  background: color-mix(in srgb, var(--ui-green) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--frozen {\n  background: color-mix(in srgb, var(--ui-orange) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--danger {\n  background: color-mix(in srgb, var(--ui-red) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: right;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 0.6875rem;\n}\n\n.hs-table th {\n  text-align: left;\n  padding: 4px 8px;\n  color: var(--ui-text-tertiary);\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n  font-weight: 500;\n}\n\n.hs-table td {\n  padding: 6px 8px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings-group {\n  margin-bottom: 16px;\n}\n\n.hs-settings-group__title {\n  margin-bottom: 6px;\n  font-size: 0.6875rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 8px;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-secondary);\n  font-size: 0.625rem;\n  white-space: pre-wrap;\n  max-height: 220px;\n  overflow: auto;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-wizard-step {\n  display: flex;\n  gap: 10px;\n}\n\n.hs-wizard-step__num {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  line-height: 18px;\n  text-align: center;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-upcoming-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-upcoming-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-import-item {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n}\n\n.hs-danger-zone {\n  border-color: color-mix(in srgb, var(--ui-red) 40%, var(--ui-stroke-secondary));\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    padding: 8px 12px;\n  }\n\n  .hs-header__meta,\n  .hs-header__count,\n  .hs-btn-label {\n    display: none;\n  }\n\n  .hs-header__actions {\n    margin-left: 0;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-bottom: 14px;\n}\n";
 
 // desktop/src/index.js
 function ComposerButton({ label }) {
@@ -10523,30 +10591,34 @@ function ComposerButton({ label }) {
     staleTime: 6e4
   });
   if (config.data?.general?.chatButton === false) return null;
-  return jsx31(Button19, {
-    "aria-label": label,
-    onClick: () => host10.navigate(PAGE_PATH),
-    size: "icon-sm",
-    title: label,
-    variant: "ghost",
-    children: jsx31(icons8.CreditCard, { size: 14 })
+  return jsx31(Tip4, {
+    label,
+    children: jsx31(Button19, {
+      "aria-label": label,
+      onClick: () => host10.navigate(PAGE_PATH),
+      size: "icon-sm",
+      variant: "ghost",
+      children: jsx31(icons8.CreditCard, { size: 14 })
+    })
   });
 }
 function SubscriptionsChip(props) {
   const t = usePluginI18n3(ID);
   const attrs = parseChipAttrs(props?.attrs || {});
   const text = chipText(attrs, t);
-  return jsx31("button", {
-    "aria-label": text,
-    className: "hs-chip",
-    onClick: () => {
-      if (attrs.filter) $filter.set(attrs.filter);
-      $tab.set(attrs.view || (attrs.filter ? "all" : "overview"));
-      host10.navigate(PAGE_PATH);
-    },
-    title: t("openPageTip"),
-    type: "button",
-    children: text
+  return jsx31(Tip4, {
+    label: t("openPageTip"),
+    children: jsx31(Button19, {
+      "aria-label": text,
+      onClick: () => {
+        if (attrs.filter) $filter.set(attrs.filter);
+        $tab.set(attrs.view || (attrs.filter ? "all" : "overview"));
+        host10.navigate(PAGE_PATH);
+      },
+      size: "xs",
+      variant: "secondary",
+      children: text
+    })
   });
 }
 function translate(ctx) {

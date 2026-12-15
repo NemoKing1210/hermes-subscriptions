@@ -423,5 +423,6 @@
   "settings_general": "General",
   "settings_calendars": "Calendars",
   "settings_data": "Data",
-  "settings_about": "About"
+  "settings_about": "About",
+  "moreActions": "More actions"
 }

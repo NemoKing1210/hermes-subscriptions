@@ -423,5 +423,6 @@
   "settings_general": "通用",
   "settings_calendars": "日历",
   "settings_data": "数据",
-  "settings_about": "关于"
+  "settings_about": "关于",
+  "moreActions": "更多操作"
 }

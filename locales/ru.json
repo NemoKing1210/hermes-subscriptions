@@ -423,5 +423,6 @@
   "settings_general": "Общие",
   "settings_calendars": "Календари",
   "settings_data": "Данные",
-  "settings_about": "О программе"
+  "settings_about": "О программе",
+  "moreActions": "Ещё действия"
 }
