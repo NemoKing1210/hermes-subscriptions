@@ -116,7 +116,7 @@ async function buildPreview() {
     platform: 'browser',
     target: 'es2022',
     jsx: 'automatic',
-    loader: { '.css': 'text' },
+    loader: { '.css': 'text', '.png': 'dataurl' },
     alias: { '@hermes/plugin-sdk': path.join(PREVIEW, 'sdk.js') },
     define: { 'process.env.PREVIEW_STATIC': '"false"' },
     outfile: BUILD_FILE,

@@ -12,7 +12,7 @@ const options = {
   target: 'es2022',
   charset: 'utf8',
   jsx: 'automatic',
-  loader: { '.css': 'text' },
+  loader: { '.css': 'text', '.png': 'dataurl' },
   external: ['@hermes/plugin-sdk', 'react', 'react/jsx-runtime'],
   minify: false,
   sourcemap: false,

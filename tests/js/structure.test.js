@@ -55,6 +55,19 @@ test('icon-only controls carry aria-labels', () => {
   }
 })
 
+test('page header shows the plugin icon before the title', () => {
+  const app = read('pages/App.js')
+  assert.match(app, /import\s+pluginIcon\s+from\s+'\.\.\/\.\.\/assets\/plugin-icon\.png'/)
+  assert.match(app, /jsx\('img',\s*\{[\s\S]*?className:\s*'hs-header__icon'[\s\S]*?src:\s*pluginIcon/)
+  assert.ok(
+    app.indexOf("className: 'hs-header__icon'") < app.indexOf("className: 'hs-header__title'"),
+    'icon should render before the page title'
+  )
+  const css = read('styles.css')
+  assert.match(css, /\.hs-header__icon\s*\{[^}]*width:\s*\d+px/)
+  assert.match(css, /\.hs-header__icon\s*\{[^}]*height:\s*\d+px/)
+})
+
 test('page header uses the workspace header projection with a container fallback', () => {
   const header = read('components/PageHeader.js')
   assert.match(header, /WorkspacePageHeaderControl/)

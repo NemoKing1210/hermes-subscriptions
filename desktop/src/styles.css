@@ -249,6 +249,14 @@
   padding: 0;
 }
 
+.hs-header__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  object-fit: contain;
+}
+
 .hs-header__title {
   flex-shrink: 1;
   min-width: 0;

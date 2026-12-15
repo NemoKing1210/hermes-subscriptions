@@ -24,6 +24,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
+import pluginIcon from '../../assets/plugin-icon.png'
 import { ConfirmDelete } from '../components/dialogs/ConfirmDelete.js'
 import { ConflictDialog } from '../components/dialogs/ConflictDialog.js'
 import { ImportDialog } from '../components/dialogs/ImportDialog.js'
@@ -260,6 +261,13 @@ export function App({ ctx }) {
         children: jsxs('header', {
           className: 'hs-header',
           children: [
+            jsx('img', {
+              alt: '',
+              className: 'hs-header__icon',
+              height: 20,
+              src: pluginIcon,
+              width: 20,
+            }),
             jsx('h1', { className: 'hs-header__title', children: t('pageTitle') }),
             jsx(Badge, {
               className: 'hs-header__count hs-num',

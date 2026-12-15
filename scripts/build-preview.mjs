@@ -35,7 +35,7 @@ await build({
   charset: 'utf8',
   minify: true,
   legalComments: 'none',
-  loader: { '.css': 'text' },
+  loader: { '.css': 'text', '.png': 'dataurl' },
   alias: { '@hermes/plugin-sdk': path.join(PREVIEW, 'sdk.js') },
   define: { 'process.env.PREVIEW_STATIC': '"true"' },
   outfile: path.join(OUT, 'preview.js'),
