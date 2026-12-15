@@ -1,0 +1,135 @@
+# Architecture
+
+`hermes-subscriptions` is one Hermes plugin folder with two halves that never share memory, only
+HTTP.
+
+```
+Hermes process
+├── Python half
+│   ├── __init__.py                 → /subscriptions chat command
+│   └── dashboard/
+│       ├── plugin_api.py           → FastAPI router at /api/plugins/hermes-subscriptions/
+│       └── hermes_subscriptions/   → stdlib-only domain package
+│           ├── paths.py            data locations (plugin_data_dir, legacy path)
+│           ├── errors.py           PluginError + structured codes
+│           ├── storage.py          atomic JSON + JsonStore + quarantine
+│           ├── constants.py        periods, sync fields, policy enums
+│           ├── models.py           validation, normalization, snapshots, signatures
+│           ├── schedule.py         next_charge, charges_between, per_year, is_paid
+│           ├── config.py           versioned settings + normalization
+│           ├── store.py            subscriptions, paid/frozen, state, healing
+│           ├── money.py            currency codes, rates, base conversion
+│           ├── currency.py         base currency + open.er-api.com cache
+│           ├── http.py             urllib client with limits
+│           ├── overview.py         totals, timeline, categories, insights
+│           ├── migrate.py          legacy workspace JSON import preview/apply
+│           ├── chat.py             localized /subscriptions replies
+│           ├── service.py          facade + Google orchestration + sync worker
+│           └── integrations/
+│               ├── base.py         provider protocol + dataclasses
+│               ├── events.py       portable summary/description markers
+│               ├── engine.py       three-way merge planner, executor, import, conflicts
+│               └── google/
+│                   ├── oauth.py    PKCE loopback OAuth, credentials, refresh/revoke
+│                   ├── api.py      Calendar REST client with retries
+│                   ├── mapping.py  subscription ↔ Google event, RRULE, legacy parsing
+│                   └── provider.py CalendarProvider implementation
+└── Desktop renderer
+    └── desktop/plugin.js           committed bundle of desktop/src/
+        ├── index.js                contributions + settings page
+        ├── api.js                  thin client over ctx.rest
+        ├── state.js                atoms
+        ├── i18n.js                 locale bundles, format(), plural helper
+        ├── format.js               dates, money, days labels
+        ├── lib/                    pure helpers, fallback map, validation, labels,
+        │                           conflicts, chips, options, styles
+        ├── pages/                  App + Overview/Month/Upcoming/Year/All + Settings
+        ├── components/             charts, rows, dialogs, settings wizard, UI primitives
+        └── styles.css              .hs-* themed styles
+```
+
+## Why two halves
+
+Hermes plugins have an agent half (Python, can run commands) and an optional desktop half (a single
+ESM bundle rendered in the app). Storage, schedule arithmetic, sync and Google REST calls live in
+Python: it has the standard library, survives the page being closed, and can run a worker thread.
+The desktop half stays a thin view — every read and write goes through `ctx.rest`, routed to the
+Python API. That keeps the bundle reviewable and puts one testable seam between UI and data.
+
+## Request flow
+
+1. The page calls `getApi().overview(...)` from `desktop/src/api.js`.
+2. `ctx.rest('/overview')` reaches the host, which forwards to the plugin router under
+   `/api/plugins/hermes-subscriptions/`.
+3. `plugin_api.py` runs the service method in `asyncio.to_thread`, so slow network calls (rates,
+   Google) never block the host event loop.
+4. The service reads from the on-disk store and caches; page reads never trigger calendar writes.
+5. Errors come back as `{"code", "params", "detail"}` with matching HTTP status; the UI maps codes to
+   `errors.<code>` in the active locale.
+
+## Sync
+
+`integrations/engine.py` contains a pure merge planner (`plan_sync`) and an executor (`run_sync`).
+`Service` wraps the executor in a single background worker thread with a cancel event and coalesced
+rerun flag; status is kept in memory and mirrored under `state.json["sync"]`.
+
+1. `POST /integrations/google/sync` checks connection and import-review state, then starts the
+   worker (or marks `rerun_requested` if one is running).
+2. The worker fetches events through the provider (incremental `syncToken`, full reconcile on expiry
+   or force), decodes managed events with `provider.decode_event`, and calls `plan_sync`.
+3. Local patches/deletes are applied first; then event inserts/updates/deletes run sequentially.
+   State is persisted after every successful remote operation so a partial failure is idempotent on
+   rerun.
+4. Conflicts are persisted in the integration state; resolving one applies local/remote choices,
+   updates the event and base snapshot, and removes the conflict.
+
+See [CALENDAR.md](CALENDAR.md) for markers, merge rules and OAuth.
+
+## State on disk
+
+Everything lives under `plugin_data_dir("hermes-subscriptions")` (or `$HERMES_HOME/plugin-data/...`):
+
+| File | Contents |
+| --- | --- |
+| `subscriptions.json` | `{version: 1, subscriptions: [...]}` — source of truth |
+| `config.json` | Versioned general settings, normalized on read |
+| `state.json` | Client/chat locale, sync worker status |
+| `integrations/google/credentials.json` | OAuth client + tokens (owner-only permissions, never exposed) |
+| `integrations/google/settings.json` | Selected calendar |
+| `integrations/google/state.json` | Sync token, links + base snapshots, tombstones, conflicts, policy, last sync, import gate |
+| `cache/rates.json` | Exchange-rate cache (12 h TTL, keyed by base currency) |
+
+Writes go through `write_json_atomic` (temp file + fsync + `os.replace`). Reads tolerate missing,
+truncated or older-schema files; corrupt documents are quarantined as `*.corrupt` and defaults are
+returned.
+
+## Desktop registration
+
+`desktop/src/index.js` registers, on enable:
+
+- a route at `/subscriptions` and a sidebar entry (order 61, codicon `credit-card`),
+- palette entries (open, month, upcoming, year, sync calendar, settings),
+- a composer button (no profile lock; toggleable via `config.general.chatButton`),
+- chip directives `::subscriptions{...}` and `::subs{...}` with whitelisted view/filter attributes,
+- one settings page with four child sections (General, Calendars, Data, About).
+
+Locale changes re-register the contributions; all registrations return disposers and the plugin
+disposes them on unload.
+
+## Desktop styling
+
+Disk plugins are not scanned by the app's Tailwind build, so styles live in `desktop/src/styles.css`
+(class prefix `.hs-`), imported as text and injected once at register time. Colours, strokes,
+surfaces, radii and fonts come only from `--ui-*`, `--dt-*`, `--radius-*`, `--shadow-*`, `--font-*`
+variables (plus plugin-owned `--hs-*`). `tests/js/theme.test.js` fails on colour literals;
+`tests/js/tokens.test.js` fails on a variable outside the app's allow-list.
+
+## Deliberate constraints
+
+- **Stdlib-only Python.** No runtime dependencies to audit, bundle or pin.
+- **Committed bundle.** Users install by cloning; there is no build step on their machine. CI checks
+  drift.
+- **No network at import.** Enabling the plugin performs no remote request until the user acts.
+- **Structured errors.** Translation happens only in the UI/chat where the locale lives.
+- **Calendar as an integration.** Hermes storage is authoritative; calendar providers are an
+  optional layer with a provider-neutral merge engine.
