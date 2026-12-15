@@ -24,6 +24,7 @@ REQUIRED_DOCS = (
     "docs/assets/README.md",
     ".github/workflows/ci.yml",
     ".github/workflows/release.yml",
+    ".github/workflows/pages.yml",
 )
 
 
@@ -143,6 +144,31 @@ def test_workflows_contain_required_commands_and_parse():
     assert isinstance(yaml.safe_load(release), dict)
 
 
+def test_pages_workflow_deploys_static_preview():
+    pages = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+    for needle in (
+        "actions/configure-pages@v5",
+        "actions/upload-pages-artifact@v3",
+        "actions/deploy-pages@v4",
+        "npm run preview:build",
+        "dist/preview",
+        "pages: write",
+        "id-token: write",
+        "branches: [main]",
+    ):
+        assert needle in pages, needle
+    import yaml
+
+    assert isinstance(yaml.safe_load(pages), dict)
+    package = (ROOT / "package.json").read_text(encoding="utf-8")
+    assert "preview:build" in package
+    build_script = (ROOT / "scripts/build-preview.mjs").read_text(encoding="utf-8")
+    assert "process.env.PREVIEW_STATIC" in build_script
+    main = (ROOT / "preview/main.js").read_text(encoding="utf-8")
+    assert "process.env.PREVIEW_STATIC" in main
+    assert "createStaticBackend" in main
+
+
 def test_github_templates_and_dependabot_exist():
     for name in (
         ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -200,6 +226,7 @@ def test_no_legacy_plugin_references():
         ".ruff_cache",
         ".superpowers",
         ".preview-data",
+        "dist",
     }
     offenders = []
     for path in root.rglob("*"):

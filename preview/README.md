@@ -66,6 +66,25 @@ Press `Ctrl+C` to stop both the dev server and the preview API.
   `Reset scenario data` or change scenario. Starting the server seeds the selected scenario fresh.
   Both `.preview-data/` and `preview/.build/` are git-ignored.
 
+## Static build (GitHub Pages)
+
+`npm run preview:build` emits a self-contained static site in `dist/preview/` (git-ignored):
+
+```bash
+npm run preview:build
+# preview the built site locally with any static server, for example:
+npx serve dist/preview
+```
+
+The build bundles `preview/main.js` with esbuild and points it at `preview/static-api.js` instead
+of the Python dev API: the same demo scenarios, overview calculations, edits, export and simulated
+Google flows run entirely in the browser and persist in `localStorage`. Asset URLs are relative, so
+the site works under a repository subpath such as `https://<owner>.github.io/<repo>/`.
+
+`.github/workflows/pages.yml` builds this folder on every push to `main` (and on manual dispatch)
+and deploys it with the official GitHub Pages actions. To publish it once, open
+**Settings → Pages** in the repository and set **Source** to **GitHub Actions**.
+
 ## Things to try
 
 - Mark a subscription paid/unpaid, freeze/unfreeze it, edit or delete it, add a new one.
@@ -94,7 +113,9 @@ Press `Ctrl+C` to stop both the dev server and the preview API.
 | `preview/styles.css` | Light/dark theme tokens and mock primitive styles |
 | `preview/state.js` | Shared atoms (locale, route, toasts) |
 | `preview/api.py` | Stdlib HTTP API backed by the plugin service + simulated Google |
+| `preview/static-api.js` | Browser-side mock backend for the static GitHub Pages build |
 | `scripts/preview.mjs` | esbuild watcher, SSE live-reload server and API proxy |
+| `scripts/build-preview.mjs` | Builds `dist/preview/` with the static backend for GitHub Pages |
 
 ## Reusing the sandbox in another Hermes plugin
 
@@ -102,8 +123,9 @@ The shell is plugin-agnostic. Copy these files into another plugin with the same
 `desktop/src/` layout:
 
 1. `preview/` (`shell.js`, `shell.css`, `sdk.js`, `state.js`, `styles.css`, `index.html`,
-   `lib/preferences.js`, and the scripts `api.py`/`main.js` as starting points),
-   `scripts/preview.mjs`, and the `preview` scripts/dependencies in `package.json`.
+   `lib/preferences.js`, `static-api.js`, and the scripts `api.py`/`main.js` as starting points),
+   `scripts/preview.mjs`, `scripts/build-preview.mjs`, `.github/workflows/pages.yml`, and the
+   `preview` scripts/dependencies in `package.json`.
 2. Edit `preview/config.json` — set `title`, `subtitle`, `icon`/`iconFile`, `apiBase`
    (`/api/plugins/<your-plugin>`) and `storageKey`. The server serves the icon and page title from
    this file and passes `apiBase` to `api.py` as `--prefix`.
@@ -113,7 +135,8 @@ The shell is plugin-agnostic. Copy these files into another plugin with the same
    `onResetScenario`, `onLocaleChange` and `renderStory`.
 4. Replace `preview/api.py`'s service and `PreviewBackend` with your domain service, keeping the
    `/__preview/state` and `/__preview/reset` endpoints (the server proxies `/__preview/*` and
-   `/api/plugins/*`).
+   `/api/plugins/*`). Mirror the scenarios/mutations in `preview/static-api.js` for the static
+   GitHub Pages build.
 5. Extend `preview/sdk.js` if your plugin uses SDK primitives that the mock does not cover yet.
 
 `preview/lib/preferences.js` has Node unit tests in `tests/js/preview.test.js`, so the preference

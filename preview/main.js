@@ -9,8 +9,11 @@ import pluginStyles from '../desktop/src/styles.css'
 import config from './config.json'
 import { host, icons, queryClient } from './sdk.js'
 import { PreviewShell } from './shell.js'
+import { createStaticBackend } from './static-api.js'
 
 const API_BASE = config.apiBase
+const STATIC_MODE = process.env.PREVIEW_STATIC === 'true'
+const staticBackend = STATIC_MODE ? createStaticBackend({ storageKey: `${config.storageKey}-backend` }) : null
 
 const LOCALES = [
   ['en', 'English'],
@@ -104,6 +107,19 @@ const NAVIGATION = [
 ]
 
 async function rest(path, opts = {}) {
+  if (staticBackend) {
+    try {
+      return await staticBackend.request(path, opts)
+    } catch (err) {
+      const error = new Error((err && (err.detail || err.code)) || 'Preview request failed')
+      if (err && typeof err === 'object') {
+        error.code = err.code
+        error.params = err.params
+        error.detail = err.detail
+      }
+      throw error
+    }
+  }
   const method = opts.method || 'GET'
   const headers = {}
   let body
@@ -173,14 +189,31 @@ const ctx = {
   },
 }
 
+async function fetchPreviewState() {
+  if (staticBackend) return staticBackend.state()
+  const response = await fetch('/__preview/state')
+  if (!response.ok) throw new Error('Could not read preview state')
+  return response.json()
+}
+
+async function resetPreviewScenario(next) {
+  if (staticBackend) {
+    staticBackend.reset(next)
+    return
+  }
+  const response = await fetch(`/__preview/reset?scenario=${encodeURIComponent(next)}`, {
+    method: 'POST',
+  })
+  if (!response.ok) throw new Error('Could not reset preview data')
+}
+
 function PreviewEntry() {
   const [scenario, setScenario] = useState('demo')
   const [busyScenario, setBusyScenario] = useState(false)
 
   useEffect(() => {
     let active = true
-    fetch('/__preview/state')
-      .then((response) => response.json())
+    fetchPreviewState()
       .then((data) => {
         if (active && data?.scenario) setScenario(data.scenario)
       })
@@ -191,7 +224,7 @@ function PreviewEntry() {
   }, [])
 
   useEffect(() => {
-    if (typeof window.EventSource !== 'function') return undefined
+    if (STATIC_MODE || typeof window.EventSource !== 'function') return undefined
     const source = new window.EventSource('/__preview/events')
     source.onmessage = () => window.location.reload()
     return () => source.close()
@@ -201,7 +234,7 @@ function PreviewEntry() {
     if (busyScenario || next === scenario) return
     setBusyScenario(true)
     try {
-      await fetch(`/__preview/reset?scenario=${encodeURIComponent(next)}`, { method: 'POST' })
+      await resetPreviewScenario(next)
       window.location.reload()
     } catch {
       setBusyScenario(false)
@@ -240,6 +273,33 @@ function PreviewEntry() {
     onLocaleChange,
     renderStory,
   })
+}
+
+if (staticBackend) {
+  const nativeOpen = typeof window.open === 'function' ? window.open.bind(window) : null
+  window.open = (url, target, features) => {
+    const value = String(url || '')
+    if (value.includes('/export?')) {
+      try {
+        const parsed = new URL(value, window.location.href)
+        const format = parsed.searchParams.get('format') || 'json'
+        const exported = staticBackend.exportData(format)
+        const blob = new window.Blob([exported.body], { type: exported.mediaType })
+        const href = window.URL.createObjectURL(blob)
+        const anchor = document.createElement('a')
+        anchor.href = href
+        anchor.download = exported.filename
+        document.body.appendChild(anchor)
+        anchor.click()
+        document.body.removeChild(anchor)
+        window.setTimeout(() => window.URL.revokeObjectURL(href), 0)
+        return null
+      } catch {
+        // fall through to the browser's native window.open
+      }
+    }
+    return nativeOpen ? nativeOpen(url, target, features) : null
+  }
 }
 
 injectStyles(document, pluginStyles)

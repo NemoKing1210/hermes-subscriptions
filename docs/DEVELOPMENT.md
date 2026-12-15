@@ -33,6 +33,7 @@ the router; the runtime itself is standard library only).
 | `just fmt` | `ruff format .` + `prettier --write` |
 | `just i18n` | `npm run i18n:check` |
 | `just preview` | `npm run preview` — browser preview sandbox |
+| `npm run preview:build` | static preview for GitHub Pages in `dist/preview/` |
 | `just ci` | build-check, lint, i18n, tests — exactly what CI runs |
 
 Without `just`, run: `python -m pytest -q`, `npm test`, `npm run build`, `npm run lint`,
@@ -96,8 +97,10 @@ against git-ignored `.preview-data/`, and simulates Google Calendar. Its Storybo
 Explorer sidebar (views, settings sections, scenarios), a canvas toolbar with width and zoom
 controls, a Controls panel (width/height presets, numeric and slider sizing, draggable resize edges,
 background patterns, frame, theme, locale, scenario), focus mode and keyboard shortcuts. `Reset
-scenario data` restores the seeded scenario. See [preview/README.md](../preview/README.md) for
-details.
+scenario data` restores the seeded scenario. `npm run preview:build` produces a static build in
+`dist/preview/` (using the browser-side `preview/static-api.js` backend) that
+`.github/workflows/pages.yml` deploys to GitHub Pages on pushes to `main`. See
+[preview/README.md](../preview/README.md) for details.
 
 ### Manual checks in the desktop
 

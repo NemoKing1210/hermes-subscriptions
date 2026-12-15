@@ -30,6 +30,7 @@ const DATA_DIR = path.join(ROOT, '.preview-data')
 
 const CONFIG = JSON.parse(readFileSync(path.join(PREVIEW, 'config.json'), 'utf8'))
 const API_BASE = String(CONFIG.apiBase || '').replace(/\/$/, '')
+const ICON_ROUTE = CONFIG.icon ? `/${String(CONFIG.icon).replace(/^\.?\//, '')}` : null
 
 const args = process.argv.slice(2)
 const wantOpen = args.includes('--open')
@@ -117,6 +118,7 @@ async function buildPreview() {
     jsx: 'automatic',
     loader: { '.css': 'text' },
     alias: { '@hermes/plugin-sdk': path.join(PREVIEW, 'sdk.js') },
+    define: { 'process.env.PREVIEW_STATIC': '"false"' },
     outfile: BUILD_FILE,
     sourcemap: 'inline',
     logLevel: 'silent',
@@ -282,7 +284,7 @@ async function main() {
       serveFile(res, path.join(PREVIEW, 'shell.css'), 'text/css; charset=utf-8')
       return
     }
-    if (CONFIG.icon && pathname === CONFIG.icon) {
+    if (ICON_ROUTE && pathname === ICON_ROUTE) {
       serveFile(res, path.join(ROOT, CONFIG.iconFile || 'docs/assets/plugin-icon.png'), 'image/png')
       return
     }
