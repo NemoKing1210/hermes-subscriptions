@@ -1,8 +1,8 @@
-import { EmptyState, SegmentedControl, useValue } from '@hermes/plugin-sdk'
+import { Badge, EmptyState, SegmentedControl, useValue } from '@hermes/plugin-sdk'
 import { useMemo } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { PaidButton } from '../components/rows/PaidButton.js'
-import { Chip, Panel, SectionTitle } from '../components/ui.js'
+import { Section } from '../components/ui.js'
 import { HORIZONS } from '../const.js'
 import { currencyLine, daysLabel, formatMoney, monthLabel } from '../format.js'
 import { $horizon } from '../state.js'
@@ -30,10 +30,10 @@ export function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
     .reduce((sum, entry) => sum + (entry.base_next || 0), 0)
 
   return jsxs('div', {
-    style: { display: 'flex', flexDirection: 'column', gap: 16 },
+    style: { display: 'flex', flexDirection: 'column', gap: 24 },
     children: [
       jsxs('div', {
-        style: { alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 12 },
+        className: 'hs-toolbar',
         children: [
           jsx(SegmentedControl, {
             onChange: (value) => $horizon.set(Number(value)),
@@ -51,7 +51,7 @@ export function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
                     children: ` · ${t('paid')}: ${formatMoney(totalPaid, base, locale)}`,
                   })
                 : null,
-            ],
+            ].filter(Boolean),
           }),
         ],
       }),
@@ -63,80 +63,62 @@ export function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
               return acc
             }, {})
             const monthBase = items.reduce((sum, entry) => sum + (entry.base_next || 0), 0)
-            return jsxs(
-              Panel,
+            return jsx(
+              Section,
               {
-                children: [
-                  jsx(SectionTitle, {
-                    right: jsx('span', {
-                      className: 'hs-note hs-num',
-                      children: `${currencyLine(byCurrency, locale)} · ${formatMoney(monthBase, base, locale)}`,
-                    }),
-                    title: monthLabel(Number(key.slice(0, 4)), Number(key.slice(5, 7)), locale),
-                  }),
-                  jsx('div', {
-                    style: { display: 'flex', flexDirection: 'column' },
-                    children: items.map((entry) =>
-                      jsxs(
-                        'div',
-                        {
-                          className: 'hs-row',
-                          children: [
-                            jsx('span', {
-                              className: 'hs-num hs-soft',
-                              style: { flexShrink: 0, width: 88, fontSize: '0.6875rem' },
-                              children: entry.next_charge,
-                            }),
-                            jsx('span', {
-                              className: 'hs-note',
-                              style: { flexShrink: 0, width: 96 },
-                              children: daysLabel(entry.days_left, t, locale),
-                            }),
-                            jsx('span', {
-                              className: 'truncate',
-                              style: { flex: 1, minWidth: 0, fontSize: '0.75rem' },
-                              children: entry.name,
-                            }),
-                            entry.next_paid ? jsx(Chip, { tone: 'paid', children: t('paidBadge') }) : null,
-                            jsx('span', {
-                              className: 'hs-num',
-                              style: {
-                                flexShrink: 0,
-                                textAlign: 'right',
-                                width: 92,
-                                fontSize: '0.75rem',
-                                fontWeight: 500,
-                              },
-                              children: formatMoney(entry.amount, entry.currency, locale),
-                            }),
-                            jsx('span', {
-                              className: 'hs-note hs-num',
-                              style: { flexShrink: 0, textAlign: 'right', width: 76 },
-                              children: entry.base_next
-                                ? `≈ ${formatMoney(entry.base_next, base, locale)}`
-                                : '—',
-                            }),
-                            entry.next_month
-                              ? jsx(PaidButton, {
-                                  disabled: busy,
-                                  onToggle: (next) =>
-                                    onTogglePaid && onTogglePaid(entry.id, entry.next_month, next),
-                                  paid: !!entry.next_paid,
-                                  t,
-                                })
-                              : null,
-                          ].filter(Boolean),
-                        },
-                        `${entry.id || entry.name}-${entry.next_charge}`
-                      )
-                    ),
-                  }),
-                ],
+                aside: jsx('span', {
+                  className: 'hs-note hs-num',
+                  children: `${currencyLine(byCurrency, locale)} · ${formatMoney(monthBase, base, locale)}`,
+                }),
+                title: monthLabel(Number(key.slice(0, 4)), Number(key.slice(5, 7)), locale),
+                children: jsx('div', {
+                  className: 'hs-list',
+                  children: items.map((entry) =>
+                    jsxs(
+                      'div',
+                      {
+                        className: 'hs-row',
+                        children: [
+                          jsx('span', { className: 'hs-row__date', children: entry.next_charge }),
+                          jsx('span', {
+                            className: 'hs-row__days',
+                            children: daysLabel(entry.days_left, t, locale),
+                          }),
+                          jsx('span', { className: 'hs-row__name', children: entry.name }),
+                          entry.next_paid
+                            ? jsx(Badge, { variant: 'success', size: 'xs', children: t('paidBadge') })
+                            : null,
+                          jsx('span', {
+                            className: 'hs-row__amount',
+                            children: formatMoney(entry.amount, entry.currency, locale),
+                          }),
+                          jsx('span', {
+                            className: 'hs-row__base hs-num',
+                            children: entry.base_next
+                              ? `≈ ${formatMoney(entry.base_next, base, locale)}`
+                              : '—',
+                          }),
+                          entry.next_month
+                            ? jsx(PaidButton, {
+                                disabled: busy,
+                                onToggle: (next) =>
+                                  onTogglePaid && onTogglePaid(entry.id, entry.next_month, next),
+                                paid: !!entry.next_paid,
+                                t,
+                              })
+                            : null,
+                        ].filter(Boolean),
+                      },
+                      `${entry.id || entry.name}-${entry.next_charge}`
+                    )
+                  ),
+                }),
               },
               key
             )
           })
-        : jsx(Panel, {
+        : jsx(Section, {
+            title: t('upcoming'),
             children: jsx(EmptyState, { description: t('emptyHorizonHint'), title: t('empty') }),
           }),
     ],

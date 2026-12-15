@@ -257,6 +257,14 @@ test('month view uses a select navigator and flat summary sections', () => {
   }
 })
 
+test('upcoming view uses flat month sections and badges', () => {
+  const upcoming = read('pages/UpcomingView.js')
+  for (const token of ['SegmentedControl', 'Section', 'Badge', 'EmptyState']) {
+    assert.ok(upcoming.includes(token), token)
+  }
+  assert.doesNotMatch(upcoming, /\bPanel\b|\bChip\b|hs-card|hs-chip/)
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []
