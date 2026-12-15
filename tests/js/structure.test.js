@@ -265,6 +265,14 @@ test('upcoming view uses flat month sections and badges', () => {
   assert.doesNotMatch(upcoming, /\bPanel\b|\bChip\b|hs-card|hs-chip/)
 })
 
+test('year view uses flat metrics and RowButton table rows', () => {
+  const year = read('pages/YearView.js')
+  for (const token of ['RowButton', 'Section', 'Metric', 'MonthBars']) {
+    assert.ok(year.includes(token), token)
+  }
+  assert.doesNotMatch(year, /\bPanel\b|StatCard|hs-card/)
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []
