@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "«{name}»: сумма не указана.",
-    "legacy_skipped_entry": "Запись №{index} пропущена."
+    "legacy_skipped_entry": "Запись №{index} пропущена.",
+    "reminder_unsupported": "Некоторые дни напоминаний нельзя сохранить в Google Календаре для «{name}».",
+    "duplicate_event": "Повторное событие календаря пропущено ({subscriptionId})."
   },
   "periods": {
     "monthly": "ежемесячно",
@@ -433,5 +435,6 @@
   "sortDate": "Следующее списание",
   "sortYear": "Годовая стоимость",
   "sortAmount": "Сумма",
-  "sortName": "Название"
+  "sortName": "Название",
+  "ratesIncomplete": "Не все валюты удалось пересчитать — показаны итоги по валютам."
 }

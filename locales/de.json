@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "„{name}“ hat keinen Betrag.",
-    "legacy_skipped_entry": "Eintrag {index} wurde übersprungen."
+    "legacy_skipped_entry": "Eintrag {index} wurde übersprungen.",
+    "reminder_unsupported": "Einige Erinnerungstage können für „{name}“ nicht in Google Calendar gespeichert werden.",
+    "duplicate_event": "Doppeltes Kalenderereignis ignoriert ({subscriptionId})."
   },
   "periods": {
     "monthly": "monatlich",
@@ -433,5 +435,6 @@
   "sortDate": "Nächste Zahlung",
   "sortYear": "Jahreskosten",
   "sortAmount": "Betrag",
-  "sortName": "Name"
+  "sortName": "Name",
+  "ratesIncomplete": "Einige Währungen konnten nicht umgerechnet werden — es werden Summen pro Währung angezeigt."
 }

@@ -164,9 +164,7 @@ def _lang(service, words: list[str], locale: str) -> str:
     if not known:
         return i18n.translate("chat.lang_unsupported", locale, locale=words[1] if len(words) > 1 else "—")
     resolved = i18n.resolve(code)
-    state = service.store.load_state()
-    state["chat_locale"] = resolved
-    service.store.save_state(state)
+    service.store.update_state({"chat_locale": resolved})
     return i18n.translate("chat.lang_set", resolved, locale=resolved)
 
 

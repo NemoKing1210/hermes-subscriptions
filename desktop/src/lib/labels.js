@@ -57,3 +57,10 @@ export function syncDue(autoSync, lastSyncAt, now = Date.now()) {
   if (!Number.isFinite(current)) return true
   return current - last >= interval
 }
+
+export function monthKeyFromLabel(label) {
+  const text = String(label || '').trim()
+  if (/^\d{4}-(0[1-9]|1[0-2])$/.test(text)) return text
+  const match = /^(\d{2})\.(\d{4})$/.exec(text)
+  return match ? `${match[2]}-${match[1]}` : text
+}

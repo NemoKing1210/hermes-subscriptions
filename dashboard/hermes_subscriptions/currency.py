@@ -92,6 +92,9 @@ class RatesService:
 
     def _read_cache(self) -> dict:
         raw = self.cache_store.read({})
+        if self.cache_store.last_error:
+            self.cache_store.quarantine()
+            return {}
         return raw if isinstance(raw, dict) else {}
 
     def _result(self, base: str, entry: dict, *, error_text=None, stale=False) -> dict:

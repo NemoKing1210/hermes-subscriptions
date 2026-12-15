@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "“{name}”에 금액이 없습니다.",
-    "legacy_skipped_entry": "항목 {index}을(를) 건너뛰었습니다."
+    "legacy_skipped_entry": "항목 {index}을(를) 건너뛰었습니다.",
+    "reminder_unsupported": "“{name}”의 일부 알림 일수는 Google 캘린더에 저장할 수 없습니다.",
+    "duplicate_event": "중복된 캘린더 이벤트를 무시했습니다({subscriptionId})."
   },
   "periods": {
     "monthly": "매월",
@@ -433,5 +435,6 @@
   "sortDate": "다음 결제",
   "sortYear": "연간 비용",
   "sortAmount": "금액",
-  "sortName": "이름"
+  "sortName": "이름",
+  "ratesIncomplete": "일부 통화를 변환할 수 없어 통화별 합계를 표시합니다."
 }

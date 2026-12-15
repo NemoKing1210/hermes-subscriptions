@@ -35,7 +35,7 @@ export function CalendarPicker({ t }) {
   }
 
   const select = (id) => {
-    if (current?.id && current.id !== id) setPending(id)
+    if (current?.id && current.id !== id) setPending({ action: 'select', id })
     else void apply({ action: 'select', calendarId: id })
   }
 
@@ -43,6 +43,10 @@ export function CalendarPicker({ t }) {
     const name = summary.trim()
     if (!name) return
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+    if (current?.id) {
+      setPending({ action: 'create', summary: name, timeZone })
+      return
+    }
     void apply({ action: 'create', summary: name, timeZone })
     setSummary('')
   }
@@ -102,13 +106,27 @@ export function CalendarPicker({ t }) {
                 style: { display: 'flex', gap: 8, flexWrap: 'wrap' },
                 children: [
                   jsx(Button, {
-                    onClick: () => void apply({ action: 'select', calendarId: pending, switchMode: 'move' }),
+                    onClick: () => {
+                      if (pending.action === 'create') {
+                        void apply({ ...pending, switchMode: 'move' })
+                        setSummary('')
+                      } else {
+                        void apply({ action: 'select', calendarId: pending.id, switchMode: 'move' })
+                      }
+                    },
                     size: 'xs',
                     variant: 'secondary',
                     children: t('calendar_switchMove'),
                   }),
                   jsx(Button, {
-                    onClick: () => void apply({ action: 'select', calendarId: pending, switchMode: 'leave' }),
+                    onClick: () => {
+                      if (pending.action === 'create') {
+                        void apply({ ...pending, switchMode: 'leave' })
+                        setSummary('')
+                      } else {
+                        void apply({ action: 'select', calendarId: pending.id, switchMode: 'leave' })
+                      }
+                    },
                     size: 'xs',
                     variant: 'ghost',
                     children: t('calendar_switchLeave'),

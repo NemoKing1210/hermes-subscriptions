@@ -29,9 +29,19 @@ import { PageHeader } from '../components/PageHeader.js'
 import { Panel } from '../components/ui.js'
 import { ID, TABS } from '../const.js'
 import { currencyLine, formatMoney, monthLabel } from '../format.js'
-import { syncDue } from '../lib/labels.js'
+import { monthKeyFromLabel, syncDue } from '../lib/labels.js'
 import { makeT, toastError } from '../lib/ui.js'
-import { $conflictOpen, $editing, $legacyOpen, $month, $removing, $syncOpen, $tab } from '../state.js'
+import {
+  $conflictOpen,
+  $editing,
+  $horizon,
+  $importOpen,
+  $legacyOpen,
+  $month,
+  $removing,
+  $syncOpen,
+  $tab,
+} from '../state.js'
 import { AllView } from './AllView.js'
 import { MonthView } from './MonthView.js'
 import { OverviewView } from './OverviewView.js'
@@ -51,14 +61,20 @@ export function App({ ctx }) {
   const { locale } = useI18n()
   const api = getApi()
   const tab = useValue($tab)
+  const horizon = useValue($horizon)
   const editing = useValue($editing)
   const removing = useValue($removing)
   const [busy, setBusy] = useState('')
   const [copied, setCopied] = useState(false)
 
+  const configQuery = useQuery({
+    queryKey: [ID, 'config'],
+    queryFn: () => api.config(),
+    staleTime: 60_000,
+  })
   const overviewQuery = useQuery({
-    queryKey: [ID, 'overview'],
-    queryFn: () => api.overview({ days: 90, months: 12 }),
+    queryKey: [ID, 'overview', horizon],
+    queryFn: () => api.overview({ days: horizon, months: 12 }),
     staleTime: 30_000,
   })
   const healthQuery = useQuery({
@@ -82,24 +98,6 @@ export function App({ ctx }) {
     staleTime: 60_000,
   })
 
-  useEffect(() => {
-    api.setClientLocale(locale).catch(() => {})
-  }, [api, locale])
-
-  const autoSyncTried = useRef(false)
-  useEffect(() => {
-    if (!google?.connected || google?.needs_import_review || autoSyncTried.current) return
-    const autoSync = google?.policies?.autoSync
-    const lastSyncAt = google?.last_sync?.at
-    if (syncDue(autoSync, lastSyncAt, Date.now())) {
-      autoSyncTried.current = true
-      api
-        .sync()
-        .then(() => refreshAll())
-        .catch(() => {})
-    }
-  }, [api, google, refreshAll])
-
   const refreshAll = useCallback(async () => {
     await queryClient.invalidateQueries?.({ queryKey: [ID] })
   }, [])
@@ -117,6 +115,33 @@ export function App({ ctx }) {
   const health = healthQuery.data
   const google = googleQuery.data
   const conflictCount = conflicts.data?.items?.length ?? google?.conflicts_count ?? health?.conflicts ?? 0
+
+  const configApplied = useRef(false)
+  useEffect(() => {
+    const general = configQuery.data?.general
+    if (!general || configApplied.current) return
+    configApplied.current = true
+    if (general.horizonDays) $horizon.set(Number(general.horizonDays))
+    if (general.defaultTab) $tab.set(general.defaultTab)
+  }, [configQuery.data])
+
+  useEffect(() => {
+    api.setClientLocale(locale).catch(() => {})
+  }, [api, locale])
+
+  const autoSyncTried = useRef(false)
+  useEffect(() => {
+    if (!google?.connected || google?.needs_import_review || autoSyncTried.current) return
+    const autoSync = google?.policies?.autoSync
+    const lastSyncAt = google?.last_sync?.at
+    if (syncDue(autoSync, lastSyncAt, Date.now())) {
+      autoSyncTried.current = true
+      api
+        .sync()
+        .then(() => refreshAll())
+        .catch(() => {})
+    }
+  }, [api, google, refreshAll])
 
   const onTogglePaid = async (id, month, paid) => {
     try {
@@ -140,7 +165,7 @@ export function App({ ctx }) {
 
   const onMonthPaid = async (month, paid) => {
     try {
-      await run('paid:month', () => api.setPaidBulk(month, paid))
+      await run('paid:month', () => api.setPaidBulk(monthKeyFromLabel(month), paid))
       host.notify({ kind: 'info', message: paid ? t('markedWhole') : t('unmarkedWhole') })
       await refreshAll()
     } catch (err) {
@@ -324,6 +349,23 @@ export function App({ ctx }) {
         children: jsxs('div', {
           className: 'hs-body',
           children: [
+            data.rates && data.convert !== false
+              ? jsx('div', {
+                  className: 'hs-note',
+                  children: data.rates.error
+                    ? t('errors.fx_unavailable')
+                    : t('chat.rate_line', {
+                        date: data.rates.date || '—',
+                        base: data.rates.base || data.base_currency,
+                        source: data.rates.source || '',
+                      }),
+                })
+              : null,
+            data.convert !== false &&
+            ((data.month?.total && data.month.total.complete === false) ||
+              (data.yearly?.total && data.yearly.total.complete === false))
+              ? jsx('div', { className: 'hs-note', children: t('ratesIncomplete') })
+              : null,
             (data.warnings || []).length
               ? jsx(Panel, {
                   style: { borderColor: 'var(--ui-orange)' },
@@ -339,7 +381,11 @@ export function App({ ctx }) {
                             style: { color: 'var(--ui-orange)' },
                           }),
                           jsx('span', {
-                            children: t(`warnings.${warning.code}`, warning.params || {}),
+                            children: (() => {
+                              const key = `warnings.${warning.code}`
+                              const text = t(key, warning.params || {})
+                              return text !== key ? text : t(`errors.${warning.code}`, warning.params || {})
+                            })(),
                           }),
                         ],
                       },
@@ -370,13 +416,23 @@ export function App({ ctx }) {
                   children: [
                     jsx('h2', { className: 'hs-card__title', children: t('welcomeTitle') }),
                     jsx('p', { className: 'hs-note', children: t('welcomeBody') }),
-                    jsx('div', {
+                    jsxs('div', {
                       style: { display: 'flex', gap: 8, flexWrap: 'wrap' },
-                      children: jsxs(Button, {
-                        onClick: () => $editing.set({}),
-                        size: 'sm',
-                        children: [jsx(icons.Plus, { size: 13 }), jsx('span', { children: t('add') })],
-                      }),
+                      children: [
+                        jsxs(Button, {
+                          onClick: () => $editing.set({}),
+                          size: 'sm',
+                          children: [jsx(icons.Plus, { size: 13 }), jsx('span', { children: t('add') })],
+                        }),
+                        google?.connected
+                          ? jsx(Button, {
+                              onClick: () => $importOpen.set(true),
+                              size: 'sm',
+                              variant: 'secondary',
+                              children: t('importOpen'),
+                            })
+                          : null,
+                      ].filter(Boolean),
                     }),
                   ],
                 })

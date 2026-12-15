@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "“{name}” no tiene importe.",
-    "legacy_skipped_entry": "Se omitió la entrada {index}."
+    "legacy_skipped_entry": "Se omitió la entrada {index}.",
+    "reminder_unsupported": "Algunos días de recordatorio no se pueden guardar en Google Calendar para «{name}».",
+    "duplicate_event": "Evento de calendario duplicado ignorado ({subscriptionId})."
   },
   "periods": {
     "monthly": "mensual",
@@ -433,5 +435,6 @@
   "sortDate": "Próximo cargo",
   "sortYear": "Coste anual",
   "sortAmount": "Importe",
-  "sortName": "Nombre"
+  "sortName": "Nombre",
+  "ratesIncomplete": "No se pudieron convertir algunas monedas; se muestran los totales por moneda."
 }

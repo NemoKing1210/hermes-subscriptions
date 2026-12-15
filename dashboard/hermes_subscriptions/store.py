@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import calendar
+import threading
 from datetime import date
 from pathlib import Path
 
@@ -20,10 +21,10 @@ from .schedule import charges_between, month_key
 from .storage import JsonStore
 
 
-def _resolve_month(raw) -> str:
+def _resolve_month(raw, today: date | None = None) -> str:
     text = str(raw or "current").strip()[:7]
     if text in ("", "current"):
-        return month_key(date.today())
+        return month_key(today or date.today())
     if not MONTH_RE.match(text):
         raise error("bad_request", status=400, field="month")
     return text
@@ -65,129 +66,187 @@ class SubscriptionStore:
         self.subscriptions_store = JsonStore(self.data_dir / "subscriptions.json")
         self.config_store = JsonStore(self.data_dir / "config.json")
         self.state_store = JsonStore(self.data_dir / "state.json")
+        self._lock = threading.RLock()
+        self.last_load_error: str | None = None
+        self.last_state_error: str | None = None
+        self.quarantined: list[str] = []
+
+    def _quarantine(self, store: JsonStore) -> None:
+        store.quarantine()
+        if store.last_error and store.last_error.startswith("Quarantined to "):
+            self.quarantined.append(store.last_error.removeprefix("Quarantined to "))
 
     # -- subscriptions ------------------------------------------------------
 
     def load_subscriptions(self) -> list[dict]:
-        raw = self.subscriptions_store.read(None)
-        if raw is None:
-            if self.subscriptions_store.last_error:
-                self.subscriptions_store.quarantine()
-            return []
-        if isinstance(raw, dict):
-            items = raw.get("subscriptions")
-            if not isinstance(items, list):
-                self.subscriptions_store.quarantine()
+        with self._lock:
+            raw = self.subscriptions_store.read(None)
+            if raw is None:
+                if self.subscriptions_store.last_error:
+                    self._quarantine(self.subscriptions_store)
+                    self.last_load_error = "storage_corrupt"
                 return []
-        elif isinstance(raw, list):
-            items = raw
-        else:
-            self.subscriptions_store.quarantine()
-            return []
+            if isinstance(raw, dict):
+                items = raw.get("subscriptions")
+                if not isinstance(items, list):
+                    self._quarantine(self.subscriptions_store)
+                    self.last_load_error = "storage_corrupt"
+                    return []
+            elif isinstance(raw, list):
+                items = raw
+            else:
+                self._quarantine(self.subscriptions_store)
+                self.last_load_error = "storage_corrupt"
+                return []
 
-        entries: list[dict] = []
-        seen: set[str] = set()
-        changed = False
-        for item in items:
-            if not isinstance(item, dict):
-                changed = True
-                continue
-            entry = normalize_stored_subscription(item)
-            if not entry["name"]:
-                changed = True
-                continue
-            if entry["id"] in seen:
-                entry["id"] = new_id()
-                changed = True
-            seen.add(entry["id"])
-            if entry != item:
-                changed = True
-            entries.append(entry)
-        if changed:
-            self.save_subscriptions(entries)
-        return entries
+            entries: list[dict] = []
+            seen: set[str] = set()
+            changed = False
+            dropped = False
+            for item in items:
+                if not isinstance(item, dict):
+                    changed = True
+                    dropped = True
+                    continue
+                entry = normalize_stored_subscription(item)
+                if not entry["name"]:
+                    changed = True
+                    dropped = True
+                    continue
+                if entry["id"] in seen:
+                    entry["id"] = new_id()
+                    changed = True
+                seen.add(entry["id"])
+                if entry != item:
+                    changed = True
+                entries.append(entry)
+            if dropped:
+                self._quarantine(self.subscriptions_store)
+                self.last_load_error = "storage_corrupt"
+            if changed:
+                if entries:
+                    self.save_subscriptions(entries)
+                elif not dropped:
+                    self.save_subscriptions([])
+            return entries
 
     def save_subscriptions(self, entries: list[dict]) -> None:
-        self.subscriptions_store.write({"version": STORE_VERSION, "subscriptions": list(entries)})
+        with self._lock:
+            self.subscriptions_store.write({"version": STORE_VERSION, "subscriptions": list(entries)})
+            self.last_load_error = None
 
     def get_subscription(self, sub_id: str) -> dict:
-        for entry in self.load_subscriptions():
-            if entry["id"] == sub_id:
-                return entry
+        with self._lock:
+            for entry in self.load_subscriptions():
+                if entry["id"] == sub_id:
+                    return entry
         raise error("subscription_not_found", status=404, id=sub_id)
 
     def upsert_subscription(self, payload: dict) -> tuple[str, dict]:
         if not isinstance(payload, dict):
             raise error("bad_request", status=400)
-        entries = self.load_subscriptions()
-        existing_index = None
-        existing = None
-        payload_id = str(payload.get("id") or "").strip()
-        if payload_id:
-            for index, entry in enumerate(entries):
-                if entry["id"] == payload_id:
-                    existing_index = index
-                    existing = entry
-                    break
-        else:
-            name = str(payload.get("name") or "").strip().lower()
-            if name:
+        with self._lock:
+            entries = self.load_subscriptions()
+            existing_index = None
+            existing = None
+            payload_id = str(payload.get("id") or "").strip()
+            if payload_id:
                 for index, entry in enumerate(entries):
-                    if entry["name"].strip().lower() == name:
+                    if entry["id"] == payload_id:
                         existing_index = index
                         existing = entry
                         break
-        entry = build_subscription(payload, existing)
-        if existing_index is None:
-            entries.append(entry)
-            action = "created"
-        else:
-            entries[existing_index] = entry
-            action = "updated"
-        self.save_subscriptions(entries)
-        return action, entry
+            else:
+                name = str(payload.get("name") or "").strip().lower()
+                if name:
+                    for index, entry in enumerate(entries):
+                        if entry["name"].strip().lower() == name:
+                            existing_index = index
+                            existing = entry
+                            break
+            entry = build_subscription(payload, existing)
+            if existing_index is None:
+                entries.append(entry)
+                action = "created"
+            else:
+                entries[existing_index] = entry
+                action = "updated"
+            self.save_subscriptions(entries)
+            return action, entry
 
     def delete_subscription(self, sub_id: str) -> dict:
-        entries = self.load_subscriptions()
-        for index, entry in enumerate(entries):
-            if entry["id"] == sub_id:
-                removed = entries.pop(index)
-                self.save_subscriptions(entries)
-                return removed
+        with self._lock:
+            entries = self.load_subscriptions()
+            for index, entry in enumerate(entries):
+                if entry["id"] == sub_id:
+                    removed = entries.pop(index)
+                    self.save_subscriptions(entries)
+                    return removed
         raise error("subscription_not_found", status=404, id=sub_id)
+
+    def apply_changes(
+        self,
+        deletes: list[str],
+        patches: dict[str, dict],
+        *,
+        now: str,
+        today: date,
+    ) -> dict[str, dict]:
+        """Apply sync patches/deletes under the store lock without clobbering concurrent edits."""
+        with self._lock:
+            entries = self.load_subscriptions()
+            by_id = {entry["id"]: entry for entry in entries}
+            order = [entry["id"] for entry in entries]
+            touched = bool(deletes) or bool(patches)
+            for sub_id in deletes or []:
+                if sub_id in by_id:
+                    by_id.pop(sub_id)
+                    order = [item for item in order if item != sub_id]
+            for sub_id, patch in (patches or {}).items():
+                if sub_id in by_id:
+                    by_id[sub_id] = build_subscription(patch, existing=by_id[sub_id], now=now, today=today)
+                else:
+                    restored = normalize_stored_subscription({**patch, "id": sub_id}, now=now, today=today)
+                    restored["id"] = sub_id
+                    by_id[sub_id] = restored
+                    order.append(sub_id)
+            if touched:
+                self.save_subscriptions([by_id[item] for item in order if item in by_id])
+            return by_id
 
     # -- paid / frozen ------------------------------------------------------
 
-    def set_paid(self, sub_id: str, month: str, paid: bool) -> dict:
-        target = _resolve_month(month)
-        entries = self.load_subscriptions()
-        for index, entry in enumerate(entries):
-            if entry["id"] == sub_id:
-                _apply_paid(entry, target, bool(paid))
-                _touch(entry)
-                entries[index] = entry
-                self.save_subscriptions(entries)
-                return entry
+    def set_paid(self, sub_id: str, month: str, paid: bool, today: date | None = None) -> dict:
+        with self._lock:
+            target = _resolve_month(month, today)
+            entries = self.load_subscriptions()
+            for index, entry in enumerate(entries):
+                if entry["id"] == sub_id:
+                    _apply_paid(entry, target, bool(paid))
+                    _touch(entry)
+                    entries[index] = entry
+                    self.save_subscriptions(entries)
+                    return entry
         raise error("subscription_not_found", status=404, id=sub_id)
 
     def set_paid_bulk(self, month: str, paid: bool, today: date | None = None) -> list[str]:
-        target = _resolve_month(month)
-        year, number = int(target[:4]), int(target[5:7])
-        start = date(year, number, 1)
-        end = date(year, number, calendar.monthrange(year, number)[1])
-        _ = today or date.today()
-        entries = self.load_subscriptions()
-        touched: list[str] = []
-        for index, entry in enumerate(entries):
-            if not charges_between(entry, start, end):
-                continue
-            _apply_paid(entry, target, bool(paid))
-            _touch(entry)
-            entries[index] = entry
-            touched.append(entry["id"])
-        if touched:
-            self.save_subscriptions(entries)
-        return touched
+        with self._lock:
+            target = _resolve_month(month, today)
+            year, number = int(target[:4]), int(target[5:7])
+            start = date(year, number, 1)
+            end = date(year, number, calendar.monthrange(year, number)[1])
+            entries = self.load_subscriptions()
+            touched: list[str] = []
+            for index, entry in enumerate(entries):
+                if not charges_between(entry, start, end):
+                    continue
+                _apply_paid(entry, target, bool(paid))
+                _touch(entry)
+                entries[index] = entry
+                touched.append(entry["id"])
+            if touched:
+                self.save_subscriptions(entries)
+            return touched
 
     def set_frozen(
         self,
@@ -196,51 +255,68 @@ class SubscriptionStore:
         note: str | None = None,
         today: date | None = None,
     ) -> dict:
-        today = today or date.today()
-        entries = self.load_subscriptions()
-        for index, entry in enumerate(entries):
-            if entry["id"] != sub_id:
-                continue
-            if frozen:
-                was_frozen = bool(entry.get("frozen"))
-                entry["frozen"] = True
-                if not was_frozen or not entry.get("frozen_since"):
-                    entry["frozen_since"] = today.isoformat()
-                if note is not None:
-                    cleaned = str(note).strip()
-                    if cleaned:
-                        entry["frozen_note"] = cleaned
-                    else:
-                        entry.pop("frozen_note", None)
-            else:
-                entry["frozen"] = False
-                entry.pop("frozen_since", None)
-                entry.pop("frozen_note", None)
-            _touch(entry)
-            entries[index] = entry
-            self.save_subscriptions(entries)
-            return entry
+        with self._lock:
+            today = today or date.today()
+            entries = self.load_subscriptions()
+            for index, entry in enumerate(entries):
+                if entry["id"] != sub_id:
+                    continue
+                if frozen:
+                    was_frozen = bool(entry.get("frozen"))
+                    entry["frozen"] = True
+                    if not was_frozen or not entry.get("frozen_since"):
+                        entry["frozen_since"] = today.isoformat()
+                    if note is not None:
+                        cleaned = str(note).strip()
+                        if cleaned:
+                            entry["frozen_note"] = cleaned
+                        else:
+                            entry.pop("frozen_note", None)
+                else:
+                    entry["frozen"] = False
+                    entry.pop("frozen_since", None)
+                    entry.pop("frozen_note", None)
+                _touch(entry)
+                entries[index] = entry
+                self.save_subscriptions(entries)
+                return entry
         raise error("subscription_not_found", status=404, id=sub_id)
 
     # -- config / state -----------------------------------------------------
 
     def load_config(self) -> dict:
-        return config_module.load_config(self.data_dir / "config.json")
+        with self._lock:
+            return config_module.load_config(self.data_dir / "config.json")
 
     def update_config(self, patch: dict) -> dict:
-        return config_module.save_config(self.data_dir / "config.json", patch)
+        with self._lock:
+            return config_module.save_config(self.data_dir / "config.json", patch)
 
     def load_state(self) -> dict:
-        raw = self.state_store.read({})
-        return raw if isinstance(raw, dict) else {}
+        with self._lock:
+            raw = self.state_store.read({})
+            if self.state_store.last_error:
+                self._quarantine(self.state_store)
+                self.last_state_error = "storage_corrupt"
+                return {}
+            return raw if isinstance(raw, dict) else {}
 
     def save_state(self, state: dict) -> None:
-        self.state_store.write(state)
+        with self._lock:
+            self.state_store.write(state)
 
     def update_state(self, patch: dict) -> dict:
         if not isinstance(patch, dict):
             raise error("bad_request", status=400)
-        current = self.load_state()
-        current.update(patch)
-        self.save_state(current)
-        return current
+        with self._lock:
+            state_file = self.data_dir / "state.json"
+            store = JsonStore(state_file)
+            raw = store.read({})
+            if store.last_error:
+                self._quarantine(store)
+                self.last_state_error = "storage_corrupt"
+                raw = {}
+            current = raw if isinstance(raw, dict) else {}
+            current.update(patch)
+            self.state_store.write(current)
+            return current

@@ -95,12 +95,22 @@ class GoogleProvider:
 
     def revoke(self) -> None:
         self.oauth.revoke()
+        self.clear_local()
+
+    def clear_local(self) -> None:
+        try:
+            self.credentials_path.unlink()
+        except FileNotFoundError:
+            pass
         write_json_atomic(self.settings_path, {})
 
     # -- calendar selection -------------------------------------------------
 
     def _load_settings(self) -> dict:
         raw = self._settings_store.read({})
+        if self._settings_store.last_error:
+            self._settings_store.quarantine()
+            return {}
         return raw if isinstance(raw, dict) else {}
 
     def _calendar(self) -> dict | None:

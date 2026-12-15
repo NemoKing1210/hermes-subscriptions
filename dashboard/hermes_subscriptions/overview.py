@@ -33,6 +33,8 @@ def enrich_entry(
     enriched = normalize_stored_subscription(entry, today=today)
     nxt = next_charge(enriched, today)
     enriched["next_charge"] = nxt.isoformat() if nxt else None
+    enriched["next_month"] = month_key(nxt) if nxt else None
+    enriched["next_paid"] = bool(nxt) and is_paid(enriched, nxt)
     enriched["days_left"] = (nxt - today).days if nxt else None
     yearly = per_year(enriched)
     enriched["per_year"] = yearly

@@ -26,7 +26,7 @@ export function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
   const base = data.base_currency
   const total = rows.reduce((sum, entry) => sum + (entry.base_next || 0), 0)
   const totalPaid = rows
-    .filter((entry) => entry.paid_this_month)
+    .filter((entry) => entry.next_paid)
     .reduce((sum, entry) => sum + (entry.base_next || 0), 0)
 
   return jsxs('div', {
@@ -97,9 +97,7 @@ export function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
                               style: { flex: 1, minWidth: 0, fontSize: '0.75rem' },
                               children: entry.name,
                             }),
-                            entry.paid_this_month
-                              ? jsx(Chip, { tone: 'paid', children: t('paidBadge') })
-                              : null,
+                            entry.next_paid ? jsx(Chip, { tone: 'paid', children: t('paidBadge') }) : null,
                             jsx('span', {
                               className: 'hs-num',
                               style: {
@@ -118,13 +116,12 @@ export function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
                                 ? `≈ ${formatMoney(entry.base_next, base, locale)}`
                                 : '—',
                             }),
-                            entry.month_charge
+                            entry.next_month
                               ? jsx(PaidButton, {
                                   disabled: busy,
                                   onToggle: (next) =>
-                                    onTogglePaid &&
-                                    onTogglePaid(entry.id, entry.month_charge.slice(0, 7), next),
-                                  paid: !!entry.paid_this_month,
+                                    onTogglePaid && onTogglePaid(entry.id, entry.next_month, next),
+                                  paid: !!entry.next_paid,
                                   t,
                                 })
                               : null,

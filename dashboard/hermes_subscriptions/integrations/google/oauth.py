@@ -180,6 +180,7 @@ class GoogleOAuth:
         self.http = http
         self.now_fn = now_fn or (lambda: datetime.now(UTC))
         self._session: AuthSession | None = None
+        self.last_load_error: str | None = None
 
     def _now(self) -> datetime:
         now = self.now_fn()
@@ -190,6 +191,10 @@ class GoogleOAuth:
     def load(self) -> dict | None:
         store = JsonStore(self.credentials_path)
         raw = store.read(None)
+        if store.last_error:
+            store.quarantine()
+            self.last_load_error = "storage_corrupt"
+            return None
         if not isinstance(raw, dict):
             return None
         creds = dict(raw)
@@ -205,7 +210,7 @@ class GoogleOAuth:
         path_exists = self.credentials_path.is_file()
         if creds is None:
             return {
-                "state": "needs_auth" if path_exists else "not_configured",
+                "state": "needs_auth" if (path_exists or self.last_load_error) else "not_configured",
                 "has_client": False,
                 "has_token": False,
                 "has_refresh": False,
@@ -254,6 +259,7 @@ class GoogleOAuth:
             creds.pop("expiry", None)
             creds.pop("expired", None)
             creds.pop("error", None)
+            creds.pop("refresh_token", None)
         self.save(creds)
         return self.status()
 
@@ -389,24 +395,22 @@ class GoogleOAuth:
         return creds
 
     def revoke(self) -> bool:
-        creds = self.load()
-        if not creds:
-            return False
+        creds = self.load() or {}
         token = creds.get("refresh_token") or creds.get("access_token")
-        if not token:
-            return False
         ok = False
-        try:
-            response = self.http.request("POST", OAUTH_REVOKE_URL, form={"token": token})
-            ok = response.status == 200
-        except PluginError:
-            ok = False
+        if token:
+            try:
+                response = self.http.request("POST", OAUTH_REVOKE_URL, form={"token": token})
+                ok = response.status == 200
+            except PluginError:
+                ok = False
         try:
             self.credentials_path.unlink()
         except FileNotFoundError:
             pass
         except OSError:
             pass
+        self.last_load_error = None
         return ok
 
     # -- loopback flow ------------------------------------------------------

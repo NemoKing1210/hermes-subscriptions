@@ -65,7 +65,7 @@ class HttpClient:
                     for key, value in dict(getattr(response, "headers", {}) or {}).items()
                 }
         except urllib.error.HTTPError as exc:
-            body = exc.read() if hasattr(exc, "read") else b""
+            body = exc.read(self.max_bytes + 1) if hasattr(exc, "read") else b""
             response_headers = {}
             raw_headers = getattr(exc, "headers", None)
             if raw_headers is not None and hasattr(raw_headers, "items"):

@@ -137,6 +137,8 @@ class GoogleCalendarApi:
                 return None
             if status == 410 and raise_sync_expired:
                 raise SyncTokenExpired()
+            if status == 410:
+                raise error(not_found_code, status=404)
             if 200 <= status < 300:
                 if status == 204:
                     return None

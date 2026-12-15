@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "“{name}”没有金额。",
-    "legacy_skipped_entry": "已跳过条目 {index}。"
+    "legacy_skipped_entry": "已跳过条目 {index}。",
+    "reminder_unsupported": "“{name}” 的部分提醒天数无法保存到 Google 日历。",
+    "duplicate_event": "已忽略重复的日历事件（{subscriptionId}）。"
   },
   "periods": {
     "monthly": "每月",
@@ -433,5 +435,6 @@
   "sortDate": "下次扣费",
   "sortYear": "年度成本",
   "sortAmount": "金额",
-  "sortName": "名称"
+  "sortName": "名称",
+  "ratesIncomplete": "部分货币无法换算——已改为显示各币种汇总。"
 }

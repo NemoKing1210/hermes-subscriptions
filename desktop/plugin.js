@@ -9,7 +9,7 @@ import {
   host as host11,
   icons as icons8,
   usePluginI18n as usePluginI18n3,
-  useQuery as useQuery13
+  useQuery as useQuery14
 } from "@hermes/plugin-sdk";
 import { jsx as jsx32 } from "react/jsx-runtime";
 
@@ -179,7 +179,9 @@ var ar_default = {
   },
   warnings: {
     missing_amount: "\u0644\u0627 \u064A\u062D\u062A\u0648\u064A \xAB{name}\xBB \u0639\u0644\u0649 \u0645\u0628\u0644\u063A.",
-    legacy_skipped_entry: "\u062A\u0645 \u062A\u062E\u0637\u064A \u0627\u0644\u0625\u062F\u062E\u0627\u0644 {index}."
+    legacy_skipped_entry: "\u062A\u0645 \u062A\u062E\u0637\u064A \u0627\u0644\u0625\u062F\u062E\u0627\u0644 {index}.",
+    reminder_unsupported: "\u0644\u0627 \u064A\u0645\u0643\u0646 \u062D\u0641\u0638 \u0628\u0639\u0636 \u0623\u064A\u0627\u0645 \u0627\u0644\u062A\u0630\u0643\u064A\u0631 \u0641\u064A \u062A\u0642\u0648\u064A\u0645 Google \u0644\u0640 \xAB{name}\xBB.",
+    duplicate_event: "\u062A\u0645 \u062A\u062C\u0627\u0647\u0644 \u062D\u062F\u062B \u062A\u0642\u0648\u064A\u0645 \u0645\u0643\u0631\u0631 ({subscriptionId})."
   },
   periods: {
     monthly: "\u0634\u0647\u0631\u064A",
@@ -566,7 +568,8 @@ var ar_default = {
   sortDate: "\u0627\u0644\u062E\u0635\u0645 \u0627\u0644\u062A\u0627\u0644\u064A",
   sortYear: "\u0627\u0644\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0633\u0646\u0648\u064A\u0629",
   sortAmount: "\u0627\u0644\u0645\u0628\u0644\u063A",
-  sortName: "\u0627\u0644\u0627\u0633\u0645"
+  sortName: "\u0627\u0644\u0627\u0633\u0645",
+  ratesIncomplete: "\u062A\u0639\u0630\u0631 \u062A\u062D\u0648\u064A\u0644 \u0628\u0639\u0636 \u0627\u0644\u0639\u0645\u0644\u0627\u062A \u2014 \u064A\u062A\u0645 \u0639\u0631\u0636 \u0627\u0644\u0625\u062C\u0645\u0627\u0644\u064A\u0627\u062A \u0644\u0643\u0644 \u0639\u0645\u0644\u0629 \u0628\u062F\u0644\u0627\u064B \u0645\u0646 \u0630\u0644\u0643."
 };
 
 // locales/de.json
@@ -618,7 +621,9 @@ var de_default = {
   },
   warnings: {
     missing_amount: "\u201E{name}\u201C hat keinen Betrag.",
-    legacy_skipped_entry: "Eintrag {index} wurde \xFCbersprungen."
+    legacy_skipped_entry: "Eintrag {index} wurde \xFCbersprungen.",
+    reminder_unsupported: "Einige Erinnerungstage k\xF6nnen f\xFCr \u201E{name}\u201C nicht in Google Calendar gespeichert werden.",
+    duplicate_event: "Doppeltes Kalenderereignis ignoriert ({subscriptionId})."
   },
   periods: {
     monthly: "monatlich",
@@ -1005,7 +1010,8 @@ var de_default = {
   sortDate: "N\xE4chste Zahlung",
   sortYear: "Jahreskosten",
   sortAmount: "Betrag",
-  sortName: "Name"
+  sortName: "Name",
+  ratesIncomplete: "Einige W\xE4hrungen konnten nicht umgerechnet werden \u2014 es werden Summen pro W\xE4hrung angezeigt."
 };
 
 // locales/en.json
@@ -1057,7 +1063,9 @@ var en_default = {
   },
   warnings: {
     missing_amount: "\u201C{name}\u201D has no amount.",
-    legacy_skipped_entry: "Entry {index} was skipped."
+    legacy_skipped_entry: "Entry {index} was skipped.",
+    reminder_unsupported: "Some reminder days cannot be stored in Google Calendar for \u201C{name}\u201D.",
+    duplicate_event: "Duplicate calendar event ignored ({subscriptionId})."
   },
   periods: {
     monthly: "monthly",
@@ -1444,7 +1452,8 @@ var en_default = {
   sortDate: "Next charge",
   sortYear: "Yearly cost",
   sortAmount: "Amount",
-  sortName: "Name"
+  sortName: "Name",
+  ratesIncomplete: "Some currencies could not be converted \u2014 per-currency totals are shown instead."
 };
 
 // locales/es.json
@@ -1496,7 +1505,9 @@ var es_default = {
   },
   warnings: {
     missing_amount: "\u201C{name}\u201D no tiene importe.",
-    legacy_skipped_entry: "Se omiti\xF3 la entrada {index}."
+    legacy_skipped_entry: "Se omiti\xF3 la entrada {index}.",
+    reminder_unsupported: "Algunos d\xEDas de recordatorio no se pueden guardar en Google Calendar para \xAB{name}\xBB.",
+    duplicate_event: "Evento de calendario duplicado ignorado ({subscriptionId})."
   },
   periods: {
     monthly: "mensual",
@@ -1883,7 +1894,8 @@ var es_default = {
   sortDate: "Pr\xF3ximo cargo",
   sortYear: "Coste anual",
   sortAmount: "Importe",
-  sortName: "Nombre"
+  sortName: "Nombre",
+  ratesIncomplete: "No se pudieron convertir algunas monedas; se muestran los totales por moneda."
 };
 
 // locales/fr.json
@@ -1935,7 +1947,9 @@ var fr_default = {
   },
   warnings: {
     missing_amount: "\u201C{name}\u201D n'a pas de montant.",
-    legacy_skipped_entry: "L'entr\xE9e {index} a \xE9t\xE9 ignor\xE9e."
+    legacy_skipped_entry: "L'entr\xE9e {index} a \xE9t\xE9 ignor\xE9e.",
+    reminder_unsupported: "Certains jours de rappel ne peuvent pas \xEAtre enregistr\xE9s dans Google Agenda pour \xAB {name} \xBB.",
+    duplicate_event: "\xC9v\xE9nement de calendrier en double ignor\xE9 ({subscriptionId})."
   },
   periods: {
     monthly: "mensuel",
@@ -2322,7 +2336,8 @@ var fr_default = {
   sortDate: "Prochain d\xE9bit",
   sortYear: "Co\xFBt annuel",
   sortAmount: "Montant",
-  sortName: "Nom"
+  sortName: "Nom",
+  ratesIncomplete: "Certaines devises n\u2019ont pas pu \xEAtre converties \u2014 les totaux par devise sont affich\xE9s."
 };
 
 // locales/it.json
@@ -2374,7 +2389,9 @@ var it_default = {
   },
   warnings: {
     missing_amount: "\u201C{name}\u201D non ha un importo.",
-    legacy_skipped_entry: "La voce {index} \xE8 stata ignorata."
+    legacy_skipped_entry: "La voce {index} \xE8 stata ignorata.",
+    reminder_unsupported: "Alcuni giorni di promemoria non possono essere salvati in Google Calendar per \xAB{name}\xBB.",
+    duplicate_event: "Evento di calendario duplicato ignorato ({subscriptionId})."
   },
   periods: {
     monthly: "mensile",
@@ -2761,7 +2778,8 @@ var it_default = {
   sortDate: "Prossimo addebito",
   sortYear: "Costo annuale",
   sortAmount: "Importo",
-  sortName: "Nome"
+  sortName: "Nome",
+  ratesIncomplete: "Alcune valute non possono essere convertite: vengono mostrati i totali per valuta."
 };
 
 // locales/ja.json
@@ -2813,7 +2831,9 @@ var ja_default = {
   },
   warnings: {
     missing_amount: "\u300C{name}\u300D\u306B\u91D1\u984D\u304C\u3042\u308A\u307E\u305B\u3093\u3002",
-    legacy_skipped_entry: "\u30A8\u30F3\u30C8\u30EA {index} \u3092\u30B9\u30AD\u30C3\u30D7\u3057\u307E\u3057\u305F\u3002"
+    legacy_skipped_entry: "\u30A8\u30F3\u30C8\u30EA {index} \u3092\u30B9\u30AD\u30C3\u30D7\u3057\u307E\u3057\u305F\u3002",
+    reminder_unsupported: "\u300C{name}\u300D\u306E\u4E00\u90E8\u306E\u30EA\u30DE\u30A4\u30F3\u30C0\u30FC\u65E5\u306F Google \u30AB\u30EC\u30F3\u30C0\u30FC\u306B\u4FDD\u5B58\u3067\u304D\u307E\u305B\u3093\u3002",
+    duplicate_event: "\u91CD\u8907\u3057\u305F\u30AB\u30EC\u30F3\u30C0\u30FC\u30A4\u30D9\u30F3\u30C8\u3092\u7121\u8996\u3057\u307E\u3057\u305F\uFF08{subscriptionId}\uFF09\u3002"
   },
   periods: {
     monthly: "\u6BCE\u6708",
@@ -3200,7 +3220,8 @@ var ja_default = {
   sortDate: "\u6B21\u56DE\u8ACB\u6C42",
   sortYear: "\u5E74\u9593\u30B3\u30B9\u30C8",
   sortAmount: "\u91D1\u984D",
-  sortName: "\u540D\u524D"
+  sortName: "\u540D\u524D",
+  ratesIncomplete: "\u4E00\u90E8\u306E\u901A\u8CA8\u3092\u63DB\u7B97\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u901A\u8CA8\u3054\u3068\u306E\u5408\u8A08\u3092\u8868\u793A\u3057\u3066\u3044\u307E\u3059\u3002"
 };
 
 // locales/ko.json
@@ -3252,7 +3273,9 @@ var ko_default = {
   },
   warnings: {
     missing_amount: "\u201C{name}\u201D\uC5D0 \uAE08\uC561\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.",
-    legacy_skipped_entry: "\uD56D\uBAA9 {index}\uC744(\uB97C) \uAC74\uB108\uB6F0\uC5C8\uC2B5\uB2C8\uB2E4."
+    legacy_skipped_entry: "\uD56D\uBAA9 {index}\uC744(\uB97C) \uAC74\uB108\uB6F0\uC5C8\uC2B5\uB2C8\uB2E4.",
+    reminder_unsupported: "\u201C{name}\u201D\uC758 \uC77C\uBD80 \uC54C\uB9BC \uC77C\uC218\uB294 Google \uCE98\uB9B0\uB354\uC5D0 \uC800\uC7A5\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    duplicate_event: "\uC911\uBCF5\uB41C \uCE98\uB9B0\uB354 \uC774\uBCA4\uD2B8\uB97C \uBB34\uC2DC\uD588\uC2B5\uB2C8\uB2E4({subscriptionId})."
   },
   periods: {
     monthly: "\uB9E4\uC6D4",
@@ -3639,7 +3662,8 @@ var ko_default = {
   sortDate: "\uB2E4\uC74C \uACB0\uC81C",
   sortYear: "\uC5F0\uAC04 \uBE44\uC6A9",
   sortAmount: "\uAE08\uC561",
-  sortName: "\uC774\uB984"
+  sortName: "\uC774\uB984",
+  ratesIncomplete: "\uC77C\uBD80 \uD1B5\uD654\uB97C \uBCC0\uD658\uD560 \uC218 \uC5C6\uC5B4 \uD1B5\uD654\uBCC4 \uD569\uACC4\uB97C \uD45C\uC2DC\uD569\uB2C8\uB2E4."
 };
 
 // locales/pt.json
@@ -3691,7 +3715,9 @@ var pt_default = {
   },
   warnings: {
     missing_amount: "\u201C{name}\u201D n\xE3o tem valor.",
-    legacy_skipped_entry: "A entrada {index} foi ignorada."
+    legacy_skipped_entry: "A entrada {index} foi ignorada.",
+    reminder_unsupported: "Alguns dias de lembrete n\xE3o podem ser salvos no Google Agenda para \u201C{name}\u201D.",
+    duplicate_event: "Evento de calend\xE1rio duplicado ignorado ({subscriptionId})."
   },
   periods: {
     monthly: "mensal",
@@ -4078,7 +4104,8 @@ var pt_default = {
   sortDate: "Pr\xF3xima cobran\xE7a",
   sortYear: "Custo anual",
   sortAmount: "Valor",
-  sortName: "Nome"
+  sortName: "Nome",
+  ratesIncomplete: "Algumas moedas n\xE3o puderam ser convertidas \u2014 os totais por moeda s\xE3o exibidos."
 };
 
 // locales/ru.json
@@ -4130,7 +4157,9 @@ var ru_default = {
   },
   warnings: {
     missing_amount: "\xAB{name}\xBB: \u0441\u0443\u043C\u043C\u0430 \u043D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D\u0430.",
-    legacy_skipped_entry: "\u0417\u0430\u043F\u0438\u0441\u044C \u2116{index} \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u0430."
+    legacy_skipped_entry: "\u0417\u0430\u043F\u0438\u0441\u044C \u2116{index} \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u0430.",
+    reminder_unsupported: "\u041D\u0435\u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0434\u043D\u0438 \u043D\u0430\u043F\u043E\u043C\u0438\u043D\u0430\u043D\u0438\u0439 \u043D\u0435\u043B\u044C\u0437\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0432 Google \u041A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u0435 \u0434\u043B\u044F \xAB{name}\xBB.",
+    duplicate_event: "\u041F\u043E\u0432\u0442\u043E\u0440\u043D\u043E\u0435 \u0441\u043E\u0431\u044B\u0442\u0438\u0435 \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u044F \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E ({subscriptionId})."
   },
   periods: {
     monthly: "\u0435\u0436\u0435\u043C\u0435\u0441\u044F\u0447\u043D\u043E",
@@ -4517,7 +4546,8 @@ var ru_default = {
   sortDate: "\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u0435 \u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435",
   sortYear: "\u0413\u043E\u0434\u043E\u0432\u0430\u044F \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C",
   sortAmount: "\u0421\u0443\u043C\u043C\u0430",
-  sortName: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435"
+  sortName: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435",
+  ratesIncomplete: "\u041D\u0435 \u0432\u0441\u0435 \u0432\u0430\u043B\u044E\u0442\u044B \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u2014 \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u044B \u0438\u0442\u043E\u0433\u0438 \u043F\u043E \u0432\u0430\u043B\u044E\u0442\u0430\u043C."
 };
 
 // locales/tr.json
@@ -4569,7 +4599,9 @@ var tr_default = {
   },
   warnings: {
     missing_amount: "\u201C{name}\u201D i\xE7in tutar yok.",
-    legacy_skipped_entry: "{index} numaral\u0131 giri\u015F atland\u0131."
+    legacy_skipped_entry: "{index} numaral\u0131 giri\u015F atland\u0131.",
+    reminder_unsupported: "Baz\u0131 hat\u0131rlatma g\xFCnleri \u201C{name}\u201D i\xE7in Google Takvim\u2019de saklanamaz.",
+    duplicate_event: "Yinelenen takvim etkinli\u011Fi yok say\u0131ld\u0131 ({subscriptionId})."
   },
   periods: {
     monthly: "ayl\u0131k",
@@ -4956,7 +4988,8 @@ var tr_default = {
   sortDate: "Sonraki \xF6deme",
   sortYear: "Y\u0131ll\u0131k maliyet",
   sortAmount: "Tutar",
-  sortName: "Ad"
+  sortName: "Ad",
+  ratesIncomplete: "Baz\u0131 para birimleri d\xF6n\xFC\u015Ft\xFCr\xFClemedi \u2014 para birimi baz\u0131nda toplamlar g\xF6steriliyor."
 };
 
 // locales/uk.json
@@ -5008,7 +5041,9 @@ var uk_default = {
   },
   warnings: {
     missing_amount: "\xAB{name}\xBB: \u0441\u0443\u043C\u0443 \u043D\u0435 \u0432\u043A\u0430\u0437\u0430\u043D\u043E.",
-    legacy_skipped_entry: "\u0417\u0430\u043F\u0438\u0441 \u2116{index} \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E."
+    legacy_skipped_entry: "\u0417\u0430\u043F\u0438\u0441 \u2116{index} \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E.",
+    reminder_unsupported: "\u0414\u0435\u044F\u043A\u0456 \u0434\u043D\u0456 \u043D\u0430\u0433\u0430\u0434\u0443\u0432\u0430\u043D\u044C \u043D\u0435 \u043C\u043E\u0436\u043D\u0430 \u0437\u0431\u0435\u0440\u0435\u0433\u0442\u0438 \u0432 Google \u041A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u0456 \u0434\u043B\u044F \xAB{name}\xBB.",
+    duplicate_event: "\u041F\u043E\u0432\u0442\u043E\u0440\u043D\u0443 \u043F\u043E\u0434\u0456\u044E \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u044F \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E ({subscriptionId})."
   },
   periods: {
     monthly: "\u0449\u043E\u043C\u0456\u0441\u044F\u0446\u044F",
@@ -5395,7 +5430,8 @@ var uk_default = {
   sortDate: "\u041D\u0430\u0441\u0442\u0443\u043F\u043D\u0435 \u0441\u043F\u0438\u0441\u0430\u043D\u043D\u044F",
   sortYear: "\u0420\u0456\u0447\u043D\u0430 \u0432\u0430\u0440\u0442\u0456\u0441\u0442\u044C",
   sortAmount: "\u0421\u0443\u043C\u0430",
-  sortName: "\u041D\u0430\u0437\u0432\u0430"
+  sortName: "\u041D\u0430\u0437\u0432\u0430",
+  ratesIncomplete: "\u041D\u0435 \u0432\u0441\u0456 \u0432\u0430\u043B\u044E\u0442\u0438 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u043F\u0435\u0440\u0435\u0440\u0430\u0445\u0443\u0432\u0430\u0442\u0438 \u2014 \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u043E \u043F\u0456\u0434\u0441\u0443\u043C\u043A\u0438 \u0437\u0430 \u0432\u0430\u043B\u044E\u0442\u0430\u043C\u0438."
 };
 
 // locales/zh.json
@@ -5447,7 +5483,9 @@ var zh_default = {
   },
   warnings: {
     missing_amount: "\u201C{name}\u201D\u6CA1\u6709\u91D1\u989D\u3002",
-    legacy_skipped_entry: "\u5DF2\u8DF3\u8FC7\u6761\u76EE {index}\u3002"
+    legacy_skipped_entry: "\u5DF2\u8DF3\u8FC7\u6761\u76EE {index}\u3002",
+    reminder_unsupported: "\u201C{name}\u201D \u7684\u90E8\u5206\u63D0\u9192\u5929\u6570\u65E0\u6CD5\u4FDD\u5B58\u5230 Google \u65E5\u5386\u3002",
+    duplicate_event: "\u5DF2\u5FFD\u7565\u91CD\u590D\u7684\u65E5\u5386\u4E8B\u4EF6\uFF08{subscriptionId}\uFF09\u3002"
   },
   periods: {
     monthly: "\u6BCF\u6708",
@@ -5834,7 +5872,8 @@ var zh_default = {
   sortDate: "\u4E0B\u6B21\u6263\u8D39",
   sortYear: "\u5E74\u5EA6\u6210\u672C",
   sortAmount: "\u91D1\u989D",
-  sortName: "\u540D\u79F0"
+  sortName: "\u540D\u79F0",
+  ratesIncomplete: "\u90E8\u5206\u8D27\u5E01\u65E0\u6CD5\u6362\u7B97\u2014\u2014\u5DF2\u6539\u4E3A\u663E\u793A\u5404\u5E01\u79CD\u6C47\u603B\u3002"
 };
 
 // locales/zh-hant.json
@@ -5886,7 +5925,9 @@ var zh_hant_default = {
   },
   warnings: {
     missing_amount: "\u201C{name}\u201D\u6C92\u6709\u91D1\u984D\u3002",
-    legacy_skipped_entry: "\u5DF2\u7565\u904E\u9805\u76EE {index}\u3002"
+    legacy_skipped_entry: "\u5DF2\u7565\u904E\u9805\u76EE {index}\u3002",
+    reminder_unsupported: "\u300C{name}\u300D\u7684\u90E8\u5206\u63D0\u9192\u5929\u6578\u7121\u6CD5\u5132\u5B58\u5230 Google \u65E5\u66C6\u3002",
+    duplicate_event: "\u5DF2\u5FFD\u7565\u91CD\u8907\u7684\u65E5\u66C6\u4E8B\u4EF6\uFF08{subscriptionId}\uFF09\u3002"
   },
   periods: {
     monthly: "\u6BCF\u6708",
@@ -6273,7 +6314,8 @@ var zh_hant_default = {
   sortDate: "\u4E0B\u6B21\u6263\u6B3E",
   sortYear: "\u5E74\u5EA6\u6210\u672C",
   sortAmount: "\u91D1\u984D",
-  sortName: "\u540D\u7A31"
+  sortName: "\u540D\u7A31",
+  ratesIncomplete: "\u90E8\u5206\u8CA8\u5E63\u7121\u6CD5\u63DB\u7B97\u2014\u2014\u5DF2\u6539\u70BA\u986F\u793A\u5404\u5E63\u7A2E\u5F59\u7E3D\u3002"
 };
 
 // desktop/src/i18n.js
@@ -6380,7 +6422,7 @@ import {
   queryClient as queryClient7,
   useI18n,
   usePluginI18n,
-  useQuery as useQuery5,
+  useQuery as useQuery6,
   useValue as useValue8
 } from "@hermes/plugin-sdk";
 import { useCallback, useEffect as useEffect6, useRef, useState as useState6 } from "react";
@@ -6435,6 +6477,8 @@ var FALLBACK = {
   "errors.unknown": "Something went wrong.",
   "warnings.missing_amount": "\u201C{name}\u201D has no amount.",
   "warnings.legacy_skipped_entry": "Entry {index} was skipped.",
+  "warnings.reminder_unsupported": "Some reminder days cannot be stored in Google Calendar for \u201C{name}\u201D.",
+  "warnings.duplicate_event": "Duplicate calendar event ignored ({subscriptionId}).",
   "periods.monthly": "monthly",
   "periods.quarterly": "quarterly",
   "periods.yearly": "yearly",
@@ -6798,7 +6842,8 @@ var FALLBACK = {
   sortDate: "Next charge",
   sortYear: "Yearly cost",
   sortAmount: "Amount",
-  sortName: "Name"
+  sortName: "Name",
+  ratesIncomplete: "Some currencies could not be converted \u2014 per-currency totals are shown instead."
 };
 function makeT(t) {
   const translate2 = typeof t === "function" ? t : () => "";
@@ -7759,7 +7804,8 @@ import {
   Switch as Switch2,
   Textarea,
   host as host4,
-  queryClient as queryClient6
+  queryClient as queryClient6,
+  useQuery as useQuery5
 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect4, useState as useState4 } from "react";
 import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
@@ -7784,7 +7830,8 @@ function normalizeCurrencyInput(value) {
   if (mapped) return mapped;
   return /^[A-Za-z]{3}$/.test(raw) ? raw.toUpperCase() : "";
 }
-function draftFromEntry(entry = {}) {
+function draftFromEntry(entry = {}, options = {}) {
+  const defaultRemind = options.defaultRemindDays || [3, 1];
   return {
     id: entry.id || void 0,
     name: entry.name || "",
@@ -7795,7 +7842,7 @@ function draftFromEntry(entry = {}) {
     month: String(entry.month || 1),
     weekday: String(entry.weekday ?? 0),
     date: entry.date || "",
-    remind_days: (entry.remind_days || [3, 1]).join(","),
+    remind_days: (entry.remind_days || defaultRemind).join(","),
     note: entry.note || "",
     category: entry.category || "",
     frozen: !!entry.frozen
@@ -7905,15 +7952,21 @@ function Field({ label, hint, children }) {
 }
 function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
   const api = getApi();
+  const configQuery = useQuery5({
+    queryKey: [ID, "config"],
+    queryFn: () => api.config(),
+    staleTime: 6e4
+  });
+  const defaultRemindDays = configQuery.data?.general?.defaultRemindDays || [3, 1];
   const isNew = !entry || !entry.id;
-  const [draft, setDraft] = useState4(draftFromEntry({}));
+  const [draft, setDraft] = useState4(draftFromEntry({}, { defaultRemindDays }));
   const [error, setError] = useState4("");
   const [saving, setSaving] = useState4(false);
   useEffect4(() => {
     if (!open) return;
-    setDraft(draftFromEntry(entry || {}));
+    setDraft(draftFromEntry(entry || {}, { defaultRemindDays }));
     setError("");
-  }, [entry, open]);
+  }, [entry, open, defaultRemindDays]);
   const set = (key) => (value) => setDraft((current) => ({ ...current, [key]: value }));
   const submit = async () => {
     setError("");
@@ -7930,7 +7983,7 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
       queryClient6.invalidateQueries?.({ queryKey: [ID] });
       onClose();
     } catch (err) {
-      setError(err?.message ? String(err.message) : t("errors.unknown"));
+      setError(errorText(t, err));
     } finally {
       setSaving(false);
     }
@@ -8256,6 +8309,12 @@ function syncDue(autoSync, lastSyncAt, now = Date.now()) {
   const current = now instanceof Date ? now.getTime() : Number(now);
   if (!Number.isFinite(current)) return true;
   return current - last >= interval;
+}
+function monthKeyFromLabel(label) {
+  const text = String(label || "").trim();
+  if (/^\d{4}-(0[1-9]|1[0-2])$/.test(text)) return text;
+  const match = /^(\d{2})\.(\d{4})$/.exec(text);
+  return match ? `${match[2]}-${match[1]}` : text;
 }
 
 // desktop/src/pages/AllView.js
@@ -9145,7 +9204,7 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
   const rows = groups.flatMap(([, items]) => items);
   const base = data.base_currency;
   const total = rows.reduce((sum, entry) => sum + (entry.base_next || 0), 0);
-  const totalPaid = rows.filter((entry) => entry.paid_this_month).reduce((sum, entry) => sum + (entry.base_next || 0), 0);
+  const totalPaid = rows.filter((entry) => entry.next_paid).reduce((sum, entry) => sum + (entry.base_next || 0), 0);
   return jsxs16("div", {
     style: { display: "flex", flexDirection: "column", gap: 16 },
     children: [
@@ -9211,7 +9270,7 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
                           style: { flex: 1, minWidth: 0, fontSize: "0.75rem" },
                           children: entry.name
                         }),
-                        entry.paid_this_month ? jsx20(Chip, { tone: "paid", children: t("paidBadge") }) : null,
+                        entry.next_paid ? jsx20(Chip, { tone: "paid", children: t("paidBadge") }) : null,
                         jsx20("span", {
                           className: "hs-num",
                           style: {
@@ -9228,10 +9287,10 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
                           style: { flexShrink: 0, textAlign: "right", width: 76 },
                           children: entry.base_next ? `\u2248 ${formatMoney(entry.base_next, base, locale)}` : "\u2014"
                         }),
-                        entry.month_charge ? jsx20(PaidButton, {
+                        entry.next_month ? jsx20(PaidButton, {
                           disabled: busy,
-                          onToggle: (next) => onTogglePaid && onTogglePaid(entry.id, entry.month_charge.slice(0, 7), next),
-                          paid: !!entry.paid_this_month,
+                          onToggle: (next) => onTogglePaid && onTogglePaid(entry.id, entry.next_month, next),
+                          paid: !!entry.next_paid,
                           t
                         }) : null
                       ].filter(Boolean)
@@ -9406,50 +9465,41 @@ function App({ ctx }) {
   const { locale } = useI18n();
   const api = getApi();
   const tab = useValue8($tab);
+  const horizon = useValue8($horizon);
   const editing = useValue8($editing);
   const removing = useValue8($removing);
   const [busy, setBusy] = useState6("");
   const [copied, setCopied] = useState6(false);
-  const overviewQuery = useQuery5({
-    queryKey: [ID, "overview"],
-    queryFn: () => api.overview({ days: 90, months: 12 }),
+  const configQuery = useQuery6({
+    queryKey: [ID, "config"],
+    queryFn: () => api.config(),
+    staleTime: 6e4
+  });
+  const overviewQuery = useQuery6({
+    queryKey: [ID, "overview", horizon],
+    queryFn: () => api.overview({ days: horizon, months: 12 }),
     staleTime: 3e4
   });
-  const healthQuery = useQuery5({
+  const healthQuery = useQuery6({
     queryKey: [ID, "health"],
     queryFn: () => api.health(),
     staleTime: 15e3
   });
-  const googleQuery = useQuery5({
+  const googleQuery = useQuery6({
     queryKey: [ID, "google"],
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
   });
-  const conflicts = useQuery5({
+  const conflicts = useQuery6({
     queryKey: [ID, "conflicts"],
     queryFn: () => api.googleConflicts(),
     staleTime: 1e4
   });
-  const legacy = useQuery5({
+  const legacy = useQuery6({
     queryKey: [ID, "legacy"],
     queryFn: () => api.legacyPreview(),
     staleTime: 6e4
   });
-  useEffect6(() => {
-    api.setClientLocale(locale).catch(() => {
-    });
-  }, [api, locale]);
-  const autoSyncTried = useRef(false);
-  useEffect6(() => {
-    if (!google?.connected || google?.needs_import_review || autoSyncTried.current) return;
-    const autoSync = google?.policies?.autoSync;
-    const lastSyncAt = google?.last_sync?.at;
-    if (syncDue(autoSync, lastSyncAt, Date.now())) {
-      autoSyncTried.current = true;
-      api.sync().then(() => refreshAll()).catch(() => {
-      });
-    }
-  }, [api, google, refreshAll]);
   const refreshAll = useCallback(async () => {
     await queryClient7.invalidateQueries?.({ queryKey: [ID] });
   }, []);
@@ -9465,6 +9515,29 @@ function App({ ctx }) {
   const health = healthQuery.data;
   const google = googleQuery.data;
   const conflictCount = conflicts.data?.items?.length ?? google?.conflicts_count ?? health?.conflicts ?? 0;
+  const configApplied = useRef(false);
+  useEffect6(() => {
+    const general = configQuery.data?.general;
+    if (!general || configApplied.current) return;
+    configApplied.current = true;
+    if (general.horizonDays) $horizon.set(Number(general.horizonDays));
+    if (general.defaultTab) $tab.set(general.defaultTab);
+  }, [configQuery.data]);
+  useEffect6(() => {
+    api.setClientLocale(locale).catch(() => {
+    });
+  }, [api, locale]);
+  const autoSyncTried = useRef(false);
+  useEffect6(() => {
+    if (!google?.connected || google?.needs_import_review || autoSyncTried.current) return;
+    const autoSync = google?.policies?.autoSync;
+    const lastSyncAt = google?.last_sync?.at;
+    if (syncDue(autoSync, lastSyncAt, Date.now())) {
+      autoSyncTried.current = true;
+      api.sync().then(() => refreshAll()).catch(() => {
+      });
+    }
+  }, [api, google, refreshAll]);
   const onTogglePaid = async (id, month, paid) => {
     try {
       await run(`paid:${id}`, () => api.setPaid(id, month, paid));
@@ -9485,7 +9558,7 @@ function App({ ctx }) {
   };
   const onMonthPaid = async (month, paid) => {
     try {
-      await run("paid:month", () => api.setPaidBulk(month, paid));
+      await run("paid:month", () => api.setPaidBulk(monthKeyFromLabel(month), paid));
       host5.notify({ kind: "info", message: paid ? t("markedWhole") : t("unmarkedWhole") });
       await refreshAll();
     } catch (err) {
@@ -9657,6 +9730,15 @@ function App({ ctx }) {
         children: jsxs18("div", {
           className: "hs-body",
           children: [
+            data.rates && data.convert !== false ? jsx22("div", {
+              className: "hs-note",
+              children: data.rates.error ? t("errors.fx_unavailable") : t("chat.rate_line", {
+                date: data.rates.date || "\u2014",
+                base: data.rates.base || data.base_currency,
+                source: data.rates.source || ""
+              })
+            }) : null,
+            data.convert !== false && (data.month?.total && data.month.total.complete === false || data.yearly?.total && data.yearly.total.complete === false) ? jsx22("div", { className: "hs-note", children: t("ratesIncomplete") }) : null,
             (data.warnings || []).length ? jsx22(Panel, {
               style: { borderColor: "var(--ui-orange)" },
               children: data.warnings.map(
@@ -9671,7 +9753,11 @@ function App({ ctx }) {
                         style: { color: "var(--ui-orange)" }
                       }),
                       jsx22("span", {
-                        children: t(`warnings.${warning.code}`, warning.params || {})
+                        children: (() => {
+                          const key = `warnings.${warning.code}`;
+                          const text = t(key, warning.params || {});
+                          return text !== key ? text : t(`errors.${warning.code}`, warning.params || {});
+                        })()
                       })
                     ]
                   },
@@ -9698,13 +9784,21 @@ function App({ ctx }) {
               children: [
                 jsx22("h2", { className: "hs-card__title", children: t("welcomeTitle") }),
                 jsx22("p", { className: "hs-note", children: t("welcomeBody") }),
-                jsx22("div", {
+                jsxs18("div", {
                   style: { display: "flex", gap: 8, flexWrap: "wrap" },
-                  children: jsxs18(Button13, {
-                    onClick: () => $editing.set({}),
-                    size: "sm",
-                    children: [jsx22(icons7.Plus, { size: 13 }), jsx22("span", { children: t("add") })]
-                  })
+                  children: [
+                    jsxs18(Button13, {
+                      onClick: () => $editing.set({}),
+                      size: "sm",
+                      children: [jsx22(icons7.Plus, { size: 13 }), jsx22("span", { children: t("add") })]
+                    }),
+                    google?.connected ? jsx22(Button13, {
+                      onClick: () => $importOpen.set(true),
+                      size: "sm",
+                      variant: "secondary",
+                      children: t("importOpen")
+                    }) : null
+                  ].filter(Boolean)
                 })
               ]
             }) : null,
@@ -9752,7 +9846,7 @@ function App({ ctx }) {
 }
 
 // desktop/src/pages/SettingsPage.js
-import { usePluginI18n as usePluginI18n2, useQuery as useQuery12, queryClient as queryClient13 } from "@hermes/plugin-sdk";
+import { usePluginI18n as usePluginI18n2, useQuery as useQuery13, queryClient as queryClient13 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback2, useEffect as useEffect8, useRef as useRef2, useState as useState10 } from "react";
 import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
 
@@ -9775,13 +9869,13 @@ var AUTO_SYNC = ["off", "6h", "daily", "weekly"];
 var SETTINGS_SECTIONS = ["general", "calendars", "data", "about"];
 
 // desktop/src/pages/settings/AboutSection.js
-import { Button as Button14, host as host6, useQuery as useQuery6 } from "@hermes/plugin-sdk";
+import { Button as Button14, host as host6, useQuery as useQuery7 } from "@hermes/plugin-sdk";
 import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
 import { ListRow } from "@hermes/plugin-sdk";
 var REPO = "https://github.com/NemoKing1210/hermes-subscriptions";
 function AboutSection({ t }) {
   const api = getApi();
-  const diagnostics = useQuery6({
+  const diagnostics = useQuery7({
     queryKey: [ID, "diagnostics"],
     queryFn: () => api.diagnostics(),
     staleTime: 3e4
@@ -9827,22 +9921,22 @@ function AboutSection({ t }) {
 }
 
 // desktop/src/pages/settings/CalendarsSection.js
-import { Button as Button17, ConfirmDialog as ConfirmDialog3, ListRow as ListRow5, Switch as Switch4, host as host9, queryClient as queryClient11, useQuery as useQuery10 } from "@hermes/plugin-sdk";
+import { Button as Button17, ConfirmDialog as ConfirmDialog3, ListRow as ListRow5, Switch as Switch4, host as host9, queryClient as queryClient11, useQuery as useQuery11 } from "@hermes/plugin-sdk";
 import { useState as useState9 } from "react";
 import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
 
 // desktop/src/components/settings/CalendarPicker.js
-import { Button as Button15, Input as Input2, ListRow as ListRow2, queryClient as queryClient8, useQuery as useQuery7 } from "@hermes/plugin-sdk";
+import { Button as Button15, Input as Input2, ListRow as ListRow2, queryClient as queryClient8, useQuery as useQuery8 } from "@hermes/plugin-sdk";
 import { useState as useState7 } from "react";
 import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
 function CalendarPicker({ t }) {
   const api = getApi();
-  const status = useQuery7({
+  const status = useQuery8({
     queryKey: [ID, "google"],
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
   });
-  const calendars = useQuery7({
+  const calendars = useQuery8({
     queryKey: [ID, "google", "calendars"],
     queryFn: () => api.googleCalendars(),
     staleTime: 3e4
@@ -9862,13 +9956,17 @@ function CalendarPicker({ t }) {
     }
   };
   const select2 = (id) => {
-    if (current?.id && current.id !== id) setPending(id);
+    if (current?.id && current.id !== id) setPending({ action: "select", id });
     else void apply({ action: "select", calendarId: id });
   };
   const create = () => {
     const name = summary.trim();
     if (!name) return;
     const timeZone2 = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    if (current?.id) {
+      setPending({ action: "create", summary: name, timeZone: timeZone2 });
+      return;
+    }
     void apply({ action: "create", summary: name, timeZone: timeZone2 });
     setSummary("");
   };
@@ -9923,13 +10021,27 @@ function CalendarPicker({ t }) {
             style: { display: "flex", gap: 8, flexWrap: "wrap" },
             children: [
               jsx24(Button15, {
-                onClick: () => void apply({ action: "select", calendarId: pending, switchMode: "move" }),
+                onClick: () => {
+                  if (pending.action === "create") {
+                    void apply({ ...pending, switchMode: "move" });
+                    setSummary("");
+                  } else {
+                    void apply({ action: "select", calendarId: pending.id, switchMode: "move" });
+                  }
+                },
                 size: "xs",
                 variant: "secondary",
                 children: t("calendar_switchMove")
               }),
               jsx24(Button15, {
-                onClick: () => void apply({ action: "select", calendarId: pending, switchMode: "leave" }),
+                onClick: () => {
+                  if (pending.action === "create") {
+                    void apply({ ...pending, switchMode: "leave" });
+                    setSummary("");
+                  } else {
+                    void apply({ action: "select", calendarId: pending.id, switchMode: "leave" });
+                  }
+                },
                 size: "xs",
                 variant: "ghost",
                 children: t("calendar_switchLeave")
@@ -9970,7 +10082,7 @@ function CalendarPicker({ t }) {
 }
 
 // desktop/src/components/settings/GoogleWizard.js
-import { Button as Button16, Input as Input3, ListRow as ListRow3, Textarea as Textarea2, host as host7, queryClient as queryClient9, useQuery as useQuery8 } from "@hermes/plugin-sdk";
+import { Button as Button16, Input as Input3, ListRow as ListRow3, Textarea as Textarea2, host as host7, queryClient as queryClient9, useQuery as useQuery9 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect7, useState as useState8 } from "react";
 import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
 var GOOGLE_LINKS = {
@@ -9981,7 +10093,7 @@ var GOOGLE_LINKS = {
 };
 function GoogleWizard({ t, ctx }) {
   const api = getApi();
-  const status = useQuery8({
+  const status = useQuery9({
     queryKey: [ID, "google"],
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
@@ -10210,7 +10322,7 @@ function GoogleWizard({ t, ctx }) {
 }
 
 // desktop/src/components/settings/PolicyControls.js
-import { ListRow as ListRow4, Switch as Switch3, host as host8, queryClient as queryClient10, useQuery as useQuery9 } from "@hermes/plugin-sdk";
+import { ListRow as ListRow4, Switch as Switch3, host as host8, queryClient as queryClient10, useQuery as useQuery10 } from "@hermes/plugin-sdk";
 import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/controls.js
@@ -10248,7 +10360,7 @@ function numberInput({ value, min, max, onChange }) {
 // desktop/src/components/settings/PolicyControls.js
 function PolicyControls({ t }) {
   const api = getApi();
-  const status = useQuery9({
+  const status = useQuery10({
     queryKey: [ID, "google"],
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
@@ -10312,7 +10424,7 @@ function PolicyControls({ t }) {
 // desktop/src/pages/settings/CalendarsSection.js
 function CalendarsSection({ t, ctx }) {
   const api = getApi();
-  const status = useQuery10({
+  const status = useQuery11({
     queryKey: [ID, "google"],
     queryFn: () => api.googleStatus(),
     staleTime: 1e4
@@ -10459,16 +10571,16 @@ function CalendarsSection({ t, ctx }) {
 }
 
 // desktop/src/pages/settings/DataSection.js
-import { Button as Button18, ListRow as ListRow6, host as host10, useQuery as useQuery11, queryClient as queryClient12 } from "@hermes/plugin-sdk";
+import { Button as Button18, ListRow as ListRow6, host as host10, useQuery as useQuery12, queryClient as queryClient12 } from "@hermes/plugin-sdk";
 import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
 function DataSection({ t }) {
   const api = getApi();
-  const legacy = useQuery11({
+  const legacy = useQuery12({
     queryKey: [ID, "legacy"],
     queryFn: () => api.legacyPreview(),
     staleTime: 3e4
   });
-  const diagnostics = useQuery11({
+  const diagnostics = useQuery12({
     queryKey: [ID, "diagnostics"],
     queryFn: () => api.diagnostics(),
     staleTime: 3e4
@@ -10559,11 +10671,12 @@ function DataSection({ t }) {
 }
 
 // desktop/src/pages/settings/GeneralSection.js
-import { ListRow as ListRow7, Switch as Switch5 } from "@hermes/plugin-sdk";
+import { Input as Input5, ListRow as ListRow7, Switch as Switch5 } from "@hermes/plugin-sdk";
 import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
 function GeneralSection({ config, save, t }) {
   const general = config?.general ?? {};
-  const patch = (values) => save({ general: { ...general, ...values } });
+  const patch = (values) => save({ general: values });
+  const remindValue = (general.defaultRemindDays || [3, 1]).join(",");
   return jsxs26("div", {
     className: "hs-settings-section",
     children: [
@@ -10604,9 +10717,25 @@ function GeneralSection({ config, save, t }) {
       jsx30(ListRow7, {
         title: t("settings_remindDays"),
         description: t("settings_remindDaysHint"),
-        action: jsx30("span", {
-          className: "hs-note hs-code",
-          children: (general.defaultRemindDays || [3, 1]).join(", ")
+        action: jsx30(Input5, {
+          className: "hs-input--num",
+          defaultValue: remindValue,
+          key: remindValue,
+          onChange: (event) => {
+            const text = String(event.target.value || "").trim();
+            if (text === "") {
+              patch({ defaultRemindDays: [] });
+              return;
+            }
+            if (!/^[\d,\s]+$/.test(text)) return;
+            const days = [
+              ...new Set(
+                text.split(/[,\s]+/).filter(Boolean).map(Number)
+              )
+            ];
+            if (days.some((day) => !Number.isInteger(day) || day < 0 || day > 30)) return;
+            patch({ defaultRemindDays: days.sort((a, b) => a - b) });
+          }
         })
       }),
       jsx30(ListRow7, {
@@ -10631,7 +10760,7 @@ var TITLES = {
 function SettingsPage({ section = "general", ctx }) {
   const t = makeT(usePluginI18n2(ID));
   const api = getApi();
-  const config = useQuery12({ queryKey: [ID, "config"], queryFn: () => api.config() });
+  const config = useQuery13({ queryKey: [ID, "config"], queryFn: () => api.config() });
   const pending = useRef2({});
   const timer = useRef2(null);
   const [status, setStatus] = useState10("idle");
@@ -10712,7 +10841,7 @@ var styles_default = "/* Hermes Subscriptions \u2014 desktop surfaces.\n   Every
 
 // desktop/src/index.js
 function ComposerButton({ label }) {
-  const config = useQuery13({
+  const config = useQuery14({
     queryKey: [ID, "config"],
     queryFn: () => getApi().config(),
     staleTime: 6e4

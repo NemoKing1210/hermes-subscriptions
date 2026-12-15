@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "لا يحتوي «{name}» على مبلغ.",
-    "legacy_skipped_entry": "تم تخطي الإدخال {index}."
+    "legacy_skipped_entry": "تم تخطي الإدخال {index}.",
+    "reminder_unsupported": "لا يمكن حفظ بعض أيام التذكير في تقويم Google لـ «{name}».",
+    "duplicate_event": "تم تجاهل حدث تقويم مكرر ({subscriptionId})."
   },
   "periods": {
     "monthly": "شهري",
@@ -433,5 +435,6 @@
   "sortDate": "الخصم التالي",
   "sortYear": "التكلفة السنوية",
   "sortAmount": "المبلغ",
-  "sortName": "الاسم"
+  "sortName": "الاسم",
+  "ratesIncomplete": "تعذر تحويل بعض العملات — يتم عرض الإجماليات لكل عملة بدلاً من ذلك."
 }

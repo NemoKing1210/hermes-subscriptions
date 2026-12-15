@@ -61,6 +61,36 @@ def _idle_sync_status() -> dict:
     }
 
 
+def _strip_converted(node):
+    if isinstance(node, dict):
+        if {"value", "complete", "missing"} <= set(node):
+            return {
+                "value": None,
+                "complete": False,
+                "missing": sorted(node.get("missing") or []),
+            }
+        out = {}
+        for key, value in node.items():
+            if key in (
+                "base_year",
+                "base_next",
+                "per_day",
+                "per_month",
+                "frozen_per_month",
+                "frozen_per_year",
+                "total_all",
+            ):
+                out[key] = None
+            elif key == "currency_share":
+                out[key] = {}
+            else:
+                out[key] = _strip_converted(value)
+        return out
+    if isinstance(node, list):
+        return [_strip_converted(item) for item in node]
+    return node
+
+
 class Service:
     def __init__(
         self,
@@ -206,6 +236,7 @@ class Service:
             "connected": summary["connected"],
             "conflicts": summary["conflicts"],
             "legacy_detected": paths.legacy_subscriptions_path().is_file(),
+            "storage_corrupt": getattr(self.store, "last_load_error", None) == "storage_corrupt",
         }
 
     def overview(self, days: int = 30, months: int = 12) -> dict:
@@ -213,10 +244,22 @@ class Service:
         state = self.store.load_state()
         client_locale = state.get("client_locale") or "en"
         base = resolve_base_currency(config["general"]["baseCurrency"], client_locale)
-        rates_result = self._rates_service().get_rates(base)
+        convert_enabled = bool(config["general"].get("convert", True))
+        if convert_enabled:
+            rates_result = self._rates_service().get_rates(base)
+        else:
+            rates_result = {
+                "base": base,
+                "date": "",
+                "source": "open.er-api.com",
+                "rates": {},
+                "error": None,
+                "stale": False,
+            }
         rates = rates_result.get("rates") or {}
+        entries = self.store.load_subscriptions()
         data = overview_module.build_overview(
-            self.store.load_subscriptions(),
+            entries,
             today=self._today(),
             rates=rates,
             base=base,
@@ -225,8 +268,16 @@ class Service:
         )
         data["generated_at"] = self._iso_now()
         data["base_currency"] = base
+        data["convert"] = convert_enabled
+        if not convert_enabled:
+            data = _strip_converted(data)
+            data["generated_at"] = self._iso_now()
+            data["base_currency"] = base
+            data["convert"] = False
         data["rates"] = rates_result
         data["integration"] = self.integration_status()
+        if getattr(self.store, "last_load_error", None) == "storage_corrupt":
+            data.setdefault("warnings", []).append({"code": "storage_corrupt", "params": {}})
         return data
 
     # -- subscriptions ------------------------------------------------------
@@ -269,7 +320,7 @@ class Service:
         return entry
 
     def set_paid(self, sub_id: str, month: str, paid: bool) -> dict:
-        entry = self.store.set_paid(sub_id, month, paid)
+        entry = self.store.set_paid(sub_id, month, paid, today=self._today())
         self._after_local_mutation()
         return entry
 
@@ -409,6 +460,11 @@ class Service:
                 "path": str(legacy_plugin_dir),
             },
             "google": self._google_diagnostics(),
+            "storage": {
+                "subscriptions_error": getattr(self.store, "last_load_error", None),
+                "state_error": getattr(self.store, "last_state_error", None),
+                "quarantined": list(getattr(self.store, "quarantined", []) or []),
+            },
         }
 
     # -- chat / sync hooks --------------------------------------------------
@@ -630,21 +686,35 @@ class Service:
             raise error("bad_request", status=400, field="confirm")
         provider = self._provider()
         deleted = 0
+        failure: str | None = None
         if remove_events:
-            fetched = provider.fetch_events(sync_token=None)
-            for remote in fetched.events:
-                if getattr(remote, "status", "confirmed") == "cancelled":
-                    continue
-                if provider.decode_event(remote) is None:
-                    continue
-                try:
-                    provider.delete_event(remote.remote_id)
-                except PluginError as exc:
-                    if exc.code != "event_not_found":
-                        raise
-                deleted += 1
+            try:
+                fetched = provider.fetch_events(sync_token=None)
+                for remote in fetched.events:
+                    if getattr(remote, "status", "confirmed") == "cancelled":
+                        continue
+                    if provider.decode_event(remote) is None:
+                        continue
+                    try:
+                        provider.delete_event(remote.remote_id)
+                    except PluginError as exc:
+                        if exc.code != "event_not_found":
+                            raise
+                    deleted += 1
+            except PluginError as exc:
+                failure = exc.code
         if revoke:
-            provider.revoke()
+            try:
+                provider.revoke()
+            except PluginError as exc:
+                failure = failure or exc.code
+        if hasattr(provider, "clear_local"):
+            provider.clear_local()
+        else:
+            try:
+                provider.revoke()
+            except PluginError:
+                pass
         self._sync_cancel.set()
         state_store = self._google_state_store()
         state = state_store.load()
@@ -656,7 +726,10 @@ class Service:
         state["needsImportReview"] = False
         state["lastSync"] = None
         state_store.save(state)
-        return {"ok": True, "disconnected": True, "deleted": deleted}
+        result = {"ok": True, "disconnected": True, "deleted": deleted}
+        if failure:
+            result["warning"] = failure
+        return result
 
     # -- sync worker --------------------------------------------------------
 
@@ -668,9 +741,7 @@ class Service:
         with self._sync_status_lock:
             status = copy.deepcopy(self._sync_status)
             status.update(fields)
-            state = self.store.load_state()
-            state["sync"] = status
-            self.store.save_state(state)
+            self.store.update_state({"sync": status})
             self._sync_status = status
             return copy.deepcopy(status)
 

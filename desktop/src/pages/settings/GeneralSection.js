@@ -1,11 +1,12 @@
-import { ListRow, Switch } from '@hermes/plugin-sdk'
+import { Input, ListRow, Switch } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { CURRENCIES, TAB_IDS } from '../../const.js'
 import { select } from './controls.js'
 
 export function GeneralSection({ config, save, t }) {
   const general = config?.general ?? {}
-  const patch = (values) => save({ general: { ...general, ...values } })
+  const patch = (values) => save({ general: values })
+  const remindValue = (general.defaultRemindDays || [3, 1]).join(',')
   return jsxs('div', {
     className: 'hs-settings-section',
     children: [
@@ -46,9 +47,28 @@ export function GeneralSection({ config, save, t }) {
       jsx(ListRow, {
         title: t('settings_remindDays'),
         description: t('settings_remindDaysHint'),
-        action: jsx('span', {
-          className: 'hs-note hs-code',
-          children: (general.defaultRemindDays || [3, 1]).join(', '),
+        action: jsx(Input, {
+          className: 'hs-input--num',
+          defaultValue: remindValue,
+          key: remindValue,
+          onChange: (event) => {
+            const text = String(event.target.value || '').trim()
+            if (text === '') {
+              patch({ defaultRemindDays: [] })
+              return
+            }
+            if (!/^[\d,\s]+$/.test(text)) return
+            const days = [
+              ...new Set(
+                text
+                  .split(/[,\s]+/)
+                  .filter(Boolean)
+                  .map(Number)
+              ),
+            ]
+            if (days.some((day) => !Number.isInteger(day) || day < 0 || day > 30)) return
+            patch({ defaultRemindDays: days.sort((a, b) => a - b) })
+          },
         }),
       }),
       jsx(ListRow, {

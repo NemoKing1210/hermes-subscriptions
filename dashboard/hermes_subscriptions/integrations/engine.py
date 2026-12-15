@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import threading
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
@@ -21,6 +22,8 @@ from ..models import (
 from ..storage import JsonStore
 from ..store import SubscriptionStore
 from .base import EventRecord
+
+_ENGINE_LOCK = threading.RLock()
 
 
 @dataclass
@@ -895,8 +898,9 @@ def run_sync(
         check_cancel()
         emit(phase="auth")
         entries = store.load_subscriptions()
+        if getattr(store, "last_load_error", None) == "storage_corrupt":
+            raise error("storage_corrupt", status=409)
         entries_by_id = {entry["id"]: entry for entry in entries}
-        order = [entry["id"] for entry in entries]
 
         existing_tombstones = {_tombstone_id(item) for item in tombstones}
         for sub_id, link in links.items():
@@ -916,12 +920,16 @@ def run_sync(
             persist()
 
         emit(phase="fetch")
+        sync_token_used = (not force_full) and bool(state.get("syncToken"))
         fetched = provider.fetch_events(sync_token=None if force_full else state.get("syncToken"))
         check_cancel()
 
+        cancelled_ids: set[str] = set()
         remote_records: dict[str, EventRecord] = {}
         for remote in fetched.events:
-            if getattr(remote, "status", "confirmed") == "cancelled":
+            status = getattr(remote, "status", "confirmed")
+            if status == "cancelled":
+                cancelled_ids.add(remote.remote_id)
                 continue
             if not getattr(remote, "remote_id", ""):
                 continue
@@ -929,6 +937,82 @@ def run_sync(
             if record is None:
                 continue
             remote_records[remote.remote_id] = record
+
+        incremental = sync_token_used and not getattr(fetched, "full_resync", False)
+        if incremental:
+            conflict_by_event = {
+                item.get("eventId"): item
+                for item in conflicts
+                if isinstance(item, dict) and item.get("eventId")
+            }
+            for sub_id, link in links.items():
+                event_id = link.get("eventId")
+                if not event_id or event_id in remote_records or event_id in cancelled_ids:
+                    continue
+                conflict = conflict_by_event.get(event_id)
+                if conflict:
+                    kind = conflict.get("kind")
+                    if kind == "remote_deleted":
+                        continue
+                    if kind == "unparseable_event":
+                        remote_records[event_id] = EventRecord(
+                            event_id, sub_id, 0, {}, parse_error="unparseable"
+                        )
+                        continue
+                    remote_snap = conflict.get("remote")
+                    if isinstance(remote_snap, dict):
+                        remote_records[event_id] = EventRecord(
+                            event_id,
+                            sub_id,
+                            int(link.get("baseRevision") or 0),
+                            copy.deepcopy(remote_snap),
+                        )
+                        continue
+                base = link.get("base")
+                if isinstance(base, dict):
+                    remote_records[event_id] = EventRecord(
+                        event_id,
+                        sub_id,
+                        int(link.get("baseRevision") or 0),
+                        copy.deepcopy(base),
+                    )
+            for tomb in tombstones:
+                tid = _tombstone_id(tomb)
+                event_id = tomb.get("eventId")
+                if not tid or not event_id or event_id in remote_records or event_id in cancelled_ids:
+                    continue
+                conflict = conflict_by_event.get(event_id)
+                if conflict:
+                    kind = conflict.get("kind")
+                    if kind == "remote_deleted":
+                        continue
+                    if kind == "unparseable_event":
+                        remote_records[event_id] = EventRecord(
+                            event_id, tid, 0, {}, parse_error="unparseable"
+                        )
+                        continue
+                    remote_snap = conflict.get("remote")
+                    if isinstance(remote_snap, dict):
+                        remote_records[event_id] = EventRecord(event_id, tid, 0, copy.deepcopy(remote_snap))
+                        continue
+                base = tomb.get("base")
+                if isinstance(base, dict):
+                    remote_records[event_id] = EventRecord(event_id, tid, 0, copy.deepcopy(base))
+            for conflict in conflicts:
+                if not isinstance(conflict, dict):
+                    continue
+                event_id = conflict.get("eventId")
+                if not event_id or event_id in remote_records or event_id in cancelled_ids:
+                    continue
+                if conflict.get("kind") == "remote_deleted":
+                    continue
+                sub_id = conflict.get("subscriptionId") or ""
+                if conflict.get("kind") == "unparseable_event":
+                    remote_records[event_id] = EventRecord(event_id, sub_id, 0, {}, parse_error="unparseable")
+                elif isinstance(conflict.get("remote"), dict):
+                    remote_records[event_id] = EventRecord(
+                        event_id, sub_id, 0, copy.deepcopy(conflict["remote"])
+                    )
 
         emit(phase="merge", total=len(remote_records))
         plan = plan_sync(
@@ -943,31 +1027,39 @@ def run_sync(
         )
         warnings = list(plan.warnings)
 
-        modified_locals = False
-        for sub_id in plan.local_deletes:
-            if sub_id in entries_by_id:
-                entries_by_id.pop(sub_id)
-                order = [item for item in order if item != sub_id]
-                modified_locals = True
-        for sub_id, patch in plan.local_patches.items():
-            if sub_id in entries_by_id:
-                current = entries_by_id[sub_id]
-                updated = build_subscription(patch, existing=current, now=now, today=today)
-                entries_by_id[sub_id] = updated
+        if plan.local_deletes or plan.local_patches:
+            if hasattr(store, "apply_changes"):
+                entries_by_id = store.apply_changes(
+                    plan.local_deletes,
+                    plan.local_patches,
+                    now=now,
+                    today=today,
+                )
             else:
-                updated = normalize_stored_subscription({**patch, "id": sub_id}, now=now, today=today)
-                updated["id"] = sub_id
-                entries_by_id[sub_id] = updated
-                order.append(sub_id)
-            counts["pulled"] += 1
-            modified_locals = True
-        if modified_locals:
-            store.save_subscriptions([entries_by_id[item] for item in order if item in entries_by_id])
+                by_id = {entry["id"]: entry for entry in store.load_subscriptions()}
+                for sub_id in plan.local_deletes:
+                    by_id.pop(sub_id, None)
+                for sub_id, patch in plan.local_patches.items():
+                    if sub_id in by_id:
+                        by_id[sub_id] = build_subscription(
+                            patch, existing=by_id[sub_id], now=now, today=today
+                        )
+                    else:
+                        restored = normalize_stored_subscription(
+                            {**patch, "id": sub_id}, now=now, today=today
+                        )
+                        restored["id"] = sub_id
+                        by_id[sub_id] = restored
+                store.save_subscriptions(list(by_id.values()))
+                entries_by_id = by_id
+            counts["pulled"] += len(plan.local_patches)
 
         total_ops = len(plan.event_writes) + len(plan.event_deletes)
         processed = 0
+        written_sub_ids: set[str] = set()
         emit(phase="push", total=total_ops, processed=processed)
         for write in plan.event_writes:
+            written_sub_ids.add(write.subscription_id)
             check_cancel()
             current_entry = entries_by_id.get(write.subscription_id)
             revision = int(current_entry["revision"]) if current_entry else 1
@@ -995,9 +1087,23 @@ def run_sync(
                 created = True
             if not event_id:
                 raise error("google_bad_response", status=502)
+            base_snapshot = write.snapshot
+            try:
+                decoded = provider.decode_event(remote_event)
+            except Exception:  # noqa: BLE001 — decoding the echo must not fail the write
+                decoded = None
+            if decoded is not None and not decoded.parse_error:
+                base_snapshot = decoded.snapshot
+                if base_snapshot.get("remind_days") != write.snapshot.get("remind_days"):
+                    warnings.append(
+                        {
+                            "code": "reminder_unsupported",
+                            "params": {"name": write.snapshot.get("name", "")},
+                        }
+                    )
             link = dict(links.get(write.subscription_id) or {})
             link["eventId"] = event_id
-            link["base"] = write.snapshot
+            link["base"] = base_snapshot
             link["baseRevision"] = revision
             link.pop("adopted", None)
             if getattr(remote_event, "updated", None):
@@ -1032,6 +1138,8 @@ def run_sync(
             persist()
 
         for sub_id, update in plan.link_updates.items():
+            if sub_id in written_sub_ids:
+                continue
             link = dict(links.get(sub_id) or {})
             link.update(update)
             if link.get("eventId"):
@@ -1144,7 +1252,7 @@ def calendar_has_candidates(provider, store: SubscriptionStore, include_unmarked
     return False
 
 
-def import_apply(
+def _import_apply_impl(
     provider,
     store: SubscriptionStore,
     state_store: SyncStateStore,
@@ -1237,7 +1345,19 @@ def import_apply(
     return {"imported": imported, "linked": linked, "skipped": skipped_items, "ids": ids}
 
 
-def resolve_conflict(
+def _current_remote_record(provider, event_id):
+    if not event_id:
+        return None
+    fetched = provider.fetch_events(sync_token=None)
+    for remote in fetched.events:
+        if getattr(remote, "status", "confirmed") == "cancelled":
+            continue
+        if getattr(remote, "remote_id", "") == event_id:
+            return provider.decode_event(remote)
+    return None
+
+
+def _resolve_conflict_impl(
     store: SubscriptionStore,
     provider,
     state_store: SyncStateStore,
@@ -1315,6 +1435,100 @@ def resolve_conflict(
             conflictId=conflict_id,
             version=conflict.get("version"),
         )
+
+    if kind in (
+        "field_conflict",
+        "remote_deleted",
+        "local_deleted_remote_changed",
+        "unparseable_event",
+        "orphan_event",
+    ):
+        event_id = conflict.get("eventId")
+        current = _current_remote_record(provider, event_id)
+        if kind == "remote_deleted":
+            if current is not None:
+                current_snap = None if current.parse_error else _canonical_snapshot(current.snapshot)
+                refreshed = _refresh_conflict(
+                    conflict,
+                    kind,
+                    sub_id=sub_id,
+                    event_id=event_id,
+                    base=conflict.get("base"),
+                    local=conflict.get("local"),
+                    remote=current_snap,
+                    suggested=None,
+                    fields=[],
+                    local_revision=conflict.get("localRevision"),
+                    now=now,
+                )
+                conflicts[index] = refreshed
+                state["conflicts"] = conflicts
+                state_store.save(state)
+                raise error(
+                    "conflict_stale",
+                    status=409,
+                    conflictId=conflict_id,
+                    version=refreshed["version"],
+                )
+        else:
+            expected_remote = conflict.get("remote") if isinstance(conflict.get("remote"), dict) else None
+            if kind == "unparseable_event":
+                stale = current is None or not current.parse_error
+                new_remote = None
+            else:
+                current_snap = (
+                    None if current is None or current.parse_error else _canonical_snapshot(current.snapshot)
+                )
+                expected_canon = _canonical_snapshot(expected_remote) if expected_remote else None
+                stale = current_snap != expected_canon
+                new_remote = current_snap
+            if stale:
+                if kind == "field_conflict":
+                    base = _canonical_snapshot(conflict.get("base") or {})
+                    local_snap = conflict.get("local")
+                    if isinstance(local_snap, dict) and isinstance(new_remote, dict):
+                        lc, rc, diffs = diff_snapshots(base, local_snap, new_remote)
+                        suggested = _suggested(local_snap, new_remote, lc, rc, diffs)
+                        new_fields = _conflict_fields(diffs)
+                    else:
+                        suggested = conflict.get("suggested")
+                        new_fields = conflict.get("fields") or []
+                    refreshed = _refresh_conflict(
+                        conflict,
+                        "field_conflict",
+                        sub_id=sub_id,
+                        event_id=event_id,
+                        base=conflict.get("base"),
+                        local=local_snap,
+                        remote=new_remote,
+                        suggested=suggested,
+                        fields=new_fields,
+                        local_revision=conflict.get("localRevision"),
+                        now=now,
+                    )
+                else:
+                    refreshed = _refresh_conflict(
+                        conflict,
+                        kind,
+                        sub_id=sub_id,
+                        event_id=event_id,
+                        base=conflict.get("base"),
+                        local=conflict.get("local"),
+                        remote=new_remote,
+                        suggested=conflict.get("suggested"),
+                        fields=conflict.get("fields") or [],
+                        local_revision=conflict.get("localRevision"),
+                        now=now,
+                    )
+                conflicts[index] = refreshed
+                state["conflicts"] = conflicts
+                state_store.save(state)
+                raise error(
+                    "conflict_stale",
+                    status=409,
+                    conflictId=conflict_id,
+                    version=refreshed["version"],
+                )
 
     if kind == "field_conflict":
         if entry is None:
@@ -1505,7 +1719,7 @@ def resolve_conflict(
     return {"resolved": conflict_id, "conflicts": conflicts}
 
 
-def switch_calendar(
+def _switch_calendar_impl(
     provider,
     store: SubscriptionStore,
     state_store: SyncStateStore,
@@ -1519,6 +1733,9 @@ def switch_calendar(
     del today
     if mode not in ("move", "leave"):
         raise error("bad_request", status=400, field="mode")
+    calendars = provider.list_calendars()
+    if not any(info.id == calendar_id for info in calendars):
+        raise error("calendar_not_found", status=404, calendar=calendar_id)
     deleted = 0
     if mode == "move":
         fetched = provider.fetch_events(sync_token=None)
@@ -1548,3 +1765,18 @@ def switch_calendar(
         "deleted": deleted,
         "needsImportReview": state["needsImportReview"],
     }
+
+
+def import_apply(*args, **kwargs):
+    with _ENGINE_LOCK:
+        return _import_apply_impl(*args, **kwargs)
+
+
+def resolve_conflict(*args, **kwargs):
+    with _ENGINE_LOCK:
+        return _resolve_conflict_impl(*args, **kwargs)
+
+
+def switch_calendar(*args, **kwargs):
+    with _ENGINE_LOCK:
+        return _switch_calendar_impl(*args, **kwargs)

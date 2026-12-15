@@ -77,6 +77,8 @@ class FakeProvider:
         self.fail_insert_numbers: set[int] = set()
         self.next_sync_token = "tok-1"
         self._next_id = 1
+        self.delta_ids = None
+        self.cancelled_events: list[RemoteEvent] = []
 
     def add_event(
         self,
@@ -88,6 +90,7 @@ class FakeProvider:
         status="confirmed",
         parse_error=None,
     ):
+        self.cancelled_events = [item for item in self.cancelled_events if item.remote_id != remote_id]
         private = {
             events.PRIVATE_MARKER_KEY: events.PRIVATE_MARKER_VALUE,
             events.PRIVATE_ID_KEY: subscription_id,
@@ -116,11 +119,15 @@ class FakeProvider:
                 parse_error=parse_error,
             )
         else:
+            cleaned = copy.deepcopy(snapshot)
+            if isinstance(cleaned, dict) and isinstance(cleaned.get("remind_days"), list):
+                allowed = {0, 1, 2, 3, 4, 5, 6, 7, 14, 28}
+                cleaned["remind_days"] = sorted({d for d in cleaned["remind_days"] if d in allowed})
             self.records[remote_id] = EventRecord(
                 remote_id=remote_id,
                 subscription_id=subscription_id,
                 revision=revision,
-                snapshot=copy.deepcopy(snapshot),
+                snapshot=cleaned,
                 parse_error=None,
             )
         return remote_id
@@ -184,14 +191,48 @@ class FakeProvider:
 
     def delete_event(self, remote_id):
         self.delete_calls += 1
+        if remote_id in self.events:
+            self.cancel_remote_event(remote_id)
         self.events.pop(remote_id, None)
         self.records.pop(remote_id, None)
 
     def fetch_events(self, sync_token=None, include_deleted=True):
+        if sync_token:
+            if self.delta_ids is not None:
+                events = [
+                    copy.deepcopy(self.events[rid]) for rid in sorted(self.delta_ids) if rid in self.events
+                ]
+            else:
+                events = [copy.deepcopy(event) for event in self.events.values()]
+            events.extend(copy.deepcopy(event) for event in self.cancelled_events)
+            return FetchResult(
+                events=events,
+                next_sync_token=self.next_sync_token,
+                full_resync=False,
+            )
         return FetchResult(
             events=[copy.deepcopy(event) for event in self.events.values()],
             next_sync_token=self.next_sync_token,
             full_resync=False,
+        )
+
+    def cancel_remote_event(self, remote_id):
+        self.events.pop(remote_id, None)
+        self.records.pop(remote_id, None)
+        self.cancelled_events.append(
+            RemoteEvent(
+                remote_id=remote_id,
+                etag="",
+                updated="",
+                status="cancelled",
+                summary="",
+                description="",
+                start_date="",
+                end_date="",
+                recurrence=[],
+                reminder_minutes=[],
+                private_props={},
+            )
         )
 
     def decode_event(self, remote):
@@ -280,4 +321,7 @@ class FakeProvider:
         self.auth_state = "idle"
 
     def revoke(self):
+        self.current_calendar = None
+
+    def clear_local(self):
         self.current_calendar = None

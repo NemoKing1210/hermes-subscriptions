@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "“{name}”沒有金額。",
-    "legacy_skipped_entry": "已略過項目 {index}。"
+    "legacy_skipped_entry": "已略過項目 {index}。",
+    "reminder_unsupported": "「{name}」的部分提醒天數無法儲存到 Google 日曆。",
+    "duplicate_event": "已忽略重複的日曆事件（{subscriptionId}）。"
   },
   "periods": {
     "monthly": "每月",
@@ -433,5 +435,6 @@
   "sortDate": "下次扣款",
   "sortYear": "年度成本",
   "sortAmount": "金額",
-  "sortName": "名稱"
+  "sortName": "名稱",
+  "ratesIncomplete": "部分貨幣無法換算——已改為顯示各幣種彙總。"
 }

@@ -44,6 +44,8 @@ export const FALLBACK = {
   'errors.unknown': 'Something went wrong.',
   'warnings.missing_amount': '“{name}” has no amount.',
   'warnings.legacy_skipped_entry': 'Entry {index} was skipped.',
+  'warnings.reminder_unsupported': 'Some reminder days cannot be stored in Google Calendar for “{name}”.',
+  'warnings.duplicate_event': 'Duplicate calendar event ignored ({subscriptionId}).',
   'periods.monthly': 'monthly',
   'periods.quarterly': 'quarterly',
   'periods.yearly': 'yearly',
@@ -408,7 +410,9 @@ export const FALLBACK = {
   sortYear: 'Yearly cost',
   sortAmount: 'Amount',
   sortName: 'Name',
+  ratesIncomplete: 'Some currencies could not be converted — per-currency totals are shown instead.',
 }
+
 export function makeT(t) {
   const translate = typeof t === 'function' ? t : () => ''
   return (key, params = {}) => {

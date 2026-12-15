@@ -16,12 +16,14 @@ import {
   Textarea,
   host,
   queryClient,
+  useQuery,
 } from '@hermes/plugin-sdk'
 import { useEffect, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { CURRENCIES, ID, PERIODS } from '../../const.js'
 import { draftFromEntry, payloadFromDraft, validateDraft } from '../../lib/validation.js'
+import { errorText } from '../../lib/ui.js'
 
 function weekdayName(locale, index) {
   try {
@@ -46,16 +48,22 @@ function Field({ label, hint, children }) {
 
 export function SubscriptionEditor({ open, entry, onClose, t, locale = 'en' }) {
   const api = getApi()
+  const configQuery = useQuery({
+    queryKey: [ID, 'config'],
+    queryFn: () => api.config(),
+    staleTime: 60_000,
+  })
+  const defaultRemindDays = configQuery.data?.general?.defaultRemindDays || [3, 1]
   const isNew = !entry || !entry.id
-  const [draft, setDraft] = useState(draftFromEntry({}))
+  const [draft, setDraft] = useState(draftFromEntry({}, { defaultRemindDays }))
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
     if (!open) return
-    setDraft(draftFromEntry(entry || {}))
+    setDraft(draftFromEntry(entry || {}, { defaultRemindDays }))
     setError('')
-  }, [entry, open])
+  }, [entry, open, defaultRemindDays])
 
   const set = (key) => (value) => setDraft((current) => ({ ...current, [key]: value }))
 
@@ -74,7 +82,7 @@ export function SubscriptionEditor({ open, entry, onClose, t, locale = 'en' }) {
       queryClient.invalidateQueries?.({ queryKey: [ID] })
       onClose()
     } catch (err) {
-      setError(err?.message ? String(err.message) : t('errors.unknown'))
+      setError(errorText(t, err))
     } finally {
       setSaving(false)
     }

@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "「{name}」に金額がありません。",
-    "legacy_skipped_entry": "エントリ {index} をスキップしました。"
+    "legacy_skipped_entry": "エントリ {index} をスキップしました。",
+    "reminder_unsupported": "「{name}」の一部のリマインダー日は Google カレンダーに保存できません。",
+    "duplicate_event": "重複したカレンダーイベントを無視しました（{subscriptionId}）。"
   },
   "periods": {
     "monthly": "毎月",
@@ -433,5 +435,6 @@
   "sortDate": "次回請求",
   "sortYear": "年間コスト",
   "sortAmount": "金額",
-  "sortName": "名前"
+  "sortName": "名前",
+  "ratesIncomplete": "一部の通貨を換算できませんでした。通貨ごとの合計を表示しています。"
 }

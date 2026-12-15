@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "“{name}” için tutar yok.",
-    "legacy_skipped_entry": "{index} numaralı giriş atlandı."
+    "legacy_skipped_entry": "{index} numaralı giriş atlandı.",
+    "reminder_unsupported": "Bazı hatırlatma günleri “{name}” için Google Takvim’de saklanamaz.",
+    "duplicate_event": "Yinelenen takvim etkinliği yok sayıldı ({subscriptionId})."
   },
   "periods": {
     "monthly": "aylık",
@@ -433,5 +435,6 @@
   "sortDate": "Sonraki ödeme",
   "sortYear": "Yıllık maliyet",
   "sortAmount": "Tutar",
-  "sortName": "Ad"
+  "sortName": "Ad",
+  "ratesIncomplete": "Bazı para birimleri dönüştürülemedi — para birimi bazında toplamlar gösteriliyor."
 }

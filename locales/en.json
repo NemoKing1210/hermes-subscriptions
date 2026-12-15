@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "“{name}” has no amount.",
-    "legacy_skipped_entry": "Entry {index} was skipped."
+    "legacy_skipped_entry": "Entry {index} was skipped.",
+    "reminder_unsupported": "Some reminder days cannot be stored in Google Calendar for “{name}”.",
+    "duplicate_event": "Duplicate calendar event ignored ({subscriptionId})."
   },
   "periods": {
     "monthly": "monthly",
@@ -433,5 +435,6 @@
   "sortDate": "Next charge",
   "sortYear": "Yearly cost",
   "sortAmount": "Amount",
-  "sortName": "Name"
+  "sortName": "Name",
+  "ratesIncomplete": "Some currencies could not be converted — per-currency totals are shown instead."
 }

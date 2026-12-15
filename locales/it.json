@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "“{name}” non ha un importo.",
-    "legacy_skipped_entry": "La voce {index} è stata ignorata."
+    "legacy_skipped_entry": "La voce {index} è stata ignorata.",
+    "reminder_unsupported": "Alcuni giorni di promemoria non possono essere salvati in Google Calendar per «{name}».",
+    "duplicate_event": "Evento di calendario duplicato ignorato ({subscriptionId})."
   },
   "periods": {
     "monthly": "mensile",
@@ -433,5 +435,6 @@
   "sortDate": "Prossimo addebito",
   "sortYear": "Costo annuale",
   "sortAmount": "Importo",
-  "sortName": "Nome"
+  "sortName": "Nome",
+  "ratesIncomplete": "Alcune valute non possono essere convertite: vengono mostrati i totali per valuta."
 }

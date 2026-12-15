@@ -55,6 +55,7 @@ class JsonStore:
         self.last_error: str | None = None
 
     def read(self, default):
+        self.last_error = None
         try:
             with open(self.path, encoding="utf-8") as fh:
                 return json.load(fh)
@@ -67,6 +68,10 @@ class JsonStore:
     def quarantine(self) -> None:
         """Move an unusable document aside so a fresh one can be written."""
         target = self.path.with_name(self.path.name + ".corrupt")
+        counter = 1
+        while target.exists():
+            target = self.path.with_name(f"{self.path.name}.corrupt-{counter}")
+            counter += 1
         try:
             os.replace(self.path, target)
         except FileNotFoundError:

@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "«{name}»: суму не вказано.",
-    "legacy_skipped_entry": "Запис №{index} пропущено."
+    "legacy_skipped_entry": "Запис №{index} пропущено.",
+    "reminder_unsupported": "Деякі дні нагадувань не можна зберегти в Google Календарі для «{name}».",
+    "duplicate_event": "Повторну подію календаря пропущено ({subscriptionId})."
   },
   "periods": {
     "monthly": "щомісяця",
@@ -433,5 +435,6 @@
   "sortDate": "Наступне списання",
   "sortYear": "Річна вартість",
   "sortAmount": "Сума",
-  "sortName": "Назва"
+  "sortName": "Назва",
+  "ratesIncomplete": "Не всі валюти вдалося перерахувати — показано підсумки за валютами."
 }

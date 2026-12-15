@@ -46,7 +46,9 @@
   },
   "warnings": {
     "missing_amount": "“{name}” não tem valor.",
-    "legacy_skipped_entry": "A entrada {index} foi ignorada."
+    "legacy_skipped_entry": "A entrada {index} foi ignorada.",
+    "reminder_unsupported": "Alguns dias de lembrete não podem ser salvos no Google Agenda para “{name}”.",
+    "duplicate_event": "Evento de calendário duplicado ignorado ({subscriptionId})."
   },
   "periods": {
     "monthly": "mensal",
@@ -433,5 +435,6 @@
   "sortDate": "Próxima cobrança",
   "sortYear": "Custo anual",
   "sortAmount": "Valor",
-  "sortName": "Nome"
+  "sortName": "Nome",
+  "ratesIncomplete": "Algumas moedas não puderam ser convertidas — os totais por moeda são exibidos."
 }

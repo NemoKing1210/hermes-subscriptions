@@ -21,7 +21,8 @@ export function normalizeCurrencyInput(value) {
   return /^[A-Za-z]{3}$/.test(raw) ? raw.toUpperCase() : ''
 }
 
-export function draftFromEntry(entry = {}) {
+export function draftFromEntry(entry = {}, options = {}) {
+  const defaultRemind = options.defaultRemindDays || [3, 1]
   return {
     id: entry.id || undefined,
     name: entry.name || '',
@@ -32,7 +33,7 @@ export function draftFromEntry(entry = {}) {
     month: String(entry.month || 1),
     weekday: String(entry.weekday ?? 0),
     date: entry.date || '',
-    remind_days: (entry.remind_days || [3, 1]).join(','),
+    remind_days: (entry.remind_days || defaultRemind).join(','),
     note: entry.note || '',
     category: entry.category || '',
     frozen: !!entry.frozen,
