@@ -1,1 +1,97 @@
-{}
+{
+  "meta": {
+    "name": "Subscriptions"
+  },
+  "errors": {
+    "bad_request": "The request was invalid.",
+    "subscription_not_found": "That subscription was not found.",
+    "not_found": "Not found.",
+    "validation_error": "Some fields are invalid.",
+    "invalid_name": "A subscription name is required.",
+    "invalid_amount": "Amount must be a non-negative number.",
+    "invalid_currency": "Currency must be a 3-letter ISO code.",
+    "invalid_period": "Choose a supported period.",
+    "invalid_day": "Day of month must be between 1 and 31.",
+    "invalid_month": "Month must be between 1 and 12.",
+    "invalid_weekday": "Weekday must be between Monday and Sunday.",
+    "invalid_date": "Date must be a valid YYYY-MM-DD date.",
+    "invalid_remind_days": "Reminder days must be whole numbers between 0 and 30.",
+    "storage_corrupt": "Stored data could not be read.",
+    "fx_unavailable": "Exchange rates are unavailable right now.",
+    "legacy_not_found": "No old subscriptions file was found.",
+    "legacy_corrupt": "The old subscriptions file could not be read.",
+    "google_not_configured": "Google Calendar is not connected.",
+    "google_no_client": "Google OAuth client credentials are missing.",
+    "google_needs_auth": "Google authorisation is required.",
+    "google_auth_expired": "Google authorisation expired. Reconnect the calendar.",
+    "google_auth_failed": "Google authorisation failed.",
+    "google_bad_client": "That is not a valid Google OAuth client JSON.",
+    "google_bad_token": "That is not a valid Google token JSON.",
+    "google_token_missing_client": "The token needs the matching OAuth client id and secret.",
+    "google_scope_missing": "Google Calendar permission is missing. Reconnect the calendar.",
+    "google_rate_limited": "Google asked us to slow down. Try again shortly.",
+    "google_unavailable": "Google Calendar is unavailable right now.",
+    "google_bad_response": "Google returned an unexpected response.",
+    "calendar_not_found": "That calendar was not found.",
+    "calendar_no_access": "No access to the selected calendar.",
+    "event_not_found": "That calendar event was not found.",
+    "sync_in_progress": "A sync is already running.",
+    "sync_cancelled": "The sync was cancelled.",
+    "import_review_required": "Review existing calendar events before syncing.",
+    "conflict_not_found": "That conflict no longer exists.",
+    "conflict_stale": "The conflict changed since it was loaded. Review the updated values.",
+    "network_error": "Could not reach the server. Check your connection and try again.",
+    "response_too_large": "The response was too large.",
+    "unknown": "Something went wrong."
+  },
+  "warnings": {
+    "missing_amount": "“{name}” has no amount.",
+    "legacy_skipped_entry": "Entry {index} was skipped."
+  },
+  "periods": {
+    "monthly": "monthly",
+    "quarterly": "quarterly",
+    "yearly": "yearly",
+    "weekly": "weekly",
+    "once": "one-time"
+  },
+  "periods_short": {
+    "monthly": "mo",
+    "quarterly": "qtr",
+    "yearly": "yr",
+    "weekly": "wk",
+    "once": "once"
+  },
+  "months": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
+  },
+  "chat": {
+    "summary": "Subscriptions · {date}\nThis month: {month_total}\nThis year (recurring): {year_total}",
+    "not_configured": "No subscriptions yet.",
+    "status_ok": "Subscriptions: {count}\nFrozen: {frozen}\nCalendar: {calendar}\nLast sync: {last_sync}",
+    "status_sync": "Sync: {phase}{detail}",
+    "upcoming_header": "Upcoming charges",
+    "month_header": "Charges for {month}",
+    "year_line": "This year (recurring): {total}",
+    "rate_line": "Rate: {date} · {base} ({source})",
+    "empty": "No subscriptions matched.",
+    "more": "+{count} more",
+    "lang_set": "Chat language set to {locale}.",
+    "lang_unsupported": "{locale} is not a supported language.",
+    "search_header": "Matches",
+    "sync_started": "Calendar sync started.",
+    "sync_none": "No calendar is connected.",
+    "conflicts": "Open conflicts: {count}"
+  }
+}
