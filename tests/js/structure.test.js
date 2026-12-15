@@ -4,6 +4,15 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(`../../desktop/src/${path}`, import.meta.url), 'utf8')
 
+test('preview uses the same plugin icon in the toolbar and browser tab', () => {
+  const html = readFileSync(new URL('../../preview/index.html', import.meta.url), 'utf8')
+  const config = JSON.parse(readFileSync(new URL('../../preview/config.json', import.meta.url), 'utf8'))
+  const favicon = html.match(/<link rel="icon" type="image\/png" href="([^"]+)"/)
+
+  assert.ok(favicon, 'preview should declare a PNG favicon')
+  assert.equal(config.icon, favicon[1], 'preview config should reuse the favicon URL')
+})
+
 test('page is wrapped in an error boundary', () => {
   const boundary = read('components/ErrorBoundary.js')
   assert.match(boundary, /getDerivedStateFromError/)

@@ -1,7 +1,8 @@
 # Assets
 
-Screenshots and banners referenced from the README live here.
+Icons, screenshots and banners referenced from the README live here.
 
+- `plugin-icon.png` — Hermes Subscriptions icon.
 - `page-overview.png` — Overview tab with charts and totals.
 - `page-all.png` — All subscriptions tab with filters and search.
 - `settings-calendars.png` — Google Calendar wizard and sync policy.

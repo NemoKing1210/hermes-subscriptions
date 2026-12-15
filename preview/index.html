@@ -4,7 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hermes Subscriptions · Preview Sandbox</title>
+    <link rel="icon" type="image/png" href="/plugin-icon.png" />
     <link rel="stylesheet" href="/preview.css" />
+    <link rel="stylesheet" href="/shell.css" />
+    <script>
+      ;(function () {
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.dataset.theme = 'dark'
+          }
+        } catch {
+          // keep the default light theme when matchMedia is unavailable
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

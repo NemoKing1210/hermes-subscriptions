@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { jsx, jsxs } from 'react/jsx-runtime'
+import { jsx } from 'react/jsx-runtime'
 import { getApi, setRest } from '../desktop/src/api.js'
 import { injectStyles } from '../desktop/src/lib/styles.js'
 import { App } from '../desktop/src/pages/App.js'
 import { SettingsPage } from '../desktop/src/pages/SettingsPage.js'
 import pluginStyles from '../desktop/src/styles.css'
-import { host, queryClient, useValue } from './sdk.js'
-import { $locale, $route, $toasts } from './state.js'
+import config from './config.json'
+import { host, icons, queryClient } from './sdk.js'
+import { PreviewShell } from './shell.js'
 
-const API_BASE = '/api/plugins/hermes-subscriptions'
-const PREFS_KEY = 'hermes-subscriptions-preview'
+const API_BASE = config.apiBase
 
 const LOCALES = [
   ['en', 'English'],
@@ -29,44 +29,79 @@ const LOCALES = [
   ['ar', 'العربية'],
 ]
 
-const WIDTHS = [
-  ['340', '340px'],
-  ['480', '480px'],
-  ['720', '720px'],
-  ['1024', '1024px'],
-  ['full', 'Full'],
-]
-
 const SCENARIOS = [
-  ['demo', 'Demo data'],
-  ['frozen', 'Frozen & warnings'],
-  ['calendar', 'Calendar conflicts & import'],
-  ['empty', 'Empty / onboarding'],
+  {
+    id: 'demo',
+    label: 'Demo data',
+    description: '11 subscriptions across periods, currencies and categories',
+  },
+  {
+    id: 'frozen',
+    label: 'Frozen & warnings',
+    description: 'Frozen entries, missing amounts and an incomplete conversion',
+  },
+  {
+    id: 'calendar',
+    label: 'Calendar conflicts & import',
+    description: 'Connected calendar with import review and open conflicts',
+  },
+  {
+    id: 'empty',
+    label: 'Empty / onboarding',
+    description: 'No subscriptions or credentials — exercise the wizard',
+  },
 ]
 
-const SECTIONS = [
-  ['general', 'General'],
-  ['calendars', 'Calendars'],
-  ['data', 'Data'],
-  ['about', 'About'],
+const NAVIGATION = [
+  {
+    id: 'views',
+    label: 'Views',
+    items: [
+      {
+        id: 'page',
+        label: 'Subscriptions',
+        view: 'page',
+        section: 'general',
+        icon: icons.CreditCard,
+      },
+    ],
+  },
+  {
+    id: 'settings',
+    label: 'Settings',
+    nested: true,
+    items: [
+      {
+        id: 'settings:general',
+        label: 'General',
+        view: 'settings',
+        section: 'general',
+        icon: icons.Settings,
+      },
+      {
+        id: 'settings:calendars',
+        label: 'Calendars',
+        view: 'settings',
+        section: 'calendars',
+        icon: icons.Calendar,
+      },
+      {
+        id: 'settings:data',
+        label: 'Data',
+        view: 'settings',
+        section: 'data',
+        icon: icons.Archive,
+      },
+      {
+        id: 'settings:about',
+        label: 'About',
+        view: 'settings',
+        section: 'about',
+        icon: icons.Info,
+      },
+    ],
+  },
 ]
-
-function loadPrefs() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')
-    return parsed && typeof parsed === 'object' ? parsed : {}
-  } catch {
-    return {}
-  }
-}
-
-function savePrefs(prefs) {
-  try {
-    localStorage.setItem(PREFS_KEY, JSON.stringify(prefs))
-  } catch {
-    // localStorage may be unavailable; the sandbox still works
-  }
-}
 
 async function rest(path, opts = {}) {
   const method = opts.method || 'GET'
@@ -138,28 +173,9 @@ const ctx = {
   },
 }
 
-function PreviewApp() {
-  const prefs = loadPrefs()
-  const [theme, setTheme] = useState(prefs.theme === 'dark' ? 'dark' : 'light')
-  const [width, setWidth] = useState(WIDTHS.some(([id]) => id === prefs.width) ? prefs.width : '1024')
-  const [locale, setLocale] = useState(LOCALES.some(([id]) => id === prefs.locale) ? prefs.locale : 'en')
+function PreviewEntry() {
   const [scenario, setScenario] = useState('demo')
   const [busyScenario, setBusyScenario] = useState(false)
-  const route = useValue($route)
-  const toasts = useValue($toasts)
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-  }, [theme])
-
-  useEffect(() => {
-    $locale.set(locale)
-    savePrefs({ theme, width, locale })
-    getApi()
-      .setClientLocale(locale)
-      .then(() => queryClient.invalidateQueries({ queryKey: ['hermes-subscriptions'] }))
-      .catch(() => {})
-  }, [locale, theme, width])
 
   useEffect(() => {
     let active = true
@@ -182,7 +198,7 @@ function PreviewApp() {
   }, [])
 
   const switchScenario = async (next) => {
-    if (busyScenario) return
+    if (busyScenario || next === scenario) return
     setBusyScenario(true)
     try {
       await fetch(`/__preview/reset?scenario=${encodeURIComponent(next)}`, { method: 'POST' })
@@ -195,160 +211,37 @@ function PreviewApp() {
 
   const resetScenario = () => switchScenario(scenario)
 
-  return jsxs('div', {
-    className: 'pv-shell',
-    children: [
-      jsx('header', {
-        className: 'pv-toolbar',
-        children: [
-          jsxs('div', {
-            className: 'pv-brand',
-            children: [
-              jsx('span', { className: 'pv-brand__mark', children: 'S' }),
-              jsxs('div', {
-                children: [
-                  jsx('div', { className: 'pv-brand__title', children: 'Hermes Subscriptions' }),
-                  jsx('div', { className: 'pv-brand__sub', children: 'Browser preview sandbox' }),
-                ],
-              }),
-            ],
-          }),
-          jsxs('div', {
-            className: 'pv-toolbar__group',
-            children: [
-              jsx('span', { className: 'pv-toolbar__label', children: 'View' }),
-              jsxs('div', {
-                className: 'pv-toolbar__seg',
-                children: [
-                  jsx('button', {
-                    className: `pv-tool-btn${route.view === 'page' ? ' is-active' : ''}`,
-                    onClick: () => $route.set({ view: 'page', section: 'general' }),
-                    type: 'button',
-                    children: 'Subscriptions',
-                  }),
-                  jsx('button', {
-                    className: `pv-tool-btn${route.view === 'settings' ? ' is-active' : ''}`,
-                    onClick: () => $route.set({ view: 'settings', section: 'general' }),
-                    type: 'button',
-                    children: 'Settings',
-                  }),
-                ],
-              }),
-              route.view === 'settings'
-                ? jsx('div', {
-                    className: 'pv-toolbar__seg',
-                    children: SECTIONS.map(([id, label]) =>
-                      jsx(
-                        'button',
-                        {
-                          className: `pv-tool-btn${route.section === id ? ' is-active' : ''}`,
-                          onClick: () => $route.set({ view: 'settings', section: id }),
-                          type: 'button',
-                          children: label,
-                        },
-                        id
-                      )
-                    ),
-                  })
-                : null,
-            ].filter(Boolean),
-          }),
-          jsxs('div', {
-            className: 'pv-toolbar__group',
-            children: [
-              jsx('span', { className: 'pv-toolbar__label', children: 'Width' }),
-              jsx('div', {
-                className: 'pv-toolbar__seg',
-                children: WIDTHS.map(([id, label]) =>
-                  jsx(
-                    'button',
-                    {
-                      className: `pv-tool-btn${width === id ? ' is-active' : ''}`,
-                      onClick: () => setWidth(id),
-                      type: 'button',
-                      children: label,
-                    },
-                    id
-                  )
-                ),
-              }),
-            ],
-          }),
-          jsxs('div', {
-            className: 'pv-toolbar__group',
-            children: [
-              jsx('button', {
-                className: 'pv-tool-btn',
-                onClick: () => setTheme(theme === 'dark' ? 'light' : 'dark'),
-                title: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
-                type: 'button',
-                children: theme === 'dark' ? '☀ Light' : '☾ Dark',
-              }),
-              jsxs('label', {
-                className: 'pv-toolbar__field',
-                children: [
-                  jsx('span', { className: 'pv-toolbar__label', children: 'Locale' }),
-                  jsx('select', {
-                    className: 'pv-tool-select',
-                    onChange: (event) => setLocale(event.target.value),
-                    value: locale,
-                    children: LOCALES.map(([id, label]) =>
-                      jsx('option', { value: id, children: `${id} — ${label}` }, id)
-                    ),
-                  }),
-                ],
-              }),
-              jsxs('label', {
-                className: 'pv-toolbar__field',
-                children: [
-                  jsx('span', { className: 'pv-toolbar__label', children: 'Scenario' }),
-                  jsx('select', {
-                    className: 'pv-tool-select',
-                    disabled: busyScenario,
-                    onChange: (event) => void switchScenario(event.target.value),
-                    value: scenario,
-                    children: SCENARIOS.map(([id, label]) =>
-                      jsx('option', { value: id, children: label }, id)
-                    ),
-                  }),
-                ],
-              }),
-              jsx('button', {
-                className: 'pv-tool-btn pv-tool-btn--reset',
-                disabled: busyScenario,
-                onClick: () => void resetScenario(),
-                type: 'button',
-                children: 'Reset data',
-              }),
-            ],
-          }),
-        ],
-      }),
-      jsx('main', {
-        className: 'pv-stage',
-        children: jsx('div', {
-          className: 'pv-window',
-          style: { width: width === 'full' ? '100%' : `${width}px` },
-          children:
-            route.view === 'settings'
-              ? jsx('div', {
-                  className: 'pv-settings',
-                  children: jsx(SettingsPage, { section: route.section || 'general', ctx }),
-                })
-              : jsx(App, { ctx }),
-        }),
-      }),
-      jsx('div', {
-        'aria-live': 'polite',
-        className: 'pv-toasts',
-        children: toasts.map((toast) =>
-          jsx('div', { className: `pv-toast pv-toast--${toast.kind}`, children: toast.message }, toast.id)
-        ),
-      }),
-    ],
+  const onLocaleChange = useCallback((locale) => {
+    getApi()
+      .setClientLocale(locale)
+      .then(() => queryClient.invalidateQueries({ queryKey: ['hermes-subscriptions'] }))
+      .catch(() => {})
+  }, [])
+
+  const renderStory = useCallback(({ view, section }) => {
+    if (view === 'settings') {
+      return jsx('div', {
+        className: 'pv-settings',
+        children: jsx(SettingsPage, { ctx, section: section || 'general' }),
+      })
+    }
+    return jsx(App, { ctx })
+  }, [])
+
+  return jsx(PreviewShell, {
+    config,
+    navigation: NAVIGATION,
+    locales: LOCALES,
+    scenarios: SCENARIOS,
+    scenario,
+    scenarioBusy: busyScenario,
+    onScenarioChange: (next) => void switchScenario(next),
+    onResetScenario: () => void resetScenario(),
+    onLocaleChange,
+    renderStory,
   })
 }
 
 injectStyles(document, pluginStyles)
 setRest(rest)
-createRoot(document.getElementById('root')).render(jsx(PreviewApp, {}))
+createRoot(document.getElementById('root')).render(jsx(PreviewEntry, {}))

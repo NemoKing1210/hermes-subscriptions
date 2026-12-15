@@ -1042,6 +1042,7 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
 class PreviewHandler(BaseHTTPRequestHandler):
     server_version = "HermesSubscriptionsPreview/1.0"
     backend: PreviewBackend
+    api_prefix: str = PREFIX
 
     def log_message(self, fmt: str, *args) -> None:
         if getattr(self.server, "verbose", False):
@@ -1102,10 +1103,13 @@ class PreviewHandler(BaseHTTPRequestHandler):
             if path == "/__preview/ping":
                 self._send_json(200, {"ok": True})
                 return
-            if not path.startswith(PREFIX):
+            prefix = self.api_prefix.rstrip("/") or "/"
+            if path != prefix and not path.startswith(prefix + "/"):
                 self._send_json(404, error("not_found", status=404).to_payload())
                 return
-            rel = path[len(PREFIX) :] or "/"
+            rel = path[len(prefix) :] or "/"
+            if not rel.startswith("/"):
+                rel = "/" + rel
             if rel == "/export" and method == "GET":
                 fmt = query.get("format", ["json"])[0]
                 data, media_type, filename = self.backend.require_service().export(fmt)
@@ -1142,10 +1146,15 @@ def main() -> None:
     parser.add_argument("--data-dir", required=True)
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--scenario", default="demo")
+    parser.add_argument("--prefix", default=PREFIX)
     args = parser.parse_args()
     backend = PreviewBackend(Path(args.data_dir))
     backend.reset(args.scenario)
-    handler = type("Handler", (PreviewHandler,), {"backend": backend})
+    handler = type(
+        "Handler",
+        (PreviewHandler,),
+        {"backend": backend, "api_prefix": args.prefix},
+    )
     server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
     server.verbose = False
     port = server.server_address[1]

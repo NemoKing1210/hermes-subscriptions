@@ -1,5 +1,7 @@
 # hermes-subscriptions
 
+<img src="docs/assets/plugin-icon.png" alt="Иконка Hermes Subscriptions" width="96">
+
 [English](README.md) · **Русский**
 
 [![CI](https://github.com/NemoKing1210/hermes-subscriptions/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/hermes-subscriptions/actions/workflows/ci.yml)

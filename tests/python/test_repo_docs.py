@@ -62,6 +62,13 @@ def test_security_lists_outbound_hosts():
         assert host in text
 
 
+def test_readmes_display_plugin_icon():
+    icon = "docs/assets/plugin-icon.png"
+    for readme in ("README.md", "README.ru.md"):
+        assert f'src="{icon}"' in (ROOT / readme).read_text(encoding="utf-8"), readme
+    assert (ROOT / icon).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+
 def test_changelog_has_initial_release():
     text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "## [1.0.0]" in text

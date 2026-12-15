@@ -1,0 +1,8 @@
+{
+  "title": "Hermes Subscriptions",
+  "subtitle": "Preview sandbox",
+  "icon": "/plugin-icon.png",
+  "iconFile": "docs/assets/plugin-icon.png",
+  "apiBase": "/api/plugins/hermes-subscriptions",
+  "storageKey": "hermes-subscriptions-preview"
+}

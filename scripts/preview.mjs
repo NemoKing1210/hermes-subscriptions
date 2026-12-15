@@ -28,6 +28,9 @@ const BUILD_DIR = path.join(PREVIEW, '.build')
 const BUILD_FILE = path.join(BUILD_DIR, 'preview.js')
 const DATA_DIR = path.join(ROOT, '.preview-data')
 
+const CONFIG = JSON.parse(readFileSync(path.join(PREVIEW, 'config.json'), 'utf8'))
+const API_BASE = String(CONFIG.apiBase || '').replace(/\/$/, '')
+
 const args = process.argv.slice(2)
 const wantOpen = args.includes('--open')
 const scenarioArg = args.find((arg) => arg.startsWith('--scenario='))
@@ -41,7 +44,17 @@ function spawnApi() {
   return new Promise((resolve, reject) => {
     const child = spawn(
       python,
-      [path.join(PREVIEW, 'api.py'), '--data-dir', DATA_DIR, '--port', '0', '--scenario', initialScenario],
+      [
+        path.join(PREVIEW, 'api.py'),
+        '--data-dir',
+        DATA_DIR,
+        '--port',
+        '0',
+        '--scenario',
+        initialScenario,
+        '--prefix',
+        API_BASE,
+      ],
       { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }
     )
     let stdout = ''
@@ -188,6 +201,25 @@ function serveFile(res, file, type) {
   }
 }
 
+function serveIndex(res) {
+  try {
+    const file = path.join(PREVIEW, 'index.html')
+    const title = `${CONFIG.title} · ${CONFIG.subtitle}`
+    const body = Buffer.from(
+      readFileSync(file, 'utf8').replace(/<title>.*?<\/title>/, `<title>${title}</title>`),
+      'utf8'
+    )
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Content-Length': body.length,
+      'Cache-Control': 'no-store',
+    })
+    res.end(body)
+  } catch {
+    sendJson(res, 404, { code: 'not_found', params: {}, detail: 'Not found' })
+  }
+}
+
 async function listen(server, startPort) {
   for (let port = startPort; port < startPort + 20; port += 1) {
     const ok = await new Promise((resolve) => {
@@ -235,7 +267,7 @@ async function main() {
   const server = createServer((req, res) => {
     const pathname = new URL(req.url || '/', 'http://127.0.0.1').pathname
     if (pathname === '/' || pathname === '/index.html') {
-      serveFile(res, path.join(PREVIEW, 'index.html'), 'text/html; charset=utf-8')
+      serveIndex(res)
       return
     }
     if (pathname === '/preview.js') {
@@ -244,6 +276,14 @@ async function main() {
     }
     if (pathname === '/preview.css') {
       serveFile(res, path.join(PREVIEW, 'styles.css'), 'text/css; charset=utf-8')
+      return
+    }
+    if (pathname === '/shell.css') {
+      serveFile(res, path.join(PREVIEW, 'shell.css'), 'text/css; charset=utf-8')
+      return
+    }
+    if (CONFIG.icon && pathname === CONFIG.icon) {
+      serveFile(res, path.join(ROOT, CONFIG.iconFile || 'docs/assets/plugin-icon.png'), 'image/png')
       return
     }
     if (pathname === '/__preview/events') {
@@ -257,7 +297,11 @@ async function main() {
       req.on('close', () => reloadClients.delete(res))
       return
     }
-    if (pathname.startsWith('/api/plugins/hermes-subscriptions') || pathname.startsWith('/__preview/')) {
+    if (
+      (API_BASE && (pathname === API_BASE || pathname.startsWith(`${API_BASE}/`))) ||
+      pathname.startsWith('/api/plugins/') ||
+      pathname.startsWith('/__preview/')
+    ) {
       proxyToApi(req, res, apiPort)
       return
     }
@@ -272,7 +316,7 @@ async function main() {
   const port = await listen(server, Number(process.env.PORT) || 4173)
   const url = `http://127.0.0.1:${port}`
   console.log('')
-  console.log(`  Hermes Subscriptions preview: ${url}`)
+  console.log(`  ${CONFIG.title} preview: ${url}`)
   console.log(`  Sandbox data: ${DATA_DIR}`)
   console.log('  Scenarios: demo | frozen | calendar | empty (switch in the toolbar)')
   console.log('  Press Ctrl+C to stop.')

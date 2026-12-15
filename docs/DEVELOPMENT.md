@@ -92,10 +92,12 @@ npm run preview:open   # same, opening the default browser
 
 The sandbox bundles the real desktop page and settings with a mock `@hermes/plugin-sdk`
 (`preview/sdk.js`), runs the real stdlib Python service over a small local API (`preview/api.py`)
-against git-ignored `.preview-data/`, and simulates Google Calendar. Switch scenarios (demo,
-frozen & warnings, calendar conflicts & import, empty/onboarding), locale, light/dark theme and
-pane width from the toolbar; `Reset data` restores the seeded scenario. See
-[preview/README.md](../preview/README.md) for details.
+against git-ignored `.preview-data/`, and simulates Google Calendar. Its Storybook-style shell has an
+Explorer sidebar (views, settings sections, scenarios), a canvas toolbar with width and zoom
+controls, a Controls panel (width/height presets, numeric and slider sizing, draggable resize edges,
+background patterns, frame, theme, locale, scenario), focus mode and keyboard shortcuts. `Reset
+scenario data` restores the seeded scenario. See [preview/README.md](../preview/README.md) for
+details.
 
 ### Manual checks in the desktop
 
