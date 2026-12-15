@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {
   currencyLine,
   daysLabel,
+  formatCompactMoney,
   formatDate,
   formatMoney,
   formatNumber,
@@ -49,4 +50,12 @@ test('daysLabel uses localized keys', () => {
   assert.equal(daysLabel(-2, t, 'en'), '2 days overdue')
   assert.equal(daysLabel(1, t, 'en'), 'tomorrow')
   assert.equal(daysLabel(null, t, 'en'), '')
+})
+
+test('formatCompactMoney compacts amounts for narrow calendar chips', () => {
+  const rub = formatCompactMoney(4500, 'RUB', 'en')
+  assert.match(rub, /4\.5K/)
+  assert.match(formatCompactMoney(15.99, 'USD', 'en'), /\$|16/)
+  assert.equal(formatCompactMoney(null, 'USD', 'en'), '—')
+  assert.equal(formatCompactMoney('nope', 'BAD!', 'en'), 'nope BAD!')
 })

@@ -637,6 +637,10 @@
   font-size: 0.6875rem;
 }
 
+.hs-calendar__event-amount--compact {
+  display: none;
+}
+
 .hs-calendar__event--paid .hs-calendar__event-amount {
   color: var(--ui-green);
 }
@@ -684,9 +688,17 @@
     overflow: visible;
     text-overflow: clip;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
     font-size: 0.65625rem;
     line-height: 1.1;
+  }
+
+  .hs-calendar__event-amount--full {
+    display: none;
+  }
+
+  .hs-calendar__event-amount--compact {
+    display: inline;
   }
 }
 

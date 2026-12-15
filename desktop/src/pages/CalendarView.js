@@ -11,7 +11,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { ChargeRow } from '../components/rows/ChargeRow.js'
 import { Section } from '../components/ui.js'
-import { formatDate, formatMoney, monthLabel } from '../format.js'
+import { formatCompactMoney, formatDate, formatMoney, monthLabel } from '../format.js'
 import {
   buildMonthCells,
   chargesByDate,
@@ -156,8 +156,15 @@ export function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid,
                                     children: charge.name,
                                   }),
                                   jsx('span', {
-                                    className: 'hs-calendar__event-amount hs-num',
+                                    className:
+                                      'hs-calendar__event-amount hs-calendar__event-amount--full hs-num',
                                     children: formatMoney(charge.amount, charge.currency, locale),
+                                  }),
+                                  jsx('span', {
+                                    'aria-hidden': 'true',
+                                    className:
+                                      'hs-calendar__event-amount hs-calendar__event-amount--compact hs-num',
+                                    children: formatCompactMoney(charge.amount, charge.currency, locale),
                                   }),
                                 ],
                               },

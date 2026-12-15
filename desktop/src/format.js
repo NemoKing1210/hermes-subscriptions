@@ -46,6 +46,27 @@ export function formatMoney(amount, currency, locale = 'en') {
   return `${formatNumber(number, locale)} ${currency || ''}`.trim()
 }
 
+export function formatCompactMoney(amount, currency, locale = 'en') {
+  if (amount === null || amount === undefined || amount === '') return '—'
+  const number = Number(amount)
+  if (!Number.isFinite(number)) return `${amount} ${currency || ''}`.trim()
+  const code = currencyCode(currency)
+  if (code) {
+    try {
+      return new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency: code,
+        notation: 'compact',
+        currencyDisplay: 'narrowSymbol',
+        maximumFractionDigits: 1,
+      }).format(number)
+    } catch {
+      // fall through to the plain formatter
+    }
+  }
+  return formatMoney(amount, currency, locale)
+}
+
 export function formatDate(iso, locale = 'en', options = {}) {
   if (!iso || typeof iso !== 'string') return iso ? String(iso) : '—'
   const date = new Date(iso.length === 10 ? `${iso}T00:00:00` : iso)
