@@ -577,6 +577,25 @@
   color: var(--ui-orange);
 }
 
+.hs-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ui-stroke-tertiary);
+}
+
+.hs-step__title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ui-text-secondary);
+}
+
+.hs-danger-section {
+  padding-top: 16px;
+  border-top: 1px solid var(--ui-stroke-tertiary);
+}
+
 .hs-input--num {
   width: 96px;
 }

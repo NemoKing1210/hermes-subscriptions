@@ -1,15 +1,31 @@
-import { Button, Input, ListRow, Textarea, host, queryClient, useQuery } from '@hermes/plugin-sdk'
+import {
+  Badge,
+  Button,
+  Input,
+  ListRow,
+  Textarea,
+  host,
+  queryClient,
+  useQuery,
+} from '@hermes/plugin-sdk'
 import { useEffect, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { ID } from '../../const.js'
-import { Panel, SectionTitle } from '../ui.js'
+import { Section } from '../ui.js'
 
 const GOOGLE_LINKS = {
   credentials: 'https://console.cloud.google.com/apis/credentials',
   audience: 'https://console.cloud.google.com/auth/audience',
   library: 'https://console.cloud.google.com/apis/library/calendar-json.googleapis.com',
   docs: 'https://developers.google.com/identity/protocols/oauth2/native-app',
+}
+
+function stateTone(state) {
+  if (state === 'ready') return 'success'
+  if (state === 'error') return 'destructive'
+  if (state === 'expired' || state === 'needs_auth') return 'warn'
+  return 'muted'
 }
 
 export function GoogleWizard({ t, ctx }) {
@@ -103,15 +119,13 @@ export function GoogleWizard({ t, ctx }) {
   const auth = data?.auth || {}
   const state = data?.state || 'not_configured'
 
-  return jsxs(Panel, {
+  return jsxs(Section, {
+    hint: t('google_statusHint'),
+    meta: jsx(Badge, { variant: stateTone(state), children: t(`googleState_${state}`) }),
+    title: t('google_status'),
     children: [
-      jsx(SectionTitle, {
-        hint: t('google_statusHint'),
-        right: jsx('span', { className: 'hs-chip', children: t(`googleState_${state}`) }),
-        title: t('google_status'),
-      }),
       jsxs('div', {
-        className: 'hs-stack hs-stack--sm',
+        className: 'hs-settings-section',
         children: [
           jsx(ListRow, {
             title: t('google_client'),
@@ -121,7 +135,9 @@ export function GoogleWizard({ t, ctx }) {
             title: t('google_token'),
             description: auth.has_token ? t('google_tokenReady') : t('google_tokenMissing'),
           }),
-          auth.client_id ? jsx(ListRow, { title: t('google_clientId'), description: auth.client_id }) : null,
+          auth.client_id
+            ? jsx(ListRow, { title: t('google_clientId'), description: auth.client_id })
+            : null,
           auth.scopes?.length
             ? jsx(ListRow, { title: t('google_scopes'), description: auth.scopes.join(', ') })
             : null,
@@ -163,13 +179,13 @@ export function GoogleWizard({ t, ctx }) {
         ],
       }),
       jsxs('div', {
-        className: 'hs-stack hs-stack--sm',
+        className: 'hs-step',
         children: [
-          jsx('div', { className: 'hs-note', children: t('google_stepClient') }),
+          jsx('div', { className: 'hs-step__title', children: t('google_stepClient') }),
           jsx(Textarea, {
             onChange: (event) => setClientJson(event.target.value),
             placeholder: t('google_clientPlaceholder'),
-            style: { fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', minHeight: 70 },
+            style: { fontFamily: 'var(--font-mono)', fontSize: '0.75rem', minHeight: 70 },
             value: clientJson,
           }),
           jsx(Button, {
@@ -182,13 +198,13 @@ export function GoogleWizard({ t, ctx }) {
         ],
       }),
       jsxs('div', {
-        className: 'hs-stack hs-stack--sm',
+        className: 'hs-step',
         children: [
-          jsx('div', { className: 'hs-note', children: t('google_stepToken') }),
+          jsx('div', { className: 'hs-step__title', children: t('google_stepToken') }),
           jsx(Textarea, {
             onChange: (event) => setTokenJson(event.target.value),
             placeholder: t('google_tokenPlaceholder'),
-            style: { fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', minHeight: 70 },
+            style: { fontFamily: 'var(--font-mono)', fontSize: '0.75rem', minHeight: 70 },
             value: tokenJson,
           }),
           jsx(Button, {
@@ -201,9 +217,9 @@ export function GoogleWizard({ t, ctx }) {
         ],
       }),
       jsxs('div', {
-        className: 'hs-stack hs-stack--sm',
+        className: 'hs-step',
         children: [
-          jsx('div', { className: 'hs-note', children: t('google_stepAuth') }),
+          jsx('div', { className: 'hs-step__title', children: t('google_stepAuth') }),
           jsxs('div', {
             style: { display: 'flex', flexWrap: 'wrap', gap: 8 },
             children: [
@@ -236,8 +252,7 @@ export function GoogleWizard({ t, ctx }) {
             : null,
           authState === 'done'
             ? jsx('div', {
-                className: 'hs-note',
-                style: { color: 'var(--ui-green)' },
+                className: 'hs-note hs-tone-success',
                 children: t('google_authDone'),
               })
             : null,
@@ -261,6 +276,6 @@ export function GoogleWizard({ t, ctx }) {
         ],
       }),
       message ? jsx('p', { className: 'hs-error', role: 'alert', children: message }) : null,
-    ],
+    ].filter(Boolean),
   })
 }

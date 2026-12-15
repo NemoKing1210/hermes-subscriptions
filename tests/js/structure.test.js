@@ -303,6 +303,22 @@ test('settings shell uses native tabs and native toggle rows', () => {
   assert.doesNotMatch(general, /hs-card|Panel/)
 })
 
+test('calendar settings use flat sections and native rows', () => {
+  for (const path of [
+    'pages/settings/CalendarsSection.js',
+    'components/settings/GoogleWizard.js',
+    'components/settings/CalendarPicker.js',
+    'components/settings/PolicyControls.js',
+  ]) {
+    const source = read(path)
+    assert.match(source, /Section/)
+    assert.doesNotMatch(source, /\bPanel\b|hs-card|\bChip\b|hs-chip|hs-danger-zone/, path)
+  }
+  assert.match(read('pages/settings/CalendarsSection.js'), /destructive/)
+  assert.match(read('components/settings/PolicyControls.js'), /ToggleRow/)
+  assert.match(read('components/settings/GoogleWizard.js'), /hs-step/)
+})
+
 test('desktop source imports only the allowed specifiers', () => {
   const SRC = new URL('../../desktop/src/', import.meta.url)
   const files = []

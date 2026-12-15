@@ -9560,12 +9560,21 @@ function AboutSection({ t }) {
 }
 
 // desktop/src/pages/settings/CalendarsSection.js
-import { Button as Button15, ConfirmDialog as ConfirmDialog3, ListRow as ListRow5, Switch as Switch4, host as host8, queryClient as queryClient10, useQuery as useQuery10 } from "@hermes/plugin-sdk";
+import {
+  Badge as Badge8,
+  Button as Button15,
+  ConfirmDialog as ConfirmDialog3,
+  ListRow as ListRow5,
+  Switch as Switch3,
+  host as host8,
+  queryClient as queryClient10,
+  useQuery as useQuery10
+} from "@hermes/plugin-sdk";
 import { useState as useState8 } from "react";
 import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
 
 // desktop/src/components/settings/CalendarPicker.js
-import { Button as Button13, Input as Input2, ListRow as ListRow2, queryClient as queryClient7, useQuery as useQuery7 } from "@hermes/plugin-sdk";
+import { Badge as Badge6, Button as Button13, Input as Input2, ListRow as ListRow2, queryClient as queryClient7, useQuery as useQuery7 } from "@hermes/plugin-sdk";
 import { useState as useState6 } from "react";
 import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
 function CalendarPicker({ t }) {
@@ -9611,91 +9620,77 @@ function CalendarPicker({ t }) {
   };
   const items = calendars.data?.items || [];
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  return jsxs19(Panel, {
+  return jsxs19(Section, {
+    hint: current ? `${current.summary} · ${current.id}` : t("calendar_none"),
+    title: t("calendar_title"),
     children: [
-      jsx23(SectionTitle, {
-        hint: current ? `${current.summary} · ${current.id}` : t("calendar_none"),
-        title: t("calendar_title")
-      }),
       jsx23("div", {
-        className: "hs-stack hs-stack--sm",
+        className: "hs-settings-section",
         children: items.map(
-          (item) => jsxs19(
-            "div",
+          (item) => jsx23(
+            ListRow2,
             {
-              className: "hs-row",
-              children: [
-                jsxs19("div", {
-                  style: { display: "flex", flex: 1, minWidth: 0, flexDirection: "column" },
-                  children: [
-                    jsx23("span", {
-                      className: "hs-note",
-                      style: { color: "var(--ui-text-primary)" },
-                      children: item.summary
-                    }),
-                    jsx23("span", {
-                      className: "hs-note",
-                      children: `${item.timeZone || "UTC"} · ${item.accessRole || ""}`
-                    })
-                  ]
-                }),
-                item.id === current?.id ? jsx23("span", { className: "hs-chip hs-chip--paid", children: t("calendar_selected") }) : jsx23(Button13, {
-                  disabled: !status.data?.connected && !status.data?.auth?.has_token,
-                  onClick: () => select2(item.id),
-                  size: "xs",
-                  variant: "secondary",
-                  children: t("calendar_select")
-                })
-              ]
+              title: item.summary,
+              description: `${item.timeZone || "UTC"} · ${item.accessRole || ""}`,
+              action: item.id === current?.id ? jsx23(Badge6, { variant: "success", children: t("calendar_selected") }) : jsx23(Button13, {
+                disabled: !status.data?.connected && !status.data?.auth?.has_token,
+                onClick: () => select2(item.id),
+                size: "xs",
+                variant: "secondary",
+                children: t("calendar_select")
+              })
             },
             item.id
           )
         )
       }),
-      pending ? jsxs19("div", {
-        className: "hs-card",
-        children: [
-          jsx23("div", { className: "hs-note", children: t("calendar_switchPrompt") }),
-          jsxs19("div", {
-            style: { display: "flex", gap: 8, flexWrap: "wrap" },
-            children: [
-              jsx23(Button13, {
-                onClick: () => {
-                  if (pending.action === "create") {
-                    void apply({ ...pending, switchMode: "move" });
-                    setSummary("");
-                  } else {
-                    void apply({ action: "select", calendarId: pending.id, switchMode: "move" });
-                  }
-                },
-                size: "xs",
-                variant: "secondary",
-                children: t("calendar_switchMove")
-              }),
-              jsx23(Button13, {
-                onClick: () => {
-                  if (pending.action === "create") {
-                    void apply({ ...pending, switchMode: "leave" });
-                    setSummary("");
-                  } else {
-                    void apply({ action: "select", calendarId: pending.id, switchMode: "leave" });
-                  }
-                },
-                size: "xs",
-                variant: "ghost",
-                children: t("calendar_switchLeave")
-              }),
-              jsx23(Button13, {
-                onClick: () => setPending(null),
-                size: "xs",
-                variant: "ghost",
-                children: t("cancel")
-              })
-            ]
-          })
-        ]
+      pending ? jsx23(Notice, {
+        tone: "info",
+        children: jsxs19("div", {
+          className: "hs-stack hs-stack--sm",
+          children: [
+            jsx23("span", { children: t("calendar_switchPrompt") }),
+            jsxs19("div", {
+              style: { display: "flex", gap: 8, flexWrap: "wrap" },
+              children: [
+                jsx23(Button13, {
+                  onClick: () => {
+                    if (pending.action === "create") {
+                      void apply({ ...pending, switchMode: "move" });
+                      setSummary("");
+                    } else {
+                      void apply({ action: "select", calendarId: pending.id, switchMode: "move" });
+                    }
+                  },
+                  size: "xs",
+                  variant: "secondary",
+                  children: t("calendar_switchMove")
+                }),
+                jsx23(Button13, {
+                  onClick: () => {
+                    if (pending.action === "create") {
+                      void apply({ ...pending, switchMode: "leave" });
+                      setSummary("");
+                    } else {
+                      void apply({ action: "select", calendarId: pending.id, switchMode: "leave" });
+                    }
+                  },
+                  size: "xs",
+                  variant: "ghost",
+                  children: t("calendar_switchLeave")
+                }),
+                jsx23(Button13, {
+                  onClick: () => setPending(null),
+                  size: "xs",
+                  variant: "ghost",
+                  children: t("cancel")
+                })
+              ]
+            })
+          ]
+        })
       }) : null,
-      jsxs19(ListRow2, {
+      jsx23(ListRow2, {
         title: t("calendar_create"),
         description: t("calendar_createHint", { timeZone }),
         action: jsxs19("div", {
@@ -9716,12 +9711,21 @@ function CalendarPicker({ t }) {
         })
       }),
       error ? jsx23("p", { className: "hs-error", children: error }) : null
-    ]
+    ].filter(Boolean)
   });
 }
 
 // desktop/src/components/settings/GoogleWizard.js
-import { Button as Button14, Input as Input3, ListRow as ListRow3, Textarea as Textarea2, host as host6, queryClient as queryClient8, useQuery as useQuery8 } from "@hermes/plugin-sdk";
+import {
+  Badge as Badge7,
+  Button as Button14,
+  Input as Input3,
+  ListRow as ListRow3,
+  Textarea as Textarea2,
+  host as host6,
+  queryClient as queryClient8,
+  useQuery as useQuery8
+} from "@hermes/plugin-sdk";
 import { useEffect as useEffect6, useState as useState7 } from "react";
 import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
 var GOOGLE_LINKS = {
@@ -9730,6 +9734,12 @@ var GOOGLE_LINKS = {
   library: "https://console.cloud.google.com/apis/library/calendar-json.googleapis.com",
   docs: "https://developers.google.com/identity/protocols/oauth2/native-app"
 };
+function stateTone(state) {
+  if (state === "ready") return "success";
+  if (state === "error") return "destructive";
+  if (state === "expired" || state === "needs_auth") return "warn";
+  return "muted";
+}
 function GoogleWizard({ t, ctx }) {
   const api = getApi();
   const status = useQuery8({
@@ -9808,15 +9818,13 @@ function GoogleWizard({ t, ctx }) {
   const data = status.data;
   const auth = data?.auth || {};
   const state = data?.state || "not_configured";
-  return jsxs20(Panel, {
+  return jsxs20(Section, {
+    hint: t("google_statusHint"),
+    meta: jsx24(Badge7, { variant: stateTone(state), children: t(`googleState_${state}`) }),
+    title: t("google_status"),
     children: [
-      jsx24(SectionTitle, {
-        hint: t("google_statusHint"),
-        right: jsx24("span", { className: "hs-chip", children: t(`googleState_${state}`) }),
-        title: t("google_status")
-      }),
       jsxs20("div", {
-        className: "hs-stack hs-stack--sm",
+        className: "hs-settings-section",
         children: [
           jsx24(ListRow3, {
             title: t("google_client"),
@@ -9866,13 +9874,13 @@ function GoogleWizard({ t, ctx }) {
         ]
       }),
       jsxs20("div", {
-        className: "hs-stack hs-stack--sm",
+        className: "hs-step",
         children: [
-          jsx24("div", { className: "hs-note", children: t("google_stepClient") }),
+          jsx24("div", { className: "hs-step__title", children: t("google_stepClient") }),
           jsx24(Textarea2, {
             onChange: (event) => setClientJson(event.target.value),
             placeholder: t("google_clientPlaceholder"),
-            style: { fontFamily: "var(--font-mono)", fontSize: "0.6875rem", minHeight: 70 },
+            style: { fontFamily: "var(--font-mono)", fontSize: "0.75rem", minHeight: 70 },
             value: clientJson
           }),
           jsx24(Button14, {
@@ -9885,13 +9893,13 @@ function GoogleWizard({ t, ctx }) {
         ]
       }),
       jsxs20("div", {
-        className: "hs-stack hs-stack--sm",
+        className: "hs-step",
         children: [
-          jsx24("div", { className: "hs-note", children: t("google_stepToken") }),
+          jsx24("div", { className: "hs-step__title", children: t("google_stepToken") }),
           jsx24(Textarea2, {
             onChange: (event) => setTokenJson(event.target.value),
             placeholder: t("google_tokenPlaceholder"),
-            style: { fontFamily: "var(--font-mono)", fontSize: "0.6875rem", minHeight: 70 },
+            style: { fontFamily: "var(--font-mono)", fontSize: "0.75rem", minHeight: 70 },
             value: tokenJson
           }),
           jsx24(Button14, {
@@ -9904,9 +9912,9 @@ function GoogleWizard({ t, ctx }) {
         ]
       }),
       jsxs20("div", {
-        className: "hs-stack hs-stack--sm",
+        className: "hs-step",
         children: [
-          jsx24("div", { className: "hs-note", children: t("google_stepAuth") }),
+          jsx24("div", { className: "hs-step__title", children: t("google_stepAuth") }),
           jsxs20("div", {
             style: { display: "flex", flexWrap: "wrap", gap: 8 },
             children: [
@@ -9932,8 +9940,7 @@ function GoogleWizard({ t, ctx }) {
           }),
           authState === "pending" ? jsx24("div", { className: "hs-note", role: "status", children: t("google_authPending") }) : null,
           authState === "done" ? jsx24("div", {
-            className: "hs-note",
-            style: { color: "var(--ui-green)" },
+            className: "hs-note hs-tone-success",
             children: t("google_authDone")
           }) : null,
           jsxs20("div", {
@@ -9956,12 +9963,12 @@ function GoogleWizard({ t, ctx }) {
         ]
       }),
       message ? jsx24("p", { className: "hs-error", role: "alert", children: message }) : null
-    ]
+    ].filter(Boolean)
   });
 }
 
 // desktop/src/components/settings/PolicyControls.js
-import { ListRow as ListRow4, Switch as Switch3, host as host7, queryClient as queryClient9, useQuery as useQuery9 } from "@hermes/plugin-sdk";
+import { ListRow as ListRow4, ToggleRow, host as host7, queryClient as queryClient9, useQuery as useQuery9 } from "@hermes/plugin-sdk";
 import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/controls.js
@@ -10013,50 +10020,49 @@ function PolicyControls({ t }) {
       host7.notify({ kind: "error", message: errorText(t, err) });
     }
   };
-  return jsxs22("div", {
-    className: "hs-settings-section",
-    children: [
-      jsx26(ListRow4, {
-        title: t("policy_conflict"),
-        description: t("policy_conflictHint"),
-        action: select(
-          policies.conflictPolicy || "ask",
-          [
-            ["ask", t("policy_ask")],
-            ["local", t("policy_local")],
-            ["remote", t("policy_remote")]
-          ],
-          (value) => void save({ conflictPolicy: value })
-        )
-      }),
-      jsx26(ListRow4, {
-        title: t("policy_syncOnChange"),
-        description: t("policy_syncOnChangeHint"),
-        action: jsx26(Switch3, {
+  return jsx26(Section, {
+    children: jsxs22("div", {
+      className: "hs-settings-section",
+      children: [
+        jsx26(ListRow4, {
+          title: t("policy_conflict"),
+          description: t("policy_conflictHint"),
+          action: select(
+            policies.conflictPolicy || "ask",
+            [
+              ["ask", t("policy_ask")],
+              ["local", t("policy_local")],
+              ["remote", t("policy_remote")]
+            ],
+            (value) => void save({ conflictPolicy: value })
+          )
+        }),
+        jsx26(ToggleRow, {
           checked: policies.syncOnChange !== false,
-          onCheckedChange: (value) => void save({ syncOnChange: !!value }),
-          size: "xs"
+          description: t("policy_syncOnChangeHint"),
+          label: t("policy_syncOnChange"),
+          onChange: (value) => void save({ syncOnChange: !!value })
+        }),
+        jsx26(ListRow4, {
+          title: t("policy_autoSync"),
+          action: select(
+            policies.autoSync || "off",
+            AUTO_SYNC.map((id) => [id, t(`autoSync_${id}`)]),
+            (value) => void save({ autoSync: value })
+          )
+        }),
+        jsx26(ListRow4, {
+          title: t("policy_syncDebounceMs"),
+          description: t("policy_syncDebounceMsHint"),
+          action: numberInput({
+            value: policies.syncDebounceMs ?? 1500,
+            min: 0,
+            max: 1e4,
+            onChange: (value) => void save({ syncDebounceMs: value })
+          })
         })
-      }),
-      jsx26(ListRow4, {
-        title: t("policy_autoSync"),
-        action: select(
-          policies.autoSync || "off",
-          AUTO_SYNC.map((id) => [id, t(`autoSync_${id}`)]),
-          (value) => void save({ autoSync: value })
-        )
-      }),
-      jsx26(ListRow4, {
-        title: t("policy_syncDebounceMs"),
-        description: t("policy_syncDebounceMsHint"),
-        action: numberInput({
-          value: policies.syncDebounceMs ?? 1500,
-          min: 0,
-          max: 1e4,
-          onChange: (value) => void save({ syncDebounceMs: value })
-        })
-      })
-    ]
+      ]
+    })
   });
 }
 
@@ -10096,74 +10102,68 @@ function CalendarsSection({ t, ctx }) {
   };
   return jsxs23("div", {
     className: "hs-stack",
-    style: { gap: 16 },
+    style: { gap: 24 },
     children: [
-      jsxs23("div", {
-        className: "hs-card",
-        children: [
-          jsxs23("div", {
-            className: "hs-card__head",
-            children: [
-              jsx27("h2", { className: "hs-card__title", children: t("google_title") }),
-              jsx27("span", {
-                className: `hs-chip${data?.connected ? " hs-chip--paid" : ""}`,
-                children: data?.connected ? t("google_connected") : t("google_disconnectedState")
-              }),
-              jsxs23("div", {
-                className: "hs-header__actions",
-                children: [
-                  data?.connected ? jsxs23(Button15, {
-                    onClick: () => void startSync(),
-                    size: "xs",
-                    variant: "secondary",
-                    children: t("sync")
-                  }) : null,
-                  data?.connected ? jsx27(Button15, {
-                    onClick: () => $importOpen.set(true),
-                    size: "xs",
-                    variant: "secondary",
-                    children: t("importOpen")
-                  }) : null,
-                  data?.conflicts_count ? jsxs23(Button15, {
-                    onClick: () => $conflictOpen.set(true),
-                    size: "xs",
-                    variant: "secondary",
-                    children: [
-                      jsx27("span", { children: t("conflictsTitle") }),
-                      jsx27("span", { children: data.conflicts_count })
-                    ]
-                  }) : null
-                ].filter(Boolean)
-              })
-            ]
-          }),
-          jsx27(ListRow5, {
-            title: t("google_lastSync"),
-            description: data?.last_sync?.at ? `${data.last_sync.at} · ${data.last_sync.status || ""}` : t("google_neverSynced")
-          }),
-          data?.needs_import_review ? jsx27(ListRow5, {
-            title: t("google_importGate"),
-            description: t("google_importGateHint"),
-            action: jsx27(Button15, {
+      jsx27(Section, {
+        aside: jsxs23("div", {
+          className: "hs-toolbar",
+          children: [
+            data?.connected ? jsx27(Button15, {
+              onClick: () => void startSync(),
+              size: "xs",
+              variant: "secondary",
+              children: t("sync")
+            }) : null,
+            data?.connected ? jsx27(Button15, {
               onClick: () => $importOpen.set(true),
               size: "xs",
+              variant: "secondary",
               children: t("importOpen")
-            })
-          }) : null
-        ]
+            }) : null,
+            data?.conflicts_count ? jsxs23(Button15, {
+              onClick: () => $conflictOpen.set(true),
+              size: "xs",
+              variant: "secondary",
+              children: [jsx27("span", { children: t("conflictsTitle") }), jsx27("span", { children: data.conflicts_count })]
+            }) : null
+          ].filter(Boolean)
+        }),
+        meta: jsx27(Badge8, {
+          variant: data?.connected ? "success" : "muted",
+          children: data?.connected ? t("google_connected") : t("google_disconnectedState")
+        }),
+        title: t("google_title"),
+        children: jsxs23("div", {
+          className: "hs-settings-section",
+          children: [
+            jsx27(ListRow5, {
+              title: t("google_lastSync"),
+              description: data?.last_sync?.at ? `${data.last_sync.at} · ${data.last_sync.status || ""}` : t("google_neverSynced")
+            }),
+            data?.needs_import_review ? jsx27(ListRow5, {
+              title: t("google_importGate"),
+              description: t("google_importGateHint"),
+              action: jsx27(Button15, {
+                onClick: () => $importOpen.set(true),
+                size: "xs",
+                children: t("importOpen")
+              })
+            }) : null
+          ].filter(Boolean)
+        })
       }),
       jsx27(GoogleWizard, { ctx, t }),
       data?.auth?.has_token ? jsx27(CalendarPicker, { t }) : null,
       data?.auth?.has_token ? jsx27(PolicyControls, { t }) : null,
-      data?.auth?.has_token ? jsxs23("div", {
-        className: "hs-card hs-danger-zone",
+      data?.auth?.has_token ? jsxs23(Section, {
+        className: "hs-danger-section",
+        title: t("google_disconnectTitle"),
         children: [
-          jsx27("h2", { className: "hs-card__title", children: t("google_disconnectTitle") }),
           jsx27("p", { className: "hs-note", children: t("google_disconnectHint") }),
           jsx27(Button15, {
             onClick: () => setDisconnectOpen(true),
             size: "xs",
-            variant: "secondary",
+            variant: "destructive",
             children: t("google_disconnect")
           })
         ]
@@ -10181,9 +10181,10 @@ function CalendarsSection({ t, ctx }) {
           className: "hs-stack hs-stack--sm",
           children: [
             jsxs23("div", {
-              style: { alignItems: "center", display: "flex", gap: 8 },
+              className: "hs-row",
               children: [
-                jsx27(Switch4, {
+                jsx27(Switch3, {
+                  "aria-label": t("google_disconnectRemoveEvents"),
                   checked: removeEvents,
                   onCheckedChange: (value) => setRemoveEvents(!!value),
                   size: "xs"
@@ -10192,9 +10193,10 @@ function CalendarsSection({ t, ctx }) {
               ]
             }),
             jsxs23("div", {
-              style: { alignItems: "center", display: "flex", gap: 8 },
+              className: "hs-row",
               children: [
-                jsx27(Switch4, {
+                jsx27(Switch3, {
+                  "aria-label": t("google_disconnectRevoke"),
                   checked: revoke,
                   onCheckedChange: (value) => setRevoke(!!value),
                   size: "xs"
@@ -10292,7 +10294,7 @@ function DataSection({ t }) {
 }
 
 // desktop/src/pages/settings/GeneralSection.js
-import { Input as Input5, ListRow as ListRow7, ToggleRow } from "@hermes/plugin-sdk";
+import { Input as Input5, ListRow as ListRow7, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
 import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
 function GeneralSection({ config, save, t }) {
   const general = config?.general ?? {};
@@ -10310,7 +10312,7 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ baseCurrency: value })
         )
       }),
-      jsx29(ToggleRow, {
+      jsx29(ToggleRow2, {
         checked: general.convert !== false,
         description: t("settings_convertHint"),
         label: t("settings_convert"),
@@ -10356,7 +10358,7 @@ function GeneralSection({ config, save, t }) {
           }
         })
       }),
-      jsx29(ToggleRow, {
+      jsx29(ToggleRow2, {
         checked: general.chatButton !== false,
         label: t("settings_chatButton"),
         onChange: (value) => patch({ chatButton: !!value })
@@ -10480,7 +10482,7 @@ function settingsPage(ctx, pick) {
 }
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 2px 20px;\n  border-left: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-metric:first-child {\n  padding-left: 0;\n  border-left: none;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: right;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__days {\n  flex-shrink: 0;\n  width: 96px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__base {\n  flex-shrink: 0;\n  width: 90px;\n  text-align: right;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-left: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n}\n\n.hs-header {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  flex-shrink: 0;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-header__title {\n  margin: 0;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n  white-space: nowrap;\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 0 16px 4px;\n  flex-shrink: 0;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-card {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hs-card__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-card__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-chip--paid {\n  background: color-mix(in srgb, var(--ui-green) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--frozen {\n  background: color-mix(in srgb, var(--ui-orange) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--danger {\n  background: color-mix(in srgb, var(--ui-red) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: right;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  display: flex;\n  flex-direction: column;\n  font-size: 0.8125rem;\n}\n\n.hs-table__head,\n.hs-table__row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px;\n  text-align: left;\n}\n\n.hs-table__head {\n  color: var(--ui-text-tertiary);\n  font-size: 0.75rem;\n  font-weight: 500;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-table__row {\n  width: 100%;\n  border: none;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  cursor: pointer;\n}\n\n.hs-table__row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hs-table__row:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-table__cell {\n  min-width: 0;\n}\n\n.hs-table__cell--current {\n  color: var(--ui-text-primary);\n  font-weight: 600;\n}\n\n.hs-col--grow {\n  flex: 1;\n}\n\n.hs-col--count {\n  width: 44px;\n  text-align: right;\n}\n\n.hs-col--money {\n  width: 96px;\n  text-align: right;\n}\n\n.hs-tone-success {\n  color: var(--ui-green);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings-group {\n  margin-bottom: 16px;\n}\n\n.hs-settings-group__title {\n  margin-bottom: 6px;\n  font-size: 0.6875rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.hs-toolbar__label {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-toolbar__right {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-search {\n  width: 13rem;\n  max-width: 100%;\n}\n\n.hs-row--muted .hs-subrow__name {\n  color: var(--ui-text-secondary);\n}\n\n.hs-subrow__main {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-subrow__title {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-subrow__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-subrow__meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  gap: 4px;\n}\n\n.hs-tone-warn {\n  color: var(--ui-orange);\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 8px;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-secondary);\n  font-size: 0.625rem;\n  white-space: pre-wrap;\n  max-height: 220px;\n  overflow: auto;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-wizard-step {\n  display: flex;\n  gap: 10px;\n}\n\n.hs-wizard-step__num {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  line-height: 18px;\n  text-align: center;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-upcoming-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-upcoming-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-import-item {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n}\n\n.hs-danger-zone {\n  border-color: color-mix(in srgb, var(--ui-red) 40%, var(--ui-stroke-secondary));\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    padding: 8px 12px;\n  }\n\n  .hs-header__meta,\n  .hs-header__count,\n  .hs-btn-label {\n    display: none;\n  }\n\n  .hs-header__actions {\n    margin-left: 0;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 6px;\n  height: auto;\n  margin-bottom: 14px;\n}\n";
+var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 2px 20px;\n  border-left: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-metric:first-child {\n  padding-left: 0;\n  border-left: none;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: right;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__days {\n  flex-shrink: 0;\n  width: 96px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__base {\n  flex-shrink: 0;\n  width: 90px;\n  text-align: right;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-left: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n}\n\n.hs-header {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  flex-shrink: 0;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n.hs-header__title {\n  margin: 0;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n  white-space: nowrap;\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 0 16px 4px;\n  flex-shrink: 0;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-card {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-md);\n  background: var(--ui-bg-secondary);\n}\n\n.hs-card__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-card__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 1px 6px;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-chip--paid {\n  background: color-mix(in srgb, var(--ui-green) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--frozen {\n  background: color-mix(in srgb, var(--ui-orange) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-chip--danger {\n  background: color-mix(in srgb, var(--ui-red) 22%, transparent);\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: right;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  display: flex;\n  flex-direction: column;\n  font-size: 0.8125rem;\n}\n\n.hs-table__head,\n.hs-table__row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px;\n  text-align: left;\n}\n\n.hs-table__head {\n  color: var(--ui-text-tertiary);\n  font-size: 0.75rem;\n  font-weight: 500;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-table__row {\n  width: 100%;\n  border: none;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  cursor: pointer;\n}\n\n.hs-table__row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hs-table__row:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-table__cell {\n  min-width: 0;\n}\n\n.hs-table__cell--current {\n  color: var(--ui-text-primary);\n  font-weight: 600;\n}\n\n.hs-col--grow {\n  flex: 1;\n}\n\n.hs-col--count {\n  width: 44px;\n  text-align: right;\n}\n\n.hs-col--money {\n  width: 96px;\n  text-align: right;\n}\n\n.hs-tone-success {\n  color: var(--ui-green);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings-group {\n  margin-bottom: 16px;\n}\n\n.hs-settings-group__title {\n  margin-bottom: 6px;\n  font-size: 0.6875rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.hs-toolbar__label {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-toolbar__right {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-search {\n  width: 13rem;\n  max-width: 100%;\n}\n\n.hs-row--muted .hs-subrow__name {\n  color: var(--ui-text-secondary);\n}\n\n.hs-subrow__main {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-subrow__title {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-subrow__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-subrow__meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  gap: 4px;\n}\n\n.hs-tone-warn {\n  color: var(--ui-orange);\n}\n\n.hs-step {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-step__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n}\n\n.hs-danger-section {\n  padding-top: 16px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 8px;\n  border-radius: var(--radius-sm);\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-secondary);\n  font-size: 0.625rem;\n  white-space: pre-wrap;\n  max-height: 220px;\n  overflow: auto;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-wizard-step {\n  display: flex;\n  gap: 10px;\n}\n\n.hs-wizard-step__num {\n  flex-shrink: 0;\n  width: 18px;\n  height: 18px;\n  line-height: 18px;\n  text-align: center;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  color: var(--ui-text-tertiary);\n  font-size: 0.625rem;\n}\n\n.hs-upcoming-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-upcoming-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-import-item {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 8px;\n  border: 1px solid var(--ui-stroke-secondary);\n  border-radius: var(--radius-sm);\n}\n\n.hs-danger-zone {\n  border-color: color-mix(in srgb, var(--ui-red) 40%, var(--ui-stroke-secondary));\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    padding: 8px 12px;\n  }\n\n  .hs-header__meta,\n  .hs-header__count,\n  .hs-btn-label {\n    display: none;\n  }\n\n  .hs-header__actions {\n    margin-left: 0;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 6px;\n  height: auto;\n  margin-bottom: 14px;\n}\n";
 
 // desktop/src/index.js
 function ComposerButton({ label }) {

@@ -1,10 +1,10 @@
-import { Button, Input, ListRow, queryClient, useQuery } from '@hermes/plugin-sdk'
+import { Badge, Button, Input, ListRow, queryClient, useQuery } from '@hermes/plugin-sdk'
 import { useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { ID } from '../../const.js'
 import { errorText } from '../../lib/ui.js'
-import { Panel, SectionTitle } from '../ui.js'
+import { Notice, Section } from '../ui.js'
 
 export function CalendarPicker({ t }) {
   const api = getApi()
@@ -54,36 +54,21 @@ export function CalendarPicker({ t }) {
   const items = calendars.data?.items || []
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
 
-  return jsxs(Panel, {
+  return jsxs(Section, {
+    hint: current ? `${current.summary} · ${current.id}` : t('calendar_none'),
+    title: t('calendar_title'),
     children: [
-      jsx(SectionTitle, {
-        hint: current ? `${current.summary} · ${current.id}` : t('calendar_none'),
-        title: t('calendar_title'),
-      }),
       jsx('div', {
-        className: 'hs-stack hs-stack--sm',
+        className: 'hs-settings-section',
         children: items.map((item) =>
-          jsxs(
-            'div',
+          jsx(
+            ListRow,
             {
-              className: 'hs-row',
-              children: [
-                jsxs('div', {
-                  style: { display: 'flex', flex: 1, minWidth: 0, flexDirection: 'column' },
-                  children: [
-                    jsx('span', {
-                      className: 'hs-note',
-                      style: { color: 'var(--ui-text-primary)' },
-                      children: item.summary,
-                    }),
-                    jsx('span', {
-                      className: 'hs-note',
-                      children: `${item.timeZone || 'UTC'} · ${item.accessRole || ''}`,
-                    }),
-                  ],
-                }),
+              title: item.summary,
+              description: `${item.timeZone || 'UTC'} · ${item.accessRole || ''}`,
+              action:
                 item.id === current?.id
-                  ? jsx('span', { className: 'hs-chip hs-chip--paid', children: t('calendar_selected') })
+                  ? jsx(Badge, { variant: 'success', children: t('calendar_selected') })
                   : jsx(Button, {
                       disabled: !status.data?.connected && !status.data?.auth?.has_token,
                       onClick: () => select(item.id),
@@ -91,58 +76,60 @@ export function CalendarPicker({ t }) {
                       variant: 'secondary',
                       children: t('calendar_select'),
                     }),
-              ],
             },
             item.id
           )
         ),
       }),
       pending
-        ? jsxs('div', {
-            className: 'hs-card',
-            children: [
-              jsx('div', { className: 'hs-note', children: t('calendar_switchPrompt') }),
-              jsxs('div', {
-                style: { display: 'flex', gap: 8, flexWrap: 'wrap' },
-                children: [
-                  jsx(Button, {
-                    onClick: () => {
-                      if (pending.action === 'create') {
-                        void apply({ ...pending, switchMode: 'move' })
-                        setSummary('')
-                      } else {
-                        void apply({ action: 'select', calendarId: pending.id, switchMode: 'move' })
-                      }
-                    },
-                    size: 'xs',
-                    variant: 'secondary',
-                    children: t('calendar_switchMove'),
-                  }),
-                  jsx(Button, {
-                    onClick: () => {
-                      if (pending.action === 'create') {
-                        void apply({ ...pending, switchMode: 'leave' })
-                        setSummary('')
-                      } else {
-                        void apply({ action: 'select', calendarId: pending.id, switchMode: 'leave' })
-                      }
-                    },
-                    size: 'xs',
-                    variant: 'ghost',
-                    children: t('calendar_switchLeave'),
-                  }),
-                  jsx(Button, {
-                    onClick: () => setPending(null),
-                    size: 'xs',
-                    variant: 'ghost',
-                    children: t('cancel'),
-                  }),
-                ],
-              }),
-            ],
+        ? jsx(Notice, {
+            tone: 'info',
+            children: jsxs('div', {
+              className: 'hs-stack hs-stack--sm',
+              children: [
+                jsx('span', { children: t('calendar_switchPrompt') }),
+                jsxs('div', {
+                  style: { display: 'flex', gap: 8, flexWrap: 'wrap' },
+                  children: [
+                    jsx(Button, {
+                      onClick: () => {
+                        if (pending.action === 'create') {
+                          void apply({ ...pending, switchMode: 'move' })
+                          setSummary('')
+                        } else {
+                          void apply({ action: 'select', calendarId: pending.id, switchMode: 'move' })
+                        }
+                      },
+                      size: 'xs',
+                      variant: 'secondary',
+                      children: t('calendar_switchMove'),
+                    }),
+                    jsx(Button, {
+                      onClick: () => {
+                        if (pending.action === 'create') {
+                          void apply({ ...pending, switchMode: 'leave' })
+                          setSummary('')
+                        } else {
+                          void apply({ action: 'select', calendarId: pending.id, switchMode: 'leave' })
+                        }
+                      },
+                      size: 'xs',
+                      variant: 'ghost',
+                      children: t('calendar_switchLeave'),
+                    }),
+                    jsx(Button, {
+                      onClick: () => setPending(null),
+                      size: 'xs',
+                      variant: 'ghost',
+                      children: t('cancel'),
+                    }),
+                  ],
+                }),
+              ],
+            }),
           })
         : null,
-      jsxs(ListRow, {
+      jsx(ListRow, {
         title: t('calendar_create'),
         description: t('calendar_createHint', { timeZone }),
         action: jsxs('div', {
@@ -163,6 +150,6 @@ export function CalendarPicker({ t }) {
         }),
       }),
       error ? jsx('p', { className: 'hs-error', children: error }) : null,
-    ],
+    ].filter(Boolean),
   })
 }
