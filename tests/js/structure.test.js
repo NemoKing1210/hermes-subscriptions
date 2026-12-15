@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(`../../desktop/src/${path}`, import.meta.url), 'utf8')
 
@@ -169,4 +169,51 @@ test('calendar picker and policy controls cover selection, creation and switchin
   assert.match(policy, /syncOnChange/)
   assert.match(policy, /autoSync/)
   assert.match(policy, /syncDebounceMs|debounce/i)
+})
+
+test('index registers every desktop surface and cleans up', () => {
+  const index = read('index.js')
+  for (const token of [
+    'ROUTES_AREA',
+    'SIDEBAR_NAV_AREA',
+    'PALETTE_AREA',
+    'COMPOSER_AREAS.actions',
+    'TRANSCRIPT_DIRECTIVE_AREA',
+    'registerSettingsPage',
+    'BUNDLES',
+    'injectStyles',
+    'onLocaleChange',
+    "codicon: 'credit-card'",
+    'PAGE_PATH',
+  ]) {
+    assert.ok(index.includes(token), token)
+  }
+  assert.match(index, /name:\s*'subscriptions'/)
+  assert.match(index, /name:\s*'subs'/)
+  assert.match(index, /parseChipAttrs/)
+  assert.match(index, /\$tab\.set/)
+  assert.match(index, /\$filter\.set/)
+  assert.doesNotMatch(index, /focusedSessionProfile/)
+  assert.match(index, /chatButton/)
+})
+
+test('desktop source imports only the allowed specifiers', () => {
+  const SRC = new URL('../../desktop/src/', import.meta.url)
+  const files = []
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const path = new URL(name, dir)
+      if (statSync(path).isDirectory()) walk(new URL(`${name}/`, dir))
+      else if (name.endsWith('.js')) files.push(path)
+    }
+  }
+  walk(SRC)
+  const allowed = new Set(['@hermes/plugin-sdk', 'react', 'react/jsx-runtime'])
+  for (const file of files) {
+    const source = readFileSync(file, 'utf8')
+    for (const match of source.matchAll(/from\s+["']([^"']+)["']/g)) {
+      const spec = match[1]
+      assert.ok(spec.startsWith('.') || allowed.has(spec), `${file.pathname}: ${spec}`)
+    }
+  }
 })

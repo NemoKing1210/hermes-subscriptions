@@ -404,5 +404,21 @@
   "updated": "updated",
   "welcomeBody": "Add your first subscription or connect a calendar in Settings.",
   "welcomeTitle": "Welcome to Subscriptions",
-  "yearAllHint": "recurring + one-off over 12 months"
+  "yearAllHint": "recurring + one-off over 12 months",
+  "nav": {
+    "subscriptions": "Subscriptions"
+  },
+  "palette": {
+    "open": "Subscriptions: open page",
+    "month": "Subscriptions: this month",
+    "upcoming": "Subscriptions: upcoming charges",
+    "year": "Subscriptions: year and charts",
+    "sync": "Subscriptions: sync calendar",
+    "settings": "Subscriptions: settings"
+  },
+  "composer": {
+    "subscriptions": "Subscriptions"
+  },
+  "openPage": "Open subscriptions",
+  "openPageTip": "Open the Subscriptions page"
 }
