@@ -104,3 +104,12 @@ test('icon/dialog/header controls have no native title props', () => {
     assert.match(read(path), /aria-label/, path)
   }
 })
+
+test('calendar CSS preserves locale casing and keeps narrow amounts readable', () => {
+  const css = read('styles.css')
+  assert.doesNotMatch(css, /\.hs-calendar__detail-title\s*\{[^}]*text-transform:\s*capitalize/)
+  const narrow = css.match(/@container \(max-width: 620px\)\s*\{([\s\S]*?)\.hs-search/)
+  assert.ok(narrow, 'narrow calendar container block')
+  assert.match(narrow[1], /\.hs-calendar__event-amount\s*\{[^}]*white-space:\s*normal/)
+  assert.match(narrow[1], /\.hs-calendar__event-amount\s*\{[^}]*overflow:\s*visible/)
+})
