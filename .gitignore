@@ -1,0 +1,38 @@
+docs/superpowers/
+superpowers/
+.superpowers/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+npm-debug.log*
+.eslintcache
+
+# Plugin runtime data
+plugin-data/
+*.tmp
+.tmp-*
+
+# Environment and secrets
+.env
+.env.*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build scratch
+dist/
+build/
+coverage/
