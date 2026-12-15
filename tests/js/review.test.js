@@ -69,3 +69,10 @@ test('committed bundle keeps UTF-8 text unescaped', () => {
   assert.match(bundle, /Подписки/)
   assert.doesNotMatch(bundle, /\\u[0-9a-fA-F]{4}/)
 })
+
+test('settings page exposes in-page section tabs', () => {
+  const page = read('pages/SettingsPage.js')
+  assert.match(page, /activeSection/)
+  assert.match(page, /SETTINGS_SECTIONS\.map/)
+  assert.match(page, /role: 'tablist'/)
+})

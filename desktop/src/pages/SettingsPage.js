@@ -1,4 +1,4 @@
-import { usePluginI18n, useQuery, queryClient } from '@hermes/plugin-sdk'
+import { Button, usePluginI18n, useQuery, queryClient } from '@hermes/plugin-sdk'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../api.js'
@@ -21,6 +21,7 @@ const TITLES = {
 
 export function SettingsPage({ section = 'general', ctx }) {
   const t = makeT(usePluginI18n(ID))
+  const [activeSection, setActiveSection] = useState(section)
   const api = getApi()
   const config = useQuery({ queryKey: [ID, 'config'], queryFn: () => api.config() })
   const pending = useRef({})
@@ -55,6 +56,10 @@ export function SettingsPage({ section = 'general', ctx }) {
   )
 
   useEffect(() => {
+    setActiveSection(section)
+  }, [section])
+
+  useEffect(() => {
     return () => {
       clearTimeout(timer.current)
       if (Object.keys(pending.current).length) void flush()
@@ -70,9 +75,9 @@ export function SettingsPage({ section = 'general', ctx }) {
       return jsx('p', { className: 'hs-note', children: t('appLoading') })
     }
     const shared = { api, config: config.data, t, ctx, save }
-    if (section === 'calendars') return jsx(CalendarsSection, shared)
-    if (section === 'data') return jsx(DataSection, shared)
-    if (section === 'about') return jsx(AboutSection, shared)
+    if (activeSection === 'calendars') return jsx(CalendarsSection, shared)
+    if (activeSection === 'data') return jsx(DataSection, shared)
+    if (activeSection === 'about') return jsx(AboutSection, shared)
     return jsx(GeneralSection, shared)
   }
 
@@ -92,6 +97,24 @@ export function SettingsPage({ section = 'general', ctx }) {
                   : t('settings_saved'),
           })
         : null,
+      jsx('div', {
+        className: 'hs-settings__tabs',
+        role: 'tablist',
+        children: SETTINGS_SECTIONS.map((id) =>
+          jsx(
+            Button,
+            {
+              'aria-selected': activeSection === id,
+              onClick: () => setActiveSection(id),
+              role: 'tab',
+              size: 'sm',
+              variant: activeSection === id ? 'primary' : 'ghost',
+              children: t(TITLES[id]),
+            },
+            id
+          )
+        ),
+      }),
       renderSection(),
     ],
   })
