@@ -748,7 +748,12 @@ def default_state() -> dict:
         "links": {},
         "tombstones": [],
         "conflicts": [],
-        "policy": {"conflictPolicy": "ask", "syncOnChange": True, "autoSync": "off"},
+        "policy": {
+            "conflictPolicy": "ask",
+            "syncOnChange": True,
+            "autoSync": "off",
+            "syncDebounceMs": 1500,
+        },
         "lastSync": None,
         "needsImportReview": False,
         "ignoredEventIds": [],
@@ -774,6 +779,11 @@ def _normalize_state(raw) -> dict:
         merged_policy["syncOnChange"] = policy["syncOnChange"]
     if policy.get("autoSync") in ("off", "6h", "daily", "weekly"):
         merged_policy["autoSync"] = policy["autoSync"]
+    if "syncDebounceMs" in policy:
+        try:
+            merged_policy["syncDebounceMs"] = max(0, min(10000, int(policy["syncDebounceMs"])))
+        except (TypeError, ValueError):
+            pass
     state["policy"] = merged_policy
     state["lastSync"] = raw.get("lastSync") if isinstance(raw.get("lastSync"), dict) else None
     state["needsImportReview"] = bool(raw.get("needsImportReview"))

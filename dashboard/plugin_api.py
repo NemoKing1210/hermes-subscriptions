@@ -185,3 +185,131 @@ async def export(format: str = "json"):
 @router.get("/diagnostics")
 async def diagnostics():
     return await _run(lambda: get_service().diagnostics())
+
+
+# -- Google Calendar integration routes --------------------------------------
+
+
+@router.get("/integrations")
+async def integrations():
+    return await _run(lambda: {"items": [get_service().google_status()]})
+
+
+@router.get("/integrations/google")
+async def google_integration_status():
+    return await _run(lambda: get_service().google_status())
+
+
+@router.post("/integrations/google/client")
+async def google_client(body: dict = Body(default_factory=dict)):
+    return await _run(lambda: get_service().save_google_client(_require_dict(body)))
+
+
+@router.post("/integrations/google/token")
+async def google_token(body: dict = Body(default_factory=dict)):
+    return await _run(lambda: get_service().save_google_token(_require_dict(body)))
+
+
+@router.post("/integrations/google/auth/start")
+async def google_auth_start():
+    return await _run(lambda: get_service().google_auth_start())
+
+
+@router.get("/integrations/google/auth/status")
+async def google_auth_status():
+    return await _run(lambda: get_service().google_auth_status())
+
+
+@router.post("/integrations/google/auth/code")
+async def google_auth_code(body: dict = Body(default_factory=dict)):
+    def apply():
+        code = _require_dict(body).get("code")
+        if not isinstance(code, str):
+            raise error("bad_request", status=400, field="code")
+        return get_service().google_auth_code(code)
+
+    return await _run(apply)
+
+
+@router.post("/integrations/google/auth/cancel")
+async def google_auth_cancel():
+    return await _run(lambda: get_service().google_auth_cancel())
+
+
+@router.get("/integrations/google/calendars")
+async def google_calendars():
+    return await _run(lambda: get_service().google_calendars())
+
+
+@router.post("/integrations/google/calendar")
+async def google_calendar(body: dict = Body(default_factory=dict)):
+    return await _run(lambda: get_service().google_change_calendar(_require_dict(body)))
+
+
+@router.post("/integrations/google/import/preview")
+async def google_import_preview(body: dict = Body(default_factory=dict)):
+    def apply():
+        data = _require_dict(body)
+        include = data.get("includeUnmarked", data.get("include_unmarked", False))
+        return get_service().google_import_preview(include_unmarked=bool(include))
+
+    return await _run(apply)
+
+
+@router.post("/integrations/google/import/apply")
+async def google_import_apply(body: dict = Body(default_factory=dict)):
+    return await _run(lambda: get_service().google_import_apply(_require_dict(body)))
+
+
+@router.post("/integrations/google/import/skip")
+async def google_import_skip():
+    return await _run(lambda: get_service().google_skip_import())
+
+
+@router.post("/integrations/google/sync")
+async def google_sync(body: dict = Body(default_factory=dict)):
+    def apply():
+        data = _require_dict(body)
+        force_full = bool(data.get("forceFull", data.get("force_full", False)))
+        return get_service().start_sync(force_full=force_full)
+
+    return await _run(apply)
+
+
+@router.get("/integrations/google/sync/status")
+async def google_sync_status():
+    return await _run(lambda: get_service().sync_status())
+
+
+@router.post("/integrations/google/sync/cancel")
+async def google_sync_cancel():
+    return await _run(lambda: get_service().cancel_sync())
+
+
+@router.get("/integrations/google/conflicts")
+async def google_conflicts():
+    return await _run(lambda: get_service().google_conflicts())
+
+
+@router.post("/integrations/google/conflicts/{conflict_id}/resolve")
+async def google_conflict_resolve(conflict_id: str, body: dict = Body(default_factory=dict)):
+    def apply():
+        payload = _require_dict(body)
+        return get_service().resolve_google_conflict(conflict_id, payload)
+
+    return await _run(apply)
+
+
+@router.post("/integrations/google/disconnect")
+async def google_disconnect(body: dict = Body(default_factory=dict)):
+    def apply():
+        data = _require_dict(body)
+        remove_events = data.get("removeEvents", data.get("remove_events", True))
+        revoke = data.get("revoke", True)
+        return get_service().disconnect_google(
+            confirm=bool(data.get("confirm")),
+            remove_events=bool(remove_events),
+            revoke=bool(revoke),
+        )
+
+    return await _run(apply)

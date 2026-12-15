@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import csv
 import io
 import json
@@ -16,6 +17,7 @@ from .constants import STORE_VERSION
 from .currency import RatesService, resolve_base_currency
 from .errors import PluginError, error
 from .http import HttpClient
+from .integrations import engine as engine_module
 from .integrations.engine import SyncStateStore
 from .store import SubscriptionStore
 
@@ -39,6 +41,26 @@ CSV_HEADER = [
 ]
 
 
+def _idle_sync_status() -> dict:
+    return {
+        "running": False,
+        "phase": "idle",
+        "total": 0,
+        "processed": 0,
+        "created": 0,
+        "updated": 0,
+        "deleted": 0,
+        "pulled": 0,
+        "conflicts": 0,
+        "warnings": [],
+        "started_at": None,
+        "finished_at": None,
+        "error": None,
+        "cancel_requested": False,
+        "rerun_requested": False,
+    }
+
+
 class Service:
     def __init__(
         self,
@@ -57,6 +79,30 @@ class Service:
         self._provider_instance = None
         self._now_fn = now_fn
         self._lock = threading.Lock()
+        self._sync_thread: threading.Thread | None = None
+        self._sync_cancel = threading.Event()
+        self._sync_rerun_requested = False
+        self._sync_lock = threading.Lock()
+        self._sync_status_lock = threading.Lock()
+        self._sync_status = _idle_sync_status()
+        self._sync_debounce_timer: threading.Timer | None = None
+        self._reset_stale_sync()
+
+    def _reset_stale_sync(self) -> None:
+        state = self.store.load_state()
+        current = state.get("sync")
+        if not isinstance(current, dict):
+            return
+        fresh = _idle_sync_status()
+        for key in fresh:
+            if key in current:
+                fresh[key] = current[key]
+        if current.get("running"):
+            fresh["running"] = False
+            fresh["phase"] = "idle"
+            state["sync"] = fresh
+            self.store.save_state(state)
+        self._sync_status = fresh
 
     # -- helpers ------------------------------------------------------------
 
@@ -100,7 +146,25 @@ class Service:
         return SyncStateStore(self.data_dir / "integrations" / "google" / "state.json")
 
     def _after_local_mutation(self) -> None:
-        return None
+        try:
+            provider_status = self._provider().status()
+        except Exception:  # noqa: BLE001 — local edits must succeed without the provider
+            return
+        if not provider_status.get("connected"):
+            return
+        try:
+            google_state = self._google_state_store().load()
+        except Exception:  # noqa: BLE001
+            return
+        policy = google_state.get("policy") or {}
+        if not policy.get("syncOnChange", True):
+            return
+        if google_state.get("needsImportReview"):
+            return
+        try:
+            self.start_sync(debounce=True)
+        except PluginError:
+            return
 
     # -- config / health / overview ----------------------------------------
 
@@ -357,10 +421,377 @@ class Service:
         except PluginError as exc:
             return i18n.translate(f"errors.{exc.code}", active, **exc.params)
 
+    # -- Google integration -------------------------------------------------
+
+    def google_status(self) -> dict:
+        state = self._google_state_store().load()
+        try:
+            provider_status = self._provider().status()
+        except PluginError as exc:
+            provider_status = {"state": "error", "connected": False, "error": exc.code}
+        except Exception:  # noqa: BLE001 — status must survive provider failures
+            provider_status = {"state": "error", "connected": False, "error": "unknown"}
+        scopes = provider_status.get("scopes")
+        auth = {
+            "state": provider_status.get("state"),
+            "has_client": bool(provider_status.get("has_client")),
+            "has_token": bool(provider_status.get("has_token")),
+            "has_refresh": bool(provider_status.get("has_refresh")),
+            "scopes": [str(scope) for scope in scopes] if isinstance(scopes, list) else [],
+            "expiry": provider_status.get("expiry"),
+            "client_id": provider_status.get("client_id"),
+            "token_path": provider_status.get("token_path"),
+            "error": provider_status.get("error"),
+        }
+        return {
+            "provider": "google",
+            "state": provider_status.get("state"),
+            "connected": bool(provider_status.get("connected")),
+            "calendar": provider_status.get("calendar") or state.get("calendar"),
+            "policies": state.get("policy") or {},
+            "last_sync": state.get("lastSync"),
+            "conflicts_count": len(state.get("conflicts") or []),
+            "needs_import_review": bool(state.get("needsImportReview")),
+            "auth": auth,
+        }
+
+    def save_google_client(self, payload: dict) -> dict:
+        if not isinstance(payload, dict):
+            raise error("bad_request", status=400)
+        self._provider().save_client(payload)
+        return self.google_status()
+
+    def save_google_token(self, payload: dict) -> dict:
+        if not isinstance(payload, dict) or "token" not in payload:
+            raise error("bad_request", status=400, field="token")
+        self._provider().install_token({"token": payload.get("token")})
+        return self.google_status()
+
+    def google_auth_start(self) -> dict:
+        return self._provider().auth_start()
+
+    def google_auth_status(self) -> dict:
+        return self._provider().auth_status()
+
+    def google_auth_code(self, code: str) -> dict:
+        if not isinstance(code, str) or not code.strip():
+            raise error("bad_request", status=400, field="code")
+        return self._provider().auth_code(code.strip())
+
+    def google_auth_cancel(self) -> dict:
+        self._provider().auth_cancel()
+        return {"ok": True}
+
+    def google_calendars(self) -> dict:
+        calendars = self._provider().list_calendars()
+        return {
+            "items": [
+                {
+                    "id": info.id,
+                    "summary": info.summary,
+                    "primary": info.primary,
+                    "timeZone": info.time_zone,
+                    "accessRole": info.access_role,
+                }
+                for info in calendars
+            ]
+        }
+
+    def google_change_calendar(self, body: dict) -> dict:
+        if not isinstance(body, dict):
+            raise error("bad_request", status=400)
+        action = str(body.get("action") or "select").strip().lower()
+        if action not in ("select", "create"):
+            raise error("bad_request", status=400, field="action")
+        provider = self._provider()
+        state_store = self._google_state_store()
+        state = state_store.load()
+        current = state.get("calendar") if isinstance(state.get("calendar"), dict) else None
+        if action == "create":
+            summary = str(body.get("summary") or "Subscriptions").strip() or "Subscriptions"
+            time_zone = str(body.get("timeZone") or body.get("time_zone") or "UTC")
+            info = provider.create_calendar(summary, time_zone)
+            calendar_id = info.id
+        else:
+            calendar_id = str(
+                body.get("calendarId") or body.get("calendar_id") or body.get("id") or ""
+            ).strip()
+            if not calendar_id:
+                raise error("bad_request", status=400, field="calendarId")
+        if current and current.get("id") and current.get("id") != calendar_id:
+            mode = str(body.get("switchMode") or body.get("switch_mode") or "move").strip().lower()
+            if mode not in ("move", "leave"):
+                raise error("bad_request", status=400, field="switchMode")
+            result = engine_module.switch_calendar(
+                provider,
+                self.store,
+                state_store,
+                calendar_id,
+                mode=mode,
+                now=self._iso_now(),
+                today=self._today(),
+            )
+            return {"ok": True, **result}
+        calendar = provider.select_calendar(calendar_id)
+        state = state_store.load()
+        state["calendar"] = calendar
+        state["needsImportReview"] = engine_module.calendar_has_candidates(provider, self.store)
+        state_store.save(state)
+        return {
+            "ok": True,
+            "calendar": calendar,
+            "mode": "select",
+            "needsImportReview": state["needsImportReview"],
+        }
+
+    def google_import_preview(self, include_unmarked: bool = False) -> dict:
+        return engine_module.import_preview(
+            self._provider(),
+            self.store,
+            self._google_state_store(),
+            include_unmarked=include_unmarked,
+            today=self._today(),
+        )
+
+    def google_import_apply(self, payload: dict) -> dict:
+        if not isinstance(payload, dict):
+            raise error("bad_request", status=400)
+        if payload.get("skip"):
+            return self.google_skip_import()
+        event_ids = payload.get("eventIds")
+        if event_ids is None:
+            event_ids = payload.get("event_ids")
+        if event_ids is not None and not isinstance(event_ids, list):
+            raise error("bad_request", status=400, field="eventIds")
+        actions = payload.get("actions") if isinstance(payload.get("actions"), dict) else {}
+        return engine_module.import_apply(
+            self._provider(),
+            self.store,
+            self._google_state_store(),
+            event_ids=event_ids or [],
+            actions=actions,
+            now=self._iso_now(),
+            today=self._today(),
+        )
+
+    def google_skip_import(self) -> dict:
+        return engine_module.import_apply(self._provider(), self.store, self._google_state_store(), skip=True)
+
+    def google_conflicts(self) -> dict:
+        state = self._google_state_store().load()
+        return {"items": state.get("conflicts") or []}
+
+    def resolve_google_conflict(self, conflict_id: str, payload: dict) -> dict:
+        if not isinstance(payload, dict):
+            raise error("bad_request", status=400)
+        return engine_module.resolve_conflict(
+            self.store,
+            self._provider(),
+            self._google_state_store(),
+            conflict_id,
+            payload,
+            today=self._today(),
+            now=self._iso_now(),
+        )
+
+    def disconnect_google(self, confirm: bool, remove_events: bool = True, revoke: bool = True) -> dict:
+        if not confirm:
+            raise error("bad_request", status=400, field="confirm")
+        provider = self._provider()
+        deleted = 0
+        if remove_events:
+            fetched = provider.fetch_events(sync_token=None)
+            for remote in fetched.events:
+                if getattr(remote, "status", "confirmed") == "cancelled":
+                    continue
+                if provider.decode_event(remote) is None:
+                    continue
+                try:
+                    provider.delete_event(remote.remote_id)
+                except PluginError as exc:
+                    if exc.code != "event_not_found":
+                        raise
+                deleted += 1
+        if revoke:
+            provider.revoke()
+        self._sync_cancel.set()
+        state_store = self._google_state_store()
+        state = state_store.load()
+        state["calendar"] = None
+        state["syncToken"] = None
+        state["links"] = {}
+        state["tombstones"] = []
+        state["conflicts"] = []
+        state["needsImportReview"] = False
+        state["lastSync"] = None
+        state_store.save(state)
+        return {"ok": True, "disconnected": True, "deleted": deleted}
+
+    # -- sync worker --------------------------------------------------------
+
+    def sync_status(self) -> dict:
+        with self._sync_status_lock:
+            return copy.deepcopy(self._sync_status)
+
+    def _update_sync_status(self, **fields) -> dict:
+        with self._sync_status_lock:
+            status = copy.deepcopy(self._sync_status)
+            status.update(fields)
+            state = self.store.load_state()
+            state["sync"] = status
+            self.store.save_state(state)
+            self._sync_status = status
+            return copy.deepcopy(status)
+
+    def _sync_loop(self, force_full: bool) -> None:
+        provider = self._provider()
+        state_store = self._google_state_store()
+        run_force_full = force_full
+        while True:
+            google_state = state_store.load()
+            policy = (google_state.get("policy") or {}).get("conflictPolicy") or "ask"
+            self._update_sync_status(
+                running=True,
+                phase="auth",
+                total=0,
+                processed=0,
+                started_at=self._iso_now(),
+                finished_at=None,
+                error=None,
+                cancel_requested=False,
+                rerun_requested=False,
+            )
+
+            def on_progress(payload: dict) -> None:
+                updates: dict = {}
+                if "phase" in payload:
+                    updates["phase"] = payload["phase"]
+                if "total" in payload:
+                    updates["total"] = payload["total"]
+                if "processed" in payload:
+                    updates["processed"] = payload["processed"]
+                if updates:
+                    self._update_sync_status(**updates)
+
+            def on_cancel() -> bool:
+                return self._sync_cancel.is_set()
+
+            error_code = None
+            result = None
+            try:
+                result = engine_module.run_sync(
+                    provider,
+                    self.store,
+                    state_store,
+                    policy=policy,
+                    force_full=run_force_full,
+                    today=self._today(),
+                    now=self._iso_now(),
+                    progress=on_progress,
+                    cancel=on_cancel,
+                )
+            except PluginError as exc:
+                error_code = exc.code
+            except Exception:  # noqa: BLE001 — worker must record unexpected failures
+                error_code = "unknown"
+            with self._sync_lock:
+                if self._sync_rerun_requested:
+                    self._sync_rerun_requested = False
+                    run_force_full = False
+                    self._sync_cancel.clear()
+                    continue
+                if error_code is not None:
+                    self._update_sync_status(
+                        running=False,
+                        phase="idle",
+                        finished_at=self._iso_now(),
+                        error=error_code,
+                        cancel_requested=False,
+                        rerun_requested=False,
+                    )
+                else:
+                    counts = (result or {}).get("counts") or {}
+                    self._update_sync_status(
+                        running=False,
+                        phase="done",
+                        finished_at=self._iso_now(),
+                        error=None,
+                        cancel_requested=False,
+                        rerun_requested=False,
+                        created=counts.get("created", 0),
+                        updated=counts.get("updated", 0),
+                        deleted=counts.get("deleted", 0),
+                        pulled=counts.get("pulled", 0),
+                        conflicts=counts.get("conflicts", 0),
+                        warnings=(result or {}).get("warnings") or [],
+                    )
+                self._sync_thread = None
+            return
+
+    def _start_sync_thread(self, force_full: bool) -> dict:
+        with self._sync_lock:
+            if self._sync_thread is not None and self._sync_thread.is_alive():
+                self._sync_rerun_requested = True
+                self._update_sync_status(rerun_requested=True)
+                return self.sync_status()
+            self._sync_cancel.clear()
+            self._sync_rerun_requested = False
+            self._update_sync_status(
+                running=True,
+                phase="auth",
+                total=0,
+                processed=0,
+                created=0,
+                updated=0,
+                deleted=0,
+                pulled=0,
+                conflicts=0,
+                warnings=[],
+                started_at=self._iso_now(),
+                finished_at=None,
+                error=None,
+                cancel_requested=False,
+                rerun_requested=False,
+            )
+            thread = threading.Thread(target=self._sync_loop, args=(force_full,), daemon=True)
+            self._sync_thread = thread
+            thread.start()
+            return self.sync_status()
+
+    def _debounced_sync(self) -> None:
+        self._sync_debounce_timer = None
+        try:
+            self.start_sync()
+        except PluginError:
+            return
+
     def start_sync(self, force_full: bool = False, debounce: bool = False) -> dict:
-        del force_full
-        del debounce
-        raise error("google_not_configured", status=400)
+        provider_status = self._provider().status()
+        if not provider_status.get("connected"):
+            raise error("google_not_configured", status=400)
+        google_state = self._google_state_store().load()
+        if google_state.get("needsImportReview"):
+            raise error("import_review_required", status=409)
+        if debounce:
+            policy = google_state.get("policy") or {}
+            try:
+                debounce_ms = int(policy.get("syncDebounceMs", 1500))
+            except (TypeError, ValueError):
+                debounce_ms = 1500
+            debounce_ms = max(0, min(debounce_ms, 10_000))
+            with self._sync_lock:
+                if self._sync_debounce_timer is not None:
+                    self._sync_debounce_timer.cancel()
+                timer = threading.Timer(debounce_ms / 1000.0, self._debounced_sync)
+                timer.daemon = True
+                self._sync_debounce_timer = timer
+                timer.start()
+            return self.sync_status()
+        return self._start_sync_thread(force_full)
+
+    def cancel_sync(self) -> dict:
+        self._sync_cancel.set()
+        return self._update_sync_status(cancel_requested=True)
 
 
 _SERVICE: Service | None = None

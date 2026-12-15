@@ -254,5 +254,30 @@ class FakeProvider:
             "error": None,
         }
 
+    def save_client(self, payload):
+        self.saved_client = payload
+        return self.status()
+
+    def install_token(self, payload):
+        self.installed_token = payload
+        return self.status()
+
+    def auth_start(self):
+        self.auth_state = "pending"
+        return {
+            "url": "https://accounts.google.com/o/oauth2/v2/auth?fake=1",
+            "redirect_uri": "http://127.0.0.1:9999/oauth/callback",
+        }
+
+    def auth_status(self):
+        return {"state": getattr(self, "auth_state", "idle"), "error": None}
+
+    def auth_code(self, code):
+        self.auth_state = "done"
+        return self.auth_status()
+
+    def auth_cancel(self):
+        self.auth_state = "idle"
+
     def revoke(self):
         self.current_calendar = None
