@@ -1,0 +1,58 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please do not include tokens, client secrets or personal data.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Subscriptions
+        2. Add a monthly subscription
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Hermes / OS
+      description: Hermes version, OS, and the app language
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Subscriptions page
+        - Editor / schedules / totals
+        - Currency conversion
+        - Google Calendar connection
+        - Calendar sync / conflicts / import
+        - Settings
+        - Chat command
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Diagnostics or errors
+      description: Paste the error code/message or Settings → About → Diagnostics (it contains no secrets).
+      render: text
