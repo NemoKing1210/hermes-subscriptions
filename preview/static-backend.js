@@ -1840,7 +1840,7 @@ function diagnostics(state) {
   files.subscriptions = JSON.stringify(state.subscriptions).length
   files.config = JSON.stringify(state.config).length
   return {
-    version: '1.2.2',
+    version: '1.2.3',
     data_dir: 'preview://browser',
     paths,
     files,
@@ -2121,7 +2121,7 @@ function handleRequest(ctx) {
     const google = state.google
     const entries = state.subscriptions
     return {
-      version: '1.2.2',
+      version: '1.2.3',
       subscriptions: entries.length,
       frozen: entries.filter((entry) => entry.frozen).length,
       connected: Boolean(google.connected),

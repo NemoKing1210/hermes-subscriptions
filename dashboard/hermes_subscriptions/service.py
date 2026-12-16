@@ -26,7 +26,7 @@ from .integrations.engine import SyncStateStore
 from .store import SubscriptionStore
 from .telegram import HermesTelegramBridge
 
-VERSION = "1.2.2"
+VERSION = "1.2.3"
 logger = logging.getLogger(__name__)
 MAX_BACKUP_COPIES = 5
 _BACKUP_RE = re.compile(r"^subscriptions\.backup-(\d{8}-\d{6})(?:-(\d+))?\.json$")
