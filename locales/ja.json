@@ -40,7 +40,11 @@
     "conflict_stale": "読み込み後に競合が変更されました。更新された値を確認してください。",
     "network_error": "サーバーに接続できませんでした。接続を確認して再試行してください。",
     "response_too_large": "応答が大きすぎます。",
-    "unknown": "問題が発生しました。"
+    "unknown": "問題が発生しました。",
+    "invalid_time": "時刻は 00:00～23:59 の HH:MM 形式で入力してください。",
+    "invalid_target": "Telegram のホームチャンネルまたはチャットを選択してください。",
+    "telegram_unavailable": "この Hermes 環境では Telegram 通知を利用できません。",
+    "telegram_failed": "Telegram 通知を送信または予約できませんでした。"
   },
   "warnings": {
     "missing_amount": "「{name}」に金額がありません。",
@@ -426,5 +430,27 @@
   "settings_data": "データ",
   "settings_about": "概要",
   "moreActions": "その他の操作",
-  "tabCalendar": "カレンダー"
+  "tabCalendar": "カレンダー",
+  "notify_test_message": "Hermes Subscriptions からのテスト通知です。",
+  "settings_notifications": "通知",
+  "telegram_title": "Telegram 通知",
+  "telegram_statusHint": "毎日まもなくの請求を確認して Telegram に送信します",
+  "telegram_enabled": "リマインダーを有効にする",
+  "telegram_enabledHint": "LLM トークンを使わずに毎日 Hermes cron で確認します",
+  "telegram_disabled": "オフ",
+  "telegram_active": "有効",
+  "telegram_unavailableHint": "Hermes cron を利用できないため、ここでは Telegram リマインダーを予約できません。",
+  "telegram_time": "送信時刻",
+  "telegram_timeHint": "Hermes のタイムゾーンでの現地時刻（HH:MM）",
+  "telegram_target": "配信チャット",
+  "telegram_targetHint": "Hermes の Telegram ゲートウェイを使用します",
+  "telegram_homeChannel": "Telegram ホームチャンネル",
+  "telegram_sendTest": "テストメッセージを送信",
+  "telegram_testing": "送信中…",
+  "telegram_testSent": "テストメッセージを送信しました",
+  "telegram_lastRun": "前回の実行",
+  "telegram_nextRun": "次回の実行",
+  "telegram_never": "なし",
+  "telegram_todayCount": "今日のリマインダー：{count}",
+  "telegram_reminderHint": "各サブスクリプションのリマインダー日と請求日を使用します。支払い済みおよび凍結中のサブスクリプションはスキップされます。"
 }

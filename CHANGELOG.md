@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
+### Added
+
+- Telegram subscription reminders through the Hermes gateway: a daily no-agent cron check
+  delivers a localized digest of upcoming charges (per-subscription reminder days plus the charge
+  day; paid and frozen subscriptions skipped) to the Telegram home channel or a chosen chat.
+- Telegram section in desktop Settings with enable toggle, send time, delivery chat selection,
+  today's reminder count, last/next run status and a test-message button.
+- REST routes `GET/POST /integrations/telegram` and `POST /integrations/telegram/test`.
+- Config schema version 2 with `notifications.telegram` settings; existing configs load and migrate
+  tolerantly.
+
 ## [1.0.0] - 2026-12-15
 
 ### Added
@@ -32,5 +45,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Linux/macOS/Windows friendly Python 3.11+ stdlib-only runtime, node:test JS suite, pytest suite,
   CI and release workflows, documentation, issue forms and PR template.
 
-[Unreleased]: https://github.com/NemoKing1210/hermes-subscriptions/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/NemoKing1210/hermes-subscriptions/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.1.0
 [1.0.0]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.0.0

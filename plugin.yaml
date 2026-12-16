@@ -1,12 +1,12 @@
 name: hermes-subscriptions
-version: 1.0.0
+version: 1.1.0
 manifest_version: 2
 api_version: 1
 kind: standalone
-description: "Subscriptions tracker in Hermes: local-first store, monthly/yearly totals, charts, reminders, and an optional Google Calendar integration with three-way merge and conflict resolution."
+description: "Subscriptions tracker in Hermes: local-first store, monthly/yearly totals, charts, reminders, Telegram notifications through the Hermes gateway, and an optional Google Calendar integration with three-way merge and conflict resolution."
 author: NemoKing1210
 license: MIT
 homepage: https://github.com/NemoKing1210/hermes-subscriptions
-tags: [desktop, subscriptions, billing, calendar, google-calendar, ui, i18n]
+tags: [desktop, subscriptions, billing, calendar, google-calendar, telegram, notifications, ui, i18n]
 provides_commands:
   - subscriptions

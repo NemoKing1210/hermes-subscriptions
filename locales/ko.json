@@ -40,7 +40,11 @@
     "conflict_stale": "불러온 후 충돌이 변경되었습니다. 업데이트된 값을 검토하세요.",
     "network_error": "서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
     "response_too_large": "응답이 너무 큽니다.",
-    "unknown": "문제가 발생했습니다."
+    "unknown": "문제가 발생했습니다.",
+    "invalid_time": "시간은 00:00~23:59 범위의 HH:MM 형식이어야 합니다.",
+    "invalid_target": "Telegram 홈 채널 또는 Telegram 채팅을 선택하세요.",
+    "telegram_unavailable": "이 Hermes 설치에서는 Telegram 알림을 사용할 수 없습니다.",
+    "telegram_failed": "Telegram 알림을 보내거나 예약하지 못했습니다."
   },
   "warnings": {
     "missing_amount": "“{name}”에 금액이 없습니다.",
@@ -426,5 +430,27 @@
   "settings_data": "데이터",
   "settings_about": "정보",
   "moreActions": "추가 작업",
-  "tabCalendar": "캘린더"
+  "tabCalendar": "캘린더",
+  "notify_test_message": "Hermes Subscriptions의 테스트 알림입니다.",
+  "settings_notifications": "알림",
+  "telegram_title": "Telegram 알림",
+  "telegram_statusHint": "매일 다가오는 결제를 확인해 Telegram으로 보냅니다",
+  "telegram_enabled": "알림 켜기",
+  "telegram_enabledHint": "LLM 토큰 없이 매일 Hermes cron으로 확인합니다",
+  "telegram_disabled": "꺼짐",
+  "telegram_active": "활성",
+  "telegram_unavailableHint": "Hermes cron을 사용할 수 없어 여기서 Telegram 알림을 예약할 수 없습니다.",
+  "telegram_time": "전송 시간",
+  "telegram_timeHint": "Hermes 시간대의 현지 시간(HH:MM)",
+  "telegram_target": "수신 채팅",
+  "telegram_targetHint": "Hermes Telegram 게이트웨이를 사용합니다",
+  "telegram_homeChannel": "Telegram 홈 채널",
+  "telegram_sendTest": "테스트 메시지 보내기",
+  "telegram_testing": "보내는 중…",
+  "telegram_testSent": "테스트 메시지를 보냈습니다",
+  "telegram_lastRun": "마지막 실행",
+  "telegram_nextRun": "다음 실행",
+  "telegram_never": "없음",
+  "telegram_todayCount": "오늘의 알림: {count}",
+  "telegram_reminderHint": "각 구독의 알림 일수와 결제일을 사용하며, 결제 완료 및 동결된 구독은 건너뜁니다."
 }

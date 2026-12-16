@@ -40,7 +40,11 @@
     "conflict_stale": "El conflicto cambió desde que se cargó. Revisa los valores actualizados.",
     "network_error": "No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
     "response_too_large": "La respuesta era demasiado grande.",
-    "unknown": "Algo salió mal."
+    "unknown": "Algo salió mal.",
+    "invalid_time": "La hora debe tener el formato HH:MM entre 00:00 y 23:59.",
+    "invalid_target": "Elige el canal principal de Telegram o un chat de Telegram.",
+    "telegram_unavailable": "Las notificaciones de Telegram no están disponibles en esta instalación de Hermes.",
+    "telegram_failed": "No se pudieron enviar o programar las notificaciones de Telegram."
   },
   "warnings": {
     "missing_amount": "“{name}” no tiene importe.",
@@ -426,5 +430,27 @@
   "settings_data": "Datos",
   "settings_about": "Acerca de",
   "moreActions": "Más acciones",
-  "tabCalendar": "Calendario"
+  "tabCalendar": "Calendario",
+  "notify_test_message": "Notificación de prueba de Hermes Subscriptions.",
+  "settings_notifications": "Notificaciones",
+  "telegram_title": "Notificaciones de Telegram",
+  "telegram_statusHint": "Revisa cada día los próximos cargos y envíalos a Telegram",
+  "telegram_enabled": "Activar recordatorios",
+  "telegram_enabledHint": "Ejecuta una comprobación diaria de Hermes cron sin usar tokens del LLM",
+  "telegram_disabled": "Desactivado",
+  "telegram_active": "Activo",
+  "telegram_unavailableHint": "Hermes cron no está disponible, así que no se pueden programar recordatorios de Telegram aquí.",
+  "telegram_time": "Hora de envío",
+  "telegram_timeHint": "Hora local en la zona horaria de Hermes (HH:MM)",
+  "telegram_target": "Chat de entrega",
+  "telegram_targetHint": "Usa la pasarela de Telegram de Hermes",
+  "telegram_homeChannel": "Canal principal de Telegram",
+  "telegram_sendTest": "Enviar mensaje de prueba",
+  "telegram_testing": "Enviando…",
+  "telegram_testSent": "Mensaje de prueba enviado",
+  "telegram_lastRun": "Última ejecución",
+  "telegram_nextRun": "Próxima ejecución",
+  "telegram_never": "Nunca",
+  "telegram_todayCount": "Recordatorios para hoy: {count}",
+  "telegram_reminderHint": "Usa los días de recordatorio de cada suscripción y el día del cargo; las suscripciones pagadas o congeladas se omiten."
 }

@@ -166,12 +166,30 @@ async def diagnostics():
     return await _run(lambda: get_service().diagnostics())
 
 
+# -- Telegram notification routes -------------------------------------------
+
+
+@router.get("/integrations/telegram")
+async def telegram_status():
+    return await _run(lambda: get_service().telegram_status())
+
+
+@router.post("/integrations/telegram")
+async def telegram_update(body: dict = Body(default_factory=dict)):
+    return await _run(lambda: get_service().update_telegram(_require_dict(body)))
+
+
+@router.post("/integrations/telegram/test")
+async def telegram_test():
+    return await _run(lambda: get_service().send_telegram_test())
+
+
 # -- Google Calendar integration routes --------------------------------------
 
 
 @router.get("/integrations")
 async def integrations():
-    return await _run(lambda: {"items": [get_service().google_status()]})
+    return await _run(lambda: {"items": [get_service().google_status(), get_service().telegram_status()]})
 
 
 @router.get("/integrations/google")

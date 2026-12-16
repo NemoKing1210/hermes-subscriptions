@@ -44,6 +44,10 @@ def test_expected_error_codes_exist():
         "google_unavailable",
         "import_review_required",
         "conflict_stale",
+        "invalid_time",
+        "invalid_target",
+        "telegram_unavailable",
+        "telegram_failed",
         "network_error",
         "unknown",
     ):

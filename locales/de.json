@@ -40,7 +40,11 @@
     "conflict_stale": "Der Konflikt wurde seit dem Laden geändert. Prüfe die aktualisierten Werte.",
     "network_error": "Der Server konnte nicht erreicht werden. Prüfe deine Verbindung und versuche es erneut.",
     "response_too_large": "Die Antwort war zu groß.",
-    "unknown": "Etwas ist schiefgelaufen."
+    "unknown": "Etwas ist schiefgelaufen.",
+    "invalid_time": "Die Uhrzeit muss im Format HH:MM zwischen 00:00 und 23:59 sein.",
+    "invalid_target": "Wähle den Telegram-Home-Channel oder einen Telegram-Chat.",
+    "telegram_unavailable": "Telegram-Benachrichtigungen sind in dieser Hermes-Installation nicht verfügbar.",
+    "telegram_failed": "Telegram-Benachrichtigungen konnten nicht gesendet oder geplant werden."
   },
   "warnings": {
     "missing_amount": "„{name}“ hat keinen Betrag.",
@@ -426,5 +430,27 @@
   "settings_data": "Daten",
   "settings_about": "Über",
   "moreActions": "Weitere Aktionen",
-  "tabCalendar": "Kalender"
+  "tabCalendar": "Kalender",
+  "notify_test_message": "Testbenachrichtigung von Hermes Subscriptions.",
+  "settings_notifications": "Benachrichtigungen",
+  "telegram_title": "Telegram-Benachrichtigungen",
+  "telegram_statusHint": "Täglich anstehende Belastungen prüfen und an Telegram senden",
+  "telegram_enabled": "Erinnerungen aktivieren",
+  "telegram_enabledHint": "Führt täglich eine Hermes-cron-Prüfung ohne LLM-Tokens aus",
+  "telegram_disabled": "Aus",
+  "telegram_active": "Aktiv",
+  "telegram_unavailableHint": "Hermes cron ist nicht verfügbar, daher können hier keine Telegram-Erinnerungen geplant werden.",
+  "telegram_time": "Sendezeit",
+  "telegram_timeHint": "Ortszeit in der Hermes-Zeitzone (HH:MM)",
+  "telegram_target": "Ziel-Chat",
+  "telegram_targetHint": "Nutzt das Telegram-Gateway von Hermes",
+  "telegram_homeChannel": "Telegram-Home-Channel",
+  "telegram_sendTest": "Testnachricht senden",
+  "telegram_testing": "Wird gesendet…",
+  "telegram_testSent": "Testnachricht gesendet",
+  "telegram_lastRun": "Letzter Lauf",
+  "telegram_nextRun": "Nächster Lauf",
+  "telegram_never": "Nie",
+  "telegram_todayCount": "Heute fällige Erinnerungen: {count}",
+  "telegram_reminderHint": "Nutzt die Erinnerungstage und den Belastungstag jeder Subscription; bezahlte und eingefrorene Abos werden übersprungen."
 }

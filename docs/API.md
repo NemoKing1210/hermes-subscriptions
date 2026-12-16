@@ -32,7 +32,7 @@ include `bad_request`, `subscription_not_found`, `not_found`, `invalid_name`, `i
 | Method | Path | Body / query | Returns |
 | --- | --- | --- | --- |
 | `GET` | `/health` | — | `{version, subscriptions, frozen, connected, conflicts, storage_corrupt}` |
-| `GET` | `/config` | — | normalized config |
+| `GET` | `/config` | — | normalized config (`general`, `notifications.telegram`) |
 | `PUT` | `/config` | `{"patch": {...}}` | config after merge |
 | `POST` | `/client-locale` | `{"locale": "ru"}` | `{locale}` |
 | `GET` | `/overview` | `days=30&months=12` | entries, month, horizon, yearly, timeline, categories, insights, frozen, warnings, rates metadata, integration summary |
@@ -49,6 +49,19 @@ include `bad_request`, `subscription_not_found`, `not_found`, `invalid_name`, `i
 `month` accepts `current`, empty, or `YYYY-MM`. `days` is clamped (1..730) and `months` (1..36).
 Amounts in overview converted totals are objects `{value, complete, missing}`; per-currency maps are
 keyed by ISO 4217 code.
+
+## Telegram notifications
+
+| Method | Path | Body / query | Returns |
+| --- | --- | --- | --- |
+| `GET` | `/integrations/telegram` | — | `{provider, available, enabled, time, target, today_count, job, targets, gateway, script}` |
+| `POST` | `/integrations/telegram` | `{enabled?, time?, target?}` | status after syncing the Hermes cron job |
+| `POST` | `/integrations/telegram/test` | — | `{ok: true}` after sending a localized test message |
+
+`time` is `HH:MM` (24-hour) and `target` is `telegram` (Hermes home channel) or
+`telegram:<chat_id>[:<thread>]`. Enabling creates or updates the no-agent Hermes cron job and the
+generated script shim; disabling removes them. Errors use `invalid_time`, `invalid_target`,
+`telegram_unavailable` and `telegram_failed`. The plugin never returns or stores Telegram bot tokens.
 
 ## Google Calendar integration
 

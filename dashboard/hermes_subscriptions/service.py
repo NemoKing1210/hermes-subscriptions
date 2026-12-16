@@ -11,7 +11,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import chat, i18n, paths
+from . import chat, i18n, notifications, paths
 from . import overview as overview_module
 from .constants import AUTO_SYNC, CONFLICT_POLICIES, STORE_VERSION
 from .currency import RatesService, resolve_base_currency
@@ -20,8 +20,9 @@ from .http import HttpClient
 from .integrations import engine as engine_module
 from .integrations.engine import SyncStateStore
 from .store import SubscriptionStore
+from .telegram import HermesTelegramBridge
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 CSV_HEADER = [
     "id",
@@ -99,6 +100,7 @@ class Service:
         http_client: HttpClient | None = None,
         provider_factory: Callable[[Service], object] | None = None,
         now_fn: Callable[[], datetime] | None = None,
+        telegram_bridge: object | None = None,
     ) -> None:
         self.data_dir = Path(data_dir) if data_dir is not None else paths.data_dir()
         self.data_dir.mkdir(parents=True, exist_ok=True)
@@ -107,6 +109,7 @@ class Service:
         self._http_client = http_client
         self._provider_factory = provider_factory
         self._provider_instance = None
+        self._telegram_bridge = telegram_bridge
         self._now_fn = now_fn
         self._lock = threading.Lock()
         self._sync_thread: threading.Thread | None = None
@@ -174,6 +177,11 @@ class Service:
 
     def _google_state_store(self) -> SyncStateStore:
         return SyncStateStore(self.data_dir / "integrations" / "google" / "state.json")
+
+    def _telegram(self):
+        if self._telegram_bridge is None:
+            self._telegram_bridge = HermesTelegramBridge()
+        return self._telegram_bridge
 
     def _after_local_mutation(self) -> None:
         try:
@@ -681,6 +689,67 @@ class Service:
         if failure:
             result["warning"] = failure
         return result
+
+    # -- Telegram notifications ---------------------------------------------
+
+    def telegram_status(self) -> dict:
+        config = self.get_config()["notifications"]["telegram"]
+        status = dict(self._telegram().status())
+        reminders = notifications.collect_reminders(self.store.load_subscriptions(), self._today())
+        status.update(
+            {
+                "provider": "telegram",
+                "enabled": config["enabled"],
+                "time": config["time"],
+                "target": config["target"],
+                "today_count": len(reminders),
+            }
+        )
+        return status
+
+    def update_telegram(self, payload: dict) -> dict:
+        if not isinstance(payload, dict):
+            raise error("bad_request", status=400)
+        current = self.get_config()["notifications"]["telegram"]
+        enabled = payload.get("enabled", current["enabled"])
+        time_value = payload.get("time", current["time"])
+        target = payload.get("target", current["target"])
+        if not isinstance(enabled, bool):
+            raise error("bad_request", status=400, field="enabled")
+        if not notifications.is_valid_time(time_value):
+            raise error("invalid_time", status=400)
+        if not notifications.is_valid_target(target):
+            raise error("invalid_target", status=400)
+        time_value = time_value.strip()
+        target = target.strip()
+        bridge = self._telegram()
+        if enabled:
+            bridge.sync_job(time_value, target)
+        else:
+            try:
+                bridge.remove_job()
+            except PluginError as exc:
+                if exc.code != "telegram_unavailable":
+                    raise
+        self.store.update_config(
+            {
+                "notifications": {
+                    "telegram": {
+                        "enabled": enabled,
+                        "time": time_value,
+                        "target": target,
+                    }
+                }
+            }
+        )
+        return self.telegram_status()
+
+    def send_telegram_test(self) -> dict:
+        config = self.get_config()["notifications"]["telegram"]
+        state = self.store.load_state()
+        locale = i18n.resolve(state.get("chat_locale") or state.get("client_locale") or "en")
+        self._telegram().send(config["target"], notifications.test_message(locale))
+        return {"ok": True}
 
     # -- sync worker --------------------------------------------------------
 

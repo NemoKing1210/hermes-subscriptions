@@ -40,7 +40,11 @@
     "conflict_stale": "Конфликт изменился после загрузки. Проверьте обновлённые значения.",
     "network_error": "Не удалось связаться с сервером. Проверьте подключение и повторите попытку.",
     "response_too_large": "Ответ слишком большой.",
-    "unknown": "Что-то пошло не так."
+    "unknown": "Что-то пошло не так.",
+    "invalid_time": "Время должно быть в формате ЧЧ:ММ от 00:00 до 23:59.",
+    "invalid_target": "Выберите домашний канал Telegram или чат Telegram.",
+    "telegram_unavailable": "Уведомления Telegram недоступны в этой установке Hermes.",
+    "telegram_failed": "Не удалось отправить или запланировать уведомления Telegram."
   },
   "warnings": {
     "missing_amount": "«{name}»: сумма не указана.",
@@ -426,5 +430,27 @@
   "settings_data": "Данные",
   "settings_about": "О программе",
   "moreActions": "Ещё действия",
-  "tabCalendar": "Календарь"
+  "tabCalendar": "Календарь",
+  "notify_test_message": "Тестовое уведомление от Hermes Subscriptions.",
+  "settings_notifications": "Уведомления",
+  "telegram_title": "Уведомления Telegram",
+  "telegram_statusHint": "Ежедневно проверять ближайшие списания и отправлять их в Telegram",
+  "telegram_enabled": "Включить напоминания",
+  "telegram_enabledHint": "Запускает ежедневную проверку Hermes cron без расхода токенов LLM",
+  "telegram_disabled": "Выкл.",
+  "telegram_active": "Активно",
+  "telegram_unavailableHint": "Hermes cron недоступен, поэтому здесь нельзя запланировать напоминания Telegram.",
+  "telegram_time": "Время отправки",
+  "telegram_timeHint": "Местное время в часовом поясе Hermes (ЧЧ:ММ)",
+  "telegram_target": "Чат доставки",
+  "telegram_targetHint": "Использует Telegram-шлюз Hermes",
+  "telegram_homeChannel": "Домашний канал Telegram",
+  "telegram_sendTest": "Отправить тестовое сообщение",
+  "telegram_testing": "Отправка…",
+  "telegram_testSent": "Тестовое сообщение отправлено",
+  "telegram_lastRun": "Последний запуск",
+  "telegram_nextRun": "Следующий запуск",
+  "telegram_never": "Никогда",
+  "telegram_todayCount": "Напоминаний на сегодня: {count}",
+  "telegram_reminderHint": "Использует дни напоминаний каждой подписки и день списания; оплаченные и замороженные подписки пропускаются."
 }

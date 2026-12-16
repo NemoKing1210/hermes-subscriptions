@@ -1066,9 +1066,12 @@ function stripConverted(node) {
   return node
 }
 
+const TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/
+const TELEGRAM_TARGET_RE = /^telegram(?::[^\s]+)?$/
+
 function defaultConfig() {
   return {
-    version: 1,
+    version: 2,
     general: {
       baseCurrency: 'auto',
       convert: true,
@@ -1076,6 +1079,13 @@ function defaultConfig() {
       horizonDays: 30,
       defaultRemindDays: [3, 1],
       chatButton: true,
+    },
+    notifications: {
+      telegram: {
+        enabled: false,
+        time: '09:00',
+        target: 'telegram',
+      },
     },
   }
 }
@@ -1118,8 +1128,18 @@ function normalizeConfig(raw) {
       remindDays = [...new Set(parsed)].sort((a, b) => a - b)
     }
   }
+  const notifications =
+    source.notifications && typeof source.notifications === 'object' && !Array.isArray(source.notifications)
+      ? source.notifications
+      : {}
+  const telegram =
+    notifications.telegram &&
+    typeof notifications.telegram === 'object' &&
+    !Array.isArray(notifications.telegram)
+      ? notifications.telegram
+      : {}
   return {
-    version: 1,
+    version: 2,
     general: {
       baseCurrency,
       convert: typeof general.convert === 'boolean' ? general.convert : defaults.convert,
@@ -1130,6 +1150,19 @@ function normalizeConfig(raw) {
       horizonDays,
       defaultRemindDays: remindDays,
       chatButton: typeof general.chatButton === 'boolean' ? general.chatButton : defaults.chatButton,
+    },
+    notifications: {
+      telegram: {
+        enabled: typeof telegram.enabled === 'boolean' ? telegram.enabled : false,
+        time:
+          typeof telegram.time === 'string' && TIME_RE.test(telegram.time.trim())
+            ? telegram.time.trim()
+            : '09:00',
+        target:
+          typeof telegram.target === 'string' && TELEGRAM_TARGET_RE.test(telegram.target.trim())
+            ? telegram.target.trim()
+            : 'telegram',
+      },
     },
   }
 }
@@ -1632,6 +1665,7 @@ export function createStaticBackend(options = {}) {
       clientLocale: 'en',
       chatLocale: 'en',
       google,
+      telegramJob: null,
     }
   }
 
@@ -1669,6 +1703,7 @@ export function createStaticBackend(options = {}) {
       chatLocale: resolveLocale(raw.chatLocale || 'en'),
       google:
         raw.google && typeof raw.google === 'object' ? { ...fresh.google, ...raw.google } : fresh.google,
+      telegramJob: raw.telegramJob && typeof raw.telegramJob === 'object' ? raw.telegramJob : null,
     }
     loaded.google.auth = { ...fresh.google.auth, ...(raw.google && raw.google.auth) }
     loaded.google.policies = { ...fresh.google.policies, ...(raw.google && raw.google.policies) }
@@ -1962,7 +1997,7 @@ export function createStaticBackend(options = {}) {
     files.subscriptions = JSON.stringify(state.subscriptions).length
     files.config = JSON.stringify(state.config).length
     return {
-      version: '1.0.0',
+      version: '1.1.0',
       data_dir: 'preview://browser',
       paths,
       files,
@@ -1973,6 +2008,55 @@ export function createStaticBackend(options = {}) {
         quarantined: [],
       },
     }
+  }
+
+  function telegramStatus() {
+    const config = state.config.notifications.telegram
+    return {
+      provider: 'telegram',
+      available: true,
+      enabled: config.enabled,
+      time: config.time,
+      target: config.target,
+      job: state.telegramJob ? clone(state.telegramJob) : null,
+      targets: [{ id: 'telegram:1144568245', name: 'Preview chat', type: 'dm' }],
+      gateway: { running: true, connected: true, state: 'connected' },
+      script: 'hermes-subscriptions-reminders.py',
+      today_count: 0,
+    }
+  }
+
+  function updateTelegram(body) {
+    const current = state.config.notifications.telegram
+    const enabled = 'enabled' in body ? body.enabled : current.enabled
+    const time = 'time' in body ? body.time : current.time
+    const target = 'target' in body ? body.target : current.target
+    if (typeof enabled !== 'boolean') throw apiError('bad_request', 400, { field: 'enabled' })
+    if (typeof time !== 'string' || !TIME_RE.test(time.trim())) throw apiError('invalid_time', 400)
+    if (typeof target !== 'string' || !TELEGRAM_TARGET_RE.test(target.trim())) {
+      throw apiError('invalid_target', 400)
+    }
+    state.config.notifications.telegram = {
+      enabled,
+      time: time.trim(),
+      target: target.trim(),
+    }
+    if (enabled) {
+      state.telegramJob = {
+        id: 'preview-telegram-job',
+        name: 'hermes-subscriptions-telegram',
+        enabled: true,
+        state: 'scheduled',
+        deliver: target.trim(),
+        next_run_at: `2026-12-16T${time.trim()}:00Z`,
+        last_run_at: null,
+        last_status: null,
+      }
+    } else {
+      state.telegramJob = null
+    }
+    persist()
+    return telegramStatus()
   }
 
   function updatePolicy(body) {
@@ -2236,7 +2320,7 @@ export function createStaticBackend(options = {}) {
       const google = state.google
       const entries = state.subscriptions
       return {
-        version: '1.0.0',
+        version: '1.1.0',
         subscriptions: entries.length,
         frozen: entries.filter((entry) => entry.frozen).length,
         connected: Boolean(google.connected),
@@ -2310,6 +2394,11 @@ export function createStaticBackend(options = {}) {
       const exported = exportData(String(query.get('format') || 'json'))
       return exported
     }
+    if (method === 'GET' && path === '/integrations/telegram') return telegramStatus()
+    if (method === 'POST' && path === '/integrations/telegram') {
+      return updateTelegram(data)
+    }
+    if (method === 'POST' && path === '/integrations/telegram/test') return { ok: true }
     if (path === '/integrations/google' && method === 'GET') return googleStatus()
     if (method === 'POST' && path === '/integrations/google/client') {
       let clientId

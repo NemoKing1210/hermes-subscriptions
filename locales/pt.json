@@ -40,7 +40,11 @@
     "conflict_stale": "O conflito mudou desde que foi carregado. Revise os valores atualizados.",
     "network_error": "Não foi possível acessar o servidor. Verifique sua conexão e tente novamente.",
     "response_too_large": "A resposta era muito grande.",
-    "unknown": "Algo deu errado."
+    "unknown": "Algo deu errado.",
+    "invalid_time": "A hora deve estar no formato HH:MM entre 00:00 e 23:59.",
+    "invalid_target": "Escolha o canal principal do Telegram ou um chat do Telegram.",
+    "telegram_unavailable": "As notificações do Telegram não estão disponíveis nesta instalação do Hermes.",
+    "telegram_failed": "Não foi possível enviar ou agendar as notificações do Telegram."
   },
   "warnings": {
     "missing_amount": "“{name}” não tem valor.",
@@ -426,5 +430,27 @@
   "settings_data": "Dados",
   "settings_about": "Sobre",
   "moreActions": "Mais ações",
-  "tabCalendar": "Calendário"
+  "tabCalendar": "Calendário",
+  "notify_test_message": "Notificação de teste do Hermes Subscriptions.",
+  "settings_notifications": "Notificações",
+  "telegram_title": "Notificações do Telegram",
+  "telegram_statusHint": "Verifica diariamente as próximas cobranças e envia para o Telegram",
+  "telegram_enabled": "Ativar lembretes",
+  "telegram_enabledHint": "Executa uma verificação diária do Hermes cron sem gastar tokens do LLM",
+  "telegram_disabled": "Desativado",
+  "telegram_active": "Ativo",
+  "telegram_unavailableHint": "O Hermes cron não está disponível, então não é possível agendar lembretes do Telegram aqui.",
+  "telegram_time": "Hora de envio",
+  "telegram_timeHint": "Hora local no fuso horário do Hermes (HH:MM)",
+  "telegram_target": "Chat de entrega",
+  "telegram_targetHint": "Usa o gateway do Telegram do Hermes",
+  "telegram_homeChannel": "Canal principal do Telegram",
+  "telegram_sendTest": "Enviar mensagem de teste",
+  "telegram_testing": "Enviando…",
+  "telegram_testSent": "Mensagem de teste enviada",
+  "telegram_lastRun": "Última execução",
+  "telegram_nextRun": "Próxima execução",
+  "telegram_never": "Nunca",
+  "telegram_todayCount": "Lembretes para hoje: {count}",
+  "telegram_reminderHint": "Usa os dias de lembrete de cada assinatura e o dia da cobrança; assinaturas pagas ou congeladas são ignoradas."
 }

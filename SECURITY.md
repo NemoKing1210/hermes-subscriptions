@@ -22,7 +22,10 @@ the impact you observed. We aim to acknowledge reports within a few days.
   - `accounts.google.com` — Google OAuth authorisation page when connecting a calendar;
   - `oauth2.googleapis.com` — OAuth token exchange, refresh and revoke;
   - `www.googleapis.com` — Google Calendar API (calendar list, calendars, events).
-- No credentials are sent anywhere except the Google OAuth/Calendar endpoints listed above.
+- Telegram reminders do not call Telegram from the plugin: the plugin schedules a no-agent Hermes
+  cron job and the Hermes gateway delivers its output through the already configured Telegram bot.
+- No credentials are sent anywhere except the Google OAuth/Calendar endpoints listed above. The
+  plugin never reads or stores Telegram bot tokens; Telegram delivery is delegated to Hermes.
 - Google OAuth uses PKCE (S256) and a random `state`; the loopback listener binds `127.0.0.1` only,
   validates the state value, has a short timeout and stops after one callback.
 - Credentials are stored only in `plugin-data/hermes-subscriptions/integrations/google/credentials.json`

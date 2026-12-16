@@ -40,7 +40,11 @@
     "conflict_stale": "تغيّر التعارض منذ تحميله. راجع القيم المحدثة.",
     "network_error": "تعذر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.",
     "response_too_large": "كانت الاستجابة كبيرة جداً.",
-    "unknown": "حدث خطأ ما."
+    "unknown": "حدث خطأ ما.",
+    "invalid_time": "يجب أن يكون الوقت بصيغة HH:MM بين 00:00 و23:59.",
+    "invalid_target": "اختر القناة الرئيسية لـ Telegram أو محادثة Telegram.",
+    "telegram_unavailable": "إشعارات Telegram غير متاحة في تثبيت Hermes هذا.",
+    "telegram_failed": "تعذّر إرسال إشعارات Telegram أو جدولتها."
   },
   "warnings": {
     "missing_amount": "لا يحتوي «{name}» على مبلغ.",
@@ -426,5 +430,27 @@
   "settings_data": "البيانات",
   "settings_about": "حول",
   "moreActions": "المزيد من الإجراءات",
-  "tabCalendar": "التقويم"
+  "tabCalendar": "التقويم",
+  "notify_test_message": "إشعار تجريبي من Hermes Subscriptions.",
+  "settings_notifications": "الإشعارات",
+  "telegram_title": "إشعارات Telegram",
+  "telegram_statusHint": "تحقق يوميًا من الرسوم القادمة وأرسلها إلى Telegram",
+  "telegram_enabled": "تفعيل التذكيرات",
+  "telegram_enabledHint": "يشغّل فحص Hermes cron اليومي دون استهلاك رموز LLM",
+  "telegram_disabled": "متوقف",
+  "telegram_active": "نشط",
+  "telegram_unavailableHint": "Hermes cron غير متاح، لذا لا يمكن جدولة تذكيرات Telegram هنا.",
+  "telegram_time": "وقت الإرسال",
+  "telegram_timeHint": "الوقت المحلي في المنطقة الزمنية لـ Hermes (HH:MM)",
+  "telegram_target": "محادثة التسليم",
+  "telegram_targetHint": "يستخدم بوابة Telegram في Hermes",
+  "telegram_homeChannel": "القناة الرئيسية لـ Telegram",
+  "telegram_sendTest": "إرسال رسالة تجريبية",
+  "telegram_testing": "جارٍ الإرسال…",
+  "telegram_testSent": "تم إرسال الرسالة التجريبية",
+  "telegram_lastRun": "آخر تشغيل",
+  "telegram_nextRun": "التشغيل التالي",
+  "telegram_never": "أبدًا",
+  "telegram_todayCount": "التذكيرات اليوم: {count}",
+  "telegram_reminderHint": "يستخدم أيام التذكير لكل اشتراك ويوم الخصم؛ يتم تخطي الاشتراكات المدفوعة والمجمّدة."
 }

@@ -40,7 +40,11 @@
     "conflict_stale": "The conflict changed since it was loaded. Review the updated values.",
     "network_error": "Could not reach the server. Check your connection and try again.",
     "response_too_large": "The response was too large.",
-    "unknown": "Something went wrong."
+    "unknown": "Something went wrong.",
+    "invalid_time": "Time must be in HH:MM format between 00:00 and 23:59.",
+    "invalid_target": "Choose the Telegram home channel or a Telegram chat.",
+    "telegram_unavailable": "Telegram notifications are unavailable in this Hermes install.",
+    "telegram_failed": "Could not send or schedule Telegram notifications."
   },
   "warnings": {
     "missing_amount": "“{name}” has no amount.",
@@ -426,5 +430,27 @@
   "settings_data": "Data",
   "settings_about": "About",
   "moreActions": "More actions",
-  "tabCalendar": "Calendar"
+  "tabCalendar": "Calendar",
+  "notify_test_message": "Test notification from Hermes Subscriptions.",
+  "settings_notifications": "Notifications",
+  "telegram_title": "Telegram notifications",
+  "telegram_statusHint": "Check upcoming charges every day and send them to Telegram",
+  "telegram_enabled": "Enable reminders",
+  "telegram_enabledHint": "Runs a daily Hermes cron check with no LLM tokens",
+  "telegram_disabled": "Off",
+  "telegram_active": "Active",
+  "telegram_unavailableHint": "Hermes cron is unavailable, so Telegram reminders cannot be scheduled here.",
+  "telegram_time": "Send time",
+  "telegram_timeHint": "Local time in the Hermes timezone (HH:MM)",
+  "telegram_target": "Delivery chat",
+  "telegram_targetHint": "Uses the Hermes Telegram gateway",
+  "telegram_homeChannel": "Telegram home channel",
+  "telegram_sendTest": "Send test message",
+  "telegram_testing": "Sending…",
+  "telegram_testSent": "Test message sent",
+  "telegram_lastRun": "Last run",
+  "telegram_nextRun": "Next run",
+  "telegram_never": "Never",
+  "telegram_todayCount": "Reminders due today: {count}",
+  "telegram_reminderHint": "Uses each subscription’s reminder days and the charge day; paid and frozen subscriptions are skipped."
 }

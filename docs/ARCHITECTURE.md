@@ -23,7 +23,10 @@ Hermes process
 │           ├── http.py             urllib client with limits
 │           ├── overview.py         totals, timeline, categories, insights
 │           ├── chat.py             localized /subscriptions replies
-│           ├── service.py          facade + Google orchestration + sync worker
+│           ├── notifications.py    pure reminder computation + localized digest
+│           ├── notifications_cli.py cron script entry point (stdout delivered verbatim)
+│           ├── telegram.py         Hermes cron + gateway bridge, script shim, targets, test send
+│           ├── service.py          facade + Google orchestration + sync worker + Telegram settings
 │           └── integrations/
 │               ├── base.py         provider protocol + dataclasses
 │               ├── events.py       portable summary/description markers
@@ -84,6 +87,18 @@ rerun flag; status is kept in memory and mirrored under `state.json["sync"]`.
 
 See [CALENDAR.md](CALENDAR.md) for markers, merge rules and OAuth.
 
+## Telegram notifications
+
+`notifications.py` computes a deterministic digest for a date from the stored subscriptions
+(per-subscription `remind_days` plus the charge day; paid and frozen entries are skipped) and formats
+it through the plugin locale catalogs. `telegram.py` writes a small shim under
+`$HERMES_HOME/scripts/` and creates/updates a Hermes cron job named `hermes-subscriptions-telegram`
+with `no_agent=True`, `deliver` set to `telegram` (home channel) or an explicit `telegram:<chat_id>`,
+and a daily schedule from the configured `HH:MM`. Hermes' gateway scheduler runs the script and
+delivers stdout verbatim; empty stdout is a silent tick, and failures/retries/delivery records are
+Hermes' own. No bot token is read or stored by the plugin. Disabling reminders removes the cron job
+and the generated shim.
+
 ## State on disk
 
 Everything lives under `plugin_data_dir("hermes-subscriptions")` (or `$HERMES_HOME/plugin-data/...`):
@@ -97,6 +112,7 @@ Everything lives under `plugin_data_dir("hermes-subscriptions")` (or `$HERMES_HO
 | `integrations/google/settings.json` | Selected calendar |
 | `integrations/google/state.json` | Sync token, links + base snapshots, tombstones, conflicts, policy, last sync, import gate |
 | `cache/rates.json` | Exchange-rate cache (12 h TTL, keyed by base currency) |
+| `$HERMES_HOME/scripts/hermes-subscriptions-reminders.py` | Generated cron shim that calls `notifications_cli` (managed by the plugin) |
 
 Writes go through `write_json_atomic` (temp file + fsync + `os.replace`). Reads tolerate missing,
 truncated or older-schema files; corrupt documents are quarantined as `*.corrupt` and defaults are

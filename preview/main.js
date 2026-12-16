@@ -82,6 +82,13 @@ const NAVIGATION = [
         icon: icons.Settings,
       },
       {
+        id: 'settings:notifications',
+        label: 'Notifications',
+        view: 'settings',
+        section: 'notifications',
+        icon: icons.Settings,
+      },
+      {
         id: 'settings:calendars',
         label: 'Calendars',
         view: 'settings',

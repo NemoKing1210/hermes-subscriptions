@@ -40,7 +40,11 @@
     "conflict_stale": "Çakışma yüklendiğinden beri değişti. Güncellenen değerleri inceleyin.",
     "network_error": "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
     "response_too_large": "Yanıt çok büyüktü.",
-    "unknown": "Bir şeyler ters gitti."
+    "unknown": "Bir şeyler ters gitti.",
+    "invalid_time": "Saat 00:00 ile 23:59 arasında SS:DD biçiminde olmalıdır.",
+    "invalid_target": "Telegram ana kanalını veya bir Telegram sohbetini seçin.",
+    "telegram_unavailable": "Telegram bildirimleri bu Hermes kurulumunda kullanılamıyor.",
+    "telegram_failed": "Telegram bildirimleri gönderilemedi veya planlanamadı."
   },
   "warnings": {
     "missing_amount": "“{name}” için tutar yok.",
@@ -426,5 +430,27 @@
   "settings_data": "Veriler",
   "settings_about": "Hakkında",
   "moreActions": "Daha fazla işlem",
-  "tabCalendar": "Takvim"
+  "tabCalendar": "Takvim",
+  "notify_test_message": "Hermes Subscriptions test bildirimi.",
+  "settings_notifications": "Bildirimler",
+  "telegram_title": "Telegram bildirimleri",
+  "telegram_statusHint": "Yaklaşan ücretleri her gün kontrol et ve Telegram’a gönder",
+  "telegram_enabled": "Hatırlatıcıları aç",
+  "telegram_enabledHint": "LLM jetonu harcamadan günlük Hermes cron kontrolü çalıştırır",
+  "telegram_disabled": "Kapalı",
+  "telegram_active": "Etkin",
+  "telegram_unavailableHint": "Hermes cron kullanılamıyor, bu yüzden burada Telegram hatırlatıcıları planlanamaz.",
+  "telegram_time": "Gönderim saati",
+  "telegram_timeHint": "Hermes saat diliminde yerel saat (SS:DD)",
+  "telegram_target": "Teslim sohbeti",
+  "telegram_targetHint": "Hermes Telegram ağ geçidini kullanır",
+  "telegram_homeChannel": "Telegram ana kanalı",
+  "telegram_sendTest": "Test mesajı gönder",
+  "telegram_testing": "Gönderiliyor…",
+  "telegram_testSent": "Test mesajı gönderildi",
+  "telegram_lastRun": "Son çalışma",
+  "telegram_nextRun": "Sonraki çalışma",
+  "telegram_never": "Asla",
+  "telegram_todayCount": "Bugünkü hatırlatıcılar: {count}",
+  "telegram_reminderHint": "Her aboneliğin hatırlatma günlerini ve ücret gününü kullanır; ödenmiş ve dondurulmuş abonelikler atlanır."
 }

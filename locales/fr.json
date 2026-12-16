@@ -40,7 +40,11 @@
     "conflict_stale": "Le conflit a changé depuis son chargement. Vérifiez les valeurs mises à jour.",
     "network_error": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
     "response_too_large": "La réponse était trop volumineuse.",
-    "unknown": "Une erreur s'est produite."
+    "unknown": "Une erreur s'est produite.",
+    "invalid_time": "L’heure doit être au format HH:MM entre 00:00 et 23:59.",
+    "invalid_target": "Choisissez le canal principal Telegram ou une discussion Telegram.",
+    "telegram_unavailable": "Les notifications Telegram ne sont pas disponibles dans cette installation de Hermes.",
+    "telegram_failed": "Impossible d’envoyer ou de planifier les notifications Telegram."
   },
   "warnings": {
     "missing_amount": "“{name}” n'a pas de montant.",
@@ -426,5 +430,27 @@
   "settings_data": "Données",
   "settings_about": "À propos",
   "moreActions": "Plus d’actions",
-  "tabCalendar": "Calendrier"
+  "tabCalendar": "Calendrier",
+  "notify_test_message": "Notification de test de Hermes Subscriptions.",
+  "settings_notifications": "Notifications",
+  "telegram_title": "Notifications Telegram",
+  "telegram_statusHint": "Vérifier chaque jour les prochains débits et les envoyer sur Telegram",
+  "telegram_enabled": "Activer les rappels",
+  "telegram_enabledHint": "Lance une vérification quotidienne Hermes cron sans consommer de jetons LLM",
+  "telegram_disabled": "Désactivé",
+  "telegram_active": "Actif",
+  "telegram_unavailableHint": "Hermes cron est indisponible, impossible de planifier les rappels Telegram ici.",
+  "telegram_time": "Heure d’envoi",
+  "telegram_timeHint": "Heure locale dans le fuseau horaire de Hermes (HH:MM)",
+  "telegram_target": "Discussion de livraison",
+  "telegram_targetHint": "Utilise la passerelle Telegram de Hermes",
+  "telegram_homeChannel": "Canal principal Telegram",
+  "telegram_sendTest": "Envoyer un message de test",
+  "telegram_testing": "Envoi…",
+  "telegram_testSent": "Message de test envoyé",
+  "telegram_lastRun": "Dernière exécution",
+  "telegram_nextRun": "Prochaine exécution",
+  "telegram_never": "Jamais",
+  "telegram_todayCount": "Rappels pour aujourd’hui : {count}",
+  "telegram_reminderHint": "Utilise les jours de rappel de chaque abonnement et le jour du débit ; les abonnements payés ou gelés sont ignorés."
 }

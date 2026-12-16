@@ -40,7 +40,11 @@
     "conflict_stale": "Il conflitto è cambiato da quando è stato caricato. Controlla i valori aggiornati.",
     "network_error": "Impossibile raggiungere il server. Controlla la connessione e riprova.",
     "response_too_large": "La risposta era troppo grande.",
-    "unknown": "Qualcosa è andato storto."
+    "unknown": "Qualcosa è andato storto.",
+    "invalid_time": "L’orario deve essere nel formato HH:MM tra 00:00 e 23:59.",
+    "invalid_target": "Scegli il canale principale di Telegram o una chat di Telegram.",
+    "telegram_unavailable": "Le notifiche Telegram non sono disponibili in questa installazione di Hermes.",
+    "telegram_failed": "Impossibile inviare o pianificare le notifiche Telegram."
   },
   "warnings": {
     "missing_amount": "“{name}” non ha un importo.",
@@ -426,5 +430,27 @@
   "settings_data": "Dati",
   "settings_about": "Informazioni",
   "moreActions": "Altre azioni",
-  "tabCalendar": "Calendario"
+  "tabCalendar": "Calendario",
+  "notify_test_message": "Notifica di prova da Hermes Subscriptions.",
+  "settings_notifications": "Notifiche",
+  "telegram_title": "Notifiche Telegram",
+  "telegram_statusHint": "Controlla ogni giorno gli addebiti imminenti e inviali su Telegram",
+  "telegram_enabled": "Abilita promemoria",
+  "telegram_enabledHint": "Esegue un controllo giornaliero di Hermes cron senza usare token LLM",
+  "telegram_disabled": "Spento",
+  "telegram_active": "Attivo",
+  "telegram_unavailableHint": "Hermes cron non è disponibile, quindi qui non puoi pianificare promemoria Telegram.",
+  "telegram_time": "Orario di invio",
+  "telegram_timeHint": "Ora locale nel fuso orario di Hermes (HH:MM)",
+  "telegram_target": "Chat di consegna",
+  "telegram_targetHint": "Usa il gateway Telegram di Hermes",
+  "telegram_homeChannel": "Canale principale di Telegram",
+  "telegram_sendTest": "Invia messaggio di prova",
+  "telegram_testing": "Invio…",
+  "telegram_testSent": "Messaggio di prova inviato",
+  "telegram_lastRun": "Ultima esecuzione",
+  "telegram_nextRun": "Prossima esecuzione",
+  "telegram_never": "Mai",
+  "telegram_todayCount": "Promemoria per oggi: {count}",
+  "telegram_reminderHint": "Usa i giorni di promemoria di ogni abbonamento e il giorno dell’addebito; abbonamenti pagati o congelati vengono saltati."
 }

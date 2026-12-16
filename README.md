@@ -15,11 +15,13 @@
 </p>
 
 Local-first subscriptions tracker for [Hermes](https://github.com/NemoKing1210/hermes-subscriptions):
-monthly and yearly totals, charts, reminders, paid-ahead marks, freezing, and an optional
-**Google Calendar** integration with three-way merge, import and conflict resolution.
+monthly and yearly totals, charts, reminders, paid-ahead marks, freezing, **Telegram** notifications
+through the Hermes gateway, and an optional **Google Calendar** integration with three-way merge,
+import and conflict resolution.
 
 Your subscriptions live in Hermes plugin data. Nothing leaves your machine unless you enable
-currency conversion or connect Google Calendar.
+currency conversion, connect Google Calendar, or turn on Telegram reminders through your Hermes
+gateway.
 
 ## Features
 
@@ -36,6 +38,8 @@ currency conversion or connect Google Calendar.
   conflicts field by field.
 - **Three-way merge** — base snapshots, automatic non-conflicting merges, explicit conflict queue
   with `Hermes wins` / `Calendar wins` / ask policy.
+- **Telegram reminders (optional)** — daily digest of upcoming charges delivered to your Telegram
+  home channel or a chosen chat through the Hermes gateway, scheduled as a no-agent Hermes cron job.
 - **Chat** — `/subscriptions` summary, `status`, `upcoming [days]`, `month [YYYY-MM]`, `sync`,
   `lang <code>` and search.
 - **14 languages** — English, Russian, Ukrainian, Spanish, Portuguese (Brazil), German, French,
@@ -82,9 +86,21 @@ automatically.
 | Section | What it controls |
 | --- | --- |
 | **General** | Base currency, converted totals, default tab, upcoming horizon, default reminder days, composer button |
+| **Notifications** | Telegram reminders: enable toggle, daily send time, delivery chat, status, test message |
 | **Calendars** | Google Calendar connection, OAuth client/token, calendar selection/creation, import, conflict and sync policy, sync now, disconnect |
 | **Data** | JSON/CSV export, exchange-rate cache, paths, diagnostics |
 | **About** | Version, repository, license, outbound hosts, data folder, diagnostics |
+
+## Telegram notifications
+
+Telegram reminders use the **Hermes gateway** — the plugin never stores a bot token or talks to the
+Telegram API directly. Open **Settings → Plugins → Subscriptions → Notifications**, choose the send
+time and delivery chat (default: the configured Telegram home channel), and enable reminders.
+The plugin installs a small script shim in `~/.hermes/scripts/` and registers a daily Hermes cron
+job in no-agent mode; its stdout is delivered verbatim by the gateway (no LLM tokens are spent).
+The digest includes each subscription's reminder days plus the charge day, and skips paid and frozen
+subscriptions. Use **Send test message** to check delivery. The Hermes gateway must be running for
+cron jobs to fire.
 
 ## Calendar integration
 
@@ -120,7 +136,9 @@ The plugin talks only to these hosts, and only when needed:
 Subscriptions, settings, tokens and sync state stay in
 `~/.hermes/plugin-data/hermes-subscriptions/` (or the active profile's data directory). Google
 credentials are stored in `integrations/google/credentials.json` with owner-only permissions where
-supported and are never returned by APIs, logs or diagnostics. See [SECURITY.md](SECURITY.md).
+supported and are never returned by APIs, logs or diagnostics. Telegram reminders reuse the
+Hermes gateway's Telegram configuration; the plugin stores only the target name, time and enabled
+flag. See [SECURITY.md](SECURITY.md).
 
 ## Chat
 

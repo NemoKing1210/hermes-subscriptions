@@ -14,7 +14,7 @@ from hermes_subscriptions.errors import PluginError
 
 def test_default_config_shape():
     assert DEFAULT_CONFIG == {
-        "version": 1,
+        "version": 2,
         "general": {
             "baseCurrency": "auto",
             "convert": True,
@@ -23,8 +23,15 @@ def test_default_config_shape():
             "defaultRemindDays": [3, 1],
             "chatButton": True,
         },
+        "notifications": {
+            "telegram": {
+                "enabled": False,
+                "time": "09:00",
+                "target": "telegram",
+            },
+        },
     }
-    assert CONFIG_VERSION == 1
+    assert CONFIG_VERSION == 2
     assert normalize_config({}) == DEFAULT_CONFIG
 
 
@@ -44,7 +51,7 @@ def test_normalize_config_clamps_and_drops_unknowns():
             "other": {"x": 1},
         }
     )
-    assert config["version"] == 1
+    assert config["version"] == 2
     assert config["general"]["baseCurrency"] == "EUR"
     assert config["general"]["convert"] is True
     assert config["general"]["defaultTab"] == "overview"
@@ -69,7 +76,7 @@ def test_save_config_merges_nested_general_and_roundtrips(tmp_path):
     assert updated["general"]["horizonDays"] == 90
     assert load_config(path) == updated
     on_disk = json.loads(path.read_text(encoding="utf-8"))
-    assert on_disk["version"] == 1
+    assert on_disk["version"] == 2
 
 
 def test_corrupt_config_returns_defaults_and_quarantines(tmp_path):

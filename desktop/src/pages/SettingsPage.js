@@ -22,9 +22,11 @@ import { AboutSection } from './settings/AboutSection.js'
 import { CalendarsSection } from './settings/CalendarsSection.js'
 import { DataSection } from './settings/DataSection.js'
 import { GeneralSection } from './settings/GeneralSection.js'
+import { NotificationsSection } from './settings/NotificationsSection.js'
 
 const TITLES = {
   general: 'settings_general',
+  notifications: 'settings_notifications',
   calendars: 'settings_calendars',
   data: 'settings_data',
   about: 'settings_about',
@@ -93,6 +95,7 @@ export function SettingsPage({ section = 'general', ctx }) {
       })
     }
     const shared = { api, config: config.data, t, ctx, save }
+    if (activeSection === 'notifications') return jsx(NotificationsSection, shared)
     if (activeSection === 'calendars') return jsx(CalendarsSection, shared)
     if (activeSection === 'data') return jsx(DataSection, shared)
     if (activeSection === 'about') return jsx(AboutSection, shared)

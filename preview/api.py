@@ -68,6 +68,44 @@ class OfflineHttp:
         raise error("fx_unavailable", status=502)
 
 
+class PreviewTelegramBridge:
+    """In-memory Hermes Telegram bridge double for the preview sandbox."""
+
+    def __init__(self):
+        self.job = None
+
+    def status(self) -> dict:
+        return {
+            "provider": "telegram",
+            "available": True,
+            "job": dict(self.job) if self.job else None,
+            "targets": [{"id": "telegram:1144568245", "name": "Preview chat", "type": "dm"}],
+            "gateway": {"running": True, "connected": True, "state": "connected"},
+            "script": "hermes-subscriptions-reminders.py",
+        }
+
+    def sync_job(self, time_value: str, target: str) -> dict:
+        self.job = {
+            "id": "preview-telegram-job",
+            "name": "hermes-subscriptions-telegram",
+            "enabled": True,
+            "state": "scheduled",
+            "deliver": target,
+            "next_run_at": f"2026-12-16T{time_value}:00Z",
+            "last_run_at": None,
+            "last_status": None,
+        }
+        return dict(self.job)
+
+    def remove_job(self) -> bool:
+        removed = self.job is not None
+        self.job = None
+        return removed
+
+    def send(self, _target: str, _message: str) -> dict:
+        return {"ok": True}
+
+
 class PreviewProvider:
     """Minimal provider stub so Service never touches Google or the network."""
 
@@ -559,7 +597,7 @@ class PreviewBackend:
                 encoding="utf-8",
             )
             config = {
-                "version": 1,
+                "version": 2,
                 "general": {
                     "baseCurrency": "auto",
                     "convert": True,
@@ -567,6 +605,13 @@ class PreviewBackend:
                     "horizonDays": 30,
                     "defaultRemindDays": [3, 1],
                     "chatButton": True,
+                },
+                "notifications": {
+                    "telegram": {
+                        "enabled": False,
+                        "time": "09:00",
+                        "target": "telegram",
+                    }
                 },
             }
             (self.data_dir / "config.json").write_text(
@@ -588,6 +633,7 @@ class PreviewBackend:
                 self.data_dir,
                 http_client=OfflineHttp(),
                 provider_factory=lambda _service: PreviewProvider(),
+                telegram_bridge=PreviewTelegramBridge(),
             )
 
     # -- Google simulated responses ---------------------------------------
@@ -996,6 +1042,12 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
         return service.clear_cache(kind)
     if method == "GET" and path == "/diagnostics":
         return service.diagnostics()
+    if method == "GET" and path == "/integrations/telegram":
+        return service.telegram_status()
+    if method == "POST" and path == "/integrations/telegram":
+        return service.update_telegram(body if isinstance(body, dict) else {})
+    if method == "POST" and path == "/integrations/telegram/test":
+        return service.send_telegram_test()
     if path == "/integrations/google" and method == "GET":
         return backend.google_status()
     if method == "POST" and path == "/integrations/google/client":

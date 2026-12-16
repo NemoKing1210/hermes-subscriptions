@@ -40,7 +40,11 @@
     "conflict_stale": "加载后冲突已更改。请查看更新后的值。",
     "network_error": "无法连接到服务器。请检查网络连接并重试。",
     "response_too_large": "响应内容过大。",
-    "unknown": "出现了一些问题。"
+    "unknown": "出现了一些问题。",
+    "invalid_time": "时间必须采用 HH:MM 格式，范围为 00:00 到 23:59。",
+    "invalid_target": "请选择 Telegram 主频道或一个 Telegram 聊天。",
+    "telegram_unavailable": "此 Hermes 安装中无法使用 Telegram 通知。",
+    "telegram_failed": "无法发送或安排 Telegram 通知。"
   },
   "warnings": {
     "missing_amount": "“{name}”没有金额。",
@@ -426,5 +430,27 @@
   "settings_data": "数据",
   "settings_about": "关于",
   "moreActions": "更多操作",
-  "tabCalendar": "日历"
+  "tabCalendar": "日历",
+  "notify_test_message": "来自 Hermes Subscriptions 的测试通知。",
+  "settings_notifications": "通知",
+  "telegram_title": "Telegram 通知",
+  "telegram_statusHint": "每天检查即将扣款的订阅并发送到 Telegram",
+  "telegram_enabled": "启用提醒",
+  "telegram_enabledHint": "运行每日 Hermes cron 检查，不消耗 LLM 令牌",
+  "telegram_disabled": "关闭",
+  "telegram_active": "已启用",
+  "telegram_unavailableHint": "Hermes cron 不可用，因此无法在此安排 Telegram 提醒。",
+  "telegram_time": "发送时间",
+  "telegram_timeHint": "Hermes 时区的本地时间（HH:MM）",
+  "telegram_target": "接收聊天",
+  "telegram_targetHint": "使用 Hermes 的 Telegram 网关",
+  "telegram_homeChannel": "Telegram 主频道",
+  "telegram_sendTest": "发送测试消息",
+  "telegram_testing": "发送中…",
+  "telegram_testSent": "测试消息已发送",
+  "telegram_lastRun": "上次运行",
+  "telegram_nextRun": "下次运行",
+  "telegram_never": "从未",
+  "telegram_todayCount": "今日提醒：{count}",
+  "telegram_reminderHint": "使用每个订阅的提醒天数和扣款日；已支付和已冻结的订阅会被跳过。"
 }

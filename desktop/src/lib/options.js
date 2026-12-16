@@ -1,3 +1,3 @@
 export const AUTO_SYNC = ['off', '6h', 'daily', 'weekly']
 export const CONFLICT_POLICIES = ['ask', 'local', 'remote']
-export const SETTINGS_SECTIONS = ['general', 'calendars', 'data', 'about']
+export const SETTINGS_SECTIONS = ['general', 'notifications', 'calendars', 'data', 'about']

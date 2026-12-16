@@ -1,0 +1,148 @@
+import { Badge, Button, Input, ListRow, ToggleRow, host, queryClient, useQuery } from '@hermes/plugin-sdk'
+import { useEffect, useState } from 'react'
+import { jsx, jsxs } from 'react/jsx-runtime'
+import { getApi } from '../../api.js'
+import { Notice, Section } from '../../components/ui.js'
+import { ID } from '../../const.js'
+import { errorText } from '../../lib/ui.js'
+import { select } from './controls.js'
+
+const TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/
+
+export function NotificationsSection({ t }) {
+  const api = getApi()
+  const status = useQuery({
+    queryKey: [ID, 'telegram'],
+    queryFn: () => api.telegramStatus(),
+    staleTime: 5_000,
+  })
+  const data = status.data
+  const [timeDraft, setTimeDraft] = useState(data?.time ?? '09:00')
+  const [testing, setTesting] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (data?.time) setTimeDraft(data.time)
+  }, [data?.time])
+
+  const save = async (patch) => {
+    setError('')
+    try {
+      const updated = await api.saveTelegram(patch)
+      queryClient.setQueryData?.([ID, 'telegram'], updated)
+      await queryClient.invalidateQueries?.({ queryKey: [ID, 'config'] })
+    } catch (err) {
+      setError(errorText(t, err))
+      await queryClient.invalidateQueries?.({ queryKey: [ID, 'telegram'] })
+    }
+  }
+
+  const commitTime = () => {
+    const next = String(timeDraft || '').trim()
+    if (!TIME_RE.test(next)) {
+      setTimeDraft(data?.time ?? '09:00')
+      return
+    }
+    if (next !== data?.time) void save({ time: next })
+  }
+
+  const sendTest = async () => {
+    setError('')
+    setTesting(true)
+    try {
+      await api.sendTelegramTest()
+      host.notify({ kind: 'info', message: t('telegram_testSent') })
+    } catch (err) {
+      setError(errorText(t, err))
+    } finally {
+      setTesting(false)
+    }
+  }
+
+  const targets = Array.isArray(data?.targets) ? data.targets : []
+  const currentTarget = data?.target ?? 'telegram'
+  const options = [['telegram', t('telegram_homeChannel')]]
+  for (const target of targets) {
+    if (target?.id && target.id !== 'telegram') {
+      options.push([target.id, target.name || target.id])
+    }
+  }
+  if (!options.some(([value]) => value === currentTarget)) {
+    options.push([currentTarget, currentTarget])
+  }
+
+  const job = data?.job
+  const active = Boolean(data?.enabled && job && job.enabled !== false)
+  const lastRun = job?.last_run_at
+    ? `${job.last_run_at}${job.last_status ? ` · ${job.last_status}` : ''}`
+    : t('telegram_never')
+  const nextRun = job?.next_run_at || t('telegram_never')
+
+  return jsxs('div', {
+    className: 'hs-stack',
+    style: { gap: 24 },
+    children: [
+      jsx(Section, {
+        meta: jsx(Badge, {
+          variant: active ? 'success' : 'muted',
+          children: active ? t('telegram_active') : t('telegram_disabled'),
+        }),
+        title: t('telegram_title'),
+        hint: t('telegram_statusHint'),
+        children: jsxs('div', {
+          className: 'hs-settings-section',
+          children: [
+            data && data.available === false
+              ? jsx(Notice, { tone: 'warn', children: t('telegram_unavailableHint') })
+              : null,
+            jsx(ToggleRow, {
+              checked: Boolean(data?.enabled),
+              description: t('telegram_enabledHint'),
+              label: t('telegram_enabled'),
+              onChange: (value) => void save({ enabled: !!value }),
+            }),
+            jsx(ListRow, {
+              title: t('telegram_time'),
+              description: t('telegram_timeHint'),
+              action: jsx(Input, {
+                type: 'time',
+                className: 'hs-input--num',
+                value: timeDraft,
+                onChange: (event) => setTimeDraft(String(event.target.value || '')),
+                onBlur: commitTime,
+              }),
+            }),
+            jsx(ListRow, {
+              title: t('telegram_target'),
+              description: t('telegram_targetHint'),
+              action: select(currentTarget, options, (value) => void save({ target: value })),
+            }),
+            jsx(ListRow, {
+              title: t('telegram_todayCount', { count: data?.today_count ?? 0 }),
+              description: t('telegram_reminderHint'),
+            }),
+            jsx(ListRow, {
+              title: t('telegram_lastRun'),
+              description: lastRun,
+            }),
+            jsx(ListRow, {
+              title: t('telegram_nextRun'),
+              description: nextRun,
+            }),
+            jsx('div', {
+              className: 'hs-toolbar',
+              children: jsx(Button, {
+                onClick: () => void sendTest(),
+                disabled: testing || (data && data.available === false),
+                size: 'xs',
+                variant: 'secondary',
+                children: testing ? t('telegram_testing') : t('telegram_sendTest'),
+              }),
+            }),
+          ].filter(Boolean),
+        }),
+      }),
+      error ? jsx('p', { className: 'hs-error', role: 'alert', children: error }) : null,
+    ].filter(Boolean),
+  })
+}

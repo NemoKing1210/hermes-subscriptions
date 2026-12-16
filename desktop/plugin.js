@@ -1,18 +1,18 @@
 // desktop/src/index.js
 import {
-  Button as Button19,
+  Button as Button20,
   COMPOSER_AREAS,
   PALETTE_AREA,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
   Tip as Tip6,
   TRANSCRIPT_DIRECTIVE_AREA,
-  host as host10,
+  host as host11,
   icons as icons8,
   usePluginI18n as usePluginI18n3,
-  useQuery as useQuery13
+  useQuery as useQuery14
 } from "@hermes/plugin-sdk";
-import { jsx as jsx32 } from "react/jsx-runtime";
+import { jsx as jsx33 } from "react/jsx-runtime";
 
 // desktop/src/const.js
 var ID = "hermes-subscriptions";
@@ -108,6 +108,9 @@ function createApi(rest) {
     clearCache: (kind) => post("/cache/clear", { kind }),
     exportUrl: (format2 = "json") => `${EXPORT_BASE_URL}/export?format=${encodeURIComponent(format2)}`,
     diagnostics: () => get("/diagnostics"),
+    telegramStatus: () => get("/integrations/telegram"),
+    saveTelegram: (body) => post("/integrations/telegram", body),
+    sendTelegramTest: () => post("/integrations/telegram/test"),
     googleStatus: () => get("/integrations/google"),
     saveGoogleClient: (body) => post("/integrations/google/client", body),
     saveGoogleToken: (body) => post("/integrations/google/token", body),
@@ -173,7 +176,11 @@ var ar_default = {
     conflict_stale: "تغيّر التعارض منذ تحميله. راجع القيم المحدثة.",
     network_error: "تعذر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.",
     response_too_large: "كانت الاستجابة كبيرة جداً.",
-    unknown: "حدث خطأ ما."
+    unknown: "حدث خطأ ما.",
+    invalid_time: "يجب أن يكون الوقت بصيغة HH:MM بين 00:00 و23:59.",
+    invalid_target: "اختر القناة الرئيسية لـ Telegram أو محادثة Telegram.",
+    telegram_unavailable: "إشعارات Telegram غير متاحة في تثبيت Hermes هذا.",
+    telegram_failed: "تعذّر إرسال إشعارات Telegram أو جدولتها."
   },
   warnings: {
     missing_amount: "لا يحتوي «{name}» على مبلغ.",
@@ -559,7 +566,29 @@ var ar_default = {
   settings_data: "البيانات",
   settings_about: "حول",
   moreActions: "المزيد من الإجراءات",
-  tabCalendar: "التقويم"
+  tabCalendar: "التقويم",
+  notify_test_message: "إشعار تجريبي من Hermes Subscriptions.",
+  settings_notifications: "الإشعارات",
+  telegram_title: "إشعارات Telegram",
+  telegram_statusHint: "تحقق يوميًا من الرسوم القادمة وأرسلها إلى Telegram",
+  telegram_enabled: "تفعيل التذكيرات",
+  telegram_enabledHint: "يشغّل فحص Hermes cron اليومي دون استهلاك رموز LLM",
+  telegram_disabled: "متوقف",
+  telegram_active: "نشط",
+  telegram_unavailableHint: "Hermes cron غير متاح، لذا لا يمكن جدولة تذكيرات Telegram هنا.",
+  telegram_time: "وقت الإرسال",
+  telegram_timeHint: "الوقت المحلي في المنطقة الزمنية لـ Hermes (HH:MM)",
+  telegram_target: "محادثة التسليم",
+  telegram_targetHint: "يستخدم بوابة Telegram في Hermes",
+  telegram_homeChannel: "القناة الرئيسية لـ Telegram",
+  telegram_sendTest: "إرسال رسالة تجريبية",
+  telegram_testing: "جارٍ الإرسال…",
+  telegram_testSent: "تم إرسال الرسالة التجريبية",
+  telegram_lastRun: "آخر تشغيل",
+  telegram_nextRun: "التشغيل التالي",
+  telegram_never: "أبدًا",
+  telegram_todayCount: "التذكيرات اليوم: {count}",
+  telegram_reminderHint: "يستخدم أيام التذكير لكل اشتراك ويوم الخصم؛ يتم تخطي الاشتراكات المدفوعة والمجمّدة."
 };
 
 // locales/de.json
@@ -605,7 +634,11 @@ var de_default = {
     conflict_stale: "Der Konflikt wurde seit dem Laden geändert. Prüfe die aktualisierten Werte.",
     network_error: "Der Server konnte nicht erreicht werden. Prüfe deine Verbindung und versuche es erneut.",
     response_too_large: "Die Antwort war zu groß.",
-    unknown: "Etwas ist schiefgelaufen."
+    unknown: "Etwas ist schiefgelaufen.",
+    invalid_time: "Die Uhrzeit muss im Format HH:MM zwischen 00:00 und 23:59 sein.",
+    invalid_target: "Wähle den Telegram-Home-Channel oder einen Telegram-Chat.",
+    telegram_unavailable: "Telegram-Benachrichtigungen sind in dieser Hermes-Installation nicht verfügbar.",
+    telegram_failed: "Telegram-Benachrichtigungen konnten nicht gesendet oder geplant werden."
   },
   warnings: {
     missing_amount: "„{name}“ hat keinen Betrag.",
@@ -991,7 +1024,29 @@ var de_default = {
   settings_data: "Daten",
   settings_about: "Über",
   moreActions: "Weitere Aktionen",
-  tabCalendar: "Kalender"
+  tabCalendar: "Kalender",
+  notify_test_message: "Testbenachrichtigung von Hermes Subscriptions.",
+  settings_notifications: "Benachrichtigungen",
+  telegram_title: "Telegram-Benachrichtigungen",
+  telegram_statusHint: "Täglich anstehende Belastungen prüfen und an Telegram senden",
+  telegram_enabled: "Erinnerungen aktivieren",
+  telegram_enabledHint: "Führt täglich eine Hermes-cron-Prüfung ohne LLM-Tokens aus",
+  telegram_disabled: "Aus",
+  telegram_active: "Aktiv",
+  telegram_unavailableHint: "Hermes cron ist nicht verfügbar, daher können hier keine Telegram-Erinnerungen geplant werden.",
+  telegram_time: "Sendezeit",
+  telegram_timeHint: "Ortszeit in der Hermes-Zeitzone (HH:MM)",
+  telegram_target: "Ziel-Chat",
+  telegram_targetHint: "Nutzt das Telegram-Gateway von Hermes",
+  telegram_homeChannel: "Telegram-Home-Channel",
+  telegram_sendTest: "Testnachricht senden",
+  telegram_testing: "Wird gesendet…",
+  telegram_testSent: "Testnachricht gesendet",
+  telegram_lastRun: "Letzter Lauf",
+  telegram_nextRun: "Nächster Lauf",
+  telegram_never: "Nie",
+  telegram_todayCount: "Heute fällige Erinnerungen: {count}",
+  telegram_reminderHint: "Nutzt die Erinnerungstage und den Belastungstag jeder Subscription; bezahlte und eingefrorene Abos werden übersprungen."
 };
 
 // locales/en.json
@@ -1037,7 +1092,11 @@ var en_default = {
     conflict_stale: "The conflict changed since it was loaded. Review the updated values.",
     network_error: "Could not reach the server. Check your connection and try again.",
     response_too_large: "The response was too large.",
-    unknown: "Something went wrong."
+    unknown: "Something went wrong.",
+    invalid_time: "Time must be in HH:MM format between 00:00 and 23:59.",
+    invalid_target: "Choose the Telegram home channel or a Telegram chat.",
+    telegram_unavailable: "Telegram notifications are unavailable in this Hermes install.",
+    telegram_failed: "Could not send or schedule Telegram notifications."
   },
   warnings: {
     missing_amount: "“{name}” has no amount.",
@@ -1423,7 +1482,29 @@ var en_default = {
   settings_data: "Data",
   settings_about: "About",
   moreActions: "More actions",
-  tabCalendar: "Calendar"
+  tabCalendar: "Calendar",
+  notify_test_message: "Test notification from Hermes Subscriptions.",
+  settings_notifications: "Notifications",
+  telegram_title: "Telegram notifications",
+  telegram_statusHint: "Check upcoming charges every day and send them to Telegram",
+  telegram_enabled: "Enable reminders",
+  telegram_enabledHint: "Runs a daily Hermes cron check with no LLM tokens",
+  telegram_disabled: "Off",
+  telegram_active: "Active",
+  telegram_unavailableHint: "Hermes cron is unavailable, so Telegram reminders cannot be scheduled here.",
+  telegram_time: "Send time",
+  telegram_timeHint: "Local time in the Hermes timezone (HH:MM)",
+  telegram_target: "Delivery chat",
+  telegram_targetHint: "Uses the Hermes Telegram gateway",
+  telegram_homeChannel: "Telegram home channel",
+  telegram_sendTest: "Send test message",
+  telegram_testing: "Sending…",
+  telegram_testSent: "Test message sent",
+  telegram_lastRun: "Last run",
+  telegram_nextRun: "Next run",
+  telegram_never: "Never",
+  telegram_todayCount: "Reminders due today: {count}",
+  telegram_reminderHint: "Uses each subscription’s reminder days and the charge day; paid and frozen subscriptions are skipped."
 };
 
 // locales/es.json
@@ -1469,7 +1550,11 @@ var es_default = {
     conflict_stale: "El conflicto cambió desde que se cargó. Revisa los valores actualizados.",
     network_error: "No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
     response_too_large: "La respuesta era demasiado grande.",
-    unknown: "Algo salió mal."
+    unknown: "Algo salió mal.",
+    invalid_time: "La hora debe tener el formato HH:MM entre 00:00 y 23:59.",
+    invalid_target: "Elige el canal principal de Telegram o un chat de Telegram.",
+    telegram_unavailable: "Las notificaciones de Telegram no están disponibles en esta instalación de Hermes.",
+    telegram_failed: "No se pudieron enviar o programar las notificaciones de Telegram."
   },
   warnings: {
     missing_amount: "“{name}” no tiene importe.",
@@ -1855,7 +1940,29 @@ var es_default = {
   settings_data: "Datos",
   settings_about: "Acerca de",
   moreActions: "Más acciones",
-  tabCalendar: "Calendario"
+  tabCalendar: "Calendario",
+  notify_test_message: "Notificación de prueba de Hermes Subscriptions.",
+  settings_notifications: "Notificaciones",
+  telegram_title: "Notificaciones de Telegram",
+  telegram_statusHint: "Revisa cada día los próximos cargos y envíalos a Telegram",
+  telegram_enabled: "Activar recordatorios",
+  telegram_enabledHint: "Ejecuta una comprobación diaria de Hermes cron sin usar tokens del LLM",
+  telegram_disabled: "Desactivado",
+  telegram_active: "Activo",
+  telegram_unavailableHint: "Hermes cron no está disponible, así que no se pueden programar recordatorios de Telegram aquí.",
+  telegram_time: "Hora de envío",
+  telegram_timeHint: "Hora local en la zona horaria de Hermes (HH:MM)",
+  telegram_target: "Chat de entrega",
+  telegram_targetHint: "Usa la pasarela de Telegram de Hermes",
+  telegram_homeChannel: "Canal principal de Telegram",
+  telegram_sendTest: "Enviar mensaje de prueba",
+  telegram_testing: "Enviando…",
+  telegram_testSent: "Mensaje de prueba enviado",
+  telegram_lastRun: "Última ejecución",
+  telegram_nextRun: "Próxima ejecución",
+  telegram_never: "Nunca",
+  telegram_todayCount: "Recordatorios para hoy: {count}",
+  telegram_reminderHint: "Usa los días de recordatorio de cada suscripción y el día del cargo; las suscripciones pagadas o congeladas se omiten."
 };
 
 // locales/fr.json
@@ -1901,7 +2008,11 @@ var fr_default = {
     conflict_stale: "Le conflit a changé depuis son chargement. Vérifiez les valeurs mises à jour.",
     network_error: "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
     response_too_large: "La réponse était trop volumineuse.",
-    unknown: "Une erreur s'est produite."
+    unknown: "Une erreur s'est produite.",
+    invalid_time: "L’heure doit être au format HH:MM entre 00:00 et 23:59.",
+    invalid_target: "Choisissez le canal principal Telegram ou une discussion Telegram.",
+    telegram_unavailable: "Les notifications Telegram ne sont pas disponibles dans cette installation de Hermes.",
+    telegram_failed: "Impossible d’envoyer ou de planifier les notifications Telegram."
   },
   warnings: {
     missing_amount: "“{name}” n'a pas de montant.",
@@ -2287,7 +2398,29 @@ var fr_default = {
   settings_data: "Données",
   settings_about: "À propos",
   moreActions: "Plus d’actions",
-  tabCalendar: "Calendrier"
+  tabCalendar: "Calendrier",
+  notify_test_message: "Notification de test de Hermes Subscriptions.",
+  settings_notifications: "Notifications",
+  telegram_title: "Notifications Telegram",
+  telegram_statusHint: "Vérifier chaque jour les prochains débits et les envoyer sur Telegram",
+  telegram_enabled: "Activer les rappels",
+  telegram_enabledHint: "Lance une vérification quotidienne Hermes cron sans consommer de jetons LLM",
+  telegram_disabled: "Désactivé",
+  telegram_active: "Actif",
+  telegram_unavailableHint: "Hermes cron est indisponible, impossible de planifier les rappels Telegram ici.",
+  telegram_time: "Heure d’envoi",
+  telegram_timeHint: "Heure locale dans le fuseau horaire de Hermes (HH:MM)",
+  telegram_target: "Discussion de livraison",
+  telegram_targetHint: "Utilise la passerelle Telegram de Hermes",
+  telegram_homeChannel: "Canal principal Telegram",
+  telegram_sendTest: "Envoyer un message de test",
+  telegram_testing: "Envoi…",
+  telegram_testSent: "Message de test envoyé",
+  telegram_lastRun: "Dernière exécution",
+  telegram_nextRun: "Prochaine exécution",
+  telegram_never: "Jamais",
+  telegram_todayCount: "Rappels pour aujourd’hui : {count}",
+  telegram_reminderHint: "Utilise les jours de rappel de chaque abonnement et le jour du débit ; les abonnements payés ou gelés sont ignorés."
 };
 
 // locales/it.json
@@ -2333,7 +2466,11 @@ var it_default = {
     conflict_stale: "Il conflitto è cambiato da quando è stato caricato. Controlla i valori aggiornati.",
     network_error: "Impossibile raggiungere il server. Controlla la connessione e riprova.",
     response_too_large: "La risposta era troppo grande.",
-    unknown: "Qualcosa è andato storto."
+    unknown: "Qualcosa è andato storto.",
+    invalid_time: "L’orario deve essere nel formato HH:MM tra 00:00 e 23:59.",
+    invalid_target: "Scegli il canale principale di Telegram o una chat di Telegram.",
+    telegram_unavailable: "Le notifiche Telegram non sono disponibili in questa installazione di Hermes.",
+    telegram_failed: "Impossibile inviare o pianificare le notifiche Telegram."
   },
   warnings: {
     missing_amount: "“{name}” non ha un importo.",
@@ -2719,7 +2856,29 @@ var it_default = {
   settings_data: "Dati",
   settings_about: "Informazioni",
   moreActions: "Altre azioni",
-  tabCalendar: "Calendario"
+  tabCalendar: "Calendario",
+  notify_test_message: "Notifica di prova da Hermes Subscriptions.",
+  settings_notifications: "Notifiche",
+  telegram_title: "Notifiche Telegram",
+  telegram_statusHint: "Controlla ogni giorno gli addebiti imminenti e inviali su Telegram",
+  telegram_enabled: "Abilita promemoria",
+  telegram_enabledHint: "Esegue un controllo giornaliero di Hermes cron senza usare token LLM",
+  telegram_disabled: "Spento",
+  telegram_active: "Attivo",
+  telegram_unavailableHint: "Hermes cron non è disponibile, quindi qui non puoi pianificare promemoria Telegram.",
+  telegram_time: "Orario di invio",
+  telegram_timeHint: "Ora locale nel fuso orario di Hermes (HH:MM)",
+  telegram_target: "Chat di consegna",
+  telegram_targetHint: "Usa il gateway Telegram di Hermes",
+  telegram_homeChannel: "Canale principale di Telegram",
+  telegram_sendTest: "Invia messaggio di prova",
+  telegram_testing: "Invio…",
+  telegram_testSent: "Messaggio di prova inviato",
+  telegram_lastRun: "Ultima esecuzione",
+  telegram_nextRun: "Prossima esecuzione",
+  telegram_never: "Mai",
+  telegram_todayCount: "Promemoria per oggi: {count}",
+  telegram_reminderHint: "Usa i giorni di promemoria di ogni abbonamento e il giorno dell’addebito; abbonamenti pagati o congelati vengono saltati."
 };
 
 // locales/ja.json
@@ -2765,7 +2924,11 @@ var ja_default = {
     conflict_stale: "読み込み後に競合が変更されました。更新された値を確認してください。",
     network_error: "サーバーに接続できませんでした。接続を確認して再試行してください。",
     response_too_large: "応答が大きすぎます。",
-    unknown: "問題が発生しました。"
+    unknown: "問題が発生しました。",
+    invalid_time: "時刻は 00:00～23:59 の HH:MM 形式で入力してください。",
+    invalid_target: "Telegram のホームチャンネルまたはチャットを選択してください。",
+    telegram_unavailable: "この Hermes 環境では Telegram 通知を利用できません。",
+    telegram_failed: "Telegram 通知を送信または予約できませんでした。"
   },
   warnings: {
     missing_amount: "「{name}」に金額がありません。",
@@ -3151,7 +3314,29 @@ var ja_default = {
   settings_data: "データ",
   settings_about: "概要",
   moreActions: "その他の操作",
-  tabCalendar: "カレンダー"
+  tabCalendar: "カレンダー",
+  notify_test_message: "Hermes Subscriptions からのテスト通知です。",
+  settings_notifications: "通知",
+  telegram_title: "Telegram 通知",
+  telegram_statusHint: "毎日まもなくの請求を確認して Telegram に送信します",
+  telegram_enabled: "リマインダーを有効にする",
+  telegram_enabledHint: "LLM トークンを使わずに毎日 Hermes cron で確認します",
+  telegram_disabled: "オフ",
+  telegram_active: "有効",
+  telegram_unavailableHint: "Hermes cron を利用できないため、ここでは Telegram リマインダーを予約できません。",
+  telegram_time: "送信時刻",
+  telegram_timeHint: "Hermes のタイムゾーンでの現地時刻（HH:MM）",
+  telegram_target: "配信チャット",
+  telegram_targetHint: "Hermes の Telegram ゲートウェイを使用します",
+  telegram_homeChannel: "Telegram ホームチャンネル",
+  telegram_sendTest: "テストメッセージを送信",
+  telegram_testing: "送信中…",
+  telegram_testSent: "テストメッセージを送信しました",
+  telegram_lastRun: "前回の実行",
+  telegram_nextRun: "次回の実行",
+  telegram_never: "なし",
+  telegram_todayCount: "今日のリマインダー：{count}",
+  telegram_reminderHint: "各サブスクリプションのリマインダー日と請求日を使用します。支払い済みおよび凍結中のサブスクリプションはスキップされます。"
 };
 
 // locales/ko.json
@@ -3197,7 +3382,11 @@ var ko_default = {
     conflict_stale: "불러온 후 충돌이 변경되었습니다. 업데이트된 값을 검토하세요.",
     network_error: "서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
     response_too_large: "응답이 너무 큽니다.",
-    unknown: "문제가 발생했습니다."
+    unknown: "문제가 발생했습니다.",
+    invalid_time: "시간은 00:00~23:59 범위의 HH:MM 형식이어야 합니다.",
+    invalid_target: "Telegram 홈 채널 또는 Telegram 채팅을 선택하세요.",
+    telegram_unavailable: "이 Hermes 설치에서는 Telegram 알림을 사용할 수 없습니다.",
+    telegram_failed: "Telegram 알림을 보내거나 예약하지 못했습니다."
   },
   warnings: {
     missing_amount: "“{name}”에 금액이 없습니다.",
@@ -3583,7 +3772,29 @@ var ko_default = {
   settings_data: "데이터",
   settings_about: "정보",
   moreActions: "추가 작업",
-  tabCalendar: "캘린더"
+  tabCalendar: "캘린더",
+  notify_test_message: "Hermes Subscriptions의 테스트 알림입니다.",
+  settings_notifications: "알림",
+  telegram_title: "Telegram 알림",
+  telegram_statusHint: "매일 다가오는 결제를 확인해 Telegram으로 보냅니다",
+  telegram_enabled: "알림 켜기",
+  telegram_enabledHint: "LLM 토큰 없이 매일 Hermes cron으로 확인합니다",
+  telegram_disabled: "꺼짐",
+  telegram_active: "활성",
+  telegram_unavailableHint: "Hermes cron을 사용할 수 없어 여기서 Telegram 알림을 예약할 수 없습니다.",
+  telegram_time: "전송 시간",
+  telegram_timeHint: "Hermes 시간대의 현지 시간(HH:MM)",
+  telegram_target: "수신 채팅",
+  telegram_targetHint: "Hermes Telegram 게이트웨이를 사용합니다",
+  telegram_homeChannel: "Telegram 홈 채널",
+  telegram_sendTest: "테스트 메시지 보내기",
+  telegram_testing: "보내는 중…",
+  telegram_testSent: "테스트 메시지를 보냈습니다",
+  telegram_lastRun: "마지막 실행",
+  telegram_nextRun: "다음 실행",
+  telegram_never: "없음",
+  telegram_todayCount: "오늘의 알림: {count}",
+  telegram_reminderHint: "각 구독의 알림 일수와 결제일을 사용하며, 결제 완료 및 동결된 구독은 건너뜁니다."
 };
 
 // locales/pt.json
@@ -3629,7 +3840,11 @@ var pt_default = {
     conflict_stale: "O conflito mudou desde que foi carregado. Revise os valores atualizados.",
     network_error: "Não foi possível acessar o servidor. Verifique sua conexão e tente novamente.",
     response_too_large: "A resposta era muito grande.",
-    unknown: "Algo deu errado."
+    unknown: "Algo deu errado.",
+    invalid_time: "A hora deve estar no formato HH:MM entre 00:00 e 23:59.",
+    invalid_target: "Escolha o canal principal do Telegram ou um chat do Telegram.",
+    telegram_unavailable: "As notificações do Telegram não estão disponíveis nesta instalação do Hermes.",
+    telegram_failed: "Não foi possível enviar ou agendar as notificações do Telegram."
   },
   warnings: {
     missing_amount: "“{name}” não tem valor.",
@@ -4015,7 +4230,29 @@ var pt_default = {
   settings_data: "Dados",
   settings_about: "Sobre",
   moreActions: "Mais ações",
-  tabCalendar: "Calendário"
+  tabCalendar: "Calendário",
+  notify_test_message: "Notificação de teste do Hermes Subscriptions.",
+  settings_notifications: "Notificações",
+  telegram_title: "Notificações do Telegram",
+  telegram_statusHint: "Verifica diariamente as próximas cobranças e envia para o Telegram",
+  telegram_enabled: "Ativar lembretes",
+  telegram_enabledHint: "Executa uma verificação diária do Hermes cron sem gastar tokens do LLM",
+  telegram_disabled: "Desativado",
+  telegram_active: "Ativo",
+  telegram_unavailableHint: "O Hermes cron não está disponível, então não é possível agendar lembretes do Telegram aqui.",
+  telegram_time: "Hora de envio",
+  telegram_timeHint: "Hora local no fuso horário do Hermes (HH:MM)",
+  telegram_target: "Chat de entrega",
+  telegram_targetHint: "Usa o gateway do Telegram do Hermes",
+  telegram_homeChannel: "Canal principal do Telegram",
+  telegram_sendTest: "Enviar mensagem de teste",
+  telegram_testing: "Enviando…",
+  telegram_testSent: "Mensagem de teste enviada",
+  telegram_lastRun: "Última execução",
+  telegram_nextRun: "Próxima execução",
+  telegram_never: "Nunca",
+  telegram_todayCount: "Lembretes para hoje: {count}",
+  telegram_reminderHint: "Usa os dias de lembrete de cada assinatura e o dia da cobrança; assinaturas pagas ou congeladas são ignoradas."
 };
 
 // locales/ru.json
@@ -4061,7 +4298,11 @@ var ru_default = {
     conflict_stale: "Конфликт изменился после загрузки. Проверьте обновлённые значения.",
     network_error: "Не удалось связаться с сервером. Проверьте подключение и повторите попытку.",
     response_too_large: "Ответ слишком большой.",
-    unknown: "Что-то пошло не так."
+    unknown: "Что-то пошло не так.",
+    invalid_time: "Время должно быть в формате ЧЧ:ММ от 00:00 до 23:59.",
+    invalid_target: "Выберите домашний канал Telegram или чат Telegram.",
+    telegram_unavailable: "Уведомления Telegram недоступны в этой установке Hermes.",
+    telegram_failed: "Не удалось отправить или запланировать уведомления Telegram."
   },
   warnings: {
     missing_amount: "«{name}»: сумма не указана.",
@@ -4447,7 +4688,29 @@ var ru_default = {
   settings_data: "Данные",
   settings_about: "О программе",
   moreActions: "Ещё действия",
-  tabCalendar: "Календарь"
+  tabCalendar: "Календарь",
+  notify_test_message: "Тестовое уведомление от Hermes Subscriptions.",
+  settings_notifications: "Уведомления",
+  telegram_title: "Уведомления Telegram",
+  telegram_statusHint: "Ежедневно проверять ближайшие списания и отправлять их в Telegram",
+  telegram_enabled: "Включить напоминания",
+  telegram_enabledHint: "Запускает ежедневную проверку Hermes cron без расхода токенов LLM",
+  telegram_disabled: "Выкл.",
+  telegram_active: "Активно",
+  telegram_unavailableHint: "Hermes cron недоступен, поэтому здесь нельзя запланировать напоминания Telegram.",
+  telegram_time: "Время отправки",
+  telegram_timeHint: "Местное время в часовом поясе Hermes (ЧЧ:ММ)",
+  telegram_target: "Чат доставки",
+  telegram_targetHint: "Использует Telegram-шлюз Hermes",
+  telegram_homeChannel: "Домашний канал Telegram",
+  telegram_sendTest: "Отправить тестовое сообщение",
+  telegram_testing: "Отправка…",
+  telegram_testSent: "Тестовое сообщение отправлено",
+  telegram_lastRun: "Последний запуск",
+  telegram_nextRun: "Следующий запуск",
+  telegram_never: "Никогда",
+  telegram_todayCount: "Напоминаний на сегодня: {count}",
+  telegram_reminderHint: "Использует дни напоминаний каждой подписки и день списания; оплаченные и замороженные подписки пропускаются."
 };
 
 // locales/tr.json
@@ -4493,7 +4756,11 @@ var tr_default = {
     conflict_stale: "Çakışma yüklendiğinden beri değişti. Güncellenen değerleri inceleyin.",
     network_error: "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
     response_too_large: "Yanıt çok büyüktü.",
-    unknown: "Bir şeyler ters gitti."
+    unknown: "Bir şeyler ters gitti.",
+    invalid_time: "Saat 00:00 ile 23:59 arasında SS:DD biçiminde olmalıdır.",
+    invalid_target: "Telegram ana kanalını veya bir Telegram sohbetini seçin.",
+    telegram_unavailable: "Telegram bildirimleri bu Hermes kurulumunda kullanılamıyor.",
+    telegram_failed: "Telegram bildirimleri gönderilemedi veya planlanamadı."
   },
   warnings: {
     missing_amount: "“{name}” için tutar yok.",
@@ -4879,7 +5146,29 @@ var tr_default = {
   settings_data: "Veriler",
   settings_about: "Hakkında",
   moreActions: "Daha fazla işlem",
-  tabCalendar: "Takvim"
+  tabCalendar: "Takvim",
+  notify_test_message: "Hermes Subscriptions test bildirimi.",
+  settings_notifications: "Bildirimler",
+  telegram_title: "Telegram bildirimleri",
+  telegram_statusHint: "Yaklaşan ücretleri her gün kontrol et ve Telegram’a gönder",
+  telegram_enabled: "Hatırlatıcıları aç",
+  telegram_enabledHint: "LLM jetonu harcamadan günlük Hermes cron kontrolü çalıştırır",
+  telegram_disabled: "Kapalı",
+  telegram_active: "Etkin",
+  telegram_unavailableHint: "Hermes cron kullanılamıyor, bu yüzden burada Telegram hatırlatıcıları planlanamaz.",
+  telegram_time: "Gönderim saati",
+  telegram_timeHint: "Hermes saat diliminde yerel saat (SS:DD)",
+  telegram_target: "Teslim sohbeti",
+  telegram_targetHint: "Hermes Telegram ağ geçidini kullanır",
+  telegram_homeChannel: "Telegram ana kanalı",
+  telegram_sendTest: "Test mesajı gönder",
+  telegram_testing: "Gönderiliyor…",
+  telegram_testSent: "Test mesajı gönderildi",
+  telegram_lastRun: "Son çalışma",
+  telegram_nextRun: "Sonraki çalışma",
+  telegram_never: "Asla",
+  telegram_todayCount: "Bugünkü hatırlatıcılar: {count}",
+  telegram_reminderHint: "Her aboneliğin hatırlatma günlerini ve ücret gününü kullanır; ödenmiş ve dondurulmuş abonelikler atlanır."
 };
 
 // locales/uk.json
@@ -4925,7 +5214,11 @@ var uk_default = {
     conflict_stale: "Конфлікт змінився після завантаження. Перевірте оновлені значення.",
     network_error: "Не вдалося зв’язатися із сервером. Перевірте з’єднання та спробуйте ще раз.",
     response_too_large: "Відповідь завелика.",
-    unknown: "Щось пішло не так."
+    unknown: "Щось пішло не так.",
+    invalid_time: "Час має бути у форматі ГГ:ХХ від 00:00 до 23:59.",
+    invalid_target: "Виберіть домашній канал Telegram або чат Telegram.",
+    telegram_unavailable: "Сповіщення Telegram недоступні в цій установці Hermes.",
+    telegram_failed: "Не вдалося надіслати або запланувати сповіщення Telegram."
   },
   warnings: {
     missing_amount: "«{name}»: суму не вказано.",
@@ -5311,7 +5604,29 @@ var uk_default = {
   settings_data: "Дані",
   settings_about: "Про програму",
   moreActions: "Більше дій",
-  tabCalendar: "Календар"
+  tabCalendar: "Календар",
+  notify_test_message: "Тестове сповіщення від Hermes Subscriptions.",
+  settings_notifications: "Сповіщення",
+  telegram_title: "Сповіщення Telegram",
+  telegram_statusHint: "Щодня перевіряти найближчі списання та надсилати їх у Telegram",
+  telegram_enabled: "Увімкнути нагадування",
+  telegram_enabledHint: "Запускає щоденну перевірку Hermes cron без витрат токенів LLM",
+  telegram_disabled: "Вимк.",
+  telegram_active: "Активно",
+  telegram_unavailableHint: "Hermes cron недоступний, тому тут не можна запланувати нагадування Telegram.",
+  telegram_time: "Час надсилання",
+  telegram_timeHint: "Місцевий час у часовому поясі Hermes (ГГ:ХХ)",
+  telegram_target: "Чат доставки",
+  telegram_targetHint: "Використовує Telegram-шлюз Hermes",
+  telegram_homeChannel: "Домашній канал Telegram",
+  telegram_sendTest: "Надіслати тестове повідомлення",
+  telegram_testing: "Надсилання…",
+  telegram_testSent: "Тестове повідомлення надіслано",
+  telegram_lastRun: "Останній запуск",
+  telegram_nextRun: "Наступний запуск",
+  telegram_never: "Ніколи",
+  telegram_todayCount: "Нагадувань на сьогодні: {count}",
+  telegram_reminderHint: "Використовує дні нагадувань кожної підписки й день списання; оплачені та заморожені підписки пропускаються."
 };
 
 // locales/zh.json
@@ -5357,7 +5672,11 @@ var zh_default = {
     conflict_stale: "加载后冲突已更改。请查看更新后的值。",
     network_error: "无法连接到服务器。请检查网络连接并重试。",
     response_too_large: "响应内容过大。",
-    unknown: "出现了一些问题。"
+    unknown: "出现了一些问题。",
+    invalid_time: "时间必须采用 HH:MM 格式，范围为 00:00 到 23:59。",
+    invalid_target: "请选择 Telegram 主频道或一个 Telegram 聊天。",
+    telegram_unavailable: "此 Hermes 安装中无法使用 Telegram 通知。",
+    telegram_failed: "无法发送或安排 Telegram 通知。"
   },
   warnings: {
     missing_amount: "“{name}”没有金额。",
@@ -5743,7 +6062,29 @@ var zh_default = {
   settings_data: "数据",
   settings_about: "关于",
   moreActions: "更多操作",
-  tabCalendar: "日历"
+  tabCalendar: "日历",
+  notify_test_message: "来自 Hermes Subscriptions 的测试通知。",
+  settings_notifications: "通知",
+  telegram_title: "Telegram 通知",
+  telegram_statusHint: "每天检查即将扣款的订阅并发送到 Telegram",
+  telegram_enabled: "启用提醒",
+  telegram_enabledHint: "运行每日 Hermes cron 检查，不消耗 LLM 令牌",
+  telegram_disabled: "关闭",
+  telegram_active: "已启用",
+  telegram_unavailableHint: "Hermes cron 不可用，因此无法在此安排 Telegram 提醒。",
+  telegram_time: "发送时间",
+  telegram_timeHint: "Hermes 时区的本地时间（HH:MM）",
+  telegram_target: "接收聊天",
+  telegram_targetHint: "使用 Hermes 的 Telegram 网关",
+  telegram_homeChannel: "Telegram 主频道",
+  telegram_sendTest: "发送测试消息",
+  telegram_testing: "发送中…",
+  telegram_testSent: "测试消息已发送",
+  telegram_lastRun: "上次运行",
+  telegram_nextRun: "下次运行",
+  telegram_never: "从未",
+  telegram_todayCount: "今日提醒：{count}",
+  telegram_reminderHint: "使用每个订阅的提醒天数和扣款日；已支付和已冻结的订阅会被跳过。"
 };
 
 // locales/zh-hant.json
@@ -5789,7 +6130,11 @@ var zh_hant_default = {
     conflict_stale: "載入後衝突已變更。請檢視更新後的值。",
     network_error: "無法連線至伺服器。請檢查網路連線並重試。",
     response_too_large: "回應內容過大。",
-    unknown: "發生了一些問題。"
+    unknown: "發生了一些問題。",
+    invalid_time: "時間必須採用 HH:MM 格式，範圍為 00:00 到 23:59。",
+    invalid_target: "請選擇 Telegram 主要頻道或一個 Telegram 聊天。",
+    telegram_unavailable: "此 Hermes 安裝中無法使用 Telegram 通知。",
+    telegram_failed: "無法傳送或排程 Telegram 通知。"
   },
   warnings: {
     missing_amount: "“{name}”沒有金額。",
@@ -6175,7 +6520,29 @@ var zh_hant_default = {
   settings_data: "資料",
   settings_about: "關於",
   moreActions: "更多操作",
-  tabCalendar: "日曆"
+  tabCalendar: "日曆",
+  notify_test_message: "來自 Hermes Subscriptions 的測試通知。",
+  settings_notifications: "通知",
+  telegram_title: "Telegram 通知",
+  telegram_statusHint: "每天檢查即將扣款的訂閱並傳送到 Telegram",
+  telegram_enabled: "啟用提醒",
+  telegram_enabledHint: "執行每日 Hermes cron 檢查，不消耗 LLM 權杖",
+  telegram_disabled: "關閉",
+  telegram_active: "已啟用",
+  telegram_unavailableHint: "Hermes cron 無法使用，因此無法在此排程 Telegram 提醒。",
+  telegram_time: "傳送時間",
+  telegram_timeHint: "Hermes 時區的本地時間（HH:MM）",
+  telegram_target: "接收聊天",
+  telegram_targetHint: "使用 Hermes 的 Telegram 閘道",
+  telegram_homeChannel: "Telegram 主要頻道",
+  telegram_sendTest: "傳送測試訊息",
+  telegram_testing: "傳送中…",
+  telegram_testSent: "測試訊息已傳送",
+  telegram_lastRun: "上次執行",
+  telegram_nextRun: "下次執行",
+  telegram_never: "從未",
+  telegram_todayCount: "今日提醒：{count}",
+  telegram_reminderHint: "使用每個訂閱的提醒天數和扣款日；已付款和已凍結的訂閱會被略過。"
 };
 
 // desktop/src/i18n.js
@@ -6344,6 +6711,10 @@ var FALLBACK = {
   "errors.network_error": "Could not reach the server. Check your connection and try again.",
   "errors.response_too_large": "The response was too large.",
   "errors.unknown": "Something went wrong.",
+  "errors.invalid_time": "Time must be in HH:MM format between 00:00 and 23:59.",
+  "errors.invalid_target": "Choose the Telegram home channel or a Telegram chat.",
+  "errors.telegram_unavailable": "Telegram notifications are unavailable in this Hermes install.",
+  "errors.telegram_failed": "Could not send or schedule Telegram notifications.",
   "warnings.missing_amount": "“{name}” has no amount.",
   "warnings.reminder_unsupported": "Some reminder days cannot be stored in Google Calendar for “{name}”.",
   "warnings.duplicate_event": "Duplicate calendar event ignored ({subscriptionId}).",
@@ -6704,7 +7075,29 @@ var FALLBACK = {
   settings_general: "General",
   settings_calendars: "Calendars",
   settings_data: "Data",
-  settings_about: "About"
+  settings_about: "About",
+  notify_test_message: "Test notification from Hermes Subscriptions.",
+  settings_notifications: "Notifications",
+  telegram_title: "Telegram notifications",
+  telegram_statusHint: "Check upcoming charges every day and send them to Telegram",
+  telegram_enabled: "Enable reminders",
+  telegram_enabledHint: "Runs a daily Hermes cron check with no LLM tokens",
+  telegram_disabled: "Off",
+  telegram_active: "Active",
+  telegram_unavailableHint: "Hermes cron is unavailable, so Telegram reminders cannot be scheduled here.",
+  telegram_time: "Send time",
+  telegram_timeHint: "Local time in the Hermes timezone (HH:MM)",
+  telegram_target: "Delivery chat",
+  telegram_targetHint: "Uses the Hermes Telegram gateway",
+  telegram_homeChannel: "Telegram home channel",
+  telegram_sendTest: "Send test message",
+  telegram_testing: "Sending…",
+  telegram_testSent: "Test message sent",
+  telegram_lastRun: "Last run",
+  telegram_nextRun: "Next run",
+  telegram_never: "Never",
+  telegram_todayCount: "Reminders due today: {count}",
+  telegram_reminderHint: "Uses each subscription’s reminder days and the charge day; paid and frozen subscriptions are skipped."
 };
 function makeT(t) {
   const translate2 = typeof t === "function" ? t : () => "";
@@ -6754,9 +7147,9 @@ function errorText(t, error) {
   }
   return text || t("errors.unknown");
 }
-function toastError(host11, t, err) {
-  if (host11 && typeof host11.notify === "function") {
-    host11.notify({ kind: "error", message: errorText(t, err) });
+function toastError(host12, t, err) {
+  if (host12 && typeof host12.notify === "function") {
+    host12.notify({ kind: "error", message: errorText(t, err) });
   }
 }
 
@@ -9813,12 +10206,12 @@ import {
   Tabs as Tabs2,
   TabsList as TabsList2,
   TabsTrigger as TabsTrigger2,
-  queryClient as queryClient12,
+  queryClient as queryClient13,
   usePluginI18n as usePluginI18n2,
-  useQuery as useQuery12
+  useQuery as useQuery13
 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback2, useEffect as useEffect8, useRef as useRef2, useState as useState10 } from "react";
-import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
+import { useCallback as useCallback2, useEffect as useEffect9, useRef as useRef2, useState as useState11 } from "react";
+import { jsx as jsx32, jsxs as jsxs28 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
 function mergeDeep(base, patch) {
@@ -9836,7 +10229,7 @@ function mergeDeep(base, patch) {
 
 // desktop/src/lib/options.js
 var AUTO_SYNC = ["off", "6h", "daily", "weekly"];
-var SETTINGS_SECTIONS = ["general", "calendars", "data", "about"];
+var SETTINGS_SECTIONS = ["general", "notifications", "calendars", "data", "about"];
 
 // desktop/src/pages/settings/AboutSection.js
 import { Button as Button14, ListRow, host as host5, useQuery as useQuery6 } from "@hermes/plugin-sdk";
@@ -10688,21 +11081,154 @@ function GeneralSection({ config, save, t }) {
   });
 }
 
+// desktop/src/pages/settings/NotificationsSection.js
+import { Badge as Badge10, Button as Button19, Input as Input6, ListRow as ListRow8, ToggleRow as ToggleRow3, host as host10, queryClient as queryClient12, useQuery as useQuery12 } from "@hermes/plugin-sdk";
+import { useEffect as useEffect8, useState as useState10 } from "react";
+import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
+var TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+function NotificationsSection({ t }) {
+  const api = getApi();
+  const status = useQuery12({
+    queryKey: [ID, "telegram"],
+    queryFn: () => api.telegramStatus(),
+    staleTime: 5e3
+  });
+  const data = status.data;
+  const [timeDraft, setTimeDraft] = useState10(data?.time ?? "09:00");
+  const [testing, setTesting] = useState10(false);
+  const [error, setError] = useState10("");
+  useEffect8(() => {
+    if (data?.time) setTimeDraft(data.time);
+  }, [data?.time]);
+  const save = async (patch) => {
+    setError("");
+    try {
+      const updated = await api.saveTelegram(patch);
+      queryClient12.setQueryData?.([ID, "telegram"], updated);
+      await queryClient12.invalidateQueries?.({ queryKey: [ID, "config"] });
+    } catch (err) {
+      setError(errorText(t, err));
+      await queryClient12.invalidateQueries?.({ queryKey: [ID, "telegram"] });
+    }
+  };
+  const commitTime = () => {
+    const next = String(timeDraft || "").trim();
+    if (!TIME_RE.test(next)) {
+      setTimeDraft(data?.time ?? "09:00");
+      return;
+    }
+    if (next !== data?.time) void save({ time: next });
+  };
+  const sendTest = async () => {
+    setError("");
+    setTesting(true);
+    try {
+      await api.sendTelegramTest();
+      host10.notify({ kind: "info", message: t("telegram_testSent") });
+    } catch (err) {
+      setError(errorText(t, err));
+    } finally {
+      setTesting(false);
+    }
+  };
+  const targets = Array.isArray(data?.targets) ? data.targets : [];
+  const currentTarget = data?.target ?? "telegram";
+  const options = [["telegram", t("telegram_homeChannel")]];
+  for (const target of targets) {
+    if (target?.id && target.id !== "telegram") {
+      options.push([target.id, target.name || target.id]);
+    }
+  }
+  if (!options.some(([value]) => value === currentTarget)) {
+    options.push([currentTarget, currentTarget]);
+  }
+  const job = data?.job;
+  const active = Boolean(data?.enabled && job && job.enabled !== false);
+  const lastRun = job?.last_run_at ? `${job.last_run_at}${job.last_status ? ` · ${job.last_status}` : ""}` : t("telegram_never");
+  const nextRun = job?.next_run_at || t("telegram_never");
+  return jsxs27("div", {
+    className: "hs-stack",
+    style: { gap: 24 },
+    children: [
+      jsx31(Section, {
+        meta: jsx31(Badge10, {
+          variant: active ? "success" : "muted",
+          children: active ? t("telegram_active") : t("telegram_disabled")
+        }),
+        title: t("telegram_title"),
+        hint: t("telegram_statusHint"),
+        children: jsxs27("div", {
+          className: "hs-settings-section",
+          children: [
+            data && data.available === false ? jsx31(Notice, { tone: "warn", children: t("telegram_unavailableHint") }) : null,
+            jsx31(ToggleRow3, {
+              checked: Boolean(data?.enabled),
+              description: t("telegram_enabledHint"),
+              label: t("telegram_enabled"),
+              onChange: (value) => void save({ enabled: !!value })
+            }),
+            jsx31(ListRow8, {
+              title: t("telegram_time"),
+              description: t("telegram_timeHint"),
+              action: jsx31(Input6, {
+                type: "time",
+                className: "hs-input--num",
+                value: timeDraft,
+                onChange: (event) => setTimeDraft(String(event.target.value || "")),
+                onBlur: commitTime
+              })
+            }),
+            jsx31(ListRow8, {
+              title: t("telegram_target"),
+              description: t("telegram_targetHint"),
+              action: select(currentTarget, options, (value) => void save({ target: value }))
+            }),
+            jsx31(ListRow8, {
+              title: t("telegram_todayCount", { count: data?.today_count ?? 0 }),
+              description: t("telegram_reminderHint")
+            }),
+            jsx31(ListRow8, {
+              title: t("telegram_lastRun"),
+              description: lastRun
+            }),
+            jsx31(ListRow8, {
+              title: t("telegram_nextRun"),
+              description: nextRun
+            }),
+            jsx31("div", {
+              className: "hs-toolbar",
+              children: jsx31(Button19, {
+                onClick: () => void sendTest(),
+                disabled: testing || data && data.available === false,
+                size: "xs",
+                variant: "secondary",
+                children: testing ? t("telegram_testing") : t("telegram_sendTest")
+              })
+            })
+          ].filter(Boolean)
+        })
+      }),
+      error ? jsx31("p", { className: "hs-error", role: "alert", children: error }) : null
+    ].filter(Boolean)
+  });
+}
+
 // desktop/src/pages/SettingsPage.js
 var TITLES = {
   general: "settings_general",
+  notifications: "settings_notifications",
   calendars: "settings_calendars",
   data: "settings_data",
   about: "settings_about"
 };
 function SettingsPage({ section = "general", ctx }) {
   const t = makeT(usePluginI18n2(ID));
-  const [activeSection, setActiveSection] = useState10(section);
+  const [activeSection, setActiveSection] = useState11(section);
   const api = getApi();
-  const config = useQuery12({ queryKey: [ID, "config"], queryFn: () => api.config() });
+  const config = useQuery13({ queryKey: [ID, "config"], queryFn: () => api.config() });
   const pending = useRef2({});
   const timer = useRef2(null);
-  const [status, setStatus] = useState10("idle");
+  const [status, setStatus] = useState11("idle");
   const flush = useCallback2(async () => {
     const patch = pending.current;
     pending.current = {};
@@ -10710,63 +11236,64 @@ function SettingsPage({ section = "general", ctx }) {
     try {
       const updated = await api.saveConfig(patch);
       if (!Object.keys(pending.current).length) {
-        queryClient12.setQueryData?.([ID, "config"], updated);
+        queryClient13.setQueryData?.([ID, "config"], updated);
       }
       setStatus("saved");
     } catch {
-      queryClient12.invalidateQueries?.({ queryKey: [ID, "config"] });
+      queryClient13.invalidateQueries?.({ queryKey: [ID, "config"] });
       setStatus("error");
     }
   }, [api]);
   const save = useCallback2(
     (patch) => {
       pending.current = mergeDeep(pending.current, patch);
-      queryClient12.setQueryData?.([ID, "config"], (current) => mergeDeep(current ?? {}, patch));
+      queryClient13.setQueryData?.([ID, "config"], (current) => mergeDeep(current ?? {}, patch));
       setStatus("saving");
       clearTimeout(timer.current);
       timer.current = setTimeout(() => void flush(), 400);
     },
     [flush]
   );
-  useEffect8(() => {
+  useEffect9(() => {
     setActiveSection(section);
   }, [section]);
-  useEffect8(() => {
+  useEffect9(() => {
     return () => {
       clearTimeout(timer.current);
       if (Object.keys(pending.current).length) void flush();
     };
   }, [flush]);
   if (config.error) {
-    return jsx31(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
+    return jsx32(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
   }
   const renderSection = () => {
     if (config.isPending) {
-      return jsxs27("div", {
+      return jsxs28("div", {
         className: "hs-stack",
         children: [
-          jsx31(Skeleton4, { style: { height: 56, width: "100%" } }),
-          jsx31(Skeleton4, { style: { height: 56, width: "100%" } }),
-          jsx31(Skeleton4, { style: { height: 56, width: "100%" } })
+          jsx32(Skeleton4, { style: { height: 56, width: "100%" } }),
+          jsx32(Skeleton4, { style: { height: 56, width: "100%" } }),
+          jsx32(Skeleton4, { style: { height: 56, width: "100%" } })
         ]
       });
     }
     const shared = { api, config: config.data, t, ctx, save };
-    if (activeSection === "calendars") return jsx31(CalendarsSection, shared);
-    if (activeSection === "data") return jsx31(DataSection, shared);
-    if (activeSection === "about") return jsx31(AboutSection, shared);
-    return jsx31(GeneralSection, shared);
+    if (activeSection === "notifications") return jsx32(NotificationsSection, shared);
+    if (activeSection === "calendars") return jsx32(CalendarsSection, shared);
+    if (activeSection === "data") return jsx32(DataSection, shared);
+    if (activeSection === "about") return jsx32(AboutSection, shared);
+    return jsx32(GeneralSection, shared);
   };
-  return jsxs27("div", {
+  return jsxs28("div", {
     className: "hs-settings-section",
     children: [
-      jsx31(Tabs2, {
+      jsx32(Tabs2, {
         onValueChange: (value) => setActiveSection(value),
         value: activeSection,
-        children: jsx31(TabsList2, {
+        children: jsx32(TabsList2, {
           className: "hs-settings__tabs",
           children: SETTINGS_SECTIONS.map(
-            (id) => jsx31(
+            (id) => jsx32(
               TabsTrigger2,
               {
                 value: id,
@@ -10777,16 +11304,16 @@ function SettingsPage({ section = "general", ctx }) {
           )
         })
       }),
-      status !== "idle" ? jsx31("div", {
+      status !== "idle" ? jsx32("div", {
         className: `hs-settings__status${status === "error" ? " hs-settings__error" : ""}`,
         "aria-live": "polite",
         role: "status",
         children: status === "error" ? t("settings_saveFailed") : status === "saving" ? t("settings_saving") : t("settings_saved")
       }) : null,
       renderSection(),
-      jsx31(ConflictDialog, { t }),
-      jsx31(ImportDialog, { t }),
-      jsx31(SyncDialog, { t })
+      jsx32(ConflictDialog, { t }),
+      jsx32(ImportDialog, { t }),
+      jsx32(SyncDialog, { t })
     ]
   });
 }
@@ -10796,11 +11323,11 @@ function settingsPage(ctx, pick) {
     title: pick("meta.name", "Subscriptions"),
     icon: "credit-card",
     order: 49,
-    render: () => jsx31(SettingsPage, { section: "general", ctx }),
+    render: () => jsx32(SettingsPage, { section: "general", ctx }),
     children: SETTINGS_SECTIONS.map((id) => ({
       id,
       title: pick(TITLES[id], id),
-      render: () => jsx31(SettingsPage, { section: id, ctx })
+      render: () => jsx32(SettingsPage, { section: id, ctx })
     }))
   };
 }
@@ -10810,20 +11337,20 @@ var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every co
 
 // desktop/src/index.js
 function ComposerButton({ label }) {
-  const config = useQuery13({
+  const config = useQuery14({
     queryKey: [ID, "config"],
     queryFn: () => getApi().config(),
     staleTime: 6e4
   });
   if (config.data?.general?.chatButton === false) return null;
-  return jsx32(Tip6, {
+  return jsx33(Tip6, {
     label,
-    children: jsx32(Button19, {
+    children: jsx33(Button20, {
       "aria-label": label,
-      onClick: () => host10.navigate(PAGE_PATH),
+      onClick: () => host11.navigate(PAGE_PATH),
       size: "icon-sm",
       variant: "ghost",
-      children: jsx32(icons8.CreditCard, { size: 14 })
+      children: jsx33(icons8.CreditCard, { size: 14 })
     })
   });
 }
@@ -10831,14 +11358,14 @@ function SubscriptionsChip(props) {
   const t = usePluginI18n3(ID);
   const attrs = parseChipAttrs(props?.attrs || {});
   const text = chipText(attrs, t);
-  return jsx32(Tip6, {
+  return jsx33(Tip6, {
     label: t("openPageTip"),
-    children: jsx32(Button19, {
+    children: jsx33(Button20, {
       "aria-label": text,
       onClick: () => {
         if (attrs.filter) $filter.set(attrs.filter);
         $tab.set(attrs.view || (attrs.filter ? "all" : "overview"));
-        host10.navigate(PAGE_PATH);
+        host11.navigate(PAGE_PATH);
       },
       size: "xs",
       variant: "secondary",
@@ -10856,14 +11383,14 @@ function contributions(ctx) {
   const pick = translate(ctx);
   const open = (view) => () => {
     if (view && TAB_IDS.includes(view)) $tab.set(view);
-    host10.navigate(PAGE_PATH);
+    host11.navigate(PAGE_PATH);
   };
   return [
     {
       id: "page",
       area: ROUTES_AREA,
       data: { path: PAGE_PATH },
-      render: () => jsx32(App, { ctx })
+      render: () => jsx33(App, { ctx })
     },
     {
       id: "nav",
@@ -10942,23 +11469,23 @@ function contributions(ctx) {
         id: "hermes-subscriptions.settings",
         label: pick("palette.settings", "Subscriptions: settings"),
         keywords: ["subscriptions", "settings", "google", "calendar"],
-        run: () => host10.navigate("/settings?tab=plugins&plugin=hermes-subscriptions")
+        run: () => host11.navigate("/settings?tab=plugins&plugin=hermes-subscriptions")
       }
     },
     {
       id: "composer",
       area: COMPOSER_AREAS.actions,
-      render: () => jsx32(ComposerButton, { label: pick("composer.subscriptions", "Subscriptions") })
+      render: () => jsx33(ComposerButton, { label: pick("composer.subscriptions", "Subscriptions") })
     },
     {
       id: "directive",
       area: TRANSCRIPT_DIRECTIVE_AREA,
-      data: { name: "subscriptions", render: (props) => jsx32(SubscriptionsChip, props) }
+      data: { name: "subscriptions", render: (props) => jsx33(SubscriptionsChip, props) }
     },
     {
       id: "directive-subs",
       area: TRANSCRIPT_DIRECTIVE_AREA,
-      data: { name: "subs", render: (props) => jsx32(SubscriptionsChip, props) }
+      data: { name: "subs", render: (props) => jsx33(SubscriptionsChip, props) }
     }
   ];
 }

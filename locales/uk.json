@@ -40,7 +40,11 @@
     "conflict_stale": "Конфлікт змінився після завантаження. Перевірте оновлені значення.",
     "network_error": "Не вдалося зв’язатися із сервером. Перевірте з’єднання та спробуйте ще раз.",
     "response_too_large": "Відповідь завелика.",
-    "unknown": "Щось пішло не так."
+    "unknown": "Щось пішло не так.",
+    "invalid_time": "Час має бути у форматі ГГ:ХХ від 00:00 до 23:59.",
+    "invalid_target": "Виберіть домашній канал Telegram або чат Telegram.",
+    "telegram_unavailable": "Сповіщення Telegram недоступні в цій установці Hermes.",
+    "telegram_failed": "Не вдалося надіслати або запланувати сповіщення Telegram."
   },
   "warnings": {
     "missing_amount": "«{name}»: суму не вказано.",
@@ -426,5 +430,27 @@
   "settings_data": "Дані",
   "settings_about": "Про програму",
   "moreActions": "Більше дій",
-  "tabCalendar": "Календар"
+  "tabCalendar": "Календар",
+  "notify_test_message": "Тестове сповіщення від Hermes Subscriptions.",
+  "settings_notifications": "Сповіщення",
+  "telegram_title": "Сповіщення Telegram",
+  "telegram_statusHint": "Щодня перевіряти найближчі списання та надсилати їх у Telegram",
+  "telegram_enabled": "Увімкнути нагадування",
+  "telegram_enabledHint": "Запускає щоденну перевірку Hermes cron без витрат токенів LLM",
+  "telegram_disabled": "Вимк.",
+  "telegram_active": "Активно",
+  "telegram_unavailableHint": "Hermes cron недоступний, тому тут не можна запланувати нагадування Telegram.",
+  "telegram_time": "Час надсилання",
+  "telegram_timeHint": "Місцевий час у часовому поясі Hermes (ГГ:ХХ)",
+  "telegram_target": "Чат доставки",
+  "telegram_targetHint": "Використовує Telegram-шлюз Hermes",
+  "telegram_homeChannel": "Домашній канал Telegram",
+  "telegram_sendTest": "Надіслати тестове повідомлення",
+  "telegram_testing": "Надсилання…",
+  "telegram_testSent": "Тестове повідомлення надіслано",
+  "telegram_lastRun": "Останній запуск",
+  "telegram_nextRun": "Наступний запуск",
+  "telegram_never": "Ніколи",
+  "telegram_todayCount": "Нагадувань на сьогодні: {count}",
+  "telegram_reminderHint": "Використовує дні нагадувань кожної підписки й день списання; оплачені та заморожені підписки пропускаються."
 }
