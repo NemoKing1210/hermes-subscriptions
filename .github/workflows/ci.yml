@@ -41,11 +41,11 @@ jobs:
           ruff check .
           ruff format --check .
 
-      - name: Test Python
-        run: python -m pytest -q --cov=hermes_subscriptions --cov-report=term-missing --cov-fail-under=80
-
       - name: Install Node dependencies
         run: npm ci
+
+      - name: Test Python
+        run: python -m pytest -q --cov=hermes_subscriptions --cov-report=term-missing --cov-fail-under=80
 
       - name: Verify the committed bundle is current
         run: npm run build:check
