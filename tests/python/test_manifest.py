@@ -18,6 +18,15 @@ def test_plugin_manifest_fields():
     assert manifest["license"] == "MIT"
     assert manifest["homepage"] == "https://github.com/NemoKing1210/hermes-subscriptions"
     assert "subscriptions" in manifest["provides_commands"]
+    assert manifest["provides_tools"] == [
+        "subscriptions_list",
+        "subscriptions_overview",
+        "subscriptions_add",
+        "subscriptions_update",
+        "subscriptions_delete",
+        "subscriptions_set_paid",
+        "subscriptions_set_frozen",
+    ]
 
 
 def test_dashboard_manifest_matches_id():

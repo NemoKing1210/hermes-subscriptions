@@ -180,7 +180,9 @@ var ar_default = {
     invalid_time: "يجب أن يكون الوقت بصيغة HH:MM بين 00:00 و23:59.",
     invalid_target: "اختر القناة الرئيسية لـ Telegram أو محادثة Telegram.",
     telegram_unavailable: "إشعارات Telegram غير متاحة في تثبيت Hermes هذا.",
-    telegram_failed: "تعذّر إرسال إشعارات Telegram أو جدولتها."
+    telegram_failed: "تعذّر إرسال إشعارات Telegram أو جدولتها.",
+    subscription_exists: "يوجد اشتراك بهذا الاسم بالفعل.",
+    subscription_ambiguous: "تطابق عدة اشتراكات هذا الاستعلام."
   },
   warnings: {
     missing_amount: "لا يحتوي «{name}» على مبلغ.",
@@ -231,7 +233,19 @@ var ar_default = {
     search_header: "النتائج",
     sync_started: "بدأت مزامنة التقويم.",
     sync_none: "لا يوجد تقويم متصل.",
-    conflicts: "التعارضات المفتوحة: {count}"
+    conflicts: "التعارضات المفتوحة: {count}",
+    added: "تمت إضافة {name} — {amount} ({period}).",
+    updated: "تم تحديث {name} — {amount} ({period}).",
+    deleted: "تم حذف {name}.",
+    not_found: "لا يوجد اشتراك يطابق «{query}».",
+    ambiguous: "عدة اشتراكات تطابق «{query}»: {names}. استخدم الاسم الكامل أو المعرّف.",
+    exists: "الاشتراك «{name}» موجود بالفعل.",
+    list_header: "الاشتراكات ({count}):",
+    paid_set: "تم وضع علامة مدفوع على {name} لشهر {month}.",
+    unpaid_set: "تمت إزالة علامة الدفع عن {name} لشهر {month}.",
+    frozen_set: "تم تجميد {name}.",
+    unfrozen_set: "تم إلغاء تجميد {name}.",
+    edit_hint: "لا يوجد شيء للتغيير. استخدم field=value، مثل amount=20 currency=USD period=monthly day=15."
   },
   about_dataPath: "مجلد البيانات",
   about_diagnosticsHint: "التشخيص (بدون أسرار)",
@@ -638,7 +652,9 @@ var de_default = {
     invalid_time: "Die Uhrzeit muss im Format HH:MM zwischen 00:00 und 23:59 sein.",
     invalid_target: "Wähle den Telegram-Home-Channel oder einen Telegram-Chat.",
     telegram_unavailable: "Telegram-Benachrichtigungen sind in dieser Hermes-Installation nicht verfügbar.",
-    telegram_failed: "Telegram-Benachrichtigungen konnten nicht gesendet oder geplant werden."
+    telegram_failed: "Telegram-Benachrichtigungen konnten nicht gesendet oder geplant werden.",
+    subscription_exists: "Ein Abonnement mit diesem Namen existiert bereits.",
+    subscription_ambiguous: "Mehrere Abonnements passen zur Eingabe."
   },
   warnings: {
     missing_amount: "„{name}“ hat keinen Betrag.",
@@ -689,7 +705,19 @@ var de_default = {
     search_header: "Treffer",
     sync_started: "Kalendersynchronisierung gestartet.",
     sync_none: "Kein Kalender verbunden.",
-    conflicts: "Offene Konflikte: {count}"
+    conflicts: "Offene Konflikte: {count}",
+    added: "Hinzugefügt: {name} — {amount} ({period}).",
+    updated: "Aktualisiert: {name} — {amount} ({period}).",
+    deleted: "Gelöscht: {name}.",
+    not_found: "Kein Abonnement passt zu „{query}“.",
+    ambiguous: "Mehrere Abonnements passen zu „{query}“: {names}. Bitte vollständigen Namen oder ID angeben.",
+    exists: "Das Abonnement „{name}“ existiert bereits.",
+    list_header: "Abonnements ({count}):",
+    paid_set: "{name} ist für {month} als bezahlt markiert.",
+    unpaid_set: "Die Bezahlt-Markierung für {name} in {month} wurde entfernt.",
+    frozen_set: "{name} ist eingefroren.",
+    unfrozen_set: "{name} ist aufgetaut.",
+    edit_hint: "Nichts zu ändern. Verwende field=value, z. B. amount=20 currency=USD period=monthly day=15."
   },
   about_dataPath: "Datenordner",
   about_diagnosticsHint: "Diagnose (keine Geheimnisse)",
@@ -1096,7 +1124,9 @@ var en_default = {
     invalid_time: "Time must be in HH:MM format between 00:00 and 23:59.",
     invalid_target: "Choose the Telegram home channel or a Telegram chat.",
     telegram_unavailable: "Telegram notifications are unavailable in this Hermes install.",
-    telegram_failed: "Could not send or schedule Telegram notifications."
+    telegram_failed: "Could not send or schedule Telegram notifications.",
+    subscription_exists: "Subscription with this name already exists.",
+    subscription_ambiguous: "Several subscriptions match that query."
   },
   warnings: {
     missing_amount: "“{name}” has no amount.",
@@ -1147,7 +1177,19 @@ var en_default = {
     search_header: "Matches",
     sync_started: "Calendar sync started.",
     sync_none: "No calendar is connected.",
-    conflicts: "Open conflicts: {count}"
+    conflicts: "Open conflicts: {count}",
+    added: "Added {name} — {amount} ({period}).",
+    updated: "Updated {name} — {amount} ({period}).",
+    deleted: "Deleted {name}.",
+    not_found: "No subscription matches “{query}”.",
+    ambiguous: "Several subscriptions match “{query}”: {names}. Use the full name or id.",
+    exists: "Subscription “{name}” already exists.",
+    list_header: "Subscriptions ({count}):",
+    paid_set: "{name} is marked paid for {month}.",
+    unpaid_set: "{name} is marked unpaid for {month}.",
+    frozen_set: "{name} is frozen.",
+    unfrozen_set: "{name} is unfrozen.",
+    edit_hint: "Nothing to change. Use field=value, e.g. amount=20 currency=USD period=monthly day=15."
   },
   about_dataPath: "Data folder",
   about_diagnosticsHint: "Diagnostics (no secrets)",
@@ -1554,7 +1596,9 @@ var es_default = {
     invalid_time: "La hora debe tener el formato HH:MM entre 00:00 y 23:59.",
     invalid_target: "Elige el canal principal de Telegram o un chat de Telegram.",
     telegram_unavailable: "Las notificaciones de Telegram no están disponibles en esta instalación de Hermes.",
-    telegram_failed: "No se pudieron enviar o programar las notificaciones de Telegram."
+    telegram_failed: "No se pudieron enviar o programar las notificaciones de Telegram.",
+    subscription_exists: "Ya existe una suscripción con ese nombre.",
+    subscription_ambiguous: "Varias suscripciones coinciden con la consulta."
   },
   warnings: {
     missing_amount: "“{name}” no tiene importe.",
@@ -1605,7 +1649,19 @@ var es_default = {
     search_header: "Coincidencias",
     sync_started: "Sincronización del calendario iniciada.",
     sync_none: "No hay ningún calendario conectado.",
-    conflicts: "Conflictos abiertos: {count}"
+    conflicts: "Conflictos abiertos: {count}",
+    added: "Añadida {name} — {amount} ({period}).",
+    updated: "Actualizada {name} — {amount} ({period}).",
+    deleted: "Eliminada {name}.",
+    not_found: "Ninguna suscripción coincide con «{query}».",
+    ambiguous: "Varias suscripciones coinciden con «{query}»: {names}. Usa el nombre completo o el id.",
+    exists: "La suscripción «{name}» ya existe.",
+    list_header: "Suscripciones ({count}):",
+    paid_set: "{name} está marcada como pagada para {month}.",
+    unpaid_set: "{name} ya no está marcada como pagada para {month}.",
+    frozen_set: "{name} está congelada.",
+    unfrozen_set: "{name} está descongelada.",
+    edit_hint: "Nada que cambiar. Usa field=value, por ejemplo amount=20 currency=USD period=monthly day=15."
   },
   about_dataPath: "Carpeta de datos",
   about_diagnosticsHint: "Diagnóstico (sin secretos)",
@@ -2012,7 +2068,9 @@ var fr_default = {
     invalid_time: "L’heure doit être au format HH:MM entre 00:00 et 23:59.",
     invalid_target: "Choisissez le canal principal Telegram ou une discussion Telegram.",
     telegram_unavailable: "Les notifications Telegram ne sont pas disponibles dans cette installation de Hermes.",
-    telegram_failed: "Impossible d’envoyer ou de planifier les notifications Telegram."
+    telegram_failed: "Impossible d’envoyer ou de planifier les notifications Telegram.",
+    subscription_exists: "Un abonnement portant ce nom existe déjà.",
+    subscription_ambiguous: "Plusieurs abonnements correspondent à la requête."
   },
   warnings: {
     missing_amount: "“{name}” n'a pas de montant.",
@@ -2063,7 +2121,19 @@ var fr_default = {
     search_header: "Correspondances",
     sync_started: "Synchronisation du calendrier lancée.",
     sync_none: "Aucun calendrier n'est connecté.",
-    conflicts: "Conflits ouverts : {count}"
+    conflicts: "Conflits ouverts : {count}",
+    added: "Ajouté : {name} — {amount} ({period}).",
+    updated: "Mis à jour : {name} — {amount} ({period}).",
+    deleted: "Supprimé : {name}.",
+    not_found: "Aucun abonnement ne correspond à « {query} ».",
+    ambiguous: "Plusieurs abonnements correspondent à « {query} » : {names}. Utilisez le nom complet ou l'id.",
+    exists: "L'abonnement « {name} » existe déjà.",
+    list_header: "Abonnements ({count}) :",
+    paid_set: "{name} est marqué comme payé pour {month}.",
+    unpaid_set: "La marque de paiement de {name} pour {month} a été retirée.",
+    frozen_set: "{name} est gelé.",
+    unfrozen_set: "{name} est dégelé.",
+    edit_hint: "Rien à modifier. Utilisez field=value, par exemple amount=20 currency=USD period=monthly day=15."
   },
   about_dataPath: "Dossier des données",
   about_diagnosticsHint: "Diagnostic (sans secrets)",
@@ -2470,7 +2540,9 @@ var it_default = {
     invalid_time: "L’orario deve essere nel formato HH:MM tra 00:00 e 23:59.",
     invalid_target: "Scegli il canale principale di Telegram o una chat di Telegram.",
     telegram_unavailable: "Le notifiche Telegram non sono disponibili in questa installazione di Hermes.",
-    telegram_failed: "Impossibile inviare o pianificare le notifiche Telegram."
+    telegram_failed: "Impossibile inviare o pianificare le notifiche Telegram.",
+    subscription_exists: "Esiste già un abbonamento con questo nome.",
+    subscription_ambiguous: "Più abbonamenti corrispondono alla ricerca."
   },
   warnings: {
     missing_amount: "“{name}” non ha un importo.",
@@ -2521,7 +2593,19 @@ var it_default = {
     search_header: "Corrispondenze",
     sync_started: "Sincronizzazione del calendario avviata.",
     sync_none: "Nessun calendario è connesso.",
-    conflicts: "Conflitti aperti: {count}"
+    conflicts: "Conflitti aperti: {count}",
+    added: "Aggiunto {name} — {amount} ({period}).",
+    updated: "Aggiornato {name} — {amount} ({period}).",
+    deleted: "Eliminato {name}.",
+    not_found: "Nessun abbonamento corrisponde a «{query}».",
+    ambiguous: "Più abbonamenti corrispondono a «{query}»: {names}. Usa il nome completo o l'id.",
+    exists: "L'abbonamento «{name}» esiste già.",
+    list_header: "Abbonamenti ({count}):",
+    paid_set: "{name} è segnato come pagato per {month}.",
+    unpaid_set: "{name} non è più segnato come pagato per {month}.",
+    frozen_set: "{name} è congelato.",
+    unfrozen_set: "{name} è scongelato.",
+    edit_hint: "Nulla da modificare. Usa field=value, ad esempio amount=20 currency=USD period=monthly day=15."
   },
   about_dataPath: "Cartella dei dati",
   about_diagnosticsHint: "Diagnostica (senza segreti)",
@@ -2928,7 +3012,9 @@ var ja_default = {
     invalid_time: "時刻は 00:00～23:59 の HH:MM 形式で入力してください。",
     invalid_target: "Telegram のホームチャンネルまたはチャットを選択してください。",
     telegram_unavailable: "この Hermes 環境では Telegram 通知を利用できません。",
-    telegram_failed: "Telegram 通知を送信または予約できませんでした。"
+    telegram_failed: "Telegram 通知を送信または予約できませんでした。",
+    subscription_exists: "この名前のサブスクリプションはすでに存在します。",
+    subscription_ambiguous: "複数のサブスクリプションが条件に一致します。"
   },
   warnings: {
     missing_amount: "「{name}」に金額がありません。",
@@ -2979,7 +3065,19 @@ var ja_default = {
     search_header: "検索結果",
     sync_started: "カレンダーの同期を開始しました。",
     sync_none: "カレンダーが接続されていません。",
-    conflicts: "未解決の競合：{count}"
+    conflicts: "未解決の競合：{count}",
+    added: "{name} を追加しました — {amount}（{period}）。",
+    updated: "{name} を更新しました — {amount}（{period}）。",
+    deleted: "{name} を削除しました。",
+    not_found: "「{query}」に一致するサブスクリプションはありません。",
+    ambiguous: "「{query}」に複数のサブスクリプションが一致します: {names}。完全な名前か ID を指定してください。",
+    exists: "サブスクリプション「{name}」はすでに存在します。",
+    list_header: "サブスクリプション（{count}）:",
+    paid_set: "{name} を {month} の支払い済みにしました。",
+    unpaid_set: "{name} の {month} の支払い済みマークを外しました。",
+    frozen_set: "{name} を凍結しました。",
+    unfrozen_set: "{name} を解除しました。",
+    edit_hint: "変更する項目がありません。field=value の形式で指定してください（例: amount=20 currency=USD period=monthly day=15）。"
   },
   about_dataPath: "データフォルダー",
   about_diagnosticsHint: "診断情報（機密情報なし）",
@@ -3386,7 +3484,9 @@ var ko_default = {
     invalid_time: "시간은 00:00~23:59 범위의 HH:MM 형식이어야 합니다.",
     invalid_target: "Telegram 홈 채널 또는 Telegram 채팅을 선택하세요.",
     telegram_unavailable: "이 Hermes 설치에서는 Telegram 알림을 사용할 수 없습니다.",
-    telegram_failed: "Telegram 알림을 보내거나 예약하지 못했습니다."
+    telegram_failed: "Telegram 알림을 보내거나 예약하지 못했습니다.",
+    subscription_exists: "같은 이름의 구독이 이미 있습니다.",
+    subscription_ambiguous: "여러 구독이 검색 조건과 일치합니다."
   },
   warnings: {
     missing_amount: "“{name}”에 금액이 없습니다.",
@@ -3437,7 +3537,19 @@ var ko_default = {
     search_header: "검색 결과",
     sync_started: "캘린더 동기화가 시작되었습니다.",
     sync_none: "연결된 캘린더가 없습니다.",
-    conflicts: "미해결 충돌: {count}"
+    conflicts: "미해결 충돌: {count}",
+    added: "{name} 추가됨 — {amount} ({period}).",
+    updated: "{name} 업데이트됨 — {amount} ({period}).",
+    deleted: "{name} 삭제됨.",
+    not_found: "“{query}”와 일치하는 구독이 없습니다.",
+    ambiguous: "“{query}”와 일치하는 구독이 여러 개 있습니다: {names}. 전체 이름이나 ID를 사용하세요.",
+    exists: "구독 “{name}”이 이미 있습니다.",
+    list_header: "구독 ({count}):",
+    paid_set: "{name}이(가) {month}에 결제됨으로 표시되었습니다.",
+    unpaid_set: "{name}의 {month} 결제 표시가 해제되었습니다.",
+    frozen_set: "{name}이(가) 동결되었습니다.",
+    unfrozen_set: "{name}의 동결이 해제되었습니다.",
+    edit_hint: "변경할 항목이 없습니다. field=value 형식으로 입력하세요. 예: amount=20 currency=USD period=monthly day=15."
   },
   about_dataPath: "데이터 폴더",
   about_diagnosticsHint: "진단 정보(비밀 없음)",
@@ -3844,7 +3956,9 @@ var pt_default = {
     invalid_time: "A hora deve estar no formato HH:MM entre 00:00 e 23:59.",
     invalid_target: "Escolha o canal principal do Telegram ou um chat do Telegram.",
     telegram_unavailable: "As notificações do Telegram não estão disponíveis nesta instalação do Hermes.",
-    telegram_failed: "Não foi possível enviar ou agendar as notificações do Telegram."
+    telegram_failed: "Não foi possível enviar ou agendar as notificações do Telegram.",
+    subscription_exists: "Já existe uma assinatura com esse nome.",
+    subscription_ambiguous: "Várias assinaturas correspondem à consulta."
   },
   warnings: {
     missing_amount: "“{name}” não tem valor.",
@@ -3895,7 +4009,19 @@ var pt_default = {
     search_header: "Correspondências",
     sync_started: "Sincronização do calendário iniciada.",
     sync_none: "Nenhum calendário está conectado.",
-    conflicts: "Conflitos abertos: {count}"
+    conflicts: "Conflitos abertos: {count}",
+    added: "Adicionada {name} — {amount} ({period}).",
+    updated: "Atualizada {name} — {amount} ({period}).",
+    deleted: "Removida {name}.",
+    not_found: "Nenhuma assinatura corresponde a «{query}».",
+    ambiguous: "Várias assinaturas correspondem a «{query}»: {names}. Use o nome completo ou o id.",
+    exists: "A assinatura «{name}» já existe.",
+    list_header: "Assinaturas ({count}):",
+    paid_set: "{name} marcada como paga em {month}.",
+    unpaid_set: "Marcação de paga de {name} em {month} removida.",
+    frozen_set: "{name} está congelada.",
+    unfrozen_set: "{name} está descongelada.",
+    edit_hint: "Nada para alterar. Use field=value, por exemplo amount=20 currency=USD period=monthly day=15."
   },
   about_dataPath: "Pasta de dados",
   about_diagnosticsHint: "Diagnóstico (sem segredos)",
@@ -4302,7 +4428,9 @@ var ru_default = {
     invalid_time: "Время должно быть в формате ЧЧ:ММ от 00:00 до 23:59.",
     invalid_target: "Выберите домашний канал Telegram или чат Telegram.",
     telegram_unavailable: "Уведомления Telegram недоступны в этой установке Hermes.",
-    telegram_failed: "Не удалось отправить или запланировать уведомления Telegram."
+    telegram_failed: "Не удалось отправить или запланировать уведомления Telegram.",
+    subscription_exists: "Подписка с таким названием уже существует.",
+    subscription_ambiguous: "Запросу соответствует несколько подписок."
   },
   warnings: {
     missing_amount: "«{name}»: сумма не указана.",
@@ -4353,7 +4481,19 @@ var ru_default = {
     search_header: "Совпадения",
     sync_started: "Синхронизация календаря запущена.",
     sync_none: "Календарь не подключён.",
-    conflicts: "Открытых конфликтов: {count}"
+    conflicts: "Открытых конфликтов: {count}",
+    added: "Добавлено: {name} — {amount} ({period}).",
+    updated: "Обновлено: {name} — {amount} ({period}).",
+    deleted: "Удалено: {name}.",
+    not_found: "Подписка по запросу «{query}» не найдена.",
+    ambiguous: "Запросу «{query}» соответствует несколько подписок: {names}. Укажите полное название или id.",
+    exists: "Подписка «{name}» уже существует.",
+    list_header: "Подписки ({count}):",
+    paid_set: "«{name}» отмечена оплаченной за {month}.",
+    unpaid_set: "Отметка об оплате «{name}» за {month} снята.",
+    frozen_set: "«{name}» заморожена.",
+    unfrozen_set: "«{name}» разморожена.",
+    edit_hint: "Нечего менять. Используйте field=value, например amount=20 currency=USD period=monthly day=15."
   },
   about_dataPath: "Папка данных",
   about_diagnosticsHint: "Диагностика (без секретов)",
@@ -4760,7 +4900,9 @@ var tr_default = {
     invalid_time: "Saat 00:00 ile 23:59 arasında SS:DD biçiminde olmalıdır.",
     invalid_target: "Telegram ana kanalını veya bir Telegram sohbetini seçin.",
     telegram_unavailable: "Telegram bildirimleri bu Hermes kurulumunda kullanılamıyor.",
-    telegram_failed: "Telegram bildirimleri gönderilemedi veya planlanamadı."
+    telegram_failed: "Telegram bildirimleri gönderilemedi veya planlanamadı.",
+    subscription_exists: "Bu adda bir abonelik zaten var.",
+    subscription_ambiguous: "Birden fazla abonelik sorguyla eşleşiyor."
   },
   warnings: {
     missing_amount: "“{name}” için tutar yok.",
@@ -4811,7 +4953,19 @@ var tr_default = {
     search_header: "Eşleşmeler",
     sync_started: "Takvim senkronizasyonu başladı.",
     sync_none: "Bağlı takvim yok.",
-    conflicts: "Açık çakışmalar: {count}"
+    conflicts: "Açık çakışmalar: {count}",
+    added: "Eklendi: {name} — {amount} ({period}).",
+    updated: "Güncellendi: {name} — {amount} ({period}).",
+    deleted: "Silindi: {name}.",
+    not_found: "«{query}» ile eşleşen abonelik yok.",
+    ambiguous: "«{query}» ile birden fazla abonelik eşleşiyor: {names}. Tam adı veya kimliği kullanın.",
+    exists: "«{name}» aboneliği zaten var.",
+    list_header: "Abonelikler ({count}):",
+    paid_set: "{name} {month} için ödendi olarak işaretlendi.",
+    unpaid_set: "{name} için {month} ödeme işareti kaldırıldı.",
+    frozen_set: "{name} donduruldu.",
+    unfrozen_set: "{name} çözüldü.",
+    edit_hint: "Değiştirilecek bir şey yok. field=value kullanın, ör. amount=20 currency=USD period=monthly day=15."
   },
   about_dataPath: "Veri klasörü",
   about_diagnosticsHint: "Tanılama (gizli bilgi yok)",
@@ -5218,7 +5372,9 @@ var uk_default = {
     invalid_time: "Час має бути у форматі ГГ:ХХ від 00:00 до 23:59.",
     invalid_target: "Виберіть домашній канал Telegram або чат Telegram.",
     telegram_unavailable: "Сповіщення Telegram недоступні в цій установці Hermes.",
-    telegram_failed: "Не вдалося надіслати або запланувати сповіщення Telegram."
+    telegram_failed: "Не вдалося надіслати або запланувати сповіщення Telegram.",
+    subscription_exists: "Підписка з такою назвою вже існує.",
+    subscription_ambiguous: "Запиту відповідає кілька підписок."
   },
   warnings: {
     missing_amount: "«{name}»: суму не вказано.",
@@ -5269,7 +5425,19 @@ var uk_default = {
     search_header: "Збіги",
     sync_started: "Синхронізацію календаря запущено.",
     sync_none: "Календар не підключено.",
-    conflicts: "Відкритих конфліктів: {count}"
+    conflicts: "Відкритих конфліктів: {count}",
+    added: "Додано: {name} — {amount} ({period}).",
+    updated: "Оновлено: {name} — {amount} ({period}).",
+    deleted: "Видалено: {name}.",
+    not_found: "Підписку за запитом «{query}» не знайдено.",
+    ambiguous: "Запиту «{query}» відповідає кілька підписок: {names}. Вкажіть повну назву або id.",
+    exists: "Підписка «{name}» вже існує.",
+    list_header: "Підписки ({count}):",
+    paid_set: "«{name}» позначено оплаченою за {month}.",
+    unpaid_set: "Позначку про оплату «{name}» за {month} знято.",
+    frozen_set: "«{name}» заморожено.",
+    unfrozen_set: "«{name}» розморожено.",
+    edit_hint: "Нічого змінювати. Використовуйте field=value, наприклад amount=20 currency=USD period=monthly day=15."
   },
   about_dataPath: "Папка даних",
   about_diagnosticsHint: "Діагностика (без секретів)",
@@ -5676,7 +5844,9 @@ var zh_default = {
     invalid_time: "时间必须采用 HH:MM 格式，范围为 00:00 到 23:59。",
     invalid_target: "请选择 Telegram 主频道或一个 Telegram 聊天。",
     telegram_unavailable: "此 Hermes 安装中无法使用 Telegram 通知。",
-    telegram_failed: "无法发送或安排 Telegram 通知。"
+    telegram_failed: "无法发送或安排 Telegram 通知。",
+    subscription_exists: "已存在同名订阅。",
+    subscription_ambiguous: "有多个订阅与该查询匹配。"
   },
   warnings: {
     missing_amount: "“{name}”没有金额。",
@@ -5727,7 +5897,19 @@ var zh_default = {
     search_header: "匹配结果",
     sync_started: "日历同步已开始。",
     sync_none: "未连接日历。",
-    conflicts: "未解决的冲突：{count}"
+    conflicts: "未解决的冲突：{count}",
+    added: "已添加 {name} — {amount}（{period}）。",
+    updated: "已更新 {name} — {amount}（{period}）。",
+    deleted: "已删除 {name}。",
+    not_found: "没有与“{query}”匹配的订阅。",
+    ambiguous: "有多个订阅与“{query}”匹配：{names}。请使用完整名称或 ID。",
+    exists: "订阅“{name}”已存在。",
+    list_header: "订阅（{count}）：",
+    paid_set: "已将 {name} 标记为 {month} 已付款。",
+    unpaid_set: "已取消 {name} 在 {month} 的已付款标记。",
+    frozen_set: "{name} 已冻结。",
+    unfrozen_set: "{name} 已解冻。",
+    edit_hint: "没有要更改的内容。请使用 field=value，例如 amount=20 currency=USD period=monthly day=15。"
   },
   about_dataPath: "数据文件夹",
   about_diagnosticsHint: "诊断信息（不含机密）",
@@ -6134,7 +6316,9 @@ var zh_hant_default = {
     invalid_time: "時間必須採用 HH:MM 格式，範圍為 00:00 到 23:59。",
     invalid_target: "請選擇 Telegram 主要頻道或一個 Telegram 聊天。",
     telegram_unavailable: "此 Hermes 安裝中無法使用 Telegram 通知。",
-    telegram_failed: "無法傳送或排程 Telegram 通知。"
+    telegram_failed: "無法傳送或排程 Telegram 通知。",
+    subscription_exists: "已存在同名訂閱。",
+    subscription_ambiguous: "有多個訂閱符合該查詢。"
   },
   warnings: {
     missing_amount: "“{name}”沒有金額。",
@@ -6185,7 +6369,19 @@ var zh_hant_default = {
     search_header: "符合項目",
     sync_started: "行事曆同步已開始。",
     sync_none: "尚未連線行事曆。",
-    conflicts: "未解決的衝突：{count}"
+    conflicts: "未解決的衝突：{count}",
+    added: "已新增 {name} — {amount}（{period}）。",
+    updated: "已更新 {name} — {amount}（{period}）。",
+    deleted: "已刪除 {name}。",
+    not_found: "沒有與「{query}」相符的訂閱。",
+    ambiguous: "有多個訂閱符合「{query}」：{names}。請使用完整名稱或 ID。",
+    exists: "訂閱「{name}」已存在。",
+    list_header: "訂閱（{count}）：",
+    paid_set: "已將 {name} 標記為 {month} 已付款。",
+    unpaid_set: "已取消 {name} 在 {month} 的已付款標記。",
+    frozen_set: "{name} 已凍結。",
+    unfrozen_set: "{name} 已解凍。",
+    edit_hint: "沒有要變更的內容。請使用 field=value，例如 amount=20 currency=USD period=monthly day=15。"
   },
   about_dataPath: "資料資料夾",
   about_diagnosticsHint: "診斷資訊（不含機密）",
@@ -6675,6 +6871,8 @@ var FALLBACK = {
   "meta.name": "Subscriptions",
   "errors.bad_request": "The request was invalid.",
   "errors.subscription_not_found": "That subscription was not found.",
+  "errors.subscription_exists": "Subscription with this name already exists.",
+  "errors.subscription_ambiguous": "Several subscriptions match that query.",
   "errors.not_found": "Not found.",
   "errors.validation_error": "Some fields are invalid.",
   "errors.invalid_name": "A subscription name is required.",
@@ -6756,6 +6954,18 @@ var FALLBACK = {
   "chat.sync_started": "Calendar sync started.",
   "chat.sync_none": "No calendar is connected.",
   "chat.conflicts": "Open conflicts: {count}",
+  "chat.added": "Added {name} — {amount} ({period}).",
+  "chat.updated": "Updated {name} — {amount} ({period}).",
+  "chat.deleted": "Deleted {name}.",
+  "chat.not_found": "No subscription matches “{query}”.",
+  "chat.ambiguous": "Several subscriptions match “{query}”: {names}. Use the full name or id.",
+  "chat.exists": "Subscription “{name}” already exists.",
+  "chat.list_header": "Subscriptions ({count}):",
+  "chat.paid_set": "{name} is marked paid for {month}.",
+  "chat.unpaid_set": "{name} is marked unpaid for {month}.",
+  "chat.frozen_set": "{name} is frozen.",
+  "chat.unfrozen_set": "{name} is unfrozen.",
+  "chat.edit_hint": "Nothing to change. Use field=value, e.g. amount=20 currency=USD period=monthly day=15.",
   about_dataPath: "Data folder",
   about_diagnosticsHint: "Diagnostics (no secrets)",
   about_license: "License",

@@ -40,8 +40,10 @@ gateway.
   with `Hermes wins` / `Calendar wins` / ask policy.
 - **Telegram reminders (optional)** — daily digest of upcoming charges delivered to your Telegram
   home channel or a chosen chat through the Hermes gateway, scheduled as a no-agent Hermes cron job.
-- **Chat** — `/subscriptions` summary, `status`, `upcoming [days]`, `month [YYYY-MM]`, `sync`,
-  `lang <code>` and search.
+- **Chat** — `/subscriptions` summary, `list`, `add`, `edit`, `delete`, `paid`/`unpaid`,
+  `freeze`/`unfreeze`, `status`, `upcoming [days]`, `month [YYYY-MM]`, `sync`, `lang <code>` and
+  search — plus Hermes agent tools so natural-language requests work in any Hermes chat, including
+  the Telegram gateway bot.
 - **14 languages** — English, Russian, Ukrainian, Spanish, Portuguese (Brazil), German, French,
   Italian, Turkish, Chinese (Simplified and Traditional), Japanese, Korean and Arabic.
 - **Private by design** — no telemetry, no analytics, no third-party servers of ours.
@@ -143,16 +145,40 @@ flag. See [SECURITY.md](SECURITY.md).
 ## Chat
 
 ```
-/subscriptions               summary: month, year, upcoming charges, rate
-/subscriptions upcoming 30   upcoming charges in the next 30 days
-/subscriptions month 2026-12 charges for a month
-/subscriptions status        counts, calendar state, last sync, conflicts
-/subscriptions sync          start calendar sync
-/subscriptions lang ru       set chat reply language
-/subscriptions netflix       search subscriptions
+/subscriptions                       summary: month, year, upcoming charges, rate
+/subscriptions list                  all subscriptions with amounts and periods
+/subscriptions add Command Code GOAT 20 USD monthly 10
+/subscriptions add name="Music Box" amount=15 currency=EUR period=yearly day=5 month=3
+/subscriptions edit Streaming amount=12 period=yearly
+/subscriptions delete Netflix
+/subscriptions paid Netflix 2026-12   mark a month paid (default: current month)
+/subscriptions unpaid Netflix         clear the paid mark
+/subscriptions freeze Netflix note=paused
+/subscriptions unfreeze Netflix
+/subscriptions upcoming 30           upcoming charges in the next 30 days
+/subscriptions month 2026-12         charges for a month
+/subscriptions status                counts, calendar state, last sync, conflicts
+/subscriptions sync                  start calendar sync
+/subscriptions lang ru               set chat reply language
+/subscriptions netflix               search subscriptions
 ```
 
-Mutations stay in the desktop page; chat is read-only apart from sync and language.
+`add` accepts positional values (`name amount currency period day`) and `key=value` flags
+(`name`, `amount`, `currency`, `period`, `day`, `month`, `weekday`, `date`, `remind`, `category`,
+`note`); quotes are supported for names with spaces. With only a name it creates a monthly entry on
+today's day in the configured base currency. `edit` takes a name (or id) followed by `field=value`
+flags. Russian aliases work for every subcommand (`список`, `добавь`, `измени`, `удали`, `оплачено`,
+`неоплачено`, `заморозить`, `разморозить`, `статус`, `ближайшие`, `месяц`, `синхронизация`, `язык`).
+
+### Natural language with Hermes agent tools
+
+The plugin registers seven Hermes tools in the `subscriptions` toolset:
+`subscriptions_list`, `subscriptions_overview`, `subscriptions_add`, `subscriptions_update`,
+`subscriptions_delete`, `subscriptions_set_paid` and `subscriptions_set_frozen`. The Hermes agent —
+including the Telegram gateway bot — can therefore answer free-form messages such as
+“Какие у меня есть подписки?” or “Добавь подписку на Command Code GOAT” and ask for missing details
+before writing. Both the tools and the slash command share the same action layer, so changes appear
+in the desktop page, Google Calendar sync and reminders alike.
 
 ## Development
 

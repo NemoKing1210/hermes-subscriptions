@@ -44,7 +44,9 @@
     "invalid_time": "時間必須採用 HH:MM 格式，範圍為 00:00 到 23:59。",
     "invalid_target": "請選擇 Telegram 主要頻道或一個 Telegram 聊天。",
     "telegram_unavailable": "此 Hermes 安裝中無法使用 Telegram 通知。",
-    "telegram_failed": "無法傳送或排程 Telegram 通知。"
+    "telegram_failed": "無法傳送或排程 Telegram 通知。",
+    "subscription_exists": "已存在同名訂閱。",
+    "subscription_ambiguous": "有多個訂閱符合該查詢。"
   },
   "warnings": {
     "missing_amount": "“{name}”沒有金額。",
@@ -95,7 +97,19 @@
     "search_header": "符合項目",
     "sync_started": "行事曆同步已開始。",
     "sync_none": "尚未連線行事曆。",
-    "conflicts": "未解決的衝突：{count}"
+    "conflicts": "未解決的衝突：{count}",
+    "added": "已新增 {name} — {amount}（{period}）。",
+    "updated": "已更新 {name} — {amount}（{period}）。",
+    "deleted": "已刪除 {name}。",
+    "not_found": "沒有與「{query}」相符的訂閱。",
+    "ambiguous": "有多個訂閱符合「{query}」：{names}。請使用完整名稱或 ID。",
+    "exists": "訂閱「{name}」已存在。",
+    "list_header": "訂閱（{count}）：",
+    "paid_set": "已將 {name} 標記為 {month} 已付款。",
+    "unpaid_set": "已取消 {name} 在 {month} 的已付款標記。",
+    "frozen_set": "{name} 已凍結。",
+    "unfrozen_set": "{name} 已解凍。",
+    "edit_hint": "沒有要變更的內容。請使用 field=value，例如 amount=20 currency=USD period=monthly day=15。"
   },
   "about_dataPath": "資料資料夾",
   "about_diagnosticsHint": "診斷資訊（不含機密）",

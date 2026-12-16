@@ -41,8 +41,10 @@
 - **Напоминания в Telegram (опционально)** — ежедневная сводка ближайших списаний в домашний канал
   Telegram или выбранный чат через шлюз Hermes; расписание создаётся как cron-задача Hermes в
   no-agent режиме.
-- **Чат** — `/subscriptions`: сводка, `status`, `upcoming [дней]`, `month [ГГГГ-ММ]`, `sync`,
-  `lang <код>` и поиск.
+- **Чат** — `/subscriptions`: сводка, `list`, `add`, `edit`, `delete`, `paid`/`unpaid`,
+  `freeze`/`unfreeze`, `status`, `upcoming [дней]`, `month [ГГГГ-ММ]`, `sync`, `lang <код>` и
+  поиск — плюс agent tools Hermes, чтобы свободные запросы работали в любом чате Hermes, включая
+  Telegram-бота через шлюз.
 - **14 языков** — английский, русский, украинский, испанский, португальский (Бразилия), немецкий,
   французский, итальянский, турецкий, китайский (упрощённый и традиционный), японский, корейский и
   арабский.
@@ -132,16 +134,41 @@ no-agent режиме: её stdout шлюз доставляет без вызо
 ## Чат
 
 ```
-/subscriptions               сводка: месяц, год, ближайшие списания, курс
-/subscriptions upcoming 30   списания за 30 дней
-/subscriptions month 2026-12 списания за месяц
-/subscriptions status        количество, календарь, последняя синхронизация, конфликты
-/subscriptions sync          запустить синхронизацию
-/subscriptions lang ru       язык ответов чата
-/subscriptions netflix       поиск по подпискам
+/subscriptions                       сводка: месяц, год, ближайшие списания, курс
+/subscriptions list                  все подписки с суммами и периодами
+/subscriptions add Command Code GOAT 20 USD monthly 10
+/subscriptions add name="Music Box" amount=15 currency=EUR period=yearly day=5 month=3
+/subscriptions edit Streaming amount=12 period=yearly
+/subscriptions delete Netflix
+/subscriptions paid Netflix 2026-12   отметить месяц оплаченным (по умолчанию текущий)
+/subscriptions unpaid Netflix         снять отметку об оплате
+/subscriptions freeze Netflix note=paused
+/subscriptions unfreeze Netflix
+/subscriptions upcoming 30           списания за 30 дней
+/subscriptions month 2026-12         списания за месяц
+/subscriptions status                количество, календарь, последняя синхронизация, конфликты
+/subscriptions sync                  запустить синхронизацию
+/subscriptions lang ru               язык ответов чата
+/subscriptions netflix               поиск по подпискам
 ```
 
-Изменения данных — в десктопной странице; чат только читает (плюс синхронизация и язык).
+`add` принимает позиционные значения (`название сумма валюта период день`) и флаги `key=value`
+(`name`, `amount`, `currency`, `period`, `day`, `month`, `weekday`, `date`, `remind`, `category`,
+`note`); названия с пробелами можно брать в кавычки. Если указать только название, создаётся
+ежемесячная подписка на сегодняшний день в базовой валюте из настроек. `edit` принимает название
+(или id) и флаги `field=value`. Русские алиасы работают для всех подкоманд (`список`, `добавь`,
+`измени`, `удали`, `оплачено`, `неоплачено`, `заморозить`, `разморозить`, `статус`, `ближайшие`,
+`месяц`, `синхронизация`, `язык`).
+
+### Свободные фразы через agent tools Hermes
+
+Плагин регистрирует семь инструментов Hermes в toolset `subscriptions`: `subscriptions_list`,
+`subscriptions_overview`, `subscriptions_add`, `subscriptions_update`, `subscriptions_delete`,
+`subscriptions_set_paid` и `subscriptions_set_frozen`. Поэтому агент Hermes — в том числе
+Telegram-бот через шлюз — понимает сообщения вроде «Какие у меня есть подписки?» или «Добавь
+подписку на Command Code GOAT» и уточняет недостающие поля перед записью. Инструменты и
+слэш-команда используют один слой действий, поэтому изменения сразу видны в десктопной странице,
+синхронизации с Google Календарём и напоминаниях.
 
 ## Разработка
 

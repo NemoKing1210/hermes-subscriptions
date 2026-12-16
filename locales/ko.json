@@ -44,7 +44,9 @@
     "invalid_time": "시간은 00:00~23:59 범위의 HH:MM 형식이어야 합니다.",
     "invalid_target": "Telegram 홈 채널 또는 Telegram 채팅을 선택하세요.",
     "telegram_unavailable": "이 Hermes 설치에서는 Telegram 알림을 사용할 수 없습니다.",
-    "telegram_failed": "Telegram 알림을 보내거나 예약하지 못했습니다."
+    "telegram_failed": "Telegram 알림을 보내거나 예약하지 못했습니다.",
+    "subscription_exists": "같은 이름의 구독이 이미 있습니다.",
+    "subscription_ambiguous": "여러 구독이 검색 조건과 일치합니다."
   },
   "warnings": {
     "missing_amount": "“{name}”에 금액이 없습니다.",
@@ -95,7 +97,19 @@
     "search_header": "검색 결과",
     "sync_started": "캘린더 동기화가 시작되었습니다.",
     "sync_none": "연결된 캘린더가 없습니다.",
-    "conflicts": "미해결 충돌: {count}"
+    "conflicts": "미해결 충돌: {count}",
+    "added": "{name} 추가됨 — {amount} ({period}).",
+    "updated": "{name} 업데이트됨 — {amount} ({period}).",
+    "deleted": "{name} 삭제됨.",
+    "not_found": "“{query}”와 일치하는 구독이 없습니다.",
+    "ambiguous": "“{query}”와 일치하는 구독이 여러 개 있습니다: {names}. 전체 이름이나 ID를 사용하세요.",
+    "exists": "구독 “{name}”이 이미 있습니다.",
+    "list_header": "구독 ({count}):",
+    "paid_set": "{name}이(가) {month}에 결제됨으로 표시되었습니다.",
+    "unpaid_set": "{name}의 {month} 결제 표시가 해제되었습니다.",
+    "frozen_set": "{name}이(가) 동결되었습니다.",
+    "unfrozen_set": "{name}의 동결이 해제되었습니다.",
+    "edit_hint": "변경할 항목이 없습니다. field=value 형식으로 입력하세요. 예: amount=20 currency=USD period=monthly day=15."
   },
   "about_dataPath": "데이터 폴더",
   "about_diagnosticsHint": "진단 정보(비밀 없음)",

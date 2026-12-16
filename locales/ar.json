@@ -44,7 +44,9 @@
     "invalid_time": "يجب أن يكون الوقت بصيغة HH:MM بين 00:00 و23:59.",
     "invalid_target": "اختر القناة الرئيسية لـ Telegram أو محادثة Telegram.",
     "telegram_unavailable": "إشعارات Telegram غير متاحة في تثبيت Hermes هذا.",
-    "telegram_failed": "تعذّر إرسال إشعارات Telegram أو جدولتها."
+    "telegram_failed": "تعذّر إرسال إشعارات Telegram أو جدولتها.",
+    "subscription_exists": "يوجد اشتراك بهذا الاسم بالفعل.",
+    "subscription_ambiguous": "تطابق عدة اشتراكات هذا الاستعلام."
   },
   "warnings": {
     "missing_amount": "لا يحتوي «{name}» على مبلغ.",
@@ -95,7 +97,19 @@
     "search_header": "النتائج",
     "sync_started": "بدأت مزامنة التقويم.",
     "sync_none": "لا يوجد تقويم متصل.",
-    "conflicts": "التعارضات المفتوحة: {count}"
+    "conflicts": "التعارضات المفتوحة: {count}",
+    "added": "تمت إضافة {name} — {amount} ({period}).",
+    "updated": "تم تحديث {name} — {amount} ({period}).",
+    "deleted": "تم حذف {name}.",
+    "not_found": "لا يوجد اشتراك يطابق «{query}».",
+    "ambiguous": "عدة اشتراكات تطابق «{query}»: {names}. استخدم الاسم الكامل أو المعرّف.",
+    "exists": "الاشتراك «{name}» موجود بالفعل.",
+    "list_header": "الاشتراكات ({count}):",
+    "paid_set": "تم وضع علامة مدفوع على {name} لشهر {month}.",
+    "unpaid_set": "تمت إزالة علامة الدفع عن {name} لشهر {month}.",
+    "frozen_set": "تم تجميد {name}.",
+    "unfrozen_set": "تم إلغاء تجميد {name}.",
+    "edit_hint": "لا يوجد شيء للتغيير. استخدم field=value، مثل amount=20 currency=USD period=monthly day=15."
   },
   "about_dataPath": "مجلد البيانات",
   "about_diagnosticsHint": "التشخيص (بدون أسرار)",

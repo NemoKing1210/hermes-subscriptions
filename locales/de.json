@@ -44,7 +44,9 @@
     "invalid_time": "Die Uhrzeit muss im Format HH:MM zwischen 00:00 und 23:59 sein.",
     "invalid_target": "Wähle den Telegram-Home-Channel oder einen Telegram-Chat.",
     "telegram_unavailable": "Telegram-Benachrichtigungen sind in dieser Hermes-Installation nicht verfügbar.",
-    "telegram_failed": "Telegram-Benachrichtigungen konnten nicht gesendet oder geplant werden."
+    "telegram_failed": "Telegram-Benachrichtigungen konnten nicht gesendet oder geplant werden.",
+    "subscription_exists": "Ein Abonnement mit diesem Namen existiert bereits.",
+    "subscription_ambiguous": "Mehrere Abonnements passen zur Eingabe."
   },
   "warnings": {
     "missing_amount": "„{name}“ hat keinen Betrag.",
@@ -95,7 +97,19 @@
     "search_header": "Treffer",
     "sync_started": "Kalendersynchronisierung gestartet.",
     "sync_none": "Kein Kalender verbunden.",
-    "conflicts": "Offene Konflikte: {count}"
+    "conflicts": "Offene Konflikte: {count}",
+    "added": "Hinzugefügt: {name} — {amount} ({period}).",
+    "updated": "Aktualisiert: {name} — {amount} ({period}).",
+    "deleted": "Gelöscht: {name}.",
+    "not_found": "Kein Abonnement passt zu „{query}“.",
+    "ambiguous": "Mehrere Abonnements passen zu „{query}“: {names}. Bitte vollständigen Namen oder ID angeben.",
+    "exists": "Das Abonnement „{name}“ existiert bereits.",
+    "list_header": "Abonnements ({count}):",
+    "paid_set": "{name} ist für {month} als bezahlt markiert.",
+    "unpaid_set": "Die Bezahlt-Markierung für {name} in {month} wurde entfernt.",
+    "frozen_set": "{name} ist eingefroren.",
+    "unfrozen_set": "{name} ist aufgetaut.",
+    "edit_hint": "Nichts zu ändern. Verwende field=value, z. B. amount=20 currency=USD period=monthly day=15."
   },
   "about_dataPath": "Datenordner",
   "about_diagnosticsHint": "Diagnose (keine Geheimnisse)",

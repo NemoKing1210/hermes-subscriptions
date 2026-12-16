@@ -44,7 +44,9 @@
     "invalid_time": "时间必须采用 HH:MM 格式，范围为 00:00 到 23:59。",
     "invalid_target": "请选择 Telegram 主频道或一个 Telegram 聊天。",
     "telegram_unavailable": "此 Hermes 安装中无法使用 Telegram 通知。",
-    "telegram_failed": "无法发送或安排 Telegram 通知。"
+    "telegram_failed": "无法发送或安排 Telegram 通知。",
+    "subscription_exists": "已存在同名订阅。",
+    "subscription_ambiguous": "有多个订阅与该查询匹配。"
   },
   "warnings": {
     "missing_amount": "“{name}”没有金额。",
@@ -95,7 +97,19 @@
     "search_header": "匹配结果",
     "sync_started": "日历同步已开始。",
     "sync_none": "未连接日历。",
-    "conflicts": "未解决的冲突：{count}"
+    "conflicts": "未解决的冲突：{count}",
+    "added": "已添加 {name} — {amount}（{period}）。",
+    "updated": "已更新 {name} — {amount}（{period}）。",
+    "deleted": "已删除 {name}。",
+    "not_found": "没有与“{query}”匹配的订阅。",
+    "ambiguous": "有多个订阅与“{query}”匹配：{names}。请使用完整名称或 ID。",
+    "exists": "订阅“{name}”已存在。",
+    "list_header": "订阅（{count}）：",
+    "paid_set": "已将 {name} 标记为 {month} 已付款。",
+    "unpaid_set": "已取消 {name} 在 {month} 的已付款标记。",
+    "frozen_set": "{name} 已冻结。",
+    "unfrozen_set": "{name} 已解冻。",
+    "edit_hint": "没有要更改的内容。请使用 field=value，例如 amount=20 currency=USD period=monthly day=15。"
   },
   "about_dataPath": "数据文件夹",
   "about_diagnosticsHint": "诊断信息（不含机密）",

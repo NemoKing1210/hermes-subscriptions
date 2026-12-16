@@ -9,6 +9,8 @@ from __future__ import annotations
 DETAILS: dict[str, str] = {
     "bad_request": "Invalid request",
     "subscription_not_found": "Subscription not found",
+    "subscription_exists": "Subscription with this name already exists",
+    "subscription_ambiguous": "Several subscriptions match the query",
     "not_found": "Not found",
     "validation_error": "Validation failed",
     "invalid_name": "Subscription name is required",

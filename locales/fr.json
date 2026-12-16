@@ -44,7 +44,9 @@
     "invalid_time": "L’heure doit être au format HH:MM entre 00:00 et 23:59.",
     "invalid_target": "Choisissez le canal principal Telegram ou une discussion Telegram.",
     "telegram_unavailable": "Les notifications Telegram ne sont pas disponibles dans cette installation de Hermes.",
-    "telegram_failed": "Impossible d’envoyer ou de planifier les notifications Telegram."
+    "telegram_failed": "Impossible d’envoyer ou de planifier les notifications Telegram.",
+    "subscription_exists": "Un abonnement portant ce nom existe déjà.",
+    "subscription_ambiguous": "Plusieurs abonnements correspondent à la requête."
   },
   "warnings": {
     "missing_amount": "“{name}” n'a pas de montant.",
@@ -95,7 +97,19 @@
     "search_header": "Correspondances",
     "sync_started": "Synchronisation du calendrier lancée.",
     "sync_none": "Aucun calendrier n'est connecté.",
-    "conflicts": "Conflits ouverts : {count}"
+    "conflicts": "Conflits ouverts : {count}",
+    "added": "Ajouté : {name} — {amount} ({period}).",
+    "updated": "Mis à jour : {name} — {amount} ({period}).",
+    "deleted": "Supprimé : {name}.",
+    "not_found": "Aucun abonnement ne correspond à « {query} ».",
+    "ambiguous": "Plusieurs abonnements correspondent à « {query} » : {names}. Utilisez le nom complet ou l'id.",
+    "exists": "L'abonnement « {name} » existe déjà.",
+    "list_header": "Abonnements ({count}) :",
+    "paid_set": "{name} est marqué comme payé pour {month}.",
+    "unpaid_set": "La marque de paiement de {name} pour {month} a été retirée.",
+    "frozen_set": "{name} est gelé.",
+    "unfrozen_set": "{name} est dégelé.",
+    "edit_hint": "Rien à modifier. Utilisez field=value, par exemple amount=20 currency=USD period=monthly day=15."
   },
   "about_dataPath": "Dossier des données",
   "about_diagnosticsHint": "Diagnostic (sans secrets)",

@@ -44,7 +44,9 @@
     "invalid_time": "Час має бути у форматі ГГ:ХХ від 00:00 до 23:59.",
     "invalid_target": "Виберіть домашній канал Telegram або чат Telegram.",
     "telegram_unavailable": "Сповіщення Telegram недоступні в цій установці Hermes.",
-    "telegram_failed": "Не вдалося надіслати або запланувати сповіщення Telegram."
+    "telegram_failed": "Не вдалося надіслати або запланувати сповіщення Telegram.",
+    "subscription_exists": "Підписка з такою назвою вже існує.",
+    "subscription_ambiguous": "Запиту відповідає кілька підписок."
   },
   "warnings": {
     "missing_amount": "«{name}»: суму не вказано.",
@@ -95,7 +97,19 @@
     "search_header": "Збіги",
     "sync_started": "Синхронізацію календаря запущено.",
     "sync_none": "Календар не підключено.",
-    "conflicts": "Відкритих конфліктів: {count}"
+    "conflicts": "Відкритих конфліктів: {count}",
+    "added": "Додано: {name} — {amount} ({period}).",
+    "updated": "Оновлено: {name} — {amount} ({period}).",
+    "deleted": "Видалено: {name}.",
+    "not_found": "Підписку за запитом «{query}» не знайдено.",
+    "ambiguous": "Запиту «{query}» відповідає кілька підписок: {names}. Вкажіть повну назву або id.",
+    "exists": "Підписка «{name}» вже існує.",
+    "list_header": "Підписки ({count}):",
+    "paid_set": "«{name}» позначено оплаченою за {month}.",
+    "unpaid_set": "Позначку про оплату «{name}» за {month} знято.",
+    "frozen_set": "«{name}» заморожено.",
+    "unfrozen_set": "«{name}» розморожено.",
+    "edit_hint": "Нічого змінювати. Використовуйте field=value, наприклад amount=20 currency=USD period=monthly day=15."
   },
   "about_dataPath": "Папка даних",
   "about_diagnosticsHint": "Діагностика (без секретів)",

@@ -22,7 +22,9 @@ Hermes process
 │           ├── currency.py         base currency + open.er-api.com cache
 │           ├── http.py             urllib client with limits
 │           ├── overview.py         totals, timeline, categories, insights
-│           ├── chat.py             localized /subscriptions replies
+│           ├── actions.py          shared resolve/create/update/delete/paid/frozen helpers
+│           ├── agent_tools.py      Hermes agent tool schemas, handlers and registration
+│           ├── chat.py             localized /subscriptions replies and subcommands
 │           ├── notifications.py    pure reminder computation + localized digest
 │           ├── notifications_cli.py cron script entry point (stdout delivered verbatim)
 │           ├── telegram.py         Hermes cron + gateway bridge, script shim, targets, test send
@@ -86,6 +88,21 @@ rerun flag; status is kept in memory and mirrored under `state.json["sync"]`.
    updates the event and base snapshot, and removes the conflict.
 
 See [CALENDAR.md](CALENDAR.md) for markers, merge rules and OAuth.
+
+## Chat and agent tools
+
+`chat.py` renders the localized `/subscriptions` command: read-only views (`status`, `upcoming`,
+`month`, search) plus write subcommands (`list`, `add`, `edit`, `delete`, `paid`/`unpaid`,
+`freeze`/`unfreeze`) with positional/key=value parsing, quoting and RU/EN aliases. `agent_tools.py`
+registers seven tools in the `subscriptions` toolset through `ctx.register_tool()` (declared in
+`plugin.yaml` as `provides_tools`): list, overview, add, update, delete, set paid and set frozen.
+Handlers accept `(args, **kwargs)` and always return JSON strings, never raising; failures carry a
+structured `code`, `params` and localized `message`.
+
+Both surfaces call `actions.py`, which resolves a subscription by id, exact name or unique
+case-insensitive substring, rejects duplicate names on create and rename, applies schedule defaults
+(configured base currency, today's day, inherited schedule fields on period change) and mutates
+through `Service` so atomic persistence and Google Calendar sync debounce stay consistent.
 
 ## Telegram notifications
 

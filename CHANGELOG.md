@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Hermes agent tools in the `subscriptions` toolset (`subscriptions_list`, `subscriptions_overview`,
+  `subscriptions_add`, `subscriptions_update`, `subscriptions_delete`, `subscriptions_set_paid`,
+  `subscriptions_set_frozen`) so natural-language requests work in Hermes chats, including the
+  Telegram gateway bot. Handlers always return structured JSON and declare schemas in
+  `plugin.yaml`.
+- `/subscriptions` write subcommands: `list`, `add`, `edit`, `delete`, `paid`/`unpaid`,
+  `freeze`/`unfreeze`, with positional and `key=value` flags, quote support and Russian aliases.
+- Shared `actions.py` layer for subscription resolution, duplicate-name rejection, schedule
+  defaults and mutations used by both chat and agent tools.
+- New localized errors `subscription_exists` and `subscription_ambiguous` and `chat.*` replies in
+  all 14 catalogs.
+
 ## [1.1.0] - 2026-12-16
 
 ### Added

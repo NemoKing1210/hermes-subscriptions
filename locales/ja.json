@@ -44,7 +44,9 @@
     "invalid_time": "時刻は 00:00～23:59 の HH:MM 形式で入力してください。",
     "invalid_target": "Telegram のホームチャンネルまたはチャットを選択してください。",
     "telegram_unavailable": "この Hermes 環境では Telegram 通知を利用できません。",
-    "telegram_failed": "Telegram 通知を送信または予約できませんでした。"
+    "telegram_failed": "Telegram 通知を送信または予約できませんでした。",
+    "subscription_exists": "この名前のサブスクリプションはすでに存在します。",
+    "subscription_ambiguous": "複数のサブスクリプションが条件に一致します。"
   },
   "warnings": {
     "missing_amount": "「{name}」に金額がありません。",
@@ -95,7 +97,19 @@
     "search_header": "検索結果",
     "sync_started": "カレンダーの同期を開始しました。",
     "sync_none": "カレンダーが接続されていません。",
-    "conflicts": "未解決の競合：{count}"
+    "conflicts": "未解決の競合：{count}",
+    "added": "{name} を追加しました — {amount}（{period}）。",
+    "updated": "{name} を更新しました — {amount}（{period}）。",
+    "deleted": "{name} を削除しました。",
+    "not_found": "「{query}」に一致するサブスクリプションはありません。",
+    "ambiguous": "「{query}」に複数のサブスクリプションが一致します: {names}。完全な名前か ID を指定してください。",
+    "exists": "サブスクリプション「{name}」はすでに存在します。",
+    "list_header": "サブスクリプション（{count}）:",
+    "paid_set": "{name} を {month} の支払い済みにしました。",
+    "unpaid_set": "{name} の {month} の支払い済みマークを外しました。",
+    "frozen_set": "{name} を凍結しました。",
+    "unfrozen_set": "{name} を解除しました。",
+    "edit_hint": "変更する項目がありません。field=value の形式で指定してください（例: amount=20 currency=USD period=monthly day=15）。"
   },
   "about_dataPath": "データフォルダー",
   "about_diagnosticsHint": "診断情報（機密情報なし）",

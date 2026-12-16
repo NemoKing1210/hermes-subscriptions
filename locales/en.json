@@ -44,7 +44,9 @@
     "invalid_time": "Time must be in HH:MM format between 00:00 and 23:59.",
     "invalid_target": "Choose the Telegram home channel or a Telegram chat.",
     "telegram_unavailable": "Telegram notifications are unavailable in this Hermes install.",
-    "telegram_failed": "Could not send or schedule Telegram notifications."
+    "telegram_failed": "Could not send or schedule Telegram notifications.",
+    "subscription_exists": "Subscription with this name already exists.",
+    "subscription_ambiguous": "Several subscriptions match that query."
   },
   "warnings": {
     "missing_amount": "“{name}” has no amount.",
@@ -95,7 +97,19 @@
     "search_header": "Matches",
     "sync_started": "Calendar sync started.",
     "sync_none": "No calendar is connected.",
-    "conflicts": "Open conflicts: {count}"
+    "conflicts": "Open conflicts: {count}",
+    "added": "Added {name} — {amount} ({period}).",
+    "updated": "Updated {name} — {amount} ({period}).",
+    "deleted": "Deleted {name}.",
+    "not_found": "No subscription matches “{query}”.",
+    "ambiguous": "Several subscriptions match “{query}”: {names}. Use the full name or id.",
+    "exists": "Subscription “{name}” already exists.",
+    "list_header": "Subscriptions ({count}):",
+    "paid_set": "{name} is marked paid for {month}.",
+    "unpaid_set": "{name} is marked unpaid for {month}.",
+    "frozen_set": "{name} is frozen.",
+    "unfrozen_set": "{name} is unfrozen.",
+    "edit_hint": "Nothing to change. Use field=value, e.g. amount=20 currency=USD period=monthly day=15."
   },
   "about_dataPath": "Data folder",
   "about_diagnosticsHint": "Diagnostics (no secrets)",

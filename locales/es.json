@@ -44,7 +44,9 @@
     "invalid_time": "La hora debe tener el formato HH:MM entre 00:00 y 23:59.",
     "invalid_target": "Elige el canal principal de Telegram o un chat de Telegram.",
     "telegram_unavailable": "Las notificaciones de Telegram no están disponibles en esta instalación de Hermes.",
-    "telegram_failed": "No se pudieron enviar o programar las notificaciones de Telegram."
+    "telegram_failed": "No se pudieron enviar o programar las notificaciones de Telegram.",
+    "subscription_exists": "Ya existe una suscripción con ese nombre.",
+    "subscription_ambiguous": "Varias suscripciones coinciden con la consulta."
   },
   "warnings": {
     "missing_amount": "“{name}” no tiene importe.",
@@ -95,7 +97,19 @@
     "search_header": "Coincidencias",
     "sync_started": "Sincronización del calendario iniciada.",
     "sync_none": "No hay ningún calendario conectado.",
-    "conflicts": "Conflictos abiertos: {count}"
+    "conflicts": "Conflictos abiertos: {count}",
+    "added": "Añadida {name} — {amount} ({period}).",
+    "updated": "Actualizada {name} — {amount} ({period}).",
+    "deleted": "Eliminada {name}.",
+    "not_found": "Ninguna suscripción coincide con «{query}».",
+    "ambiguous": "Varias suscripciones coinciden con «{query}»: {names}. Usa el nombre completo o el id.",
+    "exists": "La suscripción «{name}» ya existe.",
+    "list_header": "Suscripciones ({count}):",
+    "paid_set": "{name} está marcada como pagada para {month}.",
+    "unpaid_set": "{name} ya no está marcada como pagada para {month}.",
+    "frozen_set": "{name} está congelada.",
+    "unfrozen_set": "{name} está descongelada.",
+    "edit_hint": "Nada que cambiar. Usa field=value, por ejemplo amount=20 currency=USD period=monthly day=15."
   },
   "about_dataPath": "Carpeta de datos",
   "about_diagnosticsHint": "Diagnóstico (sin secretos)",

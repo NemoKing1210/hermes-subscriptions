@@ -44,7 +44,9 @@
     "invalid_time": "Saat 00:00 ile 23:59 arasında SS:DD biçiminde olmalıdır.",
     "invalid_target": "Telegram ana kanalını veya bir Telegram sohbetini seçin.",
     "telegram_unavailable": "Telegram bildirimleri bu Hermes kurulumunda kullanılamıyor.",
-    "telegram_failed": "Telegram bildirimleri gönderilemedi veya planlanamadı."
+    "telegram_failed": "Telegram bildirimleri gönderilemedi veya planlanamadı.",
+    "subscription_exists": "Bu adda bir abonelik zaten var.",
+    "subscription_ambiguous": "Birden fazla abonelik sorguyla eşleşiyor."
   },
   "warnings": {
     "missing_amount": "“{name}” için tutar yok.",
@@ -95,7 +97,19 @@
     "search_header": "Eşleşmeler",
     "sync_started": "Takvim senkronizasyonu başladı.",
     "sync_none": "Bağlı takvim yok.",
-    "conflicts": "Açık çakışmalar: {count}"
+    "conflicts": "Açık çakışmalar: {count}",
+    "added": "Eklendi: {name} — {amount} ({period}).",
+    "updated": "Güncellendi: {name} — {amount} ({period}).",
+    "deleted": "Silindi: {name}.",
+    "not_found": "«{query}» ile eşleşen abonelik yok.",
+    "ambiguous": "«{query}» ile birden fazla abonelik eşleşiyor: {names}. Tam adı veya kimliği kullanın.",
+    "exists": "«{name}» aboneliği zaten var.",
+    "list_header": "Abonelikler ({count}):",
+    "paid_set": "{name} {month} için ödendi olarak işaretlendi.",
+    "unpaid_set": "{name} için {month} ödeme işareti kaldırıldı.",
+    "frozen_set": "{name} donduruldu.",
+    "unfrozen_set": "{name} çözüldü.",
+    "edit_hint": "Değiştirilecek bir şey yok. field=value kullanın, ör. amount=20 currency=USD period=monthly day=15."
   },
   "about_dataPath": "Veri klasörü",
   "about_diagnosticsHint": "Tanılama (gizli bilgi yok)",
