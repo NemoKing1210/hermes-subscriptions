@@ -172,7 +172,7 @@ class GoogleProvider:
         body = mapping.encode_event(record, today)
         created = self.api.insert_event(calendar_id, body)
         if not created.get("id"):
-            raise error("google_bad_response", status=502)
+            raise error("google_bad_response", status=502, reason="Created event has no id")
         return _to_remote(created)
 
     def update_event(self, remote_id: str, record: EventRecord, today: date) -> RemoteEvent:
@@ -180,7 +180,7 @@ class GoogleProvider:
         body = mapping.encode_event(record, today)
         updated = self.api.update_event(calendar_id, remote_id, body)
         if not updated.get("id"):
-            raise error("google_bad_response", status=502)
+            raise error("google_bad_response", status=502, reason="Updated event has no id")
         return _to_remote(updated)
 
     def delete_event(self, remote_id: str) -> None:

@@ -52,3 +52,28 @@ def test_expected_error_codes_exist():
         "unknown",
     ):
         assert code in errors.DETAILS, code
+
+
+def test_additional_error_codes_exist_in_details():
+    for code in (
+        "storage_error",
+        "import_invalid_json",
+        "import_invalid_csv",
+        "import_too_large",
+        "import_too_many",
+        "import_invalid_shape",
+        "google_auth_cancelled",
+    ):
+        assert code in errors.DETAILS, code
+
+
+def test_localized_message_formats_fields_and_reason():
+    message = errors.localized_message("validation_error", {"field": "name"}, "en")
+    assert message == "Check the “Name” field."
+    assert errors.localized_message("validation_error", {"field": "name"}, "ru") != message
+    not_found = errors.localized_message("subscription_not_found", {"query": "Stream"}, "en")
+    assert not_found == "No subscription matches “Stream”."
+    failed = errors.localized_message("telegram_failed", {"reason": "missing cron"}, "en")
+    assert failed == "Could not send or schedule Telegram notifications. (missing cron)"
+    plain = errors.localized_message("unknown", {}, "en")
+    assert plain == "Something went wrong."

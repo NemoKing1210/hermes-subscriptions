@@ -18,7 +18,7 @@ import { ErrorView } from '../components/ErrorView.js'
 import { ID } from '../const.js'
 import { isRtlLocale } from '../i18n.js'
 import { mergeDeep } from '../lib/settings.js'
-import { makeT } from '../lib/ui.js'
+import { errorText, makeT } from '../lib/ui.js'
 import { SETTINGS_SECTIONS } from '../lib/options.js'
 import { AboutSection } from './settings/AboutSection.js'
 import { BudgetsSection } from './settings/BudgetsSection.js'
@@ -45,6 +45,7 @@ export function SettingsPage({ section = 'general', ctx }) {
   const pending = useRef({})
   const timer = useRef(null)
   const [status, setStatus] = useState('idle')
+  const [saveError, setSaveError] = useState('')
 
   const flush = useCallback(async () => {
     const patch = pending.current
@@ -55,9 +56,11 @@ export function SettingsPage({ section = 'general', ctx }) {
       if (!Object.keys(pending.current).length) {
         queryClient.setQueryData?.([ID, 'config'], updated)
       }
+      setSaveError('')
       setStatus('saved')
-    } catch {
+    } catch (err) {
       queryClient.invalidateQueries?.({ queryKey: [ID, 'config'] })
+      setSaveError(errorText(t, err))
       setStatus('error')
     }
   }, [api])
@@ -136,7 +139,9 @@ export function SettingsPage({ section = 'general', ctx }) {
             role: 'status',
             children:
               status === 'error'
-                ? t('settings_saveFailed')
+                ? saveError
+                  ? `${t('settings_saveFailed')}: ${saveError}`
+                  : t('settings_saveFailed')
                 : status === 'saving'
                   ? t('settings_saving')
                   : t('settings_saved'),

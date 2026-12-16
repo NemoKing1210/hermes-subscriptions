@@ -82,6 +82,20 @@ def _tolerant_amount(value):
     return max(parsed, 0)
 
 
+def _tolerant_bool(value) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return value != 0
+    if isinstance(value, str):
+        text = value.strip().lower()
+        if text in ("1", "true", "yes", "y", "on", "да", "так"):
+            return True
+        if text in ("0", "false", "no", "n", "off", "нет", "ні", ""):
+            return False
+    return bool(value)
+
+
 def _int_in_range(value, lo: int, hi: int) -> int | None:
     if value is None or value == "" or isinstance(value, bool):
         return None
@@ -346,7 +360,9 @@ def build_subscription(
     entry["category"] = str(pick("category", "") or "").strip()[:MAX_CATEGORY_LEN]
 
     frozen = (
-        bool(payload["frozen"]) if "frozen" in payload else bool(base.get("frozen", False) if base else False)
+        _tolerant_bool(payload["frozen"])
+        if "frozen" in payload
+        else bool(base.get("frozen", False) if base else False)
     )
     entry["frozen"] = frozen
     if frozen:
@@ -425,7 +441,7 @@ def normalize_stored_subscription(
     entry["remind_days"] = _tolerant_remind_days(raw.get("remind_days"))
     entry["note"] = str(raw.get("note") or "").strip()[:MAX_NOTE_LEN]
     entry["category"] = str(raw.get("category") or "").strip()[:MAX_CATEGORY_LEN]
-    frozen = bool(raw.get("frozen"))
+    frozen = _tolerant_bool(raw.get("frozen"))
     entry["frozen"] = frozen
     if frozen:
         since = _valid_date(raw.get("frozen_since"))

@@ -46,8 +46,11 @@ export function CalendarsSection({ t, ctx }) {
   const disconnect = async () => {
     setError('')
     try {
-      await api.disconnectGoogle({ confirm: true, removeEvents, revoke })
+      const result = await api.disconnectGoogle({ confirm: true, removeEvents, revoke })
       setDisconnectOpen(false)
+      if (result?.warning) {
+        setError(errorText(t, { code: result.warning }))
+      }
       host.notify({ kind: 'info', message: t('google_disconnected') })
       await queryClient.invalidateQueries?.({ queryKey: [ID] })
     } catch (err) {
@@ -59,6 +62,13 @@ export function CalendarsSection({ t, ctx }) {
     className: 'hs-stack',
     style: { gap: 24 },
     children: [
+      status.error
+        ? jsx('p', {
+            className: 'hs-error',
+            role: 'alert',
+            children: errorText(t, status.error),
+          })
+        : null,
       jsx(Section, {
         aside: jsxs('div', {
           className: 'hs-toolbar',

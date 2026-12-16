@@ -29,8 +29,11 @@ export function CalendarPicker({ t }) {
       await api.googleCalendar(body)
       await queryClient.invalidateQueries?.({ queryKey: [ID] })
       setPending(null)
+      if (body.action === 'create') setSummary('')
+      return true
     } catch (err) {
       setError(errorText(t, err))
+      return false
     }
   }
 
@@ -48,7 +51,6 @@ export function CalendarPicker({ t }) {
       return
     }
     void apply({ action: 'create', summary: name, timeZone })
-    setSummary('')
   }
 
   const items = calendars.data?.items || []
@@ -58,6 +60,13 @@ export function CalendarPicker({ t }) {
     hint: current ? `${current.summary} · ${current.id}` : t('calendar_none'),
     title: t('calendar_title'),
     children: [
+      calendars.error
+        ? jsx('p', {
+            className: 'hs-error',
+            role: 'alert',
+            children: errorText(t, calendars.error),
+          })
+        : null,
       jsx('div', {
         className: 'hs-settings-section',
         children: items.map((item) =>
@@ -95,7 +104,6 @@ export function CalendarPicker({ t }) {
                       onClick: () => {
                         if (pending.action === 'create') {
                           void apply({ ...pending, switchMode: 'move' })
-                          setSummary('')
                         } else {
                           void apply({ action: 'select', calendarId: pending.id, switchMode: 'move' })
                         }
@@ -108,7 +116,6 @@ export function CalendarPicker({ t }) {
                       onClick: () => {
                         if (pending.action === 'create') {
                           void apply({ ...pending, switchMode: 'leave' })
-                          setSummary('')
                         } else {
                           void apply({ action: 'select', calendarId: pending.id, switchMode: 'leave' })
                         }

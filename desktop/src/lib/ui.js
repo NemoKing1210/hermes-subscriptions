@@ -3,9 +3,9 @@ import { format } from '../i18n.js'
 export const FALLBACK = {
   'meta.name': 'Subscriptions',
   'errors.bad_request': 'The request was invalid.',
-  'errors.subscription_not_found': 'That subscription was not found.',
+  'errors.subscription_not_found': 'No subscription matches “{query}”.',
   'errors.not_found': 'Not found.',
-  'errors.validation_error': 'Some fields are invalid.',
+  'errors.validation_error': 'Check the “{field}” field.',
   'errors.invalid_name': 'A subscription name is required.',
   'errors.invalid_amount': 'Amount must be a non-negative number.',
   'errors.invalid_currency': 'Currency must be a 3-letter ISO code.',
@@ -40,12 +40,22 @@ export const FALLBACK = {
   'errors.network_error': 'Could not reach the server. Check your connection and try again.',
   'errors.response_too_large': 'The response was too large.',
   'errors.unknown': 'Something went wrong.',
-  'errors.invalid_time': 'Time must be in HH:MM format between 00:00 and 23:59.',
-  'errors.invalid_target': 'Choose the Telegram home channel or a Telegram chat.',
+  'errors.invalid_time': 'Time “{value}” is invalid. Use HH:MM between 00:00 and 23:59.',
+  'errors.invalid_target':
+    '“{value}” is not a valid delivery target. Choose “telegram” or a platform target such as “telegram:<chat_id>”.',
   'errors.telegram_unavailable': 'Telegram notifications are unavailable in this Hermes install.',
   'errors.telegram_failed': 'Could not send or schedule Telegram notifications.',
-  'errors.subscription_exists': 'Subscription with this name already exists.',
-  'errors.subscription_ambiguous': 'Several subscriptions match that query.',
+  'errors.subscription_exists': 'Subscription “{name}” already exists.',
+  'errors.subscription_ambiguous': 'Several subscriptions match “{query}”: {names}. Use the full name or id.',
+  'errors.storage_error':
+    'Could not read or write plugin data. Check disk space, permissions and the data folder.',
+  'errors.import_invalid_json': 'The import file is not valid JSON.',
+  'errors.import_invalid_csv': 'The import file is not a valid CSV with a “name” column.',
+  'errors.import_too_large': 'The import file is too large ({actual} characters; limit {limit}).',
+  'errors.import_too_many': 'The import has too many entries ({count}; limit {limit}).',
+  'errors.import_invalid_shape':
+    'The import JSON must be a list of subscriptions or an object with a “subscriptions” list.',
+  'errors.google_auth_cancelled': 'Google authorisation was cancelled or timed out.',
   'warnings.missing_amount': '“{name}” has no amount.',
   'warnings.reminder_unsupported': 'Some reminder days cannot be stored in Google Calendar for “{name}”.',
   'warnings.duplicate_event': 'Duplicate calendar event ignored ({subscriptionId}).',
@@ -503,45 +513,75 @@ export function makeT(t) {
   }
 }
 
+function fieldLabel(t, field) {
+  if (typeof field !== 'string' || !field) return ''
+  const key = `fields.${field}`
+  const label = t(key)
+  return label && label !== key ? label : field
+}
+
+function withReason(text, params) {
+  const reason = typeof params?.reason === 'string' ? params.reason.trim() : ''
+  if (!reason || text.includes(reason)) return text
+  return `${text} (${reason})`
+}
+
 export function errorText(t, error) {
   let code = null
   let params = {}
+  let detail = ''
   let text = ''
   if (error && typeof error === 'object') {
     if (typeof error.code === 'string') {
       code = error.code
-      params = error.params && typeof error.params === 'object' ? error.params : {}
+      params = error.params && typeof error.params === 'object' ? { ...error.params } : {}
     }
+    if (typeof error.detail === 'string') detail = error.detail
     if (typeof error.message === 'string') text = error.message
-    else if (!code) text = String(error)
+    else if (!code && !detail) text = String(error)
   } else if (typeof error === 'string') {
     text = error
   }
   if (!code && text) {
+    const candidates = []
+    if (text.trim().startsWith('{')) candidates.push(text.trim())
     const start = text.indexOf('{')
     const end = text.lastIndexOf('}')
-    if (start >= 0 && end > start) {
+    if (start >= 0 && end > start) candidates.push(text.slice(start, end + 1))
+    for (const candidate of candidates) {
       try {
-        const parsed = JSON.parse(text.slice(start, end + 1))
+        const parsed = JSON.parse(candidate)
         if (parsed && typeof parsed === 'object') {
           if (typeof parsed.code === 'string') {
             code = parsed.code
-            params = parsed.params && typeof parsed.params === 'object' ? parsed.params : {}
-          } else if (typeof parsed.detail === 'string' && !text.trim().startsWith('{')) {
-            return parsed.detail
+            params = parsed.params && typeof parsed.params === 'object' ? { ...parsed.params } : {}
           }
+          if (!detail && typeof parsed.detail === 'string') detail = parsed.detail
+          if (code || detail) break
         }
       } catch {
-        // keep the original text
+        // keep looking through candidate JSON fragments
       }
     }
   }
   if (code) {
-    const key = `errors.${code}`
-    const translated = t(key, params)
-    if (translated && translated !== key) return translated
-    return text || key
+    const values = { ...params }
+    if (values.field) values.field = fieldLabel(t, values.field)
+    const hasField = typeof values.field === 'string' && values.field.length > 0
+    const templateKey =
+      hasField && (code === 'validation_error' || code === 'bad_request')
+        ? 'errors.validation_error'
+        : `errors.${code}`
+    const translated = t(templateKey, values)
+    if (translated && translated !== templateKey) return withReason(translated, params)
+    const fallbackKey = `errors.${code}`
+    const fallback = t(fallbackKey, values)
+    if (fallback && fallback !== fallbackKey) return withReason(fallback, params)
+    if (detail) return withReason(detail, params)
+    if (text) return withReason(text, params)
+    return withReason(t('errors.unknown'), params)
   }
+  if (detail) return detail
   return text || t('errors.unknown')
 }
 

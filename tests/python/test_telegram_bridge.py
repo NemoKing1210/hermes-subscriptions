@@ -228,3 +228,41 @@ def test_weekly_schedule_expression_from_bridge(tmp_path):
     job = bridge.sync_job("09:30", "telegram:42", schedule="weekly", weekday=4)
     assert job["id"] == "job-1"
     assert cron.created[0]["schedule"] == "30 9 * * 5"
+
+
+def test_sync_job_wraps_cron_store_failures_as_telegram_failed(tmp_path):
+    cron = FakeCronApi()
+
+    def broken_list():
+        raise OSError("cron store unavailable")
+
+    cron.list_jobs = broken_list
+    bridge = make_bridge(tmp_path, cron)
+    with pytest.raises(PluginError) as caught:
+        bridge.sync_job("09:00", "telegram")
+    assert caught.value.code == "telegram_failed"
+
+
+def test_status_reports_why_cron_is_unavailable(tmp_path, monkeypatch):
+    def fail(_home):
+        raise error("telegram_unavailable", status=503, reason="No module named cron")
+
+    monkeypatch.setattr("hermes_subscriptions.telegram._load_real_cron_api", fail)
+    bridge = HermesTelegramBridge(hermes_home=tmp_path, plugin_root=tmp_path / "plugin")
+    status = bridge.status()
+    assert status["available"] is False
+    assert status["error"] == {
+        "code": "telegram_unavailable",
+        "params": {"reason": "No module named cron"},
+    }
+
+
+def test_send_failure_includes_reason(tmp_path):
+    def sender(_target, _message):
+        return {"error": "chat not found"}
+
+    bridge = make_bridge(tmp_path, sender=sender)
+    with pytest.raises(PluginError) as caught:
+        bridge.send("telegram:42", "hello")
+    assert caught.value.code == "telegram_failed"
+    assert caught.value.params["reason"] == "chat not found"

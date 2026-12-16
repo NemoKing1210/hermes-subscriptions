@@ -1,6 +1,6 @@
 {
   "name": "hermes-subscriptions",
-  "version": "1.2.3",
+  "version": "1.2.5",
   "private": true,
   "type": "module",
   "description": "Desktop half of the Hermes Subscriptions plugin",

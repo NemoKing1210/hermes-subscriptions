@@ -114,7 +114,7 @@ class OfflineHttp:
     """Never reaches the network; cached rates are seeded by the sandbox."""
 
     def request(self, *args, **kwargs):
-        raise error("fx_unavailable", status=502)
+        raise error("fx_unavailable", status=502, reason="Network access is disabled in preview")
 
 
 class PreviewTelegramBridge:
@@ -490,7 +490,7 @@ class PreviewBackend(BasePreviewBackend):
     def auth_code(self, body: dict) -> dict:
         code = body.get("code")
         if not isinstance(code, str) or not code.strip():
-            raise error("bad_request", status=400)
+            raise error("bad_request", status=400, field="code")
         with self.lock:
             self.auth_generation += 1
             self._bump_auth(has_token=True, has_refresh=True, state="ready", error=None)
@@ -527,7 +527,7 @@ class PreviewBackend(BasePreviewBackend):
                     raise error("calendar_not_found", status=404)
                 calendar = dict(found)
             else:
-                raise error("bad_request", status=400)
+                raise error("bad_request", status=400, field="action")
             mode = (
                 str(body.get("switchMode") or "move")
                 if current and current.get("id") != calendar["id"]
@@ -559,7 +559,7 @@ class PreviewBackend(BasePreviewBackend):
                 try:
                     policy["syncDebounceMs"] = max(0, min(10000, int(body["syncDebounceMs"])))
                 except (TypeError, ValueError):
-                    raise error("bad_request", status=400) from None
+                    raise error("bad_request", status=400, field="syncDebounceMs") from None
             self.google["policies"] = policy
             return policy
 
@@ -618,7 +618,7 @@ class PreviewBackend(BasePreviewBackend):
         del body
         with self.lock:
             if not self.google["connected"]:
-                raise error("google_not_configured", status=400)
+                raise error("google_not_configured", status=400, reason="Select a calendar first")
             if self.google["needs_import_review"]:
                 raise error("import_review_required", status=409)
             if self.sync.get("running"):
@@ -689,9 +689,9 @@ class PreviewBackend(BasePreviewBackend):
         with self.lock:
             conflict = next((item for item in self.google["conflicts"] if item["id"] == conflict_id), None)
             if conflict is None:
-                raise error("conflict_not_found", status=404)
+                raise error("conflict_not_found", status=404, conflictId=conflict_id)
             if body.get("version") not in (None, conflict.get("version")):
-                raise error("conflict_stale", status=409)
+                raise error("conflict_stale", status=409, version=conflict.get("version"))
             self.google["conflicts"] = [
                 item for item in self.google["conflicts"] if item["id"] != conflict_id
             ]
@@ -724,7 +724,7 @@ class PreviewBackend(BasePreviewBackend):
 
     def require_service(self) -> Service:
         if self.service is None:
-            raise error("unknown", status=500)
+            raise error("unknown", status=500, reason="Preview service is not ready")
         return self.service
 
     def handle(self, method: str, path: str, query: dict[str, list[str]], body: object) -> object:
@@ -748,12 +748,12 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
     if method == "PUT" and path == "/config":
         patch = body.get("patch") if isinstance(body, dict) else None
         if not isinstance(patch, dict):
-            raise error("bad_request", status=400)
+            raise error("bad_request", status=400, field="patch")
         return service.update_config(patch)
     if method == "POST" and path == "/client-locale":
         locale = body.get("locale") if isinstance(body, dict) else None
         if not isinstance(locale, str):
-            raise error("bad_request", status=400)
+            raise error("bad_request", status=400, field="locale")
         return service.set_client_locale(locale)
     if method == "GET" and path == "/overview":
         days = int(query.get("days", ["30"])[0])
@@ -763,13 +763,13 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
         return {"items": service.list_subscriptions()}
     if method == "POST" and path == "/subscriptions":
         if not isinstance(body, dict):
-            raise error("bad_request", status=400)
+            raise error("bad_request", status=400, field="subscription")
         entry = service.save_subscription(body)
         return {"ok": True, "entry": entry}
     if method == "DELETE" and path.startswith("/subscriptions/"):
         sub_id = path[len("/subscriptions/") :]
         if str(query.get("confirm", ["false"])[0]).lower() not in ("1", "true", "yes"):
-            raise error("bad_request", status=400)
+            raise error("bad_request", status=400, field="confirm")
         service.delete_subscription(sub_id)
         return {"ok": True, "removed": sub_id}
     if method == "POST" and path.startswith("/subscriptions/") and path.endswith("/freeze"):
@@ -781,7 +781,7 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
         data = body if isinstance(body, dict) else {}
         sub_id = data.get("id")
         if not isinstance(sub_id, str) or not sub_id.strip():
-            raise error("bad_request", status=400)
+            raise error("bad_request", status=400, field="id")
         entry = service.set_paid(sub_id, str(data.get("month") or "current"), bool(data.get("paid", True)))
         return {"ok": True, "entry": entry}
     if method == "POST" and path == "/paid/bulk":
@@ -792,7 +792,7 @@ def handle_api(backend: PreviewBackend, method: str, path: str, query: dict, bod
         data = body if isinstance(body, dict) else {}
         kind = data.get("kind")
         if not isinstance(kind, str):
-            raise error("bad_request", status=400)
+            raise error("bad_request", status=400, field="kind")
         return service.clear_cache(kind)
     if method == "GET" and path == "/diagnostics":
         return service.diagnostics()

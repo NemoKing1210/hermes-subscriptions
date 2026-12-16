@@ -13,7 +13,7 @@ from datetime import UTC, datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from ...errors import PluginError, error
+from ...errors import PluginError, error, short_reason
 from ...storage import JsonStore, file_lock, write_json_atomic
 
 OAUTH_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -38,15 +38,15 @@ def make_state() -> str:
 def extract_code(text: str) -> str:
     raw = str(text or "").strip()
     if not raw:
-        raise error("google_auth_failed", status=400)
+        raise error("google_auth_failed", status=400, reason="Enter the authorization code or redirect URL")
     if raw.startswith(("http://", "https://")) or "code=" in raw:
         query = urllib.parse.parse_qs(urllib.parse.urlparse(raw).query)
         code = (query.get("code") or [""])[0].strip()
         if code:
             return code
-        raise error("google_auth_failed", status=400)
+        raise error("google_auth_failed", status=400, reason="The redirect URL has no code parameter")
     if any(ch.isspace() for ch in raw):
-        raise error("google_auth_failed", status=400)
+        raise error("google_auth_failed", status=400, reason="The authorization code contains spaces")
     return raw
 
 
@@ -71,9 +71,9 @@ def parse_client_json(text) -> dict:
         try:
             payload = json.loads(text)
         except ValueError:
-            raise error("google_bad_client", status=400) from None
+            raise error("google_bad_client", status=400, reason="The text is not valid JSON") from None
     if not isinstance(payload, dict):
-        raise error("google_bad_client", status=400)
+        raise error("google_bad_client", status=400, reason="Expected a JSON object")
     inner = payload
     for key in ("installed", "web"):
         if isinstance(payload.get(key), dict):
@@ -82,7 +82,11 @@ def parse_client_json(text) -> dict:
     client_id = str(inner.get("client_id") or "").strip()
     client_secret = str(inner.get("client_secret") or "").strip()
     if not client_id or not client_secret:
-        raise error("google_bad_client", status=400)
+        raise error(
+            "google_bad_client",
+            status=400,
+            reason="The JSON must include client_id and client_secret",
+        )
     return {"client_id": client_id, "client_secret": client_secret}
 
 
@@ -93,33 +97,37 @@ def parse_token_json(text, fallback_client: dict | None = None) -> dict:
     elif isinstance(text, str):
         raw = text.strip()
         if not raw:
-            raise error("google_bad_token", status=400)
+            raise error("google_bad_token", status=400, reason="The token input is empty")
         if raw.startswith("{"):
             try:
                 payload = json.loads(raw)
             except ValueError:
-                raise error("google_bad_token", status=400) from None
+                raise error("google_bad_token", status=400, reason="The text is not valid JSON") from None
             if not isinstance(payload, dict):
-                raise error("google_bad_token", status=400)
+                raise error("google_bad_token", status=400, reason="Expected a JSON object")
         elif raw.startswith("["):
-            raise error("google_bad_token", status=400)
+            raise error("google_bad_token", status=400, reason="Expected a JSON object, not a list")
         else:
             payload = {"refresh_token": raw}
     else:
-        raise error("google_bad_token", status=400)
+        raise error("google_bad_token", status=400, reason="Expected token JSON or a refresh token")
     if not isinstance(payload, dict):
-        raise error("google_bad_token", status=400)
+        raise error("google_bad_token", status=400, reason="Expected a JSON object")
 
     refresh = payload.get("refresh_token")
     if not isinstance(refresh, str) or len(refresh.strip()) < 20:
-        raise error("google_bad_token", status=400)
+        raise error("google_bad_token", status=400, reason="The token needs a refresh_token value")
     refresh = refresh.strip()
 
     fallback = fallback_client if isinstance(fallback_client, dict) else {}
     client_id = str(payload.get("client_id") or fallback.get("client_id") or "").strip()
     client_secret = str(payload.get("client_secret") or fallback.get("client_secret") or "").strip()
     if not client_id or not client_secret:
-        raise error("google_token_missing_client", status=400)
+        raise error(
+            "google_token_missing_client",
+            status=400,
+            reason="Save the OAuth client first or include client_id and client_secret in the token",
+        )
 
     scopes_raw = payload.get("scopes")
     if isinstance(scopes_raw, str):
@@ -170,6 +178,12 @@ def _safe_payload(response) -> dict:
     except (ValueError, UnicodeDecodeError):
         return {}
     return payload if isinstance(payload, dict) else {}
+
+
+def _oauth_error_reason(payload: dict, status: int) -> str:
+    parts = [str(payload.get(key) or "").strip() for key in ("error", "error_description")]
+    joined = ": ".join(part for part in parts if part)
+    return short_reason(joined or f"HTTP {status}") or f"HTTP {status}"
 
 
 class GoogleOAuth:
@@ -280,19 +294,24 @@ class GoogleOAuth:
             response = self.http.request("POST", OAUTH_TOKEN_URL, form=form)
         except PluginError as exc:
             if exc.code in ("network_error", "response_too_large"):
-                raise error("google_unavailable", status=502) from exc
+                raise error(
+                    "google_unavailable",
+                    status=502,
+                    reason=short_reason(exc.params.get("reason") or exc.detail),
+                ) from exc
             raise
         if response.status != 200:
             payload = _safe_payload(response)
+            reason = _oauth_error_reason(payload, response.status)
             if str(payload.get("error") or "") == "invalid_grant":
-                raise error("google_auth_expired", status=401)
+                raise error("google_auth_expired", status=401, reason=reason)
             if response.status >= 500:
-                raise error("google_unavailable", status=502)
-            raise error("google_auth_failed", status=400)
+                raise error("google_unavailable", status=502, reason=reason)
+            raise error("google_auth_failed", status=400, reason=reason)
         payload = _safe_payload(response)
         access = payload.get("access_token")
         if not isinstance(access, str) or not access.strip():
-            raise error("google_auth_failed", status=400)
+            raise error("google_auth_failed", status=400, reason="The token response has no access_token")
         try:
             expires_in = float(payload.get("expires_in") or 3600)
         except (TypeError, ValueError):
@@ -312,9 +331,9 @@ class GoogleOAuth:
     def refresh(self, force: bool = False) -> str:
         creds = self.load()
         if creds is None or not creds.get("refresh_token"):
-            raise error("google_needs_auth", status=401)
+            raise error("google_needs_auth", status=401, reason="Connect Google Calendar to authorise access")
         if not creds.get("client_id") or not creds.get("client_secret"):
-            raise error("google_no_client", status=400)
+            raise error("google_no_client", status=400, reason="Save Google OAuth client credentials first")
         if not force and not creds.get("expired"):
             token = creds.get("access_token")
             expiry = _parse_expiry(creds.get("expiry"))
@@ -346,7 +365,7 @@ class GoogleOAuth:
     def exchange_code(self, code: str, redirect_uri: str, verifier: str) -> dict:
         existing = self.load() or {}
         if not existing.get("client_id") or not existing.get("client_secret"):
-            raise error("google_no_client", status=400)
+            raise error("google_no_client", status=400, reason="Save Google OAuth client credentials first")
         form = {
             "grant_type": "authorization_code",
             "code": code,
@@ -359,22 +378,25 @@ class GoogleOAuth:
             response = self.http.request("POST", OAUTH_TOKEN_URL, form=form)
         except PluginError as exc:
             if exc.code in ("network_error", "response_too_large"):
-                raise error("google_unavailable", status=502) from exc
+                raise error(
+                    "google_unavailable",
+                    status=502,
+                    reason=short_reason(exc.params.get("reason") or exc.detail),
+                ) from exc
             raise
         if response.status != 200:
             payload = _safe_payload(response)
-            if str(payload.get("error") or "") == "invalid_grant":
-                raise error("google_auth_failed", status=400)
+            reason = _oauth_error_reason(payload, response.status)
             if response.status >= 500:
-                raise error("google_unavailable", status=502)
-            raise error("google_auth_failed", status=400)
+                raise error("google_unavailable", status=502, reason=reason)
+            raise error("google_auth_failed", status=400, reason=reason)
         payload = _safe_payload(response)
         access = payload.get("access_token")
         if not isinstance(access, str) or not access.strip():
-            raise error("google_auth_failed", status=400)
+            raise error("google_auth_failed", status=400, reason="The token response has no access_token")
         refresh = payload.get("refresh_token") or existing.get("refresh_token")
         if not isinstance(refresh, str) or not refresh.strip():
-            raise error("google_auth_failed", status=400)
+            raise error("google_auth_failed", status=400, reason="The token response has no refresh_token")
         try:
             expires_in = float(payload.get("expires_in") or 3600)
         except (TypeError, ValueError):
@@ -422,7 +444,7 @@ class GoogleOAuth:
     def start_loopback(self) -> AuthSession:
         creds = self.load() or {}
         if not creds.get("client_id") or not creds.get("client_secret"):
-            raise error("google_no_client", status=400)
+            raise error("google_no_client", status=400, reason="Save Google OAuth client credentials first")
         if self._session is not None:
             self._session.cancel()
         server = ThreadingHTTPServer((REDIRECT_HOST, 0), _LoopbackHandler)
@@ -451,7 +473,7 @@ class GoogleOAuth:
 
     def auth_code(self, code: str) -> dict:
         if self._session is None:
-            raise error("google_auth_failed", status=400)
+            raise error("google_auth_failed", status=400, reason="No Google authorisation is in progress")
         return self._session.submit_code(code)
 
     def auth_cancel(self) -> None:
@@ -508,13 +530,14 @@ class AuthSession:
         self.url = url
         self._status = "pending"
         self._error: str | None = None
-        self._timer = threading.Timer(timeout, self.cancel)
+        self._reason: str | None = None
+        self._timer = threading.Timer(timeout, lambda: self.cancel("Authorisation timed out"))
         self._timer.daemon = True
         self._timer.start()
         self._thread: threading.Thread | None = None
 
     def poll(self) -> dict:
-        return {"state": self._status, "error": self._error}
+        return {"state": self._status, "error": self._error, "reason": self._reason}
 
     def handle_callback(self, query: dict) -> tuple[int, str]:
         values = {
@@ -522,19 +545,23 @@ class AuthSession:
             for key, items in query.items()
         }
         if values.get("state") != self.state:
-            return 400, "State mismatch."
+            return 400, "State mismatch. Return to Hermes and start authorisation again."
         if values.get("error"):
-            self._finish_error(str(values["error"]))
-            return 400, f"Authorization failed: {values['error']}"
+            provider_error = short_reason(values["error"]) or "access_denied"
+            if provider_error == "access_denied":
+                self._finish_error("google_auth_cancelled", "Access was denied")
+            else:
+                self._finish_error("google_auth_failed", provider_error)
+            return 400, "Authorization failed. You can close this window and try again in Hermes."
         code = str(values.get("code") or "").strip()
         if not code:
-            self._finish_error("google_auth_failed")
-            return 400, "Authorization failed: no code."
+            self._finish_error("google_auth_failed", "The callback has no authorization code")
+            return 400, "Authorization failed: no code supplied."
         try:
             self.oauth.exchange_code(code, self.redirect_uri, self._verifier)
         except PluginError as exc:
-            self._finish_error(exc.code)
-            return 400, f"Authorization failed: {exc.code}"
+            self._finish_error(exc.code, exc.params.get("reason"))
+            return 400, "Authorization failed. You can close this window and try again in Hermes."
         self._finish_done()
         return 200, "Authorization complete. You can close this window."
 
@@ -544,25 +571,28 @@ class AuthSession:
                 code = extract_code(code_or_url)
                 self.oauth.exchange_code(code, self.redirect_uri, self._verifier)
             except PluginError as exc:
-                self._finish_error(exc.code)
+                self._finish_error(exc.code, exc.params.get("reason"))
                 return self.poll()
             self._finish_done()
         return self.poll()
 
-    def cancel(self) -> None:
+    def cancel(self, reason: str | None = "Cancelled by user") -> None:
         if self._status == "pending":
             self._status = "error"
-            self._error = "cancelled"
+            self._error = "google_auth_cancelled"
+            self._reason = reason
         self._stop()
 
     def _finish_done(self) -> None:
         self._status = "done"
         self._error = None
+        self._reason = None
         self._stop()
 
-    def _finish_error(self, code: str) -> None:
+    def _finish_error(self, code: str, reason=None) -> None:
         self._status = "error"
         self._error = code
+        self._reason = short_reason(reason)
         self._stop()
 
     def _stop(self) -> None:

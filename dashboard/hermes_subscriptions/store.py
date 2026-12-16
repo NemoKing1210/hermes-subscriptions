@@ -72,6 +72,7 @@ class SubscriptionStore:
         self.trash_store = JsonStore(self.data_dir / "trash.json")
         self._lock = threading.RLock()
         self.last_load_error: str | None = None
+        self.last_config_error: str | None = None
         self.last_state_error: str | None = None
         self.quarantined: list[str] = []
 
@@ -144,9 +145,9 @@ class SubscriptionStore:
             for entry in self.load_subscriptions():
                 if entry["id"] == sub_id:
                     return entry
-        raise error("subscription_not_found", status=404, id=sub_id)
+        raise error("subscription_not_found", status=404, id=sub_id, query=sub_id)
 
-    def upsert_subscription(self, payload: dict) -> tuple[str, dict]:
+    def upsert_subscription(self, payload: dict, *, create_only: bool = False) -> tuple[str, dict]:
         if not isinstance(payload, dict):
             raise error("bad_request", status=400)
         with self._lock, file_lock(self.subscriptions_store.path):
@@ -160,15 +161,21 @@ class SubscriptionStore:
                         existing_index = index
                         existing = entry
                         break
-            else:
-                name = str(payload.get("name") or "").strip().lower()
+            elif not create_only:
+                name = str(payload.get("name") or "").strip().casefold()
                 if name:
                     for index, entry in enumerate(entries):
-                        if entry["name"].strip().lower() == name:
+                        if entry["name"].strip().casefold() == name:
                             existing_index = index
                             existing = entry
                             break
             entry = build_subscription(payload, existing)
+            folded = entry["name"].strip().casefold()
+            if any(
+                index != existing_index and str(other.get("name") or "").strip().casefold() == folded
+                for index, other in enumerate(entries)
+            ):
+                raise error("subscription_exists", status=409, name=entry["name"])
             if existing_index is None:
                 entries.append(entry)
                 action = "created"
@@ -186,7 +193,7 @@ class SubscriptionStore:
                     removed = entries.pop(index)
                     self.save_subscriptions(entries)
                     return removed
-        raise error("subscription_not_found", status=404, id=sub_id)
+        raise error("subscription_not_found", status=404, id=sub_id, query=sub_id)
 
     def apply_changes(
         self,
@@ -231,7 +238,7 @@ class SubscriptionStore:
                     entries[index] = entry
                     self.save_subscriptions(entries)
                     return entry
-        raise error("subscription_not_found", status=404, id=sub_id)
+        raise error("subscription_not_found", status=404, id=sub_id, query=sub_id)
 
     def set_paid_bulk(self, month: str, paid: bool, today: date | None = None) -> list[str]:
         with self._lock, file_lock(self.subscriptions_store.path):
@@ -284,7 +291,7 @@ class SubscriptionStore:
                 entries[index] = entry
                 self.save_subscriptions(entries)
                 return entry
-        raise error("subscription_not_found", status=404, id=sub_id)
+        raise error("subscription_not_found", status=404, id=sub_id, query=sub_id)
 
     def import_subscriptions(
         self,
@@ -383,7 +390,9 @@ class SubscriptionStore:
 
     def load_config(self) -> dict:
         with self._lock, file_lock(self.config_store.path):
-            return config_module.load_config(self.data_dir / "config.json")
+            config, load_error = config_module.load_config_result(self.data_dir / "config.json")
+            self.last_config_error = load_error
+            return config
 
     def update_config(self, patch: dict) -> dict:
         with self._lock, file_lock(self.config_store.path):

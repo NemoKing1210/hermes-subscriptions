@@ -218,6 +218,19 @@ export function DataSection({ t, locale = 'en' }) {
         }),
       }),
       importError ? jsx('p', { className: 'hs-error', role: 'alert', children: importError }) : null,
+      backups.error
+        ? jsx('p', { className: 'hs-error', role: 'alert', children: errorText(t, backups.error) })
+        : null,
+      trash.error
+        ? jsx('p', { className: 'hs-error', role: 'alert', children: errorText(t, trash.error) })
+        : null,
+      diagnostics.error
+        ? jsx('p', {
+            className: 'hs-error',
+            role: 'alert',
+            children: errorText(t, diagnostics.error),
+          })
+        : null,
       preview
         ? jsxs('div', {
             className: 'hs-stack hs-stack--sm',

@@ -3,18 +3,56 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import logging
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_DASHBOARD_DIR = Path(__file__).resolve().parent
+if str(_DASHBOARD_DIR) not in sys.path:
+    sys.path.insert(0, str(_DASHBOARD_DIR))
+
+_PACKAGE_NAME = "hermes_subscriptions"
+_PACKAGE_DIR = _DASHBOARD_DIR / _PACKAGE_NAME
+
+
+def _package_source_stamp(package_dir: Path) -> str:
+    digest = hashlib.sha256()
+    root = Path(package_dir)
+    for path in sorted(root.rglob("*.py"), key=lambda item: item.relative_to(root).as_posix()):
+        digest.update(path.relative_to(root).as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def _drop_stale_package(package_dir: Path | None = None) -> None:
+    """Forget cached package modules after Hermes remounts updated plugin files.
+
+    Hermes reloads ``plugin_api.py`` on a plugin update but leaves this plugin's own
+    package in ``sys.modules``, so new routes would otherwise call the previous
+    release's ``Service`` and fail with a missing-method error until a restart.
+    """
+    package = sys.modules.get(_PACKAGE_NAME)
+    root = _PACKAGE_DIR if package_dir is None else Path(package_dir)
+    if package is None or getattr(package, "SOURCE_STAMP", None) == _package_source_stamp(root):
+        return
+    for name in [
+        name for name in list(sys.modules) if name == _PACKAGE_NAME or name.startswith(_PACKAGE_NAME + ".")
+    ]:
+        sys.modules.pop(name, None)
+
+
+_drop_stale_package()
 
 from fastapi import APIRouter, Body, Query
 from fastapi.responses import JSONResponse, Response
 
-from hermes_subscriptions.errors import PluginError, error
+from hermes_subscriptions.errors import PluginError, error, short_reason
 from hermes_subscriptions.service import get_service
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
 async def _run(fn):
@@ -22,7 +60,12 @@ async def _run(fn):
         return await asyncio.to_thread(fn)
     except PluginError as exc:
         return JSONResponse(status_code=exc.status, content=exc.to_payload())
-    except Exception:  # noqa: BLE001 — unexpected failures must still reach the UI
+    except OSError as exc:
+        logger.exception("Plugin API route failed to access storage")
+        failure = error("storage_error", status=500, reason=short_reason(exc))
+        return JSONResponse(status_code=failure.status, content=failure.to_payload())
+    except Exception:
+        logger.exception("Unhandled error in plugin API route")
         failure = error("unknown", status=500)
         return JSONResponse(status_code=failure.status, content=failure.to_payload())
 

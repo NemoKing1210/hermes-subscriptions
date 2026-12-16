@@ -8,7 +8,7 @@ from collections.abc import Callable
 
 from . import actions, i18n
 from .constants import PERIODS
-from .errors import PluginError, error
+from .errors import PluginError, error, localized_message, short_reason
 from .schedule import month_key, next_charge
 
 logger = logging.getLogger(__name__)
@@ -260,9 +260,7 @@ def _active_locale(service) -> str:
 
 def _failure(exc: PluginError, service) -> str:
     locale = _active_locale(service)
-    message = i18n.translate(f"errors.{exc.code}", locale, **exc.params)
-    if message == f"errors.{exc.code}":
-        message = exc.detail
+    message = localized_message(exc.code, exc.params, locale)
     return _dump(
         {
             "ok": False,
@@ -441,6 +439,9 @@ def build_handlers(service_factory: Callable[[], object] | None = None) -> dict[
                 raise error("unknown", status=500)
             except PluginError as exc:
                 return _failure(exc, service)
+            except OSError as exc:
+                logger.exception("hermes-subscriptions tool %s failed to access storage", name)
+                return _failure(error("storage_error", status=500, reason=short_reason(exc)), service)
             except Exception:  # tool handlers must never raise
                 logger.exception("hermes-subscriptions tool %s failed", name)
                 return _failure(error("unknown", status=500), service)

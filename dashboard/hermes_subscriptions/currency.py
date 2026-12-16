@@ -121,7 +121,7 @@ class RatesService:
                 headers={"Accept": "application/json"},
             )
             if response.status != 200:
-                raise error("fx_unavailable", status=502)
+                raise error("fx_unavailable", status=502, reason=f"HTTP {response.status}")
             payload = response.json()
             if not isinstance(payload, dict) or payload.get("result") != "success":
                 raise ValueError("rates provider returned an error")
@@ -150,7 +150,8 @@ class RatesService:
                 write_json_atomic(self.cache_path, latest)
             return self._result(base, fresh)
         except Exception as exc:  # noqa: BLE001 — rates are optional, never break totals
-            message = exc.detail if hasattr(exc, "detail") else str(exc)
+            params = getattr(exc, "params", None) or {}
+            message = str(params.get("reason") or getattr(exc, "detail", None) or exc)
             if _entry_valid(entry):
                 return self._result(base, entry, error_text=message or "rates unavailable", stale=True)
             return self._result(

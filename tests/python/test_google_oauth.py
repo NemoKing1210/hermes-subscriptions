@@ -393,3 +393,22 @@ def test_revoke_calls_endpoint_and_removes_credentials(tmp_path):
     assert not (tmp_path / "credentials.json").exists()
     assert client.load() is None
     assert make_oauth(tmp_path, FakeHttp()).revoke() is False
+
+
+def test_auth_cancel_and_invalid_manual_code_report_structured_reason(tmp_path):
+    http = FakeHttp(json_response({"error": "invalid_grant", "error_description": "bad code"}, status=400))
+    client = make_oauth(tmp_path, http)
+    client.set_client({"client_id": "client-id", "client_secret": "client-secret"})
+    client.auth_start()
+    result = client.auth_code("manual-code")
+    assert result["state"] == "error"
+    assert result["error"] == "google_auth_failed"
+    assert result["reason"] == "invalid_grant: bad code"
+
+    client.auth_start()
+    session = client._session
+    session.cancel()
+    status = session.poll()
+    assert status["state"] == "error"
+    assert status["error"] == "google_auth_cancelled"
+    assert status["reason"] == "Cancelled by user"

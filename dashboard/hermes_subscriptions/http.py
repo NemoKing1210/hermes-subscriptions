@@ -8,7 +8,7 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 
-from .errors import error
+from .errors import error, short_reason
 
 DEFAULT_TIMEOUT = 20
 DEFAULT_MAX_BYTES = 2_000_000
@@ -73,10 +73,12 @@ class HttpClient:
             if body is None:
                 body = b""
             if len(body) > self.max_bytes:
-                raise error("response_too_large", status=502) from None
+                raise error(
+                    "response_too_large", status=502, reason=f"limit {self.max_bytes} bytes"
+                ) from None
             return HttpResponse(status=int(exc.code), headers=response_headers, body=bytes(body))
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            raise error("network_error", status=502) from exc
+            raise error("network_error", status=502, reason=short_reason(exc) or type(exc).__name__) from exc
         if len(body) > self.max_bytes:
-            raise error("response_too_large", status=502)
+            raise error("response_too_large", status=502, reason=f"limit {self.max_bytes} bytes")
         return HttpResponse(status=int(status), headers=response_headers, body=bytes(body))

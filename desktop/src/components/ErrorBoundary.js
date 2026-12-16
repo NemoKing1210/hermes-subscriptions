@@ -1,6 +1,7 @@
 import { Button, ErrorState } from '@hermes/plugin-sdk'
 import { Component } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
+import { errorText } from '../lib/ui.js'
 
 /** Keeps one failing subtree from blanking the whole plugin pane. */
 export class ErrorBoundary extends Component {
@@ -23,7 +24,7 @@ export class ErrorBoundary extends Component {
     const { t, onBack } = this.props
     return jsx(ErrorState, {
       title: t('errorTitle'),
-      description: t('errors.unknown'),
+      description: errorText(t, this.state.error),
       children: jsxs('div', {
         className: 'hs-header__actions',
         children: [

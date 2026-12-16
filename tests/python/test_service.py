@@ -47,9 +47,9 @@ def monthly(name="Streaming", **overrides):
 
 def test_health_and_crud(tmp_path, monkeypatch):
     service = make_service(tmp_path, monkeypatch)
-    assert VERSION == "1.2.3"
+    assert VERSION == "1.2.5"
     health = service.health()
-    assert health["version"] == "1.2.3"
+    assert health["version"] == "1.2.5"
     assert health["subscriptions"] == 0
     assert health["frozen"] == 0
     assert health["connected"] is False
@@ -161,7 +161,7 @@ def test_clear_cache_diagnostics_and_no_secrets(tmp_path, monkeypatch):
     assert "CLIENT_SECRET_VALUE" not in text
     assert "REFRESH_SECRET_VALUE" not in text
     assert "ACCESS_SECRET_VALUE" not in text
-    assert diagnostics["version"] == "1.2.3"
+    assert diagnostics["version"] == "1.2.5"
     assert diagnostics["data_dir"] == str(tmp_path / "data")
     assert "paths" in diagnostics
 
@@ -317,11 +317,14 @@ def test_import_reports_structured_errors_and_rejects_invalid_payloads(tmp_path,
     assert applied["ok"] is False and applied["applied"] is False
     assert [entry["name"] for entry in service.list_subscriptions()] == ["Streaming"]
 
-    for bad in ({"data": "{not json"}, {"data": 5}, {"data": {"subscriptions": "nope"}}):
+    for bad, code in (
+        ({"data": "{not json"}, "import_invalid_json"),
+        ({"data": 5}, "import_invalid_shape"),
+        ({"data": {"subscriptions": "nope"}}, "import_invalid_shape"),
+    ):
         with pytest.raises(PluginError) as caught:
             service.import_data(bad)
-        assert caught.value.code == "bad_request"
-        assert caught.value.params["field"] == "data"
+        assert caught.value.code == code
     with pytest.raises(PluginError) as bad_mode:
         service.import_data({"data": [], "mode": "wipe"})
     assert bad_mode.value.code == "bad_request"
@@ -386,8 +389,7 @@ def test_import_csv_and_formula_roundtrip(tmp_path, monkeypatch):
     for bad in ("amount,currency\n1,USD\n", "not a csv header"):
         with pytest.raises(PluginError) as caught:
             target.import_data({"data": bad, "format": "csv"})
-        assert caught.value.code == "bad_request"
-        assert caught.value.params["field"] == "data"
+        assert caught.value.code == "import_invalid_csv"
     with pytest.raises(PluginError) as bad_format:
         target.import_data({"data": "[]", "format": "xml"})
     assert bad_format.value.code == "bad_request"
@@ -465,3 +467,102 @@ def test_export_ics(tmp_path, monkeypatch):
     assert "BEGIN:VCALENDAR" in text and "END:VCALENDAR" in text
     assert "SUMMARY:" in text and "Streaming" in text
     assert "RRULE:FREQ=MONTHLY;BYMONTHDAY=15" in text
+
+
+def test_save_subscription_rejects_duplicate_names_but_allows_update(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch, [monthly(name="Streaming")])
+    with pytest.raises(PluginError) as duplicate:
+        service.save_subscription(monthly(name="streaming"))
+    assert duplicate.value.code == "subscription_exists"
+    assert duplicate.value.params["name"] == "streaming"
+
+    entries = service.list_subscriptions()
+    other = service.save_subscription(monthly(name="Cloud", day=20))
+    with pytest.raises(PluginError) as rename:
+        service.save_subscription({"id": other["id"], "name": "STREAMING"})
+    assert rename.value.code == "subscription_exists"
+    assert rename.value.params["name"] == "STREAMING"
+    assert len(service.list_subscriptions()) == 2
+    assert entries[0]["name"] == "Streaming"
+
+
+def test_import_reports_specific_parse_errors_and_merge_renames_keep_names_unique(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch, [monthly(name="One"), monthly(name="Two", day=20)])
+    with pytest.raises(PluginError) as invalid_json:
+        service.import_data({"data": "{not json"})
+    assert invalid_json.value.code == "import_invalid_json"
+    with pytest.raises(PluginError) as invalid_shape:
+        service.import_data({"data": {"subscriptions": "nope"}})
+    assert invalid_shape.value.code == "import_invalid_shape"
+    with pytest.raises(PluginError) as missing_name:
+        service.import_data({"data": "amount,currency\n1,USD\n", "format": "csv"})
+    assert missing_name.value.code == "import_invalid_csv"
+    too_many = [
+        {"name": f"Item {i}", "amount": 1, "currency": "USD", "period": "monthly", "day": 1}
+        for i in range(5001)
+    ]
+    with pytest.raises(PluginError) as too_large:
+        service.import_data({"data": "x" * 5_000_001})
+    assert too_large.value.code == "import_too_large"
+    assert too_large.value.params["limit"] == 5_000_000
+    assert too_large.value.params["actual"] == 5_000_001
+    with pytest.raises(PluginError) as too_many_error:
+        service.import_data({"data": too_many})
+    assert too_many_error.value.code == "import_too_many"
+    assert too_many_error.value.params["limit"] == 5000
+
+    entries = service.list_subscriptions()
+    one = next(entry for entry in entries if entry["name"] == "One")
+    result = service.import_data(
+        {
+            "data": [
+                {
+                    "id": one["id"],
+                    "name": "two",
+                    "amount": 2,
+                    "currency": "USD",
+                    "period": "monthly",
+                    "day": 1,
+                }
+            ],
+            "mode": "merge",
+            "preview": True,
+        }
+    )
+    assert result["ok"] is False
+    assert result["errors"][0]["code"] == "subscription_exists"
+
+
+def test_get_service_stops_previous_profile_auto_sync_worker(tmp_path, monkeypatch):
+    import hermes_subscriptions.service as service_module
+
+    created = []
+
+    class FakeService:
+        def __init__(self, data_dir, *, auto_sync_worker=False):
+            self.data_dir = Path(data_dir)
+            self.auto_sync_worker = auto_sync_worker
+            self.stopped = False
+            created.append(self)
+
+        def stop_auto_sync_worker(self):
+            self.stopped = True
+
+    monkeypatch.setattr(service_module, "Service", FakeService)
+    monkeypatch.setattr(service_module, "_SERVICE", None)
+    first = service_module.get_service(tmp_path / "one")
+    assert service_module.get_service(tmp_path / "one") is first
+    second = service_module.get_service(tmp_path / "two")
+    assert first.stopped is True
+    assert second is not first
+    assert second.auto_sync_worker is True
+    monkeypatch.setattr(service_module, "_SERVICE", None)
+
+
+def test_corrupt_config_is_quarantined_and_reported(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch)
+    (tmp_path / "data" / "config.json").write_text("{broken", encoding="utf-8")
+    warnings = service.overview()["warnings"]
+    assert {"code": "storage_corrupt", "params": {"file": "config"}} in warnings
+    diagnostics = service.diagnostics()
+    assert diagnostics["storage"]["config_error"] == "storage_corrupt"

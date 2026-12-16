@@ -148,9 +148,9 @@ var ar_default = {
   },
   errors: {
     bad_request: "كان الطلب غير صالح.",
-    subscription_not_found: "لم يتم العثور على هذا الاشتراك.",
+    subscription_not_found: "لا يوجد اشتراك يطابق «{query}».",
     not_found: "غير موجود.",
-    validation_error: "بعض الحقول غير صالحة.",
+    validation_error: "تحقق من الحقل «{field}».",
     invalid_name: "اسم الاشتراك مطلوب.",
     invalid_amount: "يجب أن يكون المبلغ رقماً غير سالب.",
     invalid_currency: "يجب أن تكون العملة رمز ISO من 3 أحرف.",
@@ -185,12 +185,19 @@ var ar_default = {
     network_error: "تعذر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.",
     response_too_large: "كانت الاستجابة كبيرة جداً.",
     unknown: "حدث خطأ ما.",
-    invalid_time: "يجب أن يكون الوقت بصيغة HH:MM بين 00:00 و23:59.",
-    invalid_target: "اختر القناة الرئيسية لـ Telegram أو محادثة Telegram.",
+    invalid_time: "الوقت «{value}» غير صالح. استخدم الصيغة HH:MM بين 00:00 و23:59.",
+    invalid_target: "«{value}» ليس هدف تسليم صالحًا. اختر «telegram» أو هدفًا مثل «telegram:<chat_id>».",
     telegram_unavailable: "إشعارات Telegram غير متاحة في تثبيت Hermes هذا.",
     telegram_failed: "تعذّر إرسال إشعارات Telegram أو جدولتها.",
-    subscription_exists: "يوجد اشتراك بهذا الاسم بالفعل.",
-    subscription_ambiguous: "تطابق عدة اشتراكات هذا الاستعلام."
+    subscription_exists: "الاشتراك «{name}» موجود بالفعل.",
+    subscription_ambiguous: "عدة اشتراكات تطابق «{query}»: {names}. استخدم الاسم الكامل أو المعرّف.",
+    storage_error: "تعذّر قراءة بيانات الإضافة أو حفظها. تحقق من مساحة القرص والأذونات ومجلد البيانات.",
+    import_invalid_json: "ملف الاستيراد ليس JSON صالحًا.",
+    import_invalid_csv: "ملف الاستيراد ليس CSV صالحًا يحتوي على عمود «name».",
+    import_too_large: "ملف الاستيراد كبير جدًا ({actual} حرفًا؛ الحد {limit}).",
+    import_too_many: "الاستيراد يحتوي على عدد كبير جدًا من العناصر ({count}؛ الحد {limit}).",
+    import_invalid_shape: "يجب أن يكون JSON الاستيراد قائمة اشتراكات أو كائنًا يحتوي على قائمة «subscriptions».",
+    google_auth_cancelled: "تم إلغاء تفويض Google أو انتهت مهلته."
   },
   warnings: {
     missing_amount: "لا يحتوي «{name}» على مبلغ.",
@@ -669,9 +676,9 @@ var de_default = {
   },
   errors: {
     bad_request: "Die Anfrage war ungültig.",
-    subscription_not_found: "Dieses Abonnement wurde nicht gefunden.",
+    subscription_not_found: "Kein Abonnement passt zu „{query}“.",
     not_found: "Nicht gefunden.",
-    validation_error: "Einige Felder sind ungültig.",
+    validation_error: "Prüfe das Feld „{field}“.",
     invalid_name: "Ein Abonnementname ist erforderlich.",
     invalid_amount: "Der Betrag muss eine nicht negative Zahl sein.",
     invalid_currency: "Die Währung muss ein 3-buchstabiger ISO-Code sein.",
@@ -706,12 +713,19 @@ var de_default = {
     network_error: "Der Server konnte nicht erreicht werden. Prüfe deine Verbindung und versuche es erneut.",
     response_too_large: "Die Antwort war zu groß.",
     unknown: "Etwas ist schiefgelaufen.",
-    invalid_time: "Die Uhrzeit muss im Format HH:MM zwischen 00:00 und 23:59 sein.",
-    invalid_target: "Wähle den Telegram-Home-Channel oder einen Telegram-Chat.",
+    invalid_time: "Die Uhrzeit „{value}“ ist ungültig. Verwende HH:MM zwischen 00:00 und 23:59.",
+    invalid_target: "„{value}“ ist kein gültiges Zustellziel. Wähle „telegram“ oder ein Ziel wie „telegram:<chat_id>“.",
     telegram_unavailable: "Telegram-Benachrichtigungen sind in dieser Hermes-Installation nicht verfügbar.",
     telegram_failed: "Telegram-Benachrichtigungen konnten nicht gesendet oder geplant werden.",
-    subscription_exists: "Ein Abonnement mit diesem Namen existiert bereits.",
-    subscription_ambiguous: "Mehrere Abonnements passen zur Eingabe."
+    subscription_exists: "Das Abonnement „{name}“ existiert bereits.",
+    subscription_ambiguous: "Mehrere Abonnements passen zu „{query}“: {names}. Verwende den vollständigen Namen oder die ID.",
+    storage_error: "Plugin-Daten konnten nicht gelesen oder gespeichert werden. Prüfe Speicherplatz, Berechtigungen und den Datenordner.",
+    import_invalid_json: "Die Importdatei ist kein gültiges JSON.",
+    import_invalid_csv: "Die Importdatei ist keine gültige CSV-Datei mit einer Spalte „name“.",
+    import_too_large: "Die Importdatei ist zu groß ({actual} Zeichen; Grenze {limit}).",
+    import_too_many: "Der Import enthält zu viele Einträge ({count}; Grenze {limit}).",
+    import_invalid_shape: "Das Import-JSON muss eine Liste von Abonnements oder ein Objekt mit einer „subscriptions“-Liste sein.",
+    google_auth_cancelled: "Die Google-Autorisierung wurde abgebrochen oder ist abgelaufen."
   },
   warnings: {
     missing_amount: "„{name}“ hat keinen Betrag.",
@@ -1190,9 +1204,9 @@ var en_default = {
   },
   errors: {
     bad_request: "The request was invalid.",
-    subscription_not_found: "That subscription was not found.",
+    subscription_not_found: "No subscription matches “{query}”.",
     not_found: "Not found.",
-    validation_error: "Some fields are invalid.",
+    validation_error: "Check the “{field}” field.",
     invalid_name: "A subscription name is required.",
     invalid_amount: "Amount must be a non-negative number.",
     invalid_currency: "Currency must be a 3-letter ISO code.",
@@ -1227,12 +1241,19 @@ var en_default = {
     network_error: "Could not reach the server. Check your connection and try again.",
     response_too_large: "The response was too large.",
     unknown: "Something went wrong.",
-    invalid_time: "Time must be in HH:MM format between 00:00 and 23:59.",
-    invalid_target: "Choose the Telegram home channel or a Telegram chat.",
+    invalid_time: "Time “{value}” is invalid. Use HH:MM between 00:00 and 23:59.",
+    invalid_target: "“{value}” is not a valid delivery target. Choose “telegram” or a platform target such as “telegram:<chat_id>”.",
     telegram_unavailable: "Telegram notifications are unavailable in this Hermes install.",
     telegram_failed: "Could not send or schedule Telegram notifications.",
-    subscription_exists: "Subscription with this name already exists.",
-    subscription_ambiguous: "Several subscriptions match that query."
+    subscription_exists: "Subscription “{name}” already exists.",
+    subscription_ambiguous: "Several subscriptions match “{query}”: {names}. Use the full name or id.",
+    storage_error: "Could not read or write plugin data. Check disk space, permissions and the data folder.",
+    import_invalid_json: "The import file is not valid JSON.",
+    import_invalid_csv: "The import file is not a valid CSV with a “name” column.",
+    import_too_large: "The import file is too large ({actual} characters; limit {limit}).",
+    import_too_many: "The import has too many entries ({count}; limit {limit}).",
+    import_invalid_shape: "The import JSON must be a list of subscriptions or an object with a “subscriptions” list.",
+    google_auth_cancelled: "Google authorisation was cancelled or timed out."
   },
   warnings: {
     missing_amount: "“{name}” has no amount.",
@@ -1711,9 +1732,9 @@ var es_default = {
   },
   errors: {
     bad_request: "La solicitud no es válida.",
-    subscription_not_found: "No se encontró esa suscripción.",
+    subscription_not_found: "No se encontró ninguna suscripción «{query}».",
     not_found: "No encontrado.",
-    validation_error: "Algunos campos no son válidos.",
+    validation_error: "Revisa el campo «{field}».",
     invalid_name: "Se requiere un nombre de suscripción.",
     invalid_amount: "El importe debe ser un número no negativo.",
     invalid_currency: "La moneda debe ser un código ISO de 3 letras.",
@@ -1748,12 +1769,19 @@ var es_default = {
     network_error: "No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
     response_too_large: "La respuesta era demasiado grande.",
     unknown: "Algo salió mal.",
-    invalid_time: "La hora debe tener el formato HH:MM entre 00:00 y 23:59.",
-    invalid_target: "Elige el canal principal de Telegram o un chat de Telegram.",
+    invalid_time: "La hora «{value}» no es válida. Usa HH:MM entre 00:00 y 23:59.",
+    invalid_target: "«{value}» no es un destino válido. Elige «telegram» o un destino como «telegram:<chat_id>».",
     telegram_unavailable: "Las notificaciones de Telegram no están disponibles en esta instalación de Hermes.",
     telegram_failed: "No se pudieron enviar o programar las notificaciones de Telegram.",
-    subscription_exists: "Ya existe una suscripción con ese nombre.",
-    subscription_ambiguous: "Varias suscripciones coinciden con la consulta."
+    subscription_exists: "La suscripción «{name}» ya existe.",
+    subscription_ambiguous: "Varias suscripciones coinciden con «{query}»: {names}. Usa el nombre completo o el id.",
+    storage_error: "No se pudieron leer o guardar los datos del plugin. Comprueba el espacio en disco, los permisos y la carpeta de datos.",
+    import_invalid_json: "El archivo de importación no es un JSON válido.",
+    import_invalid_csv: "El archivo de importación no es un CSV válido con una columna «name».",
+    import_too_large: "El archivo de importación es demasiado grande ({actual} caracteres; límite {limit}).",
+    import_too_many: "La importación tiene demasiadas entradas ({count}; límite {limit}).",
+    import_invalid_shape: "El JSON de importación debe ser una lista de suscripciones o un objeto con una lista «subscriptions».",
+    google_auth_cancelled: "La autorización de Google se canceló o agotó el tiempo de espera."
   },
   warnings: {
     missing_amount: "“{name}” no tiene importe.",
@@ -2232,9 +2260,9 @@ var fr_default = {
   },
   errors: {
     bad_request: "La requête n'est pas valide.",
-    subscription_not_found: "Cet abonnement est introuvable.",
+    subscription_not_found: "Aucun abonnement ne correspond à « {query} ».",
     not_found: "Introuvable.",
-    validation_error: "Certains champs ne sont pas valides.",
+    validation_error: "Vérifiez le champ « {field} ».",
     invalid_name: "Un nom d'abonnement est requis.",
     invalid_amount: "Le montant doit être un nombre positif ou nul.",
     invalid_currency: "La devise doit être un code ISO à 3 lettres.",
@@ -2269,12 +2297,19 @@ var fr_default = {
     network_error: "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
     response_too_large: "La réponse était trop volumineuse.",
     unknown: "Une erreur s'est produite.",
-    invalid_time: "L’heure doit être au format HH:MM entre 00:00 et 23:59.",
-    invalid_target: "Choisissez le canal principal Telegram ou une discussion Telegram.",
+    invalid_time: "L’heure « {value} » n’est pas valide. Utilisez HH:MM entre 00:00 et 23:59.",
+    invalid_target: "« {value} » n’est pas une destination valide. Choisissez « telegram » ou une cible comme « telegram:<chat_id> ».",
     telegram_unavailable: "Les notifications Telegram ne sont pas disponibles dans cette installation de Hermes.",
     telegram_failed: "Impossible d’envoyer ou de planifier les notifications Telegram.",
-    subscription_exists: "Un abonnement portant ce nom existe déjà.",
-    subscription_ambiguous: "Plusieurs abonnements correspondent à la requête."
+    subscription_exists: "L’abonnement « {name} » existe déjà.",
+    subscription_ambiguous: "Plusieurs abonnements correspondent à « {query} » : {names}. Utilisez le nom complet ou l’id.",
+    storage_error: "Impossible de lire ou d’enregistrer les données du plugin. Vérifiez l’espace disque, les autorisations et le dossier de données.",
+    import_invalid_json: "Le fichier d’import n’est pas un JSON valide.",
+    import_invalid_csv: "Le fichier d’import n’est pas un CSV valide avec une colonne « name ».",
+    import_too_large: "Le fichier d’import est trop volumineux ({actual} caractères ; limite {limit}).",
+    import_too_many: "L’import contient trop d’entrées ({count} ; limite {limit}).",
+    import_invalid_shape: "Le JSON d’import doit être une liste d’abonnements ou un objet contenant une liste « subscriptions ».",
+    google_auth_cancelled: "L’autorisation Google a été annulée ou a expiré."
   },
   warnings: {
     missing_amount: "“{name}” n'a pas de montant.",
@@ -2753,9 +2788,9 @@ var it_default = {
   },
   errors: {
     bad_request: "La richiesta non è valida.",
-    subscription_not_found: "Quell'abbonamento non è stato trovato.",
+    subscription_not_found: "Nessun abbonamento corrisponde a «{query}».",
     not_found: "Non trovato.",
-    validation_error: "Alcuni campi non sono validi.",
+    validation_error: "Controlla il campo «{field}».",
     invalid_name: "È richiesto un nome per l'abbonamento.",
     invalid_amount: "L'importo deve essere un numero non negativo.",
     invalid_currency: "La valuta deve essere un codice ISO di 3 lettere.",
@@ -2790,12 +2825,19 @@ var it_default = {
     network_error: "Impossibile raggiungere il server. Controlla la connessione e riprova.",
     response_too_large: "La risposta era troppo grande.",
     unknown: "Qualcosa è andato storto.",
-    invalid_time: "L’orario deve essere nel formato HH:MM tra 00:00 e 23:59.",
-    invalid_target: "Scegli il canale principale di Telegram o una chat di Telegram.",
+    invalid_time: "L’orario «{value}» non è valido. Usa HH:MM tra 00:00 e 23:59.",
+    invalid_target: "«{value}» non è una destinazione valida. Scegli «telegram» o una destinazione come «telegram:<chat_id>».",
     telegram_unavailable: "Le notifiche Telegram non sono disponibili in questa installazione di Hermes.",
     telegram_failed: "Impossibile inviare o pianificare le notifiche Telegram.",
-    subscription_exists: "Esiste già un abbonamento con questo nome.",
-    subscription_ambiguous: "Più abbonamenti corrispondono alla ricerca."
+    subscription_exists: "L’abbonamento «{name}» esiste già.",
+    subscription_ambiguous: "Diversi abbonamenti corrispondono a «{query}»: {names}. Usa il nome completo o l’id.",
+    storage_error: "Impossibile leggere o salvare i dati del plugin. Controlla spazio su disco, autorizzazioni e cartella dati.",
+    import_invalid_json: "Il file di importazione non è un JSON valido.",
+    import_invalid_csv: "Il file di importazione non è un CSV valido con una colonna «name».",
+    import_too_large: "Il file di importazione è troppo grande ({actual} caratteri; limite {limit}).",
+    import_too_many: "L’importazione contiene troppe voci ({count}; limite {limit}).",
+    import_invalid_shape: "Il JSON di importazione deve essere un elenco di abbonamenti o un oggetto con un elenco «subscriptions».",
+    google_auth_cancelled: "L’autorizzazione Google è stata annullata o è scaduta."
   },
   warnings: {
     missing_amount: "“{name}” non ha un importo.",
@@ -3274,9 +3316,9 @@ var ja_default = {
   },
   errors: {
     bad_request: "リクエストが無効です。",
-    subscription_not_found: "そのサブスクリプションは見つかりませんでした。",
+    subscription_not_found: "「{query}」に一致するサブスクリプションが見つかりません。",
     not_found: "見つかりません。",
-    validation_error: "一部の項目が無効です。",
+    validation_error: "「{field}」フィールドを確認してください。",
     invalid_name: "サブスクリプション名は必須です。",
     invalid_amount: "金額は 0 以上の数値で入力してください。",
     invalid_currency: "通貨は 3 文字の ISO コードで指定してください。",
@@ -3311,12 +3353,19 @@ var ja_default = {
     network_error: "サーバーに接続できませんでした。接続を確認して再試行してください。",
     response_too_large: "応答が大きすぎます。",
     unknown: "問題が発生しました。",
-    invalid_time: "時刻は 00:00～23:59 の HH:MM 形式で入力してください。",
-    invalid_target: "Telegram のホームチャンネルまたはチャットを選択してください。",
+    invalid_time: "時刻「{value}」が無効です。HH:MM 形式（00:00〜23:59）で入力してください。",
+    invalid_target: "「{value}」は有効な通知先ではありません。「telegram」または「telegram:<chat_id>」のような宛先を選んでください。",
     telegram_unavailable: "この Hermes 環境では Telegram 通知を利用できません。",
     telegram_failed: "Telegram 通知を送信または予約できませんでした。",
-    subscription_exists: "この名前のサブスクリプションはすでに存在します。",
-    subscription_ambiguous: "複数のサブスクリプションが条件に一致します。"
+    subscription_exists: "サブスクリプション「{name}」はすでに存在します。",
+    subscription_ambiguous: "「{query}」に複数のサブスクリプションが一致します: {names}。完全な名前または id を指定してください。",
+    storage_error: "プラグインデータを読み書きできませんでした。ディスク容量、権限、データフォルダーを確認してください。",
+    import_invalid_json: "インポートファイルが有効な JSON ではありません。",
+    import_invalid_csv: "インポートファイルが「name」列を含む有効な CSV ではありません。",
+    import_too_large: "インポートファイルが大きすぎます（{actual} 文字、上限 {limit}）。",
+    import_too_many: "インポートの件数が多すぎます（{count} 件、上限 {limit} 件）。",
+    import_invalid_shape: "インポート JSON はサブスクリプションのリスト、または「subscriptions」リストを持つオブジェクトである必要があります。",
+    google_auth_cancelled: "Google の認証がキャンセルされたか、タイムアウトしました。"
   },
   warnings: {
     missing_amount: "「{name}」に金額がありません。",
@@ -3795,9 +3844,9 @@ var ko_default = {
   },
   errors: {
     bad_request: "요청이 올바르지 않습니다.",
-    subscription_not_found: "해당 구독을 찾을 수 없습니다.",
+    subscription_not_found: "‘{query}’와 일치하는 구독이 없습니다.",
     not_found: "찾을 수 없습니다.",
-    validation_error: "일부 필드가 올바르지 않습니다.",
+    validation_error: "‘{field}’ 필드를 확인하세요.",
     invalid_name: "구독 이름은 필수입니다.",
     invalid_amount: "금액은 0 이상의 숫자여야 합니다.",
     invalid_currency: "통화는 3자리 ISO 코드여야 합니다.",
@@ -3832,12 +3881,19 @@ var ko_default = {
     network_error: "서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
     response_too_large: "응답이 너무 큽니다.",
     unknown: "문제가 발생했습니다.",
-    invalid_time: "시간은 00:00~23:59 범위의 HH:MM 형식이어야 합니다.",
-    invalid_target: "Telegram 홈 채널 또는 Telegram 채팅을 선택하세요.",
+    invalid_time: "시간 ‘{value}’이(가) 올바르지 않습니다. HH:MM 형식(00:00~23:59)을 사용하세요.",
+    invalid_target: "‘{value}’은(는) 올바른 수신 대상이 아닙니다. ‘telegram’ 또는 ‘telegram:<chat_id>’ 형식의 대상을 선택하세요.",
     telegram_unavailable: "이 Hermes 설치에서는 Telegram 알림을 사용할 수 없습니다.",
     telegram_failed: "Telegram 알림을 보내거나 예약하지 못했습니다.",
-    subscription_exists: "같은 이름의 구독이 이미 있습니다.",
-    subscription_ambiguous: "여러 구독이 검색 조건과 일치합니다."
+    subscription_exists: "구독 ‘{name}’이(가) 이미 존재합니다.",
+    subscription_ambiguous: "‘{query}’와 일치하는 구독이 여러 개입니다: {names}. 전체 이름이나 id를 사용하세요.",
+    storage_error: "플러그인 데이터를 읽거나 저장할 수 없습니다. 디스크 공간, 권한 및 데이터 폴더를 확인하세요.",
+    import_invalid_json: "가져오기 파일이 올바른 JSON이 아닙니다.",
+    import_invalid_csv: "가져오기 파일이 ‘name’ 열이 있는 올바른 CSV가 아닙니다.",
+    import_too_large: "가져오기 파일이 너무 큽니다({actual}자, 제한 {limit}).",
+    import_too_many: "가져오기 항목이 너무 많습니다({count}개, 제한 {limit}개).",
+    import_invalid_shape: "가져오기 JSON은 구독 목록이거나 ‘subscriptions’ 목록이 있는 객체여야 합니다.",
+    google_auth_cancelled: "Google 인증이 취소되었거나 시간이 초과되었습니다."
   },
   warnings: {
     missing_amount: "“{name}”에 금액이 없습니다.",
@@ -4316,9 +4372,9 @@ var pt_default = {
   },
   errors: {
     bad_request: "A solicitação é inválida.",
-    subscription_not_found: "Essa assinatura não foi encontrada.",
+    subscription_not_found: "Nenhuma assinatura corresponde a «{query}».",
     not_found: "Não encontrado.",
-    validation_error: "Alguns campos são inválidos.",
+    validation_error: "Verifique o campo «{field}».",
     invalid_name: "É obrigatório informar um nome para a assinatura.",
     invalid_amount: "O valor deve ser um número não negativo.",
     invalid_currency: "A moeda deve ser um código ISO de 3 letras.",
@@ -4353,12 +4409,19 @@ var pt_default = {
     network_error: "Não foi possível acessar o servidor. Verifique sua conexão e tente novamente.",
     response_too_large: "A resposta era muito grande.",
     unknown: "Algo deu errado.",
-    invalid_time: "A hora deve estar no formato HH:MM entre 00:00 e 23:59.",
-    invalid_target: "Escolha o canal principal do Telegram ou um chat do Telegram.",
+    invalid_time: "O horário «{value}» é inválido. Use HH:MM entre 00:00 e 23:59.",
+    invalid_target: "«{value}» não é um destino válido. Escolha «telegram» ou um destino como «telegram:<chat_id>».",
     telegram_unavailable: "As notificações do Telegram não estão disponíveis nesta instalação do Hermes.",
     telegram_failed: "Não foi possível enviar ou agendar as notificações do Telegram.",
-    subscription_exists: "Já existe uma assinatura com esse nome.",
-    subscription_ambiguous: "Várias assinaturas correspondem à consulta."
+    subscription_exists: "A assinatura «{name}» já existe.",
+    subscription_ambiguous: "Várias assinaturas correspondem a «{query}»: {names}. Use o nome completo ou o id.",
+    storage_error: "Não foi possível ler ou gravar os dados do plugin. Verifique o espaço em disco, as permissões e a pasta de dados.",
+    import_invalid_json: "O arquivo de importação não é um JSON válido.",
+    import_invalid_csv: "O arquivo de importação não é um CSV válido com uma coluna «name».",
+    import_too_large: "O arquivo de importação é muito grande ({actual} caracteres; limite {limit}).",
+    import_too_many: "A importação tem demasiadas entradas ({count}; limite {limit}).",
+    import_invalid_shape: "O JSON de importação deve ser uma lista de assinaturas ou um objeto com uma lista «subscriptions».",
+    google_auth_cancelled: "A autorização do Google foi cancelada ou expirou."
   },
   warnings: {
     missing_amount: "“{name}” não tem valor.",
@@ -4837,9 +4900,9 @@ var ru_default = {
   },
   errors: {
     bad_request: "Некорректный запрос.",
-    subscription_not_found: "Подписка не найдена.",
+    subscription_not_found: "Подписка «{query}» не найдена.",
     not_found: "Не найдено.",
-    validation_error: "Некоторые поля заполнены неверно.",
+    validation_error: "Проверьте поле «{field}».",
     invalid_name: "Нужно указать название подписки.",
     invalid_amount: "Сумма должна быть неотрицательным числом.",
     invalid_currency: "Валюта должна быть трёхбуквенным кодом ISO.",
@@ -4874,12 +4937,19 @@ var ru_default = {
     network_error: "Не удалось связаться с сервером. Проверьте подключение и повторите попытку.",
     response_too_large: "Ответ слишком большой.",
     unknown: "Что-то пошло не так.",
-    invalid_time: "Время должно быть в формате ЧЧ:ММ от 00:00 до 23:59.",
-    invalid_target: "Выберите домашний канал Telegram или чат Telegram.",
+    invalid_time: "Время «{value}» указано неверно. Используйте формат ЧЧ:ММ от 00:00 до 23:59.",
+    invalid_target: "«{value}» — недопустимый получатель уведомлений. Выберите «telegram» или цель вида «telegram:<chat_id>».",
     telegram_unavailable: "Уведомления Telegram недоступны в этой установке Hermes.",
     telegram_failed: "Не удалось отправить или запланировать уведомления Telegram.",
-    subscription_exists: "Подписка с таким названием уже существует.",
-    subscription_ambiguous: "Запросу соответствует несколько подписок."
+    subscription_exists: "Подписка «{name}» уже существует.",
+    subscription_ambiguous: "По запросу «{query}» найдено несколько подписок: {names}. Уточните полное название или id.",
+    storage_error: "Не удалось прочитать или сохранить данные плагина. Проверьте место на диске, права доступа и папку данных.",
+    import_invalid_json: "Файл импорта не является корректным JSON.",
+    import_invalid_csv: "Файл импорта не является корректным CSV с колонкой «name».",
+    import_too_large: "Файл импорта слишком большой ({actual} символов; предел {limit}).",
+    import_too_many: "В импорте слишком много записей ({count}; предел {limit}).",
+    import_invalid_shape: "JSON импорта должен быть списком подписок или объектом со списком «subscriptions».",
+    google_auth_cancelled: "Авторизация Google отменена или истекла по таймауту."
   },
   warnings: {
     missing_amount: "«{name}»: сумма не указана.",
@@ -5358,9 +5428,9 @@ var tr_default = {
   },
   errors: {
     bad_request: "İstek geçersizdi.",
-    subscription_not_found: "Bu abonelik bulunamadı.",
+    subscription_not_found: "“{query}” ile eşleşen abonelik bulunamadı.",
     not_found: "Bulunamadı.",
-    validation_error: "Bazı alanlar geçersiz.",
+    validation_error: "{field} alanını kontrol edin.",
     invalid_name: "Bir abonelik adı gerekli.",
     invalid_amount: "Tutar negatif olmayan bir sayı olmalıdır.",
     invalid_currency: "Para birimi 3 harfli bir ISO kodu olmalıdır.",
@@ -5395,12 +5465,19 @@ var tr_default = {
     network_error: "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
     response_too_large: "Yanıt çok büyüktü.",
     unknown: "Bir şeyler ters gitti.",
-    invalid_time: "Saat 00:00 ile 23:59 arasında SS:DD biçiminde olmalıdır.",
-    invalid_target: "Telegram ana kanalını veya bir Telegram sohbetini seçin.",
+    invalid_time: "“{value}” geçersiz bir saat. 00:00–23:59 arasında SS:DD biçimini kullanın.",
+    invalid_target: "“{value}” geçerli bir teslimat hedefi değil. “telegram” veya “telegram:<chat_id>” gibi bir hedef seçin.",
     telegram_unavailable: "Telegram bildirimleri bu Hermes kurulumunda kullanılamıyor.",
     telegram_failed: "Telegram bildirimleri gönderilemedi veya planlanamadı.",
-    subscription_exists: "Bu adda bir abonelik zaten var.",
-    subscription_ambiguous: "Birden fazla abonelik sorguyla eşleşiyor."
+    subscription_exists: "“{name}” aboneliği zaten var.",
+    subscription_ambiguous: "“{query}” ile birkaç abonelik eşleşiyor: {names}. Tam adı veya kimliği kullanın.",
+    storage_error: "Eklenti verileri okunamadı veya kaydedilemedi. Disk alanını, izinleri ve veri klasörünü kontrol edin.",
+    import_invalid_json: "İçe aktarma dosyası geçerli bir JSON değil.",
+    import_invalid_csv: "İçe aktarma dosyası “name” sütunu olan geçerli bir CSV değil.",
+    import_too_large: "İçe aktarma dosyası çok büyük ({actual} karakter; sınır {limit}).",
+    import_too_many: "İçe aktarmada çok fazla kayıt var ({count}; sınır {limit}).",
+    import_invalid_shape: "İçe aktarma JSON'u abonelik listesi veya “subscriptions” listesi içeren bir nesne olmalıdır.",
+    google_auth_cancelled: "Google yetkilendirmesi iptal edildi veya zaman aşımına uğradı."
   },
   warnings: {
     missing_amount: "“{name}” için tutar yok.",
@@ -5879,9 +5956,9 @@ var uk_default = {
   },
   errors: {
     bad_request: "Некоректний запит.",
-    subscription_not_found: "Підписку не знайдено.",
+    subscription_not_found: "Підписку «{query}» не знайдено.",
     not_found: "Не знайдено.",
-    validation_error: "Деякі поля заповнено неправильно.",
+    validation_error: "Перевірте поле «{field}».",
     invalid_name: "Потрібно вказати назву підписки.",
     invalid_amount: "Сума має бути невід’ємним числом.",
     invalid_currency: "Валюта має бути трилітерним кодом ISO.",
@@ -5916,12 +5993,19 @@ var uk_default = {
     network_error: "Не вдалося зв’язатися із сервером. Перевірте з’єднання та спробуйте ще раз.",
     response_too_large: "Відповідь завелика.",
     unknown: "Щось пішло не так.",
-    invalid_time: "Час має бути у форматі ГГ:ХХ від 00:00 до 23:59.",
-    invalid_target: "Виберіть домашній канал Telegram або чат Telegram.",
+    invalid_time: "Час «{value}» недійсний. Використовуйте формат ГГ:ХХ від 00:00 до 23:59.",
+    invalid_target: "«{value}» — недійсна ціль доставки. Виберіть «telegram» або ціль виду «telegram:<chat_id>».",
     telegram_unavailable: "Сповіщення Telegram недоступні в цій установці Hermes.",
     telegram_failed: "Не вдалося надіслати або запланувати сповіщення Telegram.",
-    subscription_exists: "Підписка з такою назвою вже існує.",
-    subscription_ambiguous: "Запиту відповідає кілька підписок."
+    subscription_exists: "Підписка «{name}» вже існує.",
+    subscription_ambiguous: "За запитом «{query}» знайдено кілька підписок: {names}. Уточніть повну назву або id.",
+    storage_error: "Не вдалося прочитати або зберегти дані плагіна. Перевірте місце на диску, дозволи та теку даних.",
+    import_invalid_json: "Файл імпорту не є коректним JSON.",
+    import_invalid_csv: "Файл імпорту не є коректним CSV з колонкою «name».",
+    import_too_large: "Файл імпорту занадто великий ({actual} символів; ліміт {limit}).",
+    import_too_many: "Імпорт містить занадто багато записів ({count}; ліміт {limit}).",
+    import_invalid_shape: "JSON імпорту має бути списком підписок або об’єктом зі списком «subscriptions».",
+    google_auth_cancelled: "Авторизацію Google скасовано або час очікування минув."
   },
   warnings: {
     missing_amount: "«{name}»: суму не вказано.",
@@ -6400,9 +6484,9 @@ var zh_default = {
   },
   errors: {
     bad_request: "请求无效。",
-    subscription_not_found: "未找到该订阅。",
+    subscription_not_found: "未找到匹配“{query}”的订阅。",
     not_found: "未找到。",
-    validation_error: "部分字段无效。",
+    validation_error: "请检查“{field}”字段。",
     invalid_name: "必须填写订阅名称。",
     invalid_amount: "金额必须为非负数。",
     invalid_currency: "货币必须为 3 位 ISO 代码。",
@@ -6437,12 +6521,19 @@ var zh_default = {
     network_error: "无法连接到服务器。请检查网络连接并重试。",
     response_too_large: "响应内容过大。",
     unknown: "出现了一些问题。",
-    invalid_time: "时间必须采用 HH:MM 格式，范围为 00:00 到 23:59。",
-    invalid_target: "请选择 Telegram 主频道或一个 Telegram 聊天。",
+    invalid_time: "时间“{value}”无效，请使用 HH:MM 格式（00:00–23:59）。",
+    invalid_target: "“{value}”不是有效的通知目标。请选择“telegram”或类似“telegram:<chat_id>”的目标。",
     telegram_unavailable: "此 Hermes 安装中无法使用 Telegram 通知。",
     telegram_failed: "无法发送或安排 Telegram 通知。",
-    subscription_exists: "已存在同名订阅。",
-    subscription_ambiguous: "有多个订阅与该查询匹配。"
+    subscription_exists: "订阅“{name}”已存在。",
+    subscription_ambiguous: "有多个订阅匹配“{query}”：{names}。请使用完整名称或 id。",
+    storage_error: "无法读写插件数据。请检查磁盘空间、权限和数据目录。",
+    import_invalid_json: "导入文件不是有效的 JSON。",
+    import_invalid_csv: "导入文件不是包含“name”列的有效 CSV。",
+    import_too_large: "导入文件过大（{actual} 个字符；上限 {limit}）。",
+    import_too_many: "导入条目过多（{count} 条；上限 {limit} 条）。",
+    import_invalid_shape: "导入的 JSON 必须是订阅列表，或包含“subscriptions”列表的对象。",
+    google_auth_cancelled: "Google 授权已取消或超时。"
   },
   warnings: {
     missing_amount: "“{name}”没有金额。",
@@ -6921,9 +7012,9 @@ var zh_hant_default = {
   },
   errors: {
     bad_request: "要求無效。",
-    subscription_not_found: "找不到該訂閱。",
+    subscription_not_found: "找不到符合「{query}」的訂閱。",
     not_found: "找不到。",
-    validation_error: "部分欄位無效。",
+    validation_error: "請檢查「{field}」欄位。",
     invalid_name: "必須填寫訂閱名稱。",
     invalid_amount: "金額必須為非負數。",
     invalid_currency: "貨幣必須為 3 碼 ISO 代碼。",
@@ -6958,12 +7049,19 @@ var zh_hant_default = {
     network_error: "無法連線至伺服器。請檢查網路連線並重試。",
     response_too_large: "回應內容過大。",
     unknown: "發生了一些問題。",
-    invalid_time: "時間必須採用 HH:MM 格式，範圍為 00:00 到 23:59。",
-    invalid_target: "請選擇 Telegram 主要頻道或一個 Telegram 聊天。",
+    invalid_time: "時間「{value}」無效，請使用 HH:MM 格式（00:00–23:59）。",
+    invalid_target: "「{value}」不是有效的通知目標。請選擇「telegram」或類似「telegram:<chat_id>」的目標。",
     telegram_unavailable: "此 Hermes 安裝中無法使用 Telegram 通知。",
     telegram_failed: "無法傳送或排程 Telegram 通知。",
-    subscription_exists: "已存在同名訂閱。",
-    subscription_ambiguous: "有多個訂閱符合該查詢。"
+    subscription_exists: "訂閱「{name}」已存在。",
+    subscription_ambiguous: "有多個訂閱符合「{query}」：{names}。請使用完整名稱或 id。",
+    storage_error: "無法讀取或寫入外掛資料。請檢查磁碟空間、權限與資料夾。",
+    import_invalid_json: "匯入檔案不是有效的 JSON。",
+    import_invalid_csv: "匯入檔案不是包含「name」欄位的有效 CSV。",
+    import_too_large: "匯入檔案過大（{actual} 個字元；上限 {limit}）。",
+    import_too_many: "匯入項目過多（{count} 筆；上限 {limit} 筆）。",
+    import_invalid_shape: "匯入的 JSON 必須是訂閱清單，或包含「subscriptions」清單的物件。",
+    google_auth_cancelled: "Google 授權已取消或逾時。"
   },
   warnings: {
     missing_amount: "“{name}”沒有金額。",
@@ -7568,9 +7666,9 @@ import { jsx } from "react/jsx-runtime";
 var FALLBACK = {
   "meta.name": "Subscriptions",
   "errors.bad_request": "The request was invalid.",
-  "errors.subscription_not_found": "That subscription was not found.",
+  "errors.subscription_not_found": "No subscription matches “{query}”.",
   "errors.not_found": "Not found.",
-  "errors.validation_error": "Some fields are invalid.",
+  "errors.validation_error": "Check the “{field}” field.",
   "errors.invalid_name": "A subscription name is required.",
   "errors.invalid_amount": "Amount must be a non-negative number.",
   "errors.invalid_currency": "Currency must be a 3-letter ISO code.",
@@ -7605,12 +7703,19 @@ var FALLBACK = {
   "errors.network_error": "Could not reach the server. Check your connection and try again.",
   "errors.response_too_large": "The response was too large.",
   "errors.unknown": "Something went wrong.",
-  "errors.invalid_time": "Time must be in HH:MM format between 00:00 and 23:59.",
-  "errors.invalid_target": "Choose the Telegram home channel or a Telegram chat.",
+  "errors.invalid_time": "Time “{value}” is invalid. Use HH:MM between 00:00 and 23:59.",
+  "errors.invalid_target": "“{value}” is not a valid delivery target. Choose “telegram” or a platform target such as “telegram:<chat_id>”.",
   "errors.telegram_unavailable": "Telegram notifications are unavailable in this Hermes install.",
   "errors.telegram_failed": "Could not send or schedule Telegram notifications.",
-  "errors.subscription_exists": "Subscription with this name already exists.",
-  "errors.subscription_ambiguous": "Several subscriptions match that query.",
+  "errors.subscription_exists": "Subscription “{name}” already exists.",
+  "errors.subscription_ambiguous": "Several subscriptions match “{query}”: {names}. Use the full name or id.",
+  "errors.storage_error": "Could not read or write plugin data. Check disk space, permissions and the data folder.",
+  "errors.import_invalid_json": "The import file is not valid JSON.",
+  "errors.import_invalid_csv": "The import file is not a valid CSV with a “name” column.",
+  "errors.import_too_large": "The import file is too large ({actual} characters; limit {limit}).",
+  "errors.import_too_many": "The import has too many entries ({count}; limit {limit}).",
+  "errors.import_invalid_shape": "The import JSON must be a list of subscriptions or an object with a “subscriptions” list.",
+  "errors.google_auth_cancelled": "Google authorisation was cancelled or timed out.",
   "warnings.missing_amount": "“{name}” has no amount.",
   "warnings.reminder_unsupported": "Some reminder days cannot be stored in Google Calendar for “{name}”.",
   "warnings.duplicate_event": "Duplicate calendar event ignored ({subscriptionId}).",
@@ -8064,44 +8169,69 @@ function makeT(t) {
     return format(text, params);
   };
 }
+function fieldLabel(t, field) {
+  if (typeof field !== "string" || !field) return "";
+  const key = `fields.${field}`;
+  const label = t(key);
+  return label && label !== key ? label : field;
+}
+function withReason(text, params) {
+  const reason = typeof params?.reason === "string" ? params.reason.trim() : "";
+  if (!reason || text.includes(reason)) return text;
+  return `${text} (${reason})`;
+}
 function errorText(t, error) {
   let code = null;
   let params = {};
+  let detail = "";
   let text = "";
   if (error && typeof error === "object") {
     if (typeof error.code === "string") {
       code = error.code;
-      params = error.params && typeof error.params === "object" ? error.params : {};
+      params = error.params && typeof error.params === "object" ? { ...error.params } : {};
     }
+    if (typeof error.detail === "string") detail = error.detail;
     if (typeof error.message === "string") text = error.message;
-    else if (!code) text = String(error);
+    else if (!code && !detail) text = String(error);
   } else if (typeof error === "string") {
     text = error;
   }
   if (!code && text) {
+    const candidates = [];
+    if (text.trim().startsWith("{")) candidates.push(text.trim());
     const start = text.indexOf("{");
     const end = text.lastIndexOf("}");
-    if (start >= 0 && end > start) {
+    if (start >= 0 && end > start) candidates.push(text.slice(start, end + 1));
+    for (const candidate of candidates) {
       try {
-        const parsed = JSON.parse(text.slice(start, end + 1));
+        const parsed = JSON.parse(candidate);
         if (parsed && typeof parsed === "object") {
           if (typeof parsed.code === "string") {
             code = parsed.code;
-            params = parsed.params && typeof parsed.params === "object" ? parsed.params : {};
-          } else if (typeof parsed.detail === "string" && !text.trim().startsWith("{")) {
-            return parsed.detail;
+            params = parsed.params && typeof parsed.params === "object" ? { ...parsed.params } : {};
           }
+          if (!detail && typeof parsed.detail === "string") detail = parsed.detail;
+          if (code || detail) break;
         }
       } catch {
       }
     }
   }
   if (code) {
-    const key = `errors.${code}`;
-    const translated = t(key, params);
-    if (translated && translated !== key) return translated;
-    return text || key;
+    const values = { ...params };
+    if (values.field) values.field = fieldLabel(t, values.field);
+    const hasField = typeof values.field === "string" && values.field.length > 0;
+    const templateKey = hasField && (code === "validation_error" || code === "bad_request") ? "errors.validation_error" : `errors.${code}`;
+    const translated = t(templateKey, values);
+    if (translated && translated !== templateKey) return withReason(translated, params);
+    const fallbackKey = `errors.${code}`;
+    const fallback = t(fallbackKey, values);
+    if (fallback && fallback !== fallbackKey) return withReason(fallback, params);
+    if (detail) return withReason(detail, params);
+    if (text) return withReason(text, params);
+    return withReason(t("errors.unknown"), params);
   }
+  if (detail) return detail;
   return text || t("errors.unknown");
 }
 function toastError(host13, t, err) {
@@ -8191,6 +8321,14 @@ function buildResolution(conflict, draft) {
   if (!allowed.includes(draft)) throw new Error("invalid_action");
   return { version: conflict.version, action: draft };
 }
+function fieldConflictDraft(conflict, draft) {
+  const choices = {};
+  for (const item of conflict.fields || []) {
+    const value = draft ? draft[item.field] : void 0;
+    choices[item.field] = value === "remote" ? "remote" : "local";
+  }
+  return choices;
+}
 function conflictFieldRows(conflict, t) {
   return (conflict.fields || []).map((item) => ({
     field: item.field,
@@ -8260,7 +8398,7 @@ function ConflictDialog({ t }) {
     } catch (err) {
       const text = errorText(t, err);
       const raw = String(err?.message || "");
-      if (raw.includes("conflict_stale") || text.includes("conflict_stale")) {
+      if (err?.code === "conflict_stale" || raw.includes("conflict_stale") || text.includes("conflict_stale")) {
         setNotice(t("conflictStaleNotice"));
         await conflicts.refetch?.();
         await queryClient2.invalidateQueries?.({ queryKey: [ID, "overview"] });
@@ -8270,11 +8408,12 @@ function ConflictDialog({ t }) {
     }
   };
   const submit = (conflict) => {
-    const draft = drafts[conflict.id];
     if (conflict.kind === "field_conflict") {
-      void apply(conflict, draft);
+      const draft2 = fieldConflictDraft(conflict, drafts[conflict.id]);
+      void apply(conflict, draft2);
       return;
     }
+    const draft = drafts[conflict.id];
     if (DESTRUCTIVE.has(draft)) {
       setConfirm({ conflict, draft });
       return;
@@ -8299,7 +8438,12 @@ function ConflictDialog({ t }) {
             ]
           }),
           notice ? jsx2("p", { className: "hs-error", role: "alert", children: notice }) : null,
-          conflicts.isPending ? jsx2(Skeleton, { style: { height: 96, width: "100%" } }) : items.length === 0 ? jsx2("p", { className: "hs-note", children: t("conflictsEmpty") }) : jsxs("div", {
+          conflicts.error ? jsx2("p", {
+            className: "hs-error",
+            role: "alert",
+            children: errorText(t, conflicts.error)
+          }) : null,
+          conflicts.isPending ? jsx2(Skeleton, { style: { height: 96, width: "100%" } }) : conflicts.error ? null : items.length === 0 ? jsx2("p", { className: "hs-note", children: t("conflictsEmpty") }) : jsxs("div", {
             role: "region",
             "aria-label": t("conflictsTitle"),
             children: items.map((conflict) => {
@@ -8526,7 +8670,12 @@ function ImportDialog({ t }) {
           ]
         }),
         error ? jsx3("p", { className: "hs-error", role: "alert", children: error }) : null,
-        preview.isPending ? jsx3(Skeleton2, { style: { height: 120, width: "100%" } }) : items.length === 0 ? jsx3("p", { className: "hs-note", children: t("importEmpty") }) : jsx3("div", {
+        preview.error ? jsx3("p", {
+          className: "hs-error",
+          role: "alert",
+          children: errorText(t, preview.error)
+        }) : null,
+        preview.isPending ? jsx3(Skeleton2, { style: { height: 120, width: "100%" } }) : preview.error ? null : items.length === 0 ? jsx3("p", { className: "hs-note", children: t("importEmpty") }) : jsx3("div", {
           className: "hs-import-list",
           children: items.map(
             (item) => jsxs2(
@@ -8853,9 +9002,14 @@ function SyncDialog({ t }) {
           role: "status",
           "aria-live": "polite",
           children: [
+            status.error ? jsx5("p", {
+              className: "hs-error",
+              role: "alert",
+              children: errorText(t, status.error)
+            }) : null,
             jsx5("div", {
               className: "hs-note",
-              children: data.running ? t("syncRunning") : t("syncDone")
+              children: data.running ? t("syncRunning") : data.error ? "" : t("syncDone")
             }),
             jsx5("div", {
               className: "hs-note",
@@ -9097,8 +9251,15 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
     setError("");
     const result = validateDraft(draft);
     if (!result.ok) {
-      const first = Object.values(result.errors)[0];
-      setError(t(`errors.${first}`));
+      const [field, code] = Object.entries(result.errors)[0];
+      const fieldKey = field === "remindDays" ? "remind_days" : field;
+      const label = t(`fields.${fieldKey}`);
+      setError(
+        errorText(t, {
+          code,
+          params: { field: label !== `fields.${fieldKey}` ? label : fieldKey }
+        })
+      );
       return;
     }
     setSaving(true);
@@ -9346,7 +9507,7 @@ var ErrorBoundary = class extends Component {
     const { t, onBack } = this.props;
     return jsx7(ErrorState, {
       title: t("errorTitle"),
-      description: t("errors.unknown"),
+      description: errorText(t, this.state.error),
       children: jsxs6("div", {
         className: "hs-header__actions",
         children: [
@@ -11122,8 +11283,7 @@ function App({ ctx }) {
     const lastSyncAt = google?.last_sync?.at;
     if (syncDue(autoSync, lastSyncAt, Date.now())) {
       autoSyncTried.current = true;
-      api.sync().then(() => refreshAll()).catch(() => {
-      });
+      api.sync().then(() => refreshAll()).catch((err) => toastError(host5, t, err));
     }
   }, [api, google, refreshAll]);
   const onTogglePaid = async (id, month, paid) => {
@@ -11383,7 +11543,10 @@ function App({ ctx }) {
           children: [
             data.rates && data.convert !== false ? jsx22("div", {
               className: "hs-note",
-              children: data.rates.error ? t("errors.fx_unavailable") : t("chat.rate_line", {
+              children: data.rates.error ? errorText(t, {
+                code: "fx_unavailable",
+                params: { reason: data.rates.error }
+              }) : t("chat.rate_line", {
                 date: data.rates.date || "—",
                 base: data.rates.base || data.base_currency,
                 source: data.rates.source || ""
@@ -11544,11 +11707,16 @@ function AboutSection({ t }) {
         className: "hs-stack hs-stack--sm",
         children: [
           jsx23("div", { className: "hs-note", children: t("about_diagnosticsHint") }),
+          diagnostics.error ? jsx23("p", {
+            className: "hs-error",
+            role: "alert",
+            children: errorText(t, diagnostics.error)
+          }) : null,
           jsx23("pre", {
             className: "hs-pre",
-            children: diagnostics.data ? JSON.stringify(diagnostics.data, null, 2) : t("appLoading")
+            children: diagnostics.data ? JSON.stringify(diagnostics.data, null, 2) : diagnostics.error ? "—" : t("appLoading")
           })
-        ]
+        ].filter(Boolean)
       })
     ]
   });
@@ -11673,8 +11841,11 @@ function CalendarPicker({ t }) {
       await api.googleCalendar(body);
       await queryClient8.invalidateQueries?.({ queryKey: [ID] });
       setPending(null);
+      if (body.action === "create") setSummary("");
+      return true;
     } catch (err) {
       setError(errorText(t, err));
+      return false;
     }
   };
   const select2 = (id) => {
@@ -11690,7 +11861,6 @@ function CalendarPicker({ t }) {
       return;
     }
     void apply({ action: "create", summary: name, timeZone: timeZone2 });
-    setSummary("");
   };
   const items = calendars.data?.items || [];
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
@@ -11698,6 +11868,11 @@ function CalendarPicker({ t }) {
     hint: current ? `${current.summary} · ${current.id}` : t("calendar_none"),
     title: t("calendar_title"),
     children: [
+      calendars.error ? jsx25("p", {
+        className: "hs-error",
+        role: "alert",
+        children: errorText(t, calendars.error)
+      }) : null,
       jsx25("div", {
         className: "hs-settings-section",
         children: items.map(
@@ -11731,7 +11906,6 @@ function CalendarPicker({ t }) {
                   onClick: () => {
                     if (pending.action === "create") {
                       void apply({ ...pending, switchMode: "move" });
-                      setSummary("");
                     } else {
                       void apply({ action: "select", calendarId: pending.id, switchMode: "move" });
                     }
@@ -11744,7 +11918,6 @@ function CalendarPicker({ t }) {
                   onClick: () => {
                     if (pending.action === "create") {
                       void apply({ ...pending, switchMode: "leave" });
-                      setSummary("");
                     } else {
                       void apply({ action: "select", calendarId: pending.id, switchMode: "leave" });
                     }
@@ -11843,24 +12016,26 @@ function GoogleWizard({ t, ctx }) {
   };
   useEffect7(() => {
     if (authState !== "pending") return void 0;
+    const handleState = (state2) => {
+      setAuthState(state2.state);
+      if (state2.state === "done") {
+        setMessage("");
+        void refresh();
+      } else if (state2.state === "error") {
+        setMessage(
+          errorText(t, {
+            code: state2.error || "google_auth_failed",
+            params: state2.reason ? { reason: state2.reason } : {}
+          })
+        );
+      }
+    };
+    const poll = () => void api.googleAuthStatus().then(handleState).catch((err) => setMessage(errorText(t, err)));
     if (ctx?.setInterval) {
-      const dispose = ctx.setInterval(
-        () => void api.googleAuthStatus().then((state2) => {
-          setAuthState(state2.state);
-          if (state2.state === "done") void refresh();
-        }).catch(() => {
-        }),
-        1500
-      );
+      const dispose = ctx.setInterval(poll, 1500);
       return () => dispose?.();
     }
-    const timer = setInterval(() => {
-      void api.googleAuthStatus().then((state2) => {
-        setAuthState(state2.state);
-        if (state2.state === "done") void refresh();
-      }).catch(() => {
-      });
-    }, 1500);
+    const timer = setInterval(poll, 1500);
     return () => clearInterval(timer);
   }, [authState, api, ctx]);
   const saveClient = () => run("client", () => api.saveGoogleClient({ json: clientJson }));
@@ -11876,6 +12051,14 @@ function GoogleWizard({ t, ctx }) {
   const submitCode = () => run("code", async () => {
     const state2 = await api.googleAuthCode(code);
     setAuthState(state2.state || "done");
+    if (state2.state === "error") {
+      setMessage(
+        errorText(t, {
+          code: state2.error || "google_auth_failed",
+          params: state2.reason ? { reason: state2.reason } : {}
+        })
+      );
+    }
     return state2;
   });
   const cancelAuth = async () => {
@@ -12029,6 +12212,12 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
+      status.error ? jsx26("p", { className: "hs-error", role: "alert", children: errorText(t, status.error) }) : null,
+      auth.error ? jsx26("p", {
+        className: "hs-error",
+        role: "alert",
+        children: errorText(t, { code: auth.error })
+      }) : null,
       message ? jsx26("p", { className: "hs-error", role: "alert", children: message }) : null
     ].filter(Boolean)
   });
@@ -12159,8 +12348,11 @@ function CalendarsSection({ t, ctx }) {
   const disconnect = async () => {
     setError("");
     try {
-      await api.disconnectGoogle({ confirm: true, removeEvents, revoke });
+      const result = await api.disconnectGoogle({ confirm: true, removeEvents, revoke });
       setDisconnectOpen(false);
+      if (result?.warning) {
+        setError(errorText(t, { code: result.warning }));
+      }
       host9.notify({ kind: "info", message: t("google_disconnected") });
       await queryClient11.invalidateQueries?.({ queryKey: [ID] });
     } catch (err) {
@@ -12171,6 +12363,11 @@ function CalendarsSection({ t, ctx }) {
     className: "hs-stack",
     style: { gap: 24 },
     children: [
+      status.error ? jsx29("p", {
+        className: "hs-error",
+        role: "alert",
+        children: errorText(t, status.error)
+      }) : null,
       jsx29(Section, {
         aside: jsxs25("div", {
           className: "hs-toolbar",
@@ -12483,6 +12680,13 @@ function DataSection({ t, locale = "en" }) {
         })
       }),
       importError ? jsx30("p", { className: "hs-error", role: "alert", children: importError }) : null,
+      backups.error ? jsx30("p", { className: "hs-error", role: "alert", children: errorText(t, backups.error) }) : null,
+      trash.error ? jsx30("p", { className: "hs-error", role: "alert", children: errorText(t, trash.error) }) : null,
+      diagnostics.error ? jsx30("p", {
+        className: "hs-error",
+        role: "alert",
+        children: errorText(t, diagnostics.error)
+      }) : null,
       preview ? jsxs26("div", {
         className: "hs-stack hs-stack--sm",
         children: [
@@ -12786,6 +12990,7 @@ function NotificationsSection({ t }) {
   const commitTime = () => {
     const next = String(timeDraft || "").trim();
     if (!TIME_RE.test(next)) {
+      setError(t("errors.invalid_time", { value: next || "—" }));
       setTimeDraft(data?.time ?? "09:00");
       return;
     }
@@ -12832,7 +13037,11 @@ function NotificationsSection({ t }) {
         children: jsxs28("div", {
           className: "hs-settings-section",
           children: [
-            data && data.available === false ? jsx32(Notice, { tone: "warn", children: t("telegram_unavailableHint") }) : null,
+            data && data.available === false ? jsx32(Notice, {
+              tone: "warn",
+              children: data.error ? errorText(t, data.error) : t("telegram_unavailableHint")
+            }) : null,
+            status.error ? jsx32("p", { className: "hs-error", role: "alert", children: errorText(t, status.error) }) : null,
             jsx32(ToggleRow3, {
               checked: Boolean(data?.enabled),
               description: t("telegram_enabledHint"),
@@ -12938,6 +13147,7 @@ function SettingsPage({ section = "general", ctx }) {
   const pending = useRef3({});
   const timer = useRef3(null);
   const [status, setStatus] = useState12("idle");
+  const [saveError, setSaveError] = useState12("");
   const flush = useCallback2(async () => {
     const patch = pending.current;
     pending.current = {};
@@ -12947,9 +13157,11 @@ function SettingsPage({ section = "general", ctx }) {
       if (!Object.keys(pending.current).length) {
         queryClient14.setQueryData?.([ID, "config"], updated);
       }
+      setSaveError("");
       setStatus("saved");
-    } catch {
+    } catch (err) {
       queryClient14.invalidateQueries?.({ queryKey: [ID, "config"] });
+      setSaveError(errorText(t, err));
       setStatus("error");
     }
   }, [api]);
@@ -13019,7 +13231,7 @@ function SettingsPage({ section = "general", ctx }) {
         className: `hs-settings__status${status === "error" ? " hs-settings__error" : ""}`,
         "aria-live": "polite",
         role: "status",
-        children: status === "error" ? t("settings_saveFailed") : status === "saving" ? t("settings_saving") : t("settings_saved")
+        children: status === "error" ? saveError ? `${t("settings_saveFailed")}: ${saveError}` : t("settings_saveFailed") : status === "saving" ? t("settings_saving") : t("settings_saved")
       }) : null,
       renderSection(),
       jsx33(ConflictDialog, { t }),

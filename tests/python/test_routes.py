@@ -43,7 +43,7 @@ def test_health_config_and_locale_routes(tmp_path, monkeypatch):
     client, _service = make_client(tmp_path, monkeypatch)
     health = client.get("/health")
     assert health.status_code == 200
-    assert health.json()["version"] == "1.2.3"
+    assert health.json()["version"] == "1.2.5"
     assert client.get("/config").json()["general"]["baseCurrency"] == "RUB"
     updated = client.put("/config", json={"patch": {"general": {"defaultTab": "year"}}})
     assert updated.status_code == 200
@@ -130,7 +130,7 @@ def test_overview_cache_export_diagnostics_routes(tmp_path, monkeypatch):
 
     diagnostics = client.get("/diagnostics")
     assert diagnostics.status_code == 200
-    assert diagnostics.json()["version"] == "1.2.3"
+    assert diagnostics.json()["version"] == "1.2.5"
 
 
 def test_overview_history_and_import_routes(tmp_path, monkeypatch):
@@ -171,7 +171,7 @@ def test_import_route_preview_and_apply(tmp_path, monkeypatch):
 
     bad = client.post("/import", json={"data": "{broken"})
     assert bad.status_code == 400
-    assert bad.json()["code"] == "bad_request"
+    assert bad.json()["code"] == "import_invalid_json"
 
 
 def test_backups_trash_and_ics_routes(tmp_path, monkeypatch):
@@ -210,3 +210,16 @@ def test_backups_trash_and_ics_routes(tmp_path, monkeypatch):
         },
     )
     assert csv_import.status_code == 200 and csv_import.json()["applied"] is True
+
+
+def test_unexpected_storage_oserror_maps_to_storage_error(tmp_path, monkeypatch):
+    client, service = make_client(tmp_path, monkeypatch)
+
+    def broken():
+        raise OSError("disk full")
+
+    monkeypatch.setattr(service, "health", broken)
+    response = client.get("/health")
+    assert response.status_code == 500
+    assert response.json()["code"] == "storage_error"
+    assert response.json()["params"]["reason"] == "disk full"

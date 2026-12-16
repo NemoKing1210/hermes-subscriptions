@@ -192,7 +192,8 @@ def normalize_config(raw) -> dict:
     }
 
 
-def load_config(path: Path) -> dict:
+def load_config_result(path: Path) -> tuple[dict, str | None]:
+    """Load config and report whether the stored file had to be quarantined."""
     path = Path(path)
     store = JsonStore(path)
     with file_lock(path):
@@ -200,11 +201,16 @@ def load_config(path: Path) -> dict:
         if raw is None:
             if store.last_error:
                 store.quarantine()
-            return copy.deepcopy(DEFAULT_CONFIG)
+                return copy.deepcopy(DEFAULT_CONFIG), "storage_corrupt"
+            return copy.deepcopy(DEFAULT_CONFIG), None
         if not isinstance(raw, dict):
             store.quarantine()
-            return copy.deepcopy(DEFAULT_CONFIG)
-        return normalize_config(raw)
+            return copy.deepcopy(DEFAULT_CONFIG), "storage_corrupt"
+        return normalize_config(raw), None
+
+
+def load_config(path: Path) -> dict:
+    return load_config_result(path)[0]
 
 
 def _merge(base, patch):

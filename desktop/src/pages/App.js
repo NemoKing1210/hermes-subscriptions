@@ -38,7 +38,7 @@ import { ID, TABS } from '../const.js'
 import { currencyLine, formatMoney, monthLabel } from '../format.js'
 import { isRtlLocale } from '../i18n.js'
 import { monthKeyFromLabel, syncDue } from '../lib/labels.js'
-import { makeT, toastError } from '../lib/ui.js'
+import { errorText, makeT, toastError } from '../lib/ui.js'
 import {
   $conflictOpen,
   $editing,
@@ -150,7 +150,7 @@ export function App({ ctx }) {
       api
         .sync()
         .then(() => refreshAll())
-        .catch(() => {})
+        .catch((err) => toastError(host, t, err))
     }
   }, [api, google, refreshAll])
 
@@ -427,7 +427,10 @@ export function App({ ctx }) {
               ? jsx('div', {
                   className: 'hs-note',
                   children: data.rates.error
-                    ? t('errors.fx_unavailable')
+                    ? errorText(t, {
+                        code: 'fx_unavailable',
+                        params: { reason: data.rates.error },
+                      })
                     : t('chat.rate_line', {
                         date: data.rates.date || '—',
                         base: data.rates.base || data.base_currency,

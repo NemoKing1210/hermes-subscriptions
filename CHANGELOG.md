@@ -6,6 +6,40 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.5] - 2026-12-16
+
+### Fixed
+
+- Subscription saves now reject duplicate names on create and rename through the HTTP API and UI,
+  and JSON imports keep names unique when merge updates rename an entry.
+- Hermes sync worker no longer leaks an auto-sync thread when the plugin switches between profiles.
+- Quarantined corrupt `config.json` is reported in diagnostics and overview warnings.
+- JSON import errors use specific codes with configured limits instead of a generic bad-request error.
+- Google OAuth error reasons and cancellations are surfaced instead of generic failures, and the
+  loopback callback no longer reflects untrusted query text into HTML.
+- Telegram status exposes why Hermes cron is unavailable; failed sends and bridge failures include a
+  bounded explanation instead of a bare error.
+- Unexpected storage failures return a structured `storage_error` with the OS reason; unexpected API
+  errors are logged with tracebacks.
+
+### Changed
+
+- Error messages across the UI, chat and agent tools include the affected field, search query,
+  subscription name, invalid value, provider reason or configured limit where available; query
+  failures in dialogs and settings sections are shown instead of appearing as empty states.
+- Conflict resolution defaults to the visually selected local choices, and settings save, Google auth
+  polling, calendar loading, notifications status and data/backups/trash sections show errors.
+
+## [1.2.4] - 2026-12-16
+
+### Fixed
+
+- Dashboard API routes reload the `hermes_subscriptions` package when the plugin files changed, so a
+  hot plugin update no longer serves new routes against stale in-memory modules (for example,
+  enabling Telegram notifications returned a generic error until Hermes restarted).
+- Telegram bridge failures while preparing the cron script or reading the Hermes cron store now
+  surface as the structured `telegram_failed` error instead of an unexpected 500.
+
 ## [1.2.3] - 2026-12-16
 
 ### Changed
@@ -126,7 +160,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Linux/macOS/Windows friendly Python 3.11+ stdlib-only runtime, node:test JS suite, pytest suite,
   CI and release workflows, documentation, issue forms and PR template.
 
-[Unreleased]: https://github.com/NemoKing1210/hermes-subscriptions/compare/v1.2.3...HEAD
+[Unreleased]: https://github.com/NemoKing1210/hermes-subscriptions/compare/v1.2.5...HEAD
+[1.2.5]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.2.5
+[1.2.4]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.2.4
 [1.2.3]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.2.3
 [1.2.2]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.2.2
 [1.2.1]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.2.1

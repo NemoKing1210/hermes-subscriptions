@@ -62,29 +62,30 @@ export function GoogleWizard({ t, ctx }) {
 
   useEffect(() => {
     if (authState !== 'pending') return undefined
-    if (ctx?.setInterval) {
-      const dispose = ctx.setInterval(
-        () =>
-          void api
-            .googleAuthStatus()
-            .then((state) => {
-              setAuthState(state.state)
-              if (state.state === 'done') void refresh()
-            })
-            .catch(() => {}),
-        1500
-      )
-      return () => dispose?.()
+    const handleState = (state) => {
+      setAuthState(state.state)
+      if (state.state === 'done') {
+        setMessage('')
+        void refresh()
+      } else if (state.state === 'error') {
+        setMessage(
+          errorText(t, {
+            code: state.error || 'google_auth_failed',
+            params: state.reason ? { reason: state.reason } : {},
+          })
+        )
+      }
     }
-    const timer = setInterval(() => {
+    const poll = () =>
       void api
         .googleAuthStatus()
-        .then((state) => {
-          setAuthState(state.state)
-          if (state.state === 'done') void refresh()
-        })
-        .catch(() => {})
-    }, 1500)
+        .then(handleState)
+        .catch((err) => setMessage(errorText(t, err)))
+    if (ctx?.setInterval) {
+      const dispose = ctx.setInterval(poll, 1500)
+      return () => dispose?.()
+    }
+    const timer = setInterval(poll, 1500)
     return () => clearInterval(timer)
   }, [authState, api, ctx])
 
@@ -105,6 +106,14 @@ export function GoogleWizard({ t, ctx }) {
     run('code', async () => {
       const state = await api.googleAuthCode(code)
       setAuthState(state.state || 'done')
+      if (state.state === 'error') {
+        setMessage(
+          errorText(t, {
+            code: state.error || 'google_auth_failed',
+            params: state.reason ? { reason: state.reason } : {},
+          })
+        )
+      }
       return state
     })
 
@@ -271,6 +280,16 @@ export function GoogleWizard({ t, ctx }) {
           }),
         ],
       }),
+      status.error
+        ? jsx('p', { className: 'hs-error', role: 'alert', children: errorText(t, status.error) })
+        : null,
+      auth.error
+        ? jsx('p', {
+            className: 'hs-error',
+            role: 'alert',
+            children: errorText(t, { code: auth.error }),
+          })
+        : null,
       message ? jsx('p', { className: 'hs-error', role: 'alert', children: message }) : null,
     ].filter(Boolean),
   })

@@ -79,8 +79,15 @@ export function SubscriptionEditor({ open, entry, onClose, t, locale = 'en' }) {
     setError('')
     const result = validateDraft(draft)
     if (!result.ok) {
-      const first = Object.values(result.errors)[0]
-      setError(t(`errors.${first}`))
+      const [field, code] = Object.entries(result.errors)[0]
+      const fieldKey = field === 'remindDays' ? 'remind_days' : field
+      const label = t(`fields.${fieldKey}`)
+      setError(
+        errorText(t, {
+          code,
+          params: { field: label !== `fields.${fieldKey}` ? label : fieldKey },
+        })
+      )
       return
     }
     setSaving(true)

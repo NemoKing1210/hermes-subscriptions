@@ -25,10 +25,10 @@ def _unprotect_cell(value: str) -> str:
 def _parse_csv(raw_text: str, today: date) -> list[dict]:
     reader = csv.DictReader(io.StringIO(raw_text))
     if not reader.fieldnames:
-        raise error("bad_request", status=400, field="data")
+        raise error("import_invalid_csv", status=400)
     headers = [str(name or "").strip().lower() for name in reader.fieldnames]
     if "name" not in headers:
-        raise error("bad_request", status=400, field="data")
+        raise error("import_invalid_csv", status=400)
     items: list[dict] = []
     for row in reader:
         values = {
@@ -39,7 +39,12 @@ def _parse_csv(raw_text: str, today: date) -> list[dict]:
         if not any(value.strip() for value in values.values()):
             continue
         if len(items) >= MAX_IMPORT_ENTRIES:
-            raise error("bad_request", status=400, field="data")
+            raise error(
+                "import_too_many",
+                status=400,
+                count=MAX_IMPORT_ENTRIES + 1,
+                limit=MAX_IMPORT_ENTRIES,
+            )
         item: dict = {"name": _unprotect_cell(values.get("name", "").strip())}
         for key in ("id", "currency", "note", "category"):
             text = _unprotect_cell(values.get(key, "").strip())
@@ -85,33 +90,34 @@ def parse_import_payload(raw, *, format: str = "auto", today: date | None = None
         raise error("bad_request", status=400, field="format")
     today = today or date.today()
     if format == "csv":
-        if not isinstance(raw, str) or len(raw) > MAX_IMPORT_CHARS:
-            raise error("bad_request", status=400, field="data")
+        if not isinstance(raw, str):
+            raise error("import_invalid_csv", status=400)
+        if len(raw) > MAX_IMPORT_CHARS:
+            raise error("import_too_large", status=400, actual=len(raw), limit=MAX_IMPORT_CHARS)
         return _parse_csv(raw, today)
     if format == "auto" and isinstance(raw, str):
         if len(raw) > MAX_IMPORT_CHARS:
-            raise error("bad_request", status=400, field="data")
+            raise error("import_too_large", status=400, actual=len(raw), limit=MAX_IMPORT_CHARS)
         stripped = raw.lstrip()
         if not stripped.startswith(("{", "[")) and ("," in raw or "\n" in raw):
             return _parse_csv(raw, today)
-        format = "json"
     if isinstance(raw, str):
         if len(raw) > MAX_IMPORT_CHARS:
-            raise error("bad_request", status=400, field="data")
+            raise error("import_too_large", status=400, actual=len(raw), limit=MAX_IMPORT_CHARS)
         try:
             raw = json.loads(raw)
         except ValueError:
-            raise error("bad_request", status=400, field="data") from None
+            raise error("import_invalid_json", status=400) from None
     if isinstance(raw, dict):
         items = raw.get("subscriptions")
         if not isinstance(items, list):
-            raise error("bad_request", status=400, field="data")
+            raise error("import_invalid_shape", status=400)
     elif isinstance(raw, list):
         items = raw
     else:
-        raise error("bad_request", status=400, field="data")
+        raise error("import_invalid_shape", status=400)
     if len(items) > MAX_IMPORT_ENTRIES:
-        raise error("bad_request", status=400, field="data")
+        raise error("import_too_many", status=400, count=len(items), limit=MAX_IMPORT_ENTRIES)
     return items
 
 
@@ -191,6 +197,25 @@ def plan_import(
                 except PluginError as exc:
                     errors.append(_issue(index, normalized["name"], exc.code, exc.params))
                     continue
+                new_folded = updated_entry["name"].strip().casefold()
+                if any(
+                    position != target_index and str(other.get("name") or "").strip().casefold() == new_folded
+                    for position, other in enumerate(result)
+                ):
+                    errors.append(
+                        _issue(
+                            index,
+                            updated_entry["name"],
+                            "subscription_exists",
+                            {"name": updated_entry["name"]},
+                        )
+                    )
+                    continue
+                old_folded = str(existing_entry.get("name") or "").strip().casefold()
+                if old_folded != new_folded and by_name.get(old_folded) == target_index:
+                    by_name.pop(old_folded, None)
+                if new_folded not in by_name:
+                    by_name[new_folded] = target_index
                 result[target_index] = updated_entry
                 claimed.add(target_index)
                 updated += 1

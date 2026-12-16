@@ -17,7 +17,7 @@ import tempfile
 from pathlib import Path
 
 from . import notifications, paths
-from .errors import PluginError, error
+from .errors import PluginError, error, short_reason
 
 JOB_NAME = "hermes-subscriptions-telegram"
 SCRIPT_NAME = "hermes-subscriptions-reminders.py"
@@ -58,7 +58,9 @@ class _HermesCronApi:
             from cron import jobs as cron_jobs
             from cron.scheduler import create_job_with_scheduler_registration
         except Exception as exc:
-            raise error("telegram_unavailable", status=503) from exc
+            raise error(
+                "telegram_unavailable", status=503, reason=short_reason(exc) or type(exc).__name__
+            ) from exc
         self._jobs = cron_jobs
         self._create_job = create_job_with_scheduler_registration
         self._home = home
@@ -119,11 +121,20 @@ def _normalize_send_result(result) -> dict:
         try:
             result = json.loads(result) if result.strip() else {}
         except ValueError as exc:
-            raise error("telegram_failed", status=502) from exc
+            raise error(
+                "telegram_failed", status=502, reason="Hermes returned an unexpected response"
+            ) from exc
     if not isinstance(result, dict):
-        raise error("telegram_failed", status=502)
-    if result.get("error") or result.get("success") is False:
-        raise error("telegram_failed", status=502)
+        raise error("telegram_failed", status=502, reason="Hermes returned an unexpected response")
+    if result.get("error"):
+        raise error("telegram_failed", status=502, reason=short_reason(result.get("error")))
+    if result.get("success") is False:
+        raise error(
+            "telegram_failed",
+            status=502,
+            reason=short_reason(result.get("detail") or result.get("message"))
+            or "Hermes reported delivery failure",
+        )
     return {"ok": True}
 
 
@@ -174,13 +185,13 @@ class HermesTelegramBridge:
         return [job for job in jobs or [] if isinstance(job, dict) and job.get("name") == JOB_NAME]
 
     def sync_job(self, time_value: str, target: str, schedule: str = "daily", weekday: int = 0) -> dict:
-        api = self._cron()
-        expression = notifications.schedule_expression(
-            time_value, None if schedule == "daily" else int(weekday)
-        )
-        self.ensure_script()
-        matches = self._matching_jobs(api)
         try:
+            api = self._cron()
+            expression = notifications.schedule_expression(
+                time_value, None if schedule == "daily" else int(weekday)
+            )
+            self.ensure_script()
+            matches = self._matching_jobs(api)
             if matches:
                 job_id = matches[0].get("id")
                 job = api.update_job(
@@ -194,7 +205,7 @@ class HermesTelegramBridge:
                     },
                 )
                 if job is None:
-                    raise error("telegram_failed", status=502)
+                    raise error("telegram_failed", status=502, reason="Hermes cron returned no job")
                 if not job.get("enabled") or job.get("state") == "paused":
                     job = api.resume_job(job.get("id") or job_id) or job
                 for extra in matches[1:]:
@@ -213,9 +224,11 @@ class HermesTelegramBridge:
         except PluginError:
             raise
         except Exception as exc:
-            raise error("telegram_failed", status=502) from exc
+            raise error(
+                "telegram_failed", status=502, reason=short_reason(exc) or type(exc).__name__
+            ) from exc
         if job is None:
-            raise error("telegram_failed", status=502)
+            raise error("telegram_failed", status=502, reason="Hermes cron returned no job")
         return _summarize(job) or {}
 
     def remove_job(self) -> bool:
@@ -229,7 +242,9 @@ class HermesTelegramBridge:
         except PluginError:
             raise
         except Exception as exc:
-            raise error("telegram_failed", status=502) from exc
+            raise error(
+                "telegram_failed", status=502, reason=short_reason(exc) or type(exc).__name__
+            ) from exc
         with contextlib.suppress(OSError):
             self.script_path().unlink()
         return removed
@@ -289,15 +304,24 @@ class HermesTelegramBridge:
     def status(self) -> dict:
         job = None
         available = True
+        failure = None
         try:
             api = self._cron()
             matches = self._matching_jobs(api)
             job = _summarize(matches[0]) if matches else None
-        except Exception:  # noqa: BLE001 — status must always render
+        except PluginError as exc:
             available = False
+            failure = {"code": exc.code, "params": dict(exc.params)}
+        except Exception as exc:  # noqa: BLE001 — status must always render
+            available = False
+            failure = {
+                "code": "telegram_unavailable",
+                "params": {"reason": short_reason(exc) or type(exc).__name__},
+            }
         return {
             "provider": "telegram",
             "available": available,
+            "error": failure,
             "job": job,
             "targets": self.targets(),
             "gateway": self.gateway(),
@@ -314,13 +338,15 @@ class HermesTelegramBridge:
         except PluginError:
             raise
         except Exception as exc:
-            raise error("telegram_failed", status=502) from exc
+            raise error(
+                "telegram_failed", status=502, reason=short_reason(exc) or type(exc).__name__
+            ) from exc
         return _normalize_send_result(raw)
 
     def _send_via_cli(self, target: str, message: str) -> dict:
         executable = shutil.which("hermes") or shutil.which("hermes.exe")
         if not executable:
-            raise error("telegram_unavailable", status=503)
+            raise error("telegram_unavailable", status=503, reason="Hermes CLI was not found in PATH")
         try:
             completed = subprocess.run(
                 [executable, "send", "--to", target, message],
@@ -330,14 +356,28 @@ class HermesTelegramBridge:
                 timeout=30,
             )
         except (OSError, subprocess.SubprocessError) as exc:
-            raise error("telegram_failed", status=502) from exc
+            raise error(
+                "telegram_failed", status=502, reason=short_reason(exc) or type(exc).__name__
+            ) from exc
         if completed.returncode != 0:
-            raise error("telegram_failed", status=502)
+            raise error(
+                "telegram_failed",
+                status=502,
+                reason=f"Hermes CLI exited with status {completed.returncode}",
+            )
         return {"ok": True}
 
     def send(self, target: str, message: str) -> dict:
         if self._sender is not None:
-            return _normalize_send_result(self._sender(target, message))
+            try:
+                result = self._sender(target, message)
+            except PluginError:
+                raise
+            except Exception as exc:
+                raise error(
+                    "telegram_failed", status=502, reason=short_reason(exc) or type(exc).__name__
+                ) from exc
+            return _normalize_send_result(result)
         return self._send_via_hermes(target, message)
 
 

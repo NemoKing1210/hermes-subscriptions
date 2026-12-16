@@ -293,3 +293,12 @@ def test_price_history_records_initial_and_changes():
         today=TODAY,
     )
     assert tolerant["price_history"] == [{"at": "t1", "amount": 1, "currency": "USD"}]
+
+
+def test_frozen_string_false_stays_unfrozen():
+    stored = normalize_stored_subscription({"name": "Paused", "frozen": "false"}, now=NOW, today=TODAY)
+    assert stored["frozen"] is False
+    entry = build_subscription(make_payload(frozen="false"), now=NOW, today=TODAY)
+    assert entry["frozen"] is False
+    truthy = build_subscription(make_payload(frozen="true"), now=NOW, today=TODAY)
+    assert truthy["frozen"] is True

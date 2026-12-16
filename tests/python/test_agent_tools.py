@@ -248,3 +248,15 @@ def test_bulk_paid_tool_marks_entries_and_reports_names(tmp_path, monkeypatch):
     cleared = parse(handlers["subscriptions_set_paid_bulk"]({"month": "2026-12", "paid": False}))
     assert cleared["ok"] is True and cleared["touched"] == 2
     assert all("2026-12" not in entry.get("paid_months", []) for entry in service.list_subscriptions())
+
+
+def test_tool_failure_message_includes_field_label_and_reason(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch)
+    handlers = agent_tools.build_handlers(lambda: service)
+    result = parse(handlers["subscriptions_set_paid"]({"subscription": "Missing", "month": "2026-12"}))
+    assert result["ok"] is False
+    assert result["error"]["code"] == "subscription_not_found"
+    assert "Missing" in result["error"]["message"]
+    invalid = parse(handlers["subscriptions_overview"]({"days": "many"}))
+    assert invalid["error"]["code"] == "validation_error"
+    assert "days" in invalid["error"]["message"]

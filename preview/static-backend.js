@@ -1607,16 +1607,13 @@ function upsertSubscription(state, clock, payload) {
   const entries = state.subscriptions
   const payloadId = String(payload.id || '').trim()
   let index = -1
-  if (payloadId) {
-    index = entries.findIndex((entry) => entry.id === payloadId)
-  } else {
-    const name = String(payload.name || '')
-      .trim()
-      .toLowerCase()
-    if (name) index = entries.findIndex((entry) => entry.name.trim().toLowerCase() === name)
-  }
+  if (payloadId) index = entries.findIndex((entry) => entry.id === payloadId)
   const existing = index >= 0 ? entries[index] : null
   const entry = buildSubscription(payload, existing, { now: clock.iso, today: clock.today })
+  const folded = entry.name.trim().toLowerCase()
+  if (entries.some((other, position) => position !== index && other.name.trim().toLowerCase() === folded)) {
+    throw apiError('subscription_exists', 409, { name: entry.name })
+  }
   if (index >= 0) entries[index] = entry
   else entries.push(entry)
   return entry
@@ -1624,7 +1621,7 @@ function upsertSubscription(state, clock, payload) {
 
 function deleteSubscription(state, subId) {
   const index = state.subscriptions.findIndex((entry) => entry.id === subId)
-  if (index < 0) throw apiError('subscription_not_found', 404, {}, `missing ${subId}`)
+  if (index < 0) throw apiError('subscription_not_found', 404, { query: subId }, `missing ${subId}`)
   const [removed] = state.subscriptions.splice(index, 1)
   return removed
 }
@@ -1661,7 +1658,7 @@ function applyPaid(entry, target, paid) {
 function setPaid(state, clock, subId, month, paid) {
   const target = resolveMonth(month, clock)
   const entry = state.subscriptions.find((item) => item.id === subId)
-  if (!entry) throw apiError('subscription_not_found', 404)
+  if (!entry) throw apiError('subscription_not_found', 404, { query: subId })
   applyPaid(entry, target, Boolean(paid))
   touch(entry, clock)
   return entry
@@ -1685,7 +1682,7 @@ function setPaidBulk(state, clock, month, paid) {
 
 function setFrozen(state, clock, subId, frozen, note) {
   const entry = state.subscriptions.find((item) => item.id === subId)
-  if (!entry) throw apiError('subscription_not_found', 404)
+  if (!entry) throw apiError('subscription_not_found', 404, { query: subId })
   if (frozen) {
     const wasFrozen = Boolean(entry.frozen)
     entry.frozen = true
@@ -1760,11 +1757,11 @@ function importSubscriptions(state, clock, body) {
     try {
       raw = JSON.parse(raw)
     } catch {
-      throw apiError('bad_request', 400, { field: 'data' })
+      throw apiError('import_invalid_json', 400)
     }
   }
   const items = Array.isArray(raw) ? raw : raw && Array.isArray(raw.subscriptions) ? raw.subscriptions : null
-  if (!items) throw apiError('bad_request', 400, { field: 'data' })
+  if (!items) throw apiError('import_invalid_shape', 400)
   const mode = String(body.mode || 'merge').toLowerCase()
   if (!['merge', 'replace'].includes(mode)) throw apiError('bad_request', 400, { field: 'mode' })
   const preview = Boolean(body.preview)
@@ -1840,7 +1837,7 @@ function diagnostics(state) {
   files.subscriptions = JSON.stringify(state.subscriptions).length
   files.config = JSON.stringify(state.config).length
   return {
-    version: '1.2.3',
+    version: '1.2.5',
     data_dir: 'preview://browser',
     paths,
     files,
@@ -1883,9 +1880,11 @@ function updateTelegram(state, body) {
   const weekday = 'weekday' in body ? body.weekday : (notifications.weekday ?? 0)
   const remindOnDay = 'remind_on_day' in body ? body.remind_on_day : notifications.remind_on_day !== false
   if (typeof enabled !== 'boolean') throw apiError('bad_request', 400, { field: 'enabled' })
-  if (typeof time !== 'string' || !TIME_RE.test(time.trim())) throw apiError('invalid_time', 400)
+  if (typeof time !== 'string' || !TIME_RE.test(time.trim())) {
+    throw apiError('invalid_time', 400, { value: time })
+  }
   if (typeof target !== 'string' || !TELEGRAM_TARGET_RE.test(target.trim())) {
-    throw apiError('invalid_target', 400)
+    throw apiError('invalid_target', 400, { value: target })
   }
   if (!['daily', 'weekly'].includes(schedule)) throw apiError('bad_request', 400, { field: 'schedule' })
   if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6) {
@@ -2121,7 +2120,7 @@ function handleRequest(ctx) {
     const google = state.google
     const entries = state.subscriptions
     return {
-      version: '1.2.3',
+      version: '1.2.5',
       subscriptions: entries.length,
       frozen: entries.filter((entry) => entry.frozen).length,
       connected: Boolean(google.connected),

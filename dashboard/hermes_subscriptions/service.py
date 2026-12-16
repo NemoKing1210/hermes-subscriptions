@@ -19,14 +19,14 @@ from . import overview as overview_module
 from .auto_sync import auto_sync_due
 from .constants import AUTO_SYNC, CONFLICT_POLICIES, STORE_VERSION
 from .currency import RatesService, resolve_base_currency
-from .errors import PluginError, error
+from .errors import PluginError, error, localized_message, short_reason
 from .http import HttpClient
 from .integrations import engine as engine_module
 from .integrations.engine import SyncStateStore
 from .store import SubscriptionStore
 from .telegram import HermesTelegramBridge
 
-VERSION = "1.2.3"
+VERSION = "1.2.5"
 logger = logging.getLogger(__name__)
 MAX_BACKUP_COPIES = 5
 _BACKUP_RE = re.compile(r"^subscriptions\.backup-(\d{8}-\d{6})(?:-(\d+))?\.json$")
@@ -316,6 +316,8 @@ class Service:
         data["integration"] = self.integration_status()
         if getattr(self.store, "last_load_error", None) == "storage_corrupt":
             data.setdefault("warnings", []).append({"code": "storage_corrupt", "params": {}})
+        if getattr(self.store, "last_config_error", None) == "storage_corrupt":
+            data.setdefault("warnings", []).append({"code": "storage_corrupt", "params": {"file": "config"}})
         return data
 
     # -- subscriptions ------------------------------------------------------
@@ -324,7 +326,10 @@ class Service:
         return self.store.load_subscriptions()
 
     def save_subscription(self, payload: dict) -> dict:
-        _action, entry = self.store.upsert_subscription(payload)
+        if not isinstance(payload, dict):
+            raise error("bad_request", status=400, field="subscription")
+        has_id = bool(str(payload.get("id") or "").strip())
+        _action, entry = self.store.upsert_subscription(payload, create_only=not has_id)
         self._after_local_mutation()
         return entry
 
@@ -480,10 +485,12 @@ class Service:
             raise error("not_found", status=404, field="backup")
         try:
             document = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            raise error("bad_request", status=400, field="data") from None
+        except OSError as exc:
+            raise error("storage_error", status=500, field="backup", reason=short_reason(exc)) from exc
+        except ValueError:
+            raise error("storage_corrupt", status=400, field="backup") from None
         if not isinstance(document, dict) or not isinstance(document.get("subscriptions"), list):
-            raise error("bad_request", status=400, field="data")
+            raise error("storage_corrupt", status=400, field="backup")
         result = self.import_data({"data": document, "mode": "replace", "format": "json"})
         result["restored"] = path.name
         return result
@@ -497,7 +504,7 @@ class Service:
         except FileNotFoundError:
             raise error("not_found", status=404, field="backup") from None
         except OSError as exc:
-            raise error("bad_request", status=400, field="name") from exc
+            raise error("storage_error", status=500, field="backup", reason=short_reason(exc)) from exc
         return {"ok": True, "removed": path.name}
 
     # -- trash --------------------------------------------------------------
@@ -536,6 +543,8 @@ class Service:
             (self.data_dir / "cache" / "rates.json").unlink()
         except FileNotFoundError:
             pass
+        except OSError as exc:
+            raise error("storage_error", status=500, field="cache", reason=short_reason(exc)) from exc
         return {"cleared": ["rates"]}
 
     def export(self, format: str = "json") -> tuple[bytes, str, str]:
@@ -615,6 +624,7 @@ class Service:
             "google": self._google_diagnostics(),
             "storage": {
                 "subscriptions_error": getattr(self.store, "last_load_error", None),
+                "config_error": getattr(self.store, "last_config_error", None),
                 "state_error": getattr(self.store, "last_state_error", None),
                 "quarantined": list(getattr(self.store, "quarantined", []) or []),
             },
@@ -628,7 +638,9 @@ class Service:
         try:
             return chat.render_chat(self, raw_args or "", active)
         except PluginError as exc:
-            return i18n.translate(f"errors.{exc.code}", active, **exc.params)
+            return localized_message(exc.code, exc.params, active)
+        except OSError as exc:
+            return localized_message("storage_error", {"reason": short_reason(exc)}, active)
 
     # -- Google integration -------------------------------------------------
 
@@ -927,9 +939,9 @@ class Service:
         if not isinstance(enabled, bool):
             raise error("bad_request", status=400, field="enabled")
         if not notifications.is_valid_time(time_value):
-            raise error("invalid_time", status=400)
+            raise error("invalid_time", status=400, value=short_reason(time_value) or "")
         if not notifications.is_valid_target(target):
-            raise error("invalid_target", status=400)
+            raise error("invalid_target", status=400, value=short_reason(target) or "")
         if schedule not in config_module.NOTIFY_SCHEDULES:
             raise error("bad_request", status=400, field="schedule")
         if isinstance(weekday, bool) or not isinstance(weekday, int) or not 0 <= weekday <= 6:
@@ -1033,7 +1045,11 @@ class Service:
                 )
             except PluginError as exc:
                 error_code = exc.code
-            except Exception:  # noqa: BLE001 — worker must record unexpected failures
+            except OSError:
+                logger.exception("hermes-subscriptions sync failed to access storage")
+                error_code = "storage_error"
+            except Exception:
+                logger.exception("hermes-subscriptions sync failed unexpectedly")
                 error_code = "unknown"
             with self._sync_lock:
                 if self._sync_rerun_requested:
@@ -1193,7 +1209,13 @@ def get_service(data_dir: Path | None = None) -> Service:
     global _SERVICE
     target = Path(data_dir) if data_dir is not None else paths.data_dir()
     with _SERVICE_LOCK:
-        if _SERVICE is None or _SERVICE.data_dir != target:
+        if _SERVICE is not None and _SERVICE.data_dir != target:
+            previous = _SERVICE
+            _SERVICE = None
+            stop_worker = getattr(previous, "stop_auto_sync_worker", None)
+            if callable(stop_worker):
+                stop_worker()
+        if _SERVICE is None:
             _SERVICE = Service(target, auto_sync_worker=True)
         return _SERVICE
 

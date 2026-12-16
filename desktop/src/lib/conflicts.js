@@ -36,6 +36,15 @@ export function buildResolution(conflict, draft) {
   return { version: conflict.version, action: draft }
 }
 
+export function fieldConflictDraft(conflict, draft) {
+  const choices = {}
+  for (const item of conflict.fields || []) {
+    const value = draft ? draft[item.field] : undefined
+    choices[item.field] = value === 'remote' ? 'remote' : 'local'
+  }
+  return choices
+}
+
 export function conflictFieldRows(conflict, t) {
   return (conflict.fields || []).map((item) => ({
     field: item.field,

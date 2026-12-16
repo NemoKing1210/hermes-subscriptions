@@ -60,6 +60,7 @@ export function NotificationsSection({ t }) {
   const commitTime = () => {
     const next = String(timeDraft || '').trim()
     if (!TIME_RE.test(next)) {
+      setError(t('errors.invalid_time', { value: next || '—' }))
       setTimeDraft(data?.time ?? '09:00')
       return
     }
@@ -113,7 +114,13 @@ export function NotificationsSection({ t }) {
           className: 'hs-settings-section',
           children: [
             data && data.available === false
-              ? jsx(Notice, { tone: 'warn', children: t('telegram_unavailableHint') })
+              ? jsx(Notice, {
+                  tone: 'warn',
+                  children: data.error ? errorText(t, data.error) : t('telegram_unavailableHint'),
+                })
+              : null,
+            status.error
+              ? jsx('p', { className: 'hs-error', role: 'alert', children: errorText(t, status.error) })
               : null,
             jsx(ToggleRow, {
               checked: Boolean(data?.enabled),

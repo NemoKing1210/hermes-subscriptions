@@ -58,9 +58,16 @@ export function SyncDialog({ t }) {
           role: 'status',
           'aria-live': 'polite',
           children: [
+            status.error
+              ? jsx('p', {
+                  className: 'hs-error',
+                  role: 'alert',
+                  children: errorText(t, status.error),
+                })
+              : null,
             jsx('div', {
               className: 'hs-note',
-              children: data.running ? t('syncRunning') : t('syncDone'),
+              children: data.running ? t('syncRunning') : data.error ? '' : t('syncDone'),
             }),
             jsx('div', {
               className: 'hs-note',

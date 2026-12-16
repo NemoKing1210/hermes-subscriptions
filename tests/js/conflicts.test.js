@@ -1,6 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildResolution, conflictActionLabel, conflictFieldRows } from '../../desktop/src/lib/conflicts.js'
+import {
+  buildResolution,
+  conflictActionLabel,
+  conflictFieldRows,
+  fieldConflictDraft,
+} from '../../desktop/src/lib/conflicts.js'
 
 const fieldConflict = {
   id: 'c1',
@@ -24,6 +29,14 @@ test('buildResolution returns version and choices for field conflicts', () => {
   assert.deepEqual(resolution, {
     version: 3,
     choices: { note: 'local', amount: 'remote' },
+  })
+})
+
+test('fieldConflictDraft defaults visually selected choices to local', () => {
+  assert.deepEqual(fieldConflictDraft(fieldConflict, undefined), { note: 'local', amount: 'local' })
+  assert.deepEqual(fieldConflictDraft(fieldConflict, { note: 'remote' }), {
+    note: 'remote',
+    amount: 'local',
   })
 })
 

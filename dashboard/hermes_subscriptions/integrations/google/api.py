@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 import urllib.parse
 
-from ...errors import PluginError, error
+from ...errors import PluginError, error, short_reason
 from ..base import CalendarInfo
 
 DEFAULT_BASE_URL = "https://www.googleapis.com/calendar/v3"
@@ -120,7 +120,11 @@ class GoogleCalendarApi:
                 response = self.http.request(method, url, headers=headers, json_body=json_body)
             except PluginError as exc:
                 if exc.code in ("network_error", "response_too_large"):
-                    raise error("google_unavailable", status=502) from exc
+                    raise error(
+                        "google_unavailable",
+                        status=502,
+                        reason=short_reason(exc.params.get("reason") or exc.detail),
+                    ) from exc
                 raise
             status = int(getattr(response, "status", 200) or 200)
             response_headers = {
@@ -132,7 +136,7 @@ class GoogleCalendarApi:
                     auth_retried = True
                     force_refresh = True
                     continue
-                raise error("google_auth_expired", status=401)
+                raise error("google_auth_expired", status=401, reason="Google rejected the access token")
             if allow_missing and status in (404, 410):
                 return None
             if status == 410 and raise_sync_expired:
@@ -145,11 +149,15 @@ class GoogleCalendarApi:
                 try:
                     payload = response.json()
                 except (ValueError, UnicodeDecodeError) as exc:
-                    raise error("google_bad_response", status=502) from exc
+                    raise error(
+                        "google_bad_response", status=502, reason="The response was not valid JSON"
+                    ) from exc
                 if payload is None:
                     return None
                 if not isinstance(payload, dict):
-                    raise error("google_bad_response", status=502)
+                    raise error(
+                        "google_bad_response", status=502, reason="The response was not a JSON object"
+                    )
                 return payload
 
             payload = _try_payload(response)
@@ -159,13 +167,13 @@ class GoogleCalendarApi:
             final_status = 502
             if status == 403:
                 if _is_scope_error(text):
-                    raise error("google_scope_missing", status=403)
+                    raise error("google_scope_missing", status=403, reason=short_reason(text))
                 if _is_rate_error(text):
                     retryable = True
                     final_code = "google_rate_limited"
                     final_status = 429
                 else:
-                    raise error("google_unavailable", status=502)
+                    raise error("google_unavailable", status=502, reason=short_reason(text))
             elif status == 429:
                 retryable = True
                 final_code = "google_rate_limited"
@@ -177,10 +185,10 @@ class GoogleCalendarApi:
             elif status == 404:
                 raise error(not_found_code, status=404)
             else:
-                raise error("google_bad_response", status=502)
+                raise error("google_bad_response", status=502, reason=short_reason(text))
             if retryable:
                 if attempt >= len(self._retry_delays):
-                    raise error(final_code, status=final_status)
+                    raise error(final_code, status=final_status, reason=short_reason(text))
                 delay = self._retry_delay(response_headers, attempt)
                 self.sleep(delay)
                 attempt += 1
@@ -261,7 +269,7 @@ class GoogleCalendarApi:
         encoded = urllib.parse.quote(calendar_id, safe="")
         data = self._request("POST", f"/calendars/{encoded}/events", json_body=body)
         if not isinstance(data, dict):
-            raise error("google_bad_response", status=502)
+            raise error("google_bad_response", status=502, reason="Google returned no event")
         return data
 
     def update_event(self, calendar_id: str, event_id: str, body: dict) -> dict:
@@ -274,7 +282,7 @@ class GoogleCalendarApi:
             not_found_code="event_not_found",
         )
         if not isinstance(data, dict):
-            raise error("google_bad_response", status=502)
+            raise error("google_bad_response", status=502, reason="Google returned no event")
         return data
 
     def delete_event(self, calendar_id: str, event_id: str) -> None:

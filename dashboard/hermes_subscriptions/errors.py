@@ -23,12 +23,19 @@ DETAILS: dict[str, str] = {
     "invalid_date": "Date must be in YYYY-MM-DD format",
     "invalid_remind_days": "Reminder days must be integers between 0 and 30",
     "storage_corrupt": "Stored data could not be read",
+    "storage_error": "Could not read or write plugin data",
+    "import_invalid_json": "The import file is not valid JSON",
+    "import_invalid_csv": "The import file is not a valid CSV with a name column",
+    "import_too_large": "The import file is too large",
+    "import_too_many": "The import has too many entries",
+    "import_invalid_shape": "The import JSON must be a list or an object with a subscriptions list",
     "fx_unavailable": "Exchange rates are unavailable",
     "google_not_configured": "Google Calendar is not connected",
     "google_no_client": "Google OAuth client credentials are missing",
     "google_needs_auth": "Google authorisation is required",
     "google_auth_expired": "Google authorisation expired",
     "google_auth_failed": "Google authorisation failed",
+    "google_auth_cancelled": "Google authorisation was cancelled or timed out",
     "google_bad_client": "Invalid Google OAuth client JSON",
     "google_bad_token": "Invalid Google token JSON",
     "google_token_missing_client": "Token needs matching OAuth client id and secret",
@@ -73,3 +80,34 @@ class PluginError(Exception):
 
 def error(code: str, status: int = 400, **params) -> PluginError:
     return PluginError(code, params, status)
+
+
+def short_reason(value, *, limit: int = 200) -> str | None:
+    """Single-line, bounded detail suitable for an error ``reason`` param."""
+    if value is None:
+        return None
+    text = " ".join(str(value).replace("\r", " ").replace("\n", " ").split())
+    if not text:
+        return None
+    return text[:limit]
+
+
+def localized_message(code: str, params: dict | None, locale: str = "en") -> str:
+    """Translate an error code with params, field labels and an optional reason suffix."""
+    from . import i18n
+
+    values = dict(params or {})
+    field = values.get("field")
+    if isinstance(field, str) and field:
+        key = f"fields.{field}"
+        label = i18n.translate(key, locale)
+        if label != key:
+            values["field"] = label
+    key = f"errors.{code}"
+    text = i18n.translate(key, locale, **values)
+    if text == key:
+        text = DETAILS.get(code, DETAILS["unknown"])
+    reason = short_reason(values.get("reason"))
+    if reason and reason not in text:
+        text = f"{text} ({reason})"
+    return text

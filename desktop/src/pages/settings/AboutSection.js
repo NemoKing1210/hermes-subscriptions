@@ -3,6 +3,7 @@ import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { Section } from '../../components/ui.js'
 import { ID } from '../../const.js'
+import { errorText } from '../../lib/ui.js'
 
 const REPO = 'https://github.com/NemoKing1210/hermes-subscriptions'
 
@@ -42,11 +43,22 @@ export function AboutSection({ t }) {
         className: 'hs-stack hs-stack--sm',
         children: [
           jsx('div', { className: 'hs-note', children: t('about_diagnosticsHint') }),
+          diagnostics.error
+            ? jsx('p', {
+                className: 'hs-error',
+                role: 'alert',
+                children: errorText(t, diagnostics.error),
+              })
+            : null,
           jsx('pre', {
             className: 'hs-pre',
-            children: diagnostics.data ? JSON.stringify(diagnostics.data, null, 2) : t('appLoading'),
+            children: diagnostics.data
+              ? JSON.stringify(diagnostics.data, null, 2)
+              : diagnostics.error
+                ? '—'
+                : t('appLoading'),
           }),
-        ],
+        ].filter(Boolean),
       }),
     ],
   })

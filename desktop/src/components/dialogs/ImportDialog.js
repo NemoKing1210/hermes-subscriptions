@@ -108,75 +108,84 @@ export function ImportDialog({ t }) {
           ],
         }),
         error ? jsx('p', { className: 'hs-error', role: 'alert', children: error }) : null,
+        preview.error
+          ? jsx('p', {
+              className: 'hs-error',
+              role: 'alert',
+              children: errorText(t, preview.error),
+            })
+          : null,
         preview.isPending
           ? jsx(Skeleton, { style: { height: 120, width: '100%' } })
-          : items.length === 0
-            ? jsx('p', { className: 'hs-note', children: t('importEmpty') })
-            : jsx('div', {
-                className: 'hs-import-list',
-                children: items.map((item) =>
-                  jsxs(
-                    'div',
-                    {
-                      className: 'hs-import-row',
-                      children: [
-                        jsxs('div', {
-                          className: 'hs-import-row__head',
-                          children: [
-                            jsx('span', {
-                              className: 'hs-import-row__name',
-                              children: item.fields?.name || item.rawSummary || item.remoteId,
-                            }),
-                            jsx(Badge, {
-                              variant: 'muted',
-                              size: 'xs',
-                              children: t(`importSource_${item.source}`),
-                            }),
-                            jsx(Badge, {
-                              variant: 'outline',
-                              size: 'xs',
-                              children: t(`importConfidence_${item.confidence}`),
-                            }),
-                            item.matchedSubscriptionId
-                              ? jsx(Badge, {
-                                  variant: 'success',
-                                  size: 'xs',
-                                  children: t('importMatched'),
-                                })
-                              : null,
-                            item.duplicateOf
-                              ? jsx(Badge, {
-                                  variant: 'warn',
-                                  size: 'xs',
-                                  children: t('importDuplicate'),
-                                })
-                              : null,
-                          ].filter(Boolean),
-                        }),
-                        jsx('div', {
-                          className: 'hs-note hs-code',
-                          children: item.rawSummary || item.remoteId,
-                        }),
-                        jsxs('div', {
-                          className: 'hs-import-row__actions',
-                          children: [
-                            jsx(SegmentedControl, {
-                              onChange: (action) =>
-                                setActions((current) => ({ ...current, [item.remoteId]: action })),
-                              options: IMPORT_ACTIONS.map((action) => ({
-                                id: action,
-                                label: t(`importAction_${action}`),
-                              })),
-                              value: actions[item.remoteId] || 'create',
-                            }),
-                          ],
-                        }),
-                      ],
-                    },
-                    item.remoteId
-                  )
-                ),
-              }),
+          : preview.error
+            ? null
+            : items.length === 0
+              ? jsx('p', { className: 'hs-note', children: t('importEmpty') })
+              : jsx('div', {
+                  className: 'hs-import-list',
+                  children: items.map((item) =>
+                    jsxs(
+                      'div',
+                      {
+                        className: 'hs-import-row',
+                        children: [
+                          jsxs('div', {
+                            className: 'hs-import-row__head',
+                            children: [
+                              jsx('span', {
+                                className: 'hs-import-row__name',
+                                children: item.fields?.name || item.rawSummary || item.remoteId,
+                              }),
+                              jsx(Badge, {
+                                variant: 'muted',
+                                size: 'xs',
+                                children: t(`importSource_${item.source}`),
+                              }),
+                              jsx(Badge, {
+                                variant: 'outline',
+                                size: 'xs',
+                                children: t(`importConfidence_${item.confidence}`),
+                              }),
+                              item.matchedSubscriptionId
+                                ? jsx(Badge, {
+                                    variant: 'success',
+                                    size: 'xs',
+                                    children: t('importMatched'),
+                                  })
+                                : null,
+                              item.duplicateOf
+                                ? jsx(Badge, {
+                                    variant: 'warn',
+                                    size: 'xs',
+                                    children: t('importDuplicate'),
+                                  })
+                                : null,
+                            ].filter(Boolean),
+                          }),
+                          jsx('div', {
+                            className: 'hs-note hs-code',
+                            children: item.rawSummary || item.remoteId,
+                          }),
+                          jsxs('div', {
+                            className: 'hs-import-row__actions',
+                            children: [
+                              jsx(SegmentedControl, {
+                                onChange: (action) =>
+                                  setActions((current) => ({ ...current, [item.remoteId]: action })),
+                                options: IMPORT_ACTIONS.map((action) => ({
+                                  id: action,
+                                  label: t(`importAction_${action}`),
+                                })),
+                                value: actions[item.remoteId] || 'create',
+                              }),
+                            ],
+                          }),
+                        ],
+                      },
+                      item.remoteId
+                    )
+                  ),
+                }),
         jsxs(DialogFooter, {
           children: [
             jsx(Button, {
