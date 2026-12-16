@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-16
+
 ### Added
 
 - Hermes agent tools in the `subscriptions` toolset (`subscriptions_list`, `subscriptions_overview`,
@@ -100,6 +102,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Linux/macOS/Windows friendly Python 3.11+ stdlib-only runtime, node:test JS suite, pytest suite,
   CI and release workflows, documentation, issue forms and PR template.
 
-[Unreleased]: https://github.com/NemoKing1210/hermes-subscriptions/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/NemoKing1210/hermes-subscriptions/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.2.0
 [1.1.0]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.1.0
 [1.0.0]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.0.0

@@ -28,7 +28,7 @@ test('static backend seeds the demo scenario with a full overview', async () => 
   assert.deepEqual(api.state(), { scenario: 'demo' })
 
   const health = await api.request('/health')
-  assert.equal(health.version, '1.1.0')
+  assert.equal(health.version, '1.2.0')
   assert.equal(health.subscriptions, 11)
   assert.equal(health.frozen, 1)
   assert.equal(health.connected, true)
@@ -108,7 +108,7 @@ test('static backend supports subscription, paid, freeze and config mutations', 
   assert.equal(rubOverview.base_currency, 'RUB')
 
   const diagnostics = await api.request('/diagnostics')
-  assert.equal(diagnostics.version, '1.1.0')
+  assert.equal(diagnostics.version, '1.2.0')
   assert.ok(diagnostics.paths.subscriptions.includes('subscriptions.json'))
 })
 

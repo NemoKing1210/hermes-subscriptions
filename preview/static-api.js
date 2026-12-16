@@ -2128,7 +2128,7 @@ export function createStaticBackend(options = {}) {
     files.subscriptions = JSON.stringify(state.subscriptions).length
     files.config = JSON.stringify(state.config).length
     return {
-      version: '1.1.0',
+      version: '1.2.0',
       data_dir: 'preview://browser',
       paths,
       files,
@@ -2467,7 +2467,7 @@ export function createStaticBackend(options = {}) {
       const google = state.google
       const entries = state.subscriptions
       return {
-        version: '1.1.0',
+        version: '1.2.0',
         subscriptions: entries.length,
         frozen: entries.filter((entry) => entry.frozen).length,
         connected: Boolean(google.connected),
