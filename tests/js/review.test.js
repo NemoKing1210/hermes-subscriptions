@@ -77,3 +77,18 @@ test('settings page exposes in-page section tabs', () => {
   assert.match(page, /TabsList/)
   assert.match(page, /TabsTrigger/)
 })
+
+test('Google wizard localizes errors and handles failed auth polls', () => {
+  const wizard = read('components/settings/GoogleWizard.js')
+  assert.match(wizard, /import \{ errorText \} from '\.\.\/\.\.\/lib\/ui\.js'/)
+  assert.match(wizard, /setMessage\(errorText\(t, err\)\)/)
+  assert.doesNotMatch(wizard, /err\?\.message/)
+  assert.match(wizard, /\.catch\(\(\) => \{\}\)/)
+})
+
+test('upcoming horizon options cover settings horizon values', async () => {
+  const { HORIZONS } = await import('../../desktop/src/const.js')
+  for (const value of [14, 30, 60, 90, 180, 365]) {
+    assert.ok(HORIZONS.includes(value), String(value))
+  }
+})

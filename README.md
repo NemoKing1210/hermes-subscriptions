@@ -146,6 +146,7 @@ flag. See [SECURITY.md](SECURITY.md).
 
 ```
 /subscriptions                       summary: month, year, upcoming charges, rate
+/subscriptions help                  list the available chat subcommands
 /subscriptions list                  all subscriptions with amounts and periods
 /subscriptions add Command Code GOAT 20 USD monthly 10
 /subscriptions add name="Music Box" amount=15 currency=EUR period=yearly day=5 month=3
@@ -165,10 +166,13 @@ flag. See [SECURITY.md](SECURITY.md).
 
 `add` accepts positional values (`name amount currency period day`) and `key=value` flags
 (`name`, `amount`, `currency`, `period`, `day`, `month`, `weekday`, `date`, `remind`, `category`,
-`note`); quotes are supported for names with spaces. With only a name it creates a monthly entry on
-today's day in the configured base currency. `edit` takes a name (or id) followed by `field=value`
-flags. Russian aliases work for every subcommand (`список`, `добавь`, `измени`, `удали`, `оплачено`,
-`неоплачено`, `заморозить`, `разморозить`, `статус`, `ближайшие`, `месяц`, `синхронизация`, `язык`).
+`note`); quotes are supported for names with spaces. Period names accept English and Russian
+aliases both positionally and in flags (`monthly`, `annual`/`yearly`, `ежемесячно`, …). With only a
+name it creates a monthly entry on today's day in the configured base currency with the default
+reminder days from Settings. `edit` takes a name (or id) followed by `field=value` flags. Russian
+aliases work for every subcommand (`список`, `добавь`, `измени`, `удали`, `оплачено`,
+`неоплачено`, `заморозить`, `разморозить`, `статус`, `ближайшие`, `месяц`, `синхронизация`, `язык`,
+`помощь`).
 
 ### Natural language with Hermes agent tools
 

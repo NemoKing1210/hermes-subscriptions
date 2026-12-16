@@ -109,7 +109,8 @@
     "unpaid_set": "已取消 {name} 在 {month} 的已付款標記。",
     "frozen_set": "{name} 已凍結。",
     "unfrozen_set": "{name} 已解凍。",
-    "edit_hint": "沒有要變更的內容。請使用 field=value，例如 amount=20 currency=USD period=monthly day=15。"
+    "edit_hint": "沒有要變更的內容。請使用 field=value，例如 amount=20 currency=USD period=monthly day=15。",
+    "help": "指令：\n• list — 所有訂閱\n• add <名稱> [金額] [貨幣] [週期] [日期] — 新增訂閱\n• edit <名稱> field=value — 修改欄位\n• delete <名稱> — 刪除訂閱\n• paid|unpaid <名稱> [YYYY-MM] — 標記某月已付款\n• freeze|unfreeze <名稱> [note=...] — 凍結或恢復\n• status — 數量、行事曆與同步狀態\n• upcoming [天數] — 近期扣款\n• month [YYYY-MM] — 某月扣款\n• sync — 開始行事曆同步\n• lang <代碼> — 設定聊天回覆語言\n• <文字> — 搜尋訂閱"
   },
   "about_dataPath": "資料資料夾",
   "about_diagnosticsHint": "診斷資訊（不含機密）",

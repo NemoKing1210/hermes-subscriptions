@@ -109,7 +109,8 @@
     "unpaid_set": "{name} ya no está marcada como pagada para {month}.",
     "frozen_set": "{name} está congelada.",
     "unfrozen_set": "{name} está descongelada.",
-    "edit_hint": "Nada que cambiar. Usa field=value, por ejemplo amount=20 currency=USD period=monthly day=15."
+    "edit_hint": "Nada que cambiar. Usa field=value, por ejemplo amount=20 currency=USD period=monthly day=15.",
+    "help": "Comandos:\n• list — todas las suscripciones\n• add <nombre> [importe] [moneda] [periodo] [día] — añadir una suscripción\n• edit <nombre> field=value — cambiar campos\n• delete <nombre> — eliminar una suscripción\n• paid|unpaid <nombre> [AAAA-MM] — marcar un mes como pagado\n• freeze|unfreeze <nombre> [note=...] — pausar o reanudar\n• status — recuento, calendario y estado de sincronización\n• upcoming [días] — próximos cargos\n• month [AAAA-MM] — cargos de un mes\n• sync — iniciar la sincronización del calendario\n• lang <código> — idioma de las respuestas del chat\n• <texto> — buscar suscripciones"
   },
   "about_dataPath": "Carpeta de datos",
   "about_diagnosticsHint": "Diagnóstico (sin secretos)",

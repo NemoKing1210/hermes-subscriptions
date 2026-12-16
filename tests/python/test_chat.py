@@ -219,3 +219,35 @@ def test_invalid_add_field_returns_localized_error(tmp_path, monkeypatch):
     service = make_service(tmp_path, monkeypatch)
     result = service.chat_reply("add Broken 10 USD monthly 99", "ru")
     assert "день" in result.lower() or "Day" in result
+
+
+def test_help_command_lists_subcommands_localized(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch)
+    english = service.chat_reply("help", "en")
+    assert "Commands:" in english
+    assert "list" in english and "paid" in english and "freeze" in english
+    russian = service.chat_reply("помощь", "ru")
+    assert "Команды:" in russian
+    assert russian != english
+
+
+def test_period_alias_works_in_flags(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch)
+    added = service.chat_reply("add Box amount=5 period=ежемесячно day=3", "en")
+    assert "Box" in added
+    entry = next(item for item in service.list_subscriptions() if item["name"] == "Box")
+    assert entry["period"] == "monthly"
+
+    edited = service.chat_reply("edit Box period=annual", "en")
+    assert "Box" in edited
+    entry = next(item for item in service.list_subscriptions() if item["name"] == "Box")
+    assert entry["period"] == "yearly"
+    assert entry["month"] == 12
+
+
+def test_chat_add_uses_configured_default_remind_days(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch)
+    service.update_config({"general": {"defaultRemindDays": [5]}})
+    service.chat_reply("add Configured", "en")
+    entry = next(item for item in service.list_subscriptions() if item["name"] == "Configured")
+    assert entry["remind_days"] == [5]

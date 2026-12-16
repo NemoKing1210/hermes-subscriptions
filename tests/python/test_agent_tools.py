@@ -222,3 +222,12 @@ def test_handlers_never_raise_on_bad_args(tmp_path, monkeypatch, bad_args):
         result = parse(handlers[name](bad_args if bad_args is not None else {}))
         assert result["ok"] is False
         assert result["error"]["code"]
+
+
+def test_add_tool_uses_configured_default_remind_days(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch)
+    service.update_config({"general": {"defaultRemindDays": [6, 1]}})
+    handlers = agent_tools.build_handlers(lambda: service)
+    result = parse(handlers["subscriptions_add"]({"name": "Configured", "period": "monthly"}))
+    assert result["ok"] is True
+    assert result["subscription"]["remind_days"] == [1, 6]

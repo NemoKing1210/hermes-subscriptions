@@ -109,7 +109,8 @@
     "unpaid_set": "{name}의 {month} 결제 표시가 해제되었습니다.",
     "frozen_set": "{name}이(가) 동결되었습니다.",
     "unfrozen_set": "{name}의 동결이 해제되었습니다.",
-    "edit_hint": "변경할 항목이 없습니다. field=value 형식으로 입력하세요. 예: amount=20 currency=USD period=monthly day=15."
+    "edit_hint": "변경할 항목이 없습니다. field=value 형식으로 입력하세요. 예: amount=20 currency=USD period=monthly day=15.",
+    "help": "명령:\n• list — 모든 구독\n• add <이름> [금액] [통화] [주기] [일] — 구독 추가\n• edit <이름> field=value — 필드 변경\n• delete <이름> — 구독 삭제\n• paid|unpaid <이름> [YYYY-MM] — 월을 결제 완료로 표시\n• freeze|unfreeze <이름> [note=...] — 일시중지 또는 재개\n• status — 개수, 캘린더, 동기화 상태\n• upcoming [일] — 예정된 결제\n• month [YYYY-MM] — 월별 결제\n• sync — 캘린더 동기화 시작\n• lang <코드> — 채팅 응답 언어\n• <텍스트> — 구독 검색"
   },
   "about_dataPath": "데이터 폴더",
   "about_diagnosticsHint": "진단 정보(비밀 없음)",

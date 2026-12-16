@@ -19,13 +19,15 @@ A failure returns an HTTP status and a structured body:
 The UI renders `errors.<code>` from the active locale catalog and interpolates `params`. Codes
 include `bad_request`, `subscription_not_found`, `not_found`, `invalid_name`, `invalid_amount`,
 `invalid_currency`, `invalid_period`, `invalid_day`, `invalid_month`, `invalid_weekday`,
-`invalid_date`, `invalid_remind_days`, `validation_error`,
-`google_not_configured`, `google_no_client`, `google_needs_auth`, `google_auth_expired`,
-`google_auth_failed`, `google_bad_client`, `google_bad_token`, `google_token_missing_client`,
-`google_scope_missing`, `google_rate_limited`, `google_unavailable`, `google_bad_response`,
-`calendar_not_found`, `calendar_no_access`, `event_not_found`, `sync_in_progress`,
-`sync_cancelled`, `import_review_required`, `conflict_not_found`, `conflict_stale`,
-`network_error`, `response_too_large`, `fx_unavailable`, `storage_corrupt`, `unknown`.
+`invalid_date`, `invalid_remind_days`, `validation_error`, `subscription_exists`,
+`subscription_ambiguous`, `invalid_time`, `invalid_target`, `telegram_unavailable`,
+`telegram_failed`, `google_not_configured`, `google_no_client`, `google_needs_auth`,
+`google_auth_expired`, `google_auth_failed`, `google_bad_client`, `google_bad_token`,
+`google_token_missing_client`, `google_scope_missing`, `google_rate_limited`,
+`google_unavailable`, `google_bad_response`, `calendar_not_found`, `calendar_no_access`,
+`event_not_found`, `sync_in_progress`, `sync_cancelled`, `import_review_required`,
+`conflict_not_found`, `conflict_stale`, `network_error`, `response_too_large`, `fx_unavailable`,
+`storage_corrupt`, `unknown`.
 
 ## Core
 
@@ -43,12 +45,13 @@ include `bad_request`, `subscription_not_found`, `not_found`, `invalid_name`, `i
 | `POST` | `/paid` | `{id, month, paid}` | `{ok, entry}` |
 | `POST` | `/paid/bulk` | `{month, paid}` | `{ok, touched}` |
 | `POST` | `/cache/clear` | `{"kind": "rates"}` | `{cleared: ["rates"]}` |
-| `GET` | `/export` | `format=json\|csv` | file download with `Content-Disposition` |
+| `GET` | `/export` | `format=json\|csv` | file download with `Content-Disposition`; text cells that begin with a spreadsheet formula character are prefixed with `'` in CSV |
 | `GET` | `/diagnostics` | — | paths, versions, sizes, last sync, no secrets |
 
 `month` accepts `current`, empty, or `YYYY-MM`. `days` is clamped (1..730) and `months` (1..36).
 Amounts in overview converted totals are objects `{value, complete, missing}`; per-currency maps are
-keyed by ISO 4217 code.
+keyed by ISO 4217 code. "Today" for overview, chat, paid/frozen defaults and reminders follows the
+Hermes timezone (`hermes_time` when available), matching the Telegram reminder digest.
 
 ## Telegram notifications
 
@@ -67,7 +70,7 @@ generated script shim; disabling removes them. Errors use `invalid_time`, `inval
 
 | Method | Path | Body / query | Returns |
 | --- | --- | --- | --- |
-| `GET` | `/integrations` | — | `{items: [google status]}` |
+| `GET` | `/integrations` | — | `{items: [google status, telegram status]}` |
 | `GET` | `/integrations/google` | — | provider status, auth metadata, calendar, policies, last sync, conflict count, import gate (no secrets) |
 | `POST` | `/integrations/google/client` | `{json}` or `{client_id, client_secret}` | status after saving OAuth client |
 | `POST` | `/integrations/google/token` | `{token}` (old `google_token.json` JSON) | status after live refresh validation |

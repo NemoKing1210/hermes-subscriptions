@@ -109,7 +109,8 @@
     "unpaid_set": "{name} için {month} ödeme işareti kaldırıldı.",
     "frozen_set": "{name} donduruldu.",
     "unfrozen_set": "{name} çözüldü.",
-    "edit_hint": "Değiştirilecek bir şey yok. field=value kullanın, ör. amount=20 currency=USD period=monthly day=15."
+    "edit_hint": "Değiştirilecek bir şey yok. field=value kullanın, ör. amount=20 currency=USD period=monthly day=15.",
+    "help": "Komutlar:\n• list — tüm abonelikler\n• add <ad> [tutar] [para birimi] [dönem] [gün] — abonelik ekle\n• edit <ad> field=value — alanları değiştir\n• delete <ad> — aboneliği sil\n• paid|unpaid <ad> [YYYY-AA] — bir ayı ödenmiş olarak işaretle\n• freeze|unfreeze <ad> [note=...] — duraklat veya devam et\n• status — sayılar, takvim ve senkronizasyon durumu\n• upcoming [gün] — yaklaşan ödemeler\n• month [YYYY-AA] — bir ayın ödemeleri\n• sync — takvim senkronizasyonunu başlat\n• lang <kod> — sohbet yanıt dili\n• <metin> — aboneliklerde ara"
   },
   "about_dataPath": "Veri klasörü",
   "about_diagnosticsHint": "Tanılama (gizli bilgi yok)",

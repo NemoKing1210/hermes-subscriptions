@@ -109,7 +109,8 @@
     "unpaid_set": "{name} の {month} の支払い済みマークを外しました。",
     "frozen_set": "{name} を凍結しました。",
     "unfrozen_set": "{name} を解除しました。",
-    "edit_hint": "変更する項目がありません。field=value の形式で指定してください（例: amount=20 currency=USD period=monthly day=15）。"
+    "edit_hint": "変更する項目がありません。field=value の形式で指定してください（例: amount=20 currency=USD period=monthly day=15）。",
+    "help": "コマンド:\n• list — すべてのサブスクリプション\n• add <名前> [金額] [通貨] [期間] [日] — サブスクリプションを追加\n• edit <名前> field=value — 項目を変更\n• delete <名前> — サブスクリプションを削除\n• paid|unpaid <名前> [YYYY-MM] — 月を支払済みにする\n• freeze|unfreeze <名前> [note=...] — 一時停止または再開\n• status — 件数、カレンダー、同期状態\n• upcoming [日数] — 今後の請求\n• month [YYYY-MM] — 月ごとの請求\n• sync — カレンダー同期を開始\n• lang <コード> — チャット応答の言語\n• <テキスト> — サブスクリプションを検索"
   },
   "about_dataPath": "データフォルダー",
   "about_diagnosticsHint": "診断情報（機密情報なし）",

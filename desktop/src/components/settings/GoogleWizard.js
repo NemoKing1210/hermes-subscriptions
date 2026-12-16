@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { ID } from '../../const.js'
+import { errorText } from '../../lib/ui.js'
 import { Section } from '../ui.js'
 
 const GOOGLE_LINKS = {
@@ -52,7 +53,7 @@ export function GoogleWizard({ t, ctx }) {
       await refresh()
       return result
     } catch (err) {
-      setMessage(err?.message ? String(err.message) : t('errors.unknown'))
+      setMessage(errorText(t, err))
       return null
     } finally {
       setBusy('')
@@ -64,19 +65,25 @@ export function GoogleWizard({ t, ctx }) {
     if (ctx?.setInterval) {
       const dispose = ctx.setInterval(
         () =>
-          void api.googleAuthStatus().then((state) => {
-            setAuthState(state.state)
-            if (state.state === 'done') void refresh()
-          }),
+          void api
+            .googleAuthStatus()
+            .then((state) => {
+              setAuthState(state.state)
+              if (state.state === 'done') void refresh()
+            })
+            .catch(() => {}),
         1500
       )
       return () => dispose?.()
     }
     const timer = setInterval(() => {
-      void api.googleAuthStatus().then((state) => {
-        setAuthState(state.state)
-        if (state.state === 'done') void refresh()
-      })
+      void api
+        .googleAuthStatus()
+        .then((state) => {
+          setAuthState(state.state)
+          if (state.state === 'done') void refresh()
+        })
+        .catch(() => {})
     }, 1500)
     return () => clearInterval(timer)
   }, [authState, api, ctx])

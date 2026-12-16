@@ -171,3 +171,34 @@ def test_clear_cache_diagnostics_and_no_secrets(tmp_path, monkeypatch):
     with pytest.raises(PluginError) as bad:
         service.clear_cache("everything")
     assert bad.value.code == "bad_request"
+
+
+def test_today_follows_hermes_local_date_without_injected_clock(tmp_path, monkeypatch):
+    from datetime import date
+
+    from hermes_subscriptions import notifications
+
+    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+    monkeypatch.setattr(notifications, "local_today", lambda: date(2027, 1, 2))
+    service = Service(data_dir=tmp_path / "data")
+    assert service._today() == date(2027, 1, 2)
+
+
+def test_csv_export_escapes_spreadsheet_formulas(tmp_path, monkeypatch):
+    service = make_service(
+        tmp_path,
+        monkeypatch,
+        [
+            monthly(
+                name='=HYPERLINK("https://example.test")',
+                note="+SUM(A1:A2)",
+                category="@cmd",
+            )
+        ],
+    )
+    body, _media, _name = service.export("csv")
+    rows = list(csv.reader(io.StringIO(body.decode("utf-8"))))
+    row = rows[1]
+    assert row[1].startswith("'=")
+    assert row[10].startswith("'+")
+    assert row[11].startswith("'@")

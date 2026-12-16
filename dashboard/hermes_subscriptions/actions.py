@@ -69,6 +69,15 @@ def _schedule_defaults(payload: dict, existing: dict | None, today) -> dict:
     return out
 
 
+def _default_remind_days(service) -> list[int] | None:
+    config = service.get_config()
+    general = config.get("general") if isinstance(config, dict) else None
+    days = general.get("defaultRemindDays") if isinstance(general, dict) else None
+    if not isinstance(days, list):
+        return None
+    return [int(day) for day in days]
+
+
 def create_subscription(service, payload: dict) -> dict:
     """Create a subscription, rejecting an existing name instead of upserting it."""
     if not isinstance(payload, dict):
@@ -85,6 +94,10 @@ def create_subscription(service, payload: dict) -> dict:
             raise error("subscription_exists", status=409, name=name)
     if out.get("currency") in (None, ""):
         out["currency"] = base_currency(service)
+    if "remind_days" not in out:
+        default_days = _default_remind_days(service)
+        if default_days is not None:
+            out["remind_days"] = default_days
     out = _schedule_defaults(out, None, service._today())
     return service.save_subscription(out)
 

@@ -1,9 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  DEFAULT_REMIND_DAYS,
   draftFromEntry,
   normalizeCurrencyInput,
   payloadFromDraft,
+  pickDefaultRemindDays,
   validateDraft,
 } from '../../desktop/src/lib/validation.js'
 
@@ -98,4 +100,12 @@ test('draftFromEntry and payloadFromDraft roundtrip', () => {
 
   const cleared = payloadFromDraft({ ...BASE, amount: '' })
   assert.equal(cleared.amount, null)
+})
+
+test('pickDefaultRemindDays keeps a stable fallback array across renders', () => {
+  assert.equal(pickDefaultRemindDays(undefined), DEFAULT_REMIND_DAYS)
+  assert.equal(pickDefaultRemindDays(undefined), pickDefaultRemindDays(null))
+  assert.deepEqual(pickDefaultRemindDays([]), [])
+  const configured = [7, 1]
+  assert.equal(pickDefaultRemindDays(configured), configured)
 })

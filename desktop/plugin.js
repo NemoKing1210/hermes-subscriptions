@@ -30,7 +30,7 @@ var TAB_IDS = TABS.map((tab) => tab.id);
 var FILTERS = ["all", "recurring", "oneoff", "paid", "frozen"];
 var SORTS = ["date", "year", "amount", "name"];
 var PERIODS = ["monthly", "quarterly", "yearly", "weekly", "once"];
-var HORIZONS = [14, 30, 60, 90];
+var HORIZONS = [14, 30, 60, 90, 180, 365];
 var CURRENCIES = [
   "USD",
   "EUR",
@@ -245,7 +245,8 @@ var ar_default = {
     unpaid_set: "تمت إزالة علامة الدفع عن {name} لشهر {month}.",
     frozen_set: "تم تجميد {name}.",
     unfrozen_set: "تم إلغاء تجميد {name}.",
-    edit_hint: "لا يوجد شيء للتغيير. استخدم field=value، مثل amount=20 currency=USD period=monthly day=15."
+    edit_hint: "لا يوجد شيء للتغيير. استخدم field=value، مثل amount=20 currency=USD period=monthly day=15.",
+    help: "الأوامر:\n• list — كل الاشتراكات\n• add <الاسم> [المبلغ] [العملة] [الفترة] [اليوم] — إضافة اشتراك\n• edit <الاسم> field=value — تعديل الحقول\n• delete <الاسم> — حذف اشتراك\n• paid|unpaid <الاسم> [YYYY-MM] — تعليم شهر كمدفوع\n• freeze|unfreeze <الاسم> [note=...] — إيقاف مؤقت أو استئناف\n• status — العدد والتقويم وحالة المزامنة\n• upcoming [أيام] — الرسوم القادمة\n• month [YYYY-MM] — رسوم شهر\n• sync — بدء مزامنة التقويم\n• lang <الرمز> — لغة ردود المحادثة\n• <نص> — البحث في الاشتراكات"
   },
   about_dataPath: "مجلد البيانات",
   about_diagnosticsHint: "التشخيص (بدون أسرار)",
@@ -717,7 +718,8 @@ var de_default = {
     unpaid_set: "Die Bezahlt-Markierung für {name} in {month} wurde entfernt.",
     frozen_set: "{name} ist eingefroren.",
     unfrozen_set: "{name} ist aufgetaut.",
-    edit_hint: "Nichts zu ändern. Verwende field=value, z. B. amount=20 currency=USD period=monthly day=15."
+    edit_hint: "Nichts zu ändern. Verwende field=value, z. B. amount=20 currency=USD period=monthly day=15.",
+    help: "Befehle:\n• list — alle Abonnements\n• add <Name> [Betrag] [Währung] [Zeitraum] [Tag] — Abonnement hinzufügen\n• edit <Name> field=value — Felder ändern\n• delete <Name> — Abonnement entfernen\n• paid|unpaid <Name> [JJJJ-MM] — einen Monat als bezahlt markieren\n• freeze|unfreeze <Name> [note=...] — pausieren oder fortsetzen\n• status — Anzahl, Kalender und Sync-Status\n• upcoming [Tage] — kommende Abbuchungen\n• month [JJJJ-MM] — Abbuchungen eines Monats\n• sync — Kalendersynchronisierung starten\n• lang <Code> — Sprache der Chat-Antworten\n• <Text> — Abonnements durchsuchen"
   },
   about_dataPath: "Datenordner",
   about_diagnosticsHint: "Diagnose (keine Geheimnisse)",
@@ -1189,7 +1191,8 @@ var en_default = {
     unpaid_set: "{name} is marked unpaid for {month}.",
     frozen_set: "{name} is frozen.",
     unfrozen_set: "{name} is unfrozen.",
-    edit_hint: "Nothing to change. Use field=value, e.g. amount=20 currency=USD period=monthly day=15."
+    edit_hint: "Nothing to change. Use field=value, e.g. amount=20 currency=USD period=monthly day=15.",
+    help: "Commands:\n• list — all subscriptions\n• add <name> [amount] [currency] [period] [day] — add a subscription\n• edit <name> field=value — change fields\n• delete <name> — remove a subscription\n• paid|unpaid <name> [YYYY-MM] — mark a month paid\n• freeze|unfreeze <name> [note=...] — pause or resume\n• status — counts, calendar and sync state\n• upcoming [days] — upcoming charges\n• month [YYYY-MM] — charges for a month\n• sync — start calendar sync\n• lang <code> — set chat reply language\n• <text> — search subscriptions"
   },
   about_dataPath: "Data folder",
   about_diagnosticsHint: "Diagnostics (no secrets)",
@@ -1661,7 +1664,8 @@ var es_default = {
     unpaid_set: "{name} ya no está marcada como pagada para {month}.",
     frozen_set: "{name} está congelada.",
     unfrozen_set: "{name} está descongelada.",
-    edit_hint: "Nada que cambiar. Usa field=value, por ejemplo amount=20 currency=USD period=monthly day=15."
+    edit_hint: "Nada que cambiar. Usa field=value, por ejemplo amount=20 currency=USD period=monthly day=15.",
+    help: "Comandos:\n• list — todas las suscripciones\n• add <nombre> [importe] [moneda] [periodo] [día] — añadir una suscripción\n• edit <nombre> field=value — cambiar campos\n• delete <nombre> — eliminar una suscripción\n• paid|unpaid <nombre> [AAAA-MM] — marcar un mes como pagado\n• freeze|unfreeze <nombre> [note=...] — pausar o reanudar\n• status — recuento, calendario y estado de sincronización\n• upcoming [días] — próximos cargos\n• month [AAAA-MM] — cargos de un mes\n• sync — iniciar la sincronización del calendario\n• lang <código> — idioma de las respuestas del chat\n• <texto> — buscar suscripciones"
   },
   about_dataPath: "Carpeta de datos",
   about_diagnosticsHint: "Diagnóstico (sin secretos)",
@@ -2133,7 +2137,8 @@ var fr_default = {
     unpaid_set: "La marque de paiement de {name} pour {month} a été retirée.",
     frozen_set: "{name} est gelé.",
     unfrozen_set: "{name} est dégelé.",
-    edit_hint: "Rien à modifier. Utilisez field=value, par exemple amount=20 currency=USD period=monthly day=15."
+    edit_hint: "Rien à modifier. Utilisez field=value, par exemple amount=20 currency=USD period=monthly day=15.",
+    help: "Commandes :\n• list — tous les abonnements\n• add <nom> [montant] [devise] [période] [jour] — ajouter un abonnement\n• edit <nom> field=value — modifier des champs\n• delete <nom> — supprimer un abonnement\n• paid|unpaid <nom> [AAAA-MM] — marquer un mois comme payé\n• freeze|unfreeze <nom> [note=...] — suspendre ou reprendre\n• status — décompte, calendrier et état de synchronisation\n• upcoming [jours] — prochains prélèvements\n• month [AAAA-MM] — prélèvements d’un mois\n• sync — lancer la synchronisation du calendrier\n• lang <code> — langue des réponses du chat\n• <texte> — rechercher des abonnements"
   },
   about_dataPath: "Dossier des données",
   about_diagnosticsHint: "Diagnostic (sans secrets)",
@@ -2605,7 +2610,8 @@ var it_default = {
     unpaid_set: "{name} non è più segnato come pagato per {month}.",
     frozen_set: "{name} è congelato.",
     unfrozen_set: "{name} è scongelato.",
-    edit_hint: "Nulla da modificare. Usa field=value, ad esempio amount=20 currency=USD period=monthly day=15."
+    edit_hint: "Nulla da modificare. Usa field=value, ad esempio amount=20 currency=USD period=monthly day=15.",
+    help: "Comandi:\n• list — tutte le sottoscrizioni\n• add <nome> [importo] [valuta] [periodo] [giorno] — aggiungi una sottoscrizione\n• edit <nome> field=value — modifica i campi\n• delete <nome> — elimina una sottoscrizione\n• paid|unpaid <nome> [AAAA-MM] — segna un mese come pagato\n• freeze|unfreeze <nome> [note=...] — sospendi o riprendi\n• status — conteggio, calendario e stato della sincronizzazione\n• upcoming [giorni] — prossimi addebiti\n• month [AAAA-MM] — addebiti di un mese\n• sync — avvia la sincronizzazione del calendario\n• lang <codice> — lingua delle risposte della chat\n• <testo> — cerca sottoscrizioni"
   },
   about_dataPath: "Cartella dei dati",
   about_diagnosticsHint: "Diagnostica (senza segreti)",
@@ -3077,7 +3083,8 @@ var ja_default = {
     unpaid_set: "{name} の {month} の支払い済みマークを外しました。",
     frozen_set: "{name} を凍結しました。",
     unfrozen_set: "{name} を解除しました。",
-    edit_hint: "変更する項目がありません。field=value の形式で指定してください（例: amount=20 currency=USD period=monthly day=15）。"
+    edit_hint: "変更する項目がありません。field=value の形式で指定してください（例: amount=20 currency=USD period=monthly day=15）。",
+    help: "コマンド:\n• list — すべてのサブスクリプション\n• add <名前> [金額] [通貨] [期間] [日] — サブスクリプションを追加\n• edit <名前> field=value — 項目を変更\n• delete <名前> — サブスクリプションを削除\n• paid|unpaid <名前> [YYYY-MM] — 月を支払済みにする\n• freeze|unfreeze <名前> [note=...] — 一時停止または再開\n• status — 件数、カレンダー、同期状態\n• upcoming [日数] — 今後の請求\n• month [YYYY-MM] — 月ごとの請求\n• sync — カレンダー同期を開始\n• lang <コード> — チャット応答の言語\n• <テキスト> — サブスクリプションを検索"
   },
   about_dataPath: "データフォルダー",
   about_diagnosticsHint: "診断情報（機密情報なし）",
@@ -3549,7 +3556,8 @@ var ko_default = {
     unpaid_set: "{name}의 {month} 결제 표시가 해제되었습니다.",
     frozen_set: "{name}이(가) 동결되었습니다.",
     unfrozen_set: "{name}의 동결이 해제되었습니다.",
-    edit_hint: "변경할 항목이 없습니다. field=value 형식으로 입력하세요. 예: amount=20 currency=USD period=monthly day=15."
+    edit_hint: "변경할 항목이 없습니다. field=value 형식으로 입력하세요. 예: amount=20 currency=USD period=monthly day=15.",
+    help: "명령:\n• list — 모든 구독\n• add <이름> [금액] [통화] [주기] [일] — 구독 추가\n• edit <이름> field=value — 필드 변경\n• delete <이름> — 구독 삭제\n• paid|unpaid <이름> [YYYY-MM] — 월을 결제 완료로 표시\n• freeze|unfreeze <이름> [note=...] — 일시중지 또는 재개\n• status — 개수, 캘린더, 동기화 상태\n• upcoming [일] — 예정된 결제\n• month [YYYY-MM] — 월별 결제\n• sync — 캘린더 동기화 시작\n• lang <코드> — 채팅 응답 언어\n• <텍스트> — 구독 검색"
   },
   about_dataPath: "데이터 폴더",
   about_diagnosticsHint: "진단 정보(비밀 없음)",
@@ -4021,7 +4029,8 @@ var pt_default = {
     unpaid_set: "Marcação de paga de {name} em {month} removida.",
     frozen_set: "{name} está congelada.",
     unfrozen_set: "{name} está descongelada.",
-    edit_hint: "Nada para alterar. Use field=value, por exemplo amount=20 currency=USD period=monthly day=15."
+    edit_hint: "Nada para alterar. Use field=value, por exemplo amount=20 currency=USD period=monthly day=15.",
+    help: "Comandos:\n• list — todas as assinaturas\n• add <nome> [valor] [moeda] [período] [dia] — adicionar uma assinatura\n• edit <nome> field=value — alterar campos\n• delete <nome> — remover uma assinatura\n• paid|unpaid <nome> [AAAA-MM] — marcar um mês como pago\n• freeze|unfreeze <nome> [note=...] — pausar ou retomar\n• status — contagem, calendário e estado da sincronização\n• upcoming [dias] — próximas cobranças\n• month [AAAA-MM] — cobranças de um mês\n• sync — iniciar a sincronização do calendário\n• lang <código> — idioma das respostas do chat\n• <texto> — pesquisar assinaturas"
   },
   about_dataPath: "Pasta de dados",
   about_diagnosticsHint: "Diagnóstico (sem segredos)",
@@ -4493,7 +4502,8 @@ var ru_default = {
     unpaid_set: "Отметка об оплате «{name}» за {month} снята.",
     frozen_set: "«{name}» заморожена.",
     unfrozen_set: "«{name}» разморожена.",
-    edit_hint: "Нечего менять. Используйте field=value, например amount=20 currency=USD period=monthly day=15."
+    edit_hint: "Нечего менять. Используйте field=value, например amount=20 currency=USD period=monthly day=15.",
+    help: "Команды:\n• list — все подписки\n• add <название> [сумма] [валюта] [период] [день] — добавить подписку\n• edit <название> field=value — изменить поля\n• delete <название> — удалить подписку\n• paid|unpaid <название> [ГГГГ-ММ] — отметить месяц оплаченным\n• freeze|unfreeze <название> [note=...] — заморозить или разморозить\n• status — количество, календарь и синхронизация\n• upcoming [дней] — ближайшие списания\n• month [ГГГГ-ММ] — списания за месяц\n• sync — запустить синхронизацию календаря\n• lang <код> — язык ответов чата\n• <текст> — поиск по подпискам"
   },
   about_dataPath: "Папка данных",
   about_diagnosticsHint: "Диагностика (без секретов)",
@@ -4965,7 +4975,8 @@ var tr_default = {
     unpaid_set: "{name} için {month} ödeme işareti kaldırıldı.",
     frozen_set: "{name} donduruldu.",
     unfrozen_set: "{name} çözüldü.",
-    edit_hint: "Değiştirilecek bir şey yok. field=value kullanın, ör. amount=20 currency=USD period=monthly day=15."
+    edit_hint: "Değiştirilecek bir şey yok. field=value kullanın, ör. amount=20 currency=USD period=monthly day=15.",
+    help: "Komutlar:\n• list — tüm abonelikler\n• add <ad> [tutar] [para birimi] [dönem] [gün] — abonelik ekle\n• edit <ad> field=value — alanları değiştir\n• delete <ad> — aboneliği sil\n• paid|unpaid <ad> [YYYY-AA] — bir ayı ödenmiş olarak işaretle\n• freeze|unfreeze <ad> [note=...] — duraklat veya devam et\n• status — sayılar, takvim ve senkronizasyon durumu\n• upcoming [gün] — yaklaşan ödemeler\n• month [YYYY-AA] — bir ayın ödemeleri\n• sync — takvim senkronizasyonunu başlat\n• lang <kod> — sohbet yanıt dili\n• <metin> — aboneliklerde ara"
   },
   about_dataPath: "Veri klasörü",
   about_diagnosticsHint: "Tanılama (gizli bilgi yok)",
@@ -5437,7 +5448,8 @@ var uk_default = {
     unpaid_set: "Позначку про оплату «{name}» за {month} знято.",
     frozen_set: "«{name}» заморожено.",
     unfrozen_set: "«{name}» розморожено.",
-    edit_hint: "Нічого змінювати. Використовуйте field=value, наприклад amount=20 currency=USD period=monthly day=15."
+    edit_hint: "Нічого змінювати. Використовуйте field=value, наприклад amount=20 currency=USD period=monthly day=15.",
+    help: "Команди:\n• list — усі підписки\n• add <назва> [сума] [валюта] [період] [день] — додати підписку\n• edit <назва> field=value — змінити поля\n• delete <назва> — видалити підписку\n• paid|unpaid <назва> [РРРР-ММ] — позначити місяць сплаченим\n• freeze|unfreeze <назва> [note=...] — заморозити або розморозити\n• status — кількість, календар і синхронізація\n• upcoming [днів] — найближчі списання\n• month [РРРР-ММ] — списання за місяць\n• sync — запустити синхронізацію календаря\n• lang <код> — мова відповідей чату\n• <текст> — пошук підписок"
   },
   about_dataPath: "Папка даних",
   about_diagnosticsHint: "Діагностика (без секретів)",
@@ -5909,7 +5921,8 @@ var zh_default = {
     unpaid_set: "已取消 {name} 在 {month} 的已付款标记。",
     frozen_set: "{name} 已冻结。",
     unfrozen_set: "{name} 已解冻。",
-    edit_hint: "没有要更改的内容。请使用 field=value，例如 amount=20 currency=USD period=monthly day=15。"
+    edit_hint: "没有要更改的内容。请使用 field=value，例如 amount=20 currency=USD period=monthly day=15。",
+    help: "命令：\n• list — 所有订阅\n• add <名称> [金额] [货币] [周期] [日期] — 添加订阅\n• edit <名称> field=value — 修改字段\n• delete <名称> — 删除订阅\n• paid|unpaid <名称> [YYYY-MM] — 标记某月已付款\n• freeze|unfreeze <名称> [note=...] — 冻结或恢复\n• status — 数量、日历和同步状态\n• upcoming [天数] — 近期扣费\n• month [YYYY-MM] — 某月扣费\n• sync — 开始日历同步\n• lang <代码> — 设置聊天回复语言\n• <文本> — 搜索订阅"
   },
   about_dataPath: "数据文件夹",
   about_diagnosticsHint: "诊断信息（不含机密）",
@@ -6381,7 +6394,8 @@ var zh_hant_default = {
     unpaid_set: "已取消 {name} 在 {month} 的已付款標記。",
     frozen_set: "{name} 已凍結。",
     unfrozen_set: "{name} 已解凍。",
-    edit_hint: "沒有要變更的內容。請使用 field=value，例如 amount=20 currency=USD period=monthly day=15。"
+    edit_hint: "沒有要變更的內容。請使用 field=value，例如 amount=20 currency=USD period=monthly day=15。",
+    help: "指令：\n• list — 所有訂閱\n• add <名稱> [金額] [貨幣] [週期] [日期] — 新增訂閱\n• edit <名稱> field=value — 修改欄位\n• delete <名稱> — 刪除訂閱\n• paid|unpaid <名稱> [YYYY-MM] — 標記某月已付款\n• freeze|unfreeze <名稱> [note=...] — 凍結或恢復\n• status — 數量、行事曆與同步狀態\n• upcoming [天數] — 近期扣款\n• month [YYYY-MM] — 某月扣款\n• sync — 開始行事曆同步\n• lang <代碼> — 設定聊天回覆語言\n• <文字> — 搜尋訂閱"
   },
   about_dataPath: "資料資料夾",
   about_diagnosticsHint: "診斷資訊（不含機密）",
@@ -6966,6 +6980,7 @@ var FALLBACK = {
   "chat.frozen_set": "{name} is frozen.",
   "chat.unfrozen_set": "{name} is unfrozen.",
   "chat.edit_hint": "Nothing to change. Use field=value, e.g. amount=20 currency=USD period=monthly day=15.",
+  "chat.help": "Commands:\n• list — all subscriptions\n• add <name> [amount] [currency] [period] [day] — add a subscription\n• edit <name> field=value — change fields\n• delete <name> — remove a subscription\n• paid|unpaid <name> [YYYY-MM] — mark a month paid\n• freeze|unfreeze <name> [note=...] — pause or resume\n• status — counts, calendar and sync state\n• upcoming [days] — upcoming charges\n• month [YYYY-MM] — charges for a month\n• sync — start calendar sync\n• lang <code> — set chat reply language\n• <text> — search subscriptions",
   about_dataPath: "Data folder",
   about_diagnosticsHint: "Diagnostics (no secrets)",
   about_license: "License",
@@ -8201,8 +8216,12 @@ function normalizeCurrencyInput(value) {
   if (mapped) return mapped;
   return /^[A-Za-z]{3}$/.test(raw) ? raw.toUpperCase() : "";
 }
+var DEFAULT_REMIND_DAYS = [3, 1];
+function pickDefaultRemindDays(configured) {
+  return Array.isArray(configured) ? configured : DEFAULT_REMIND_DAYS;
+}
 function draftFromEntry(entry = {}, options = {}) {
-  const defaultRemind = options.defaultRemindDays || [3, 1];
+  const defaultRemind = pickDefaultRemindDays(options.defaultRemindDays);
   return {
     id: entry.id || void 0,
     name: entry.name || "",
@@ -8331,7 +8350,7 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
     queryFn: () => api.config(),
     staleTime: 6e4
   });
-  const defaultRemindDays = configQuery.data?.general?.defaultRemindDays || [3, 1];
+  const defaultRemindDays = pickDefaultRemindDays(configQuery.data?.general?.defaultRemindDays);
   const isNew = !entry || !entry.id;
   const [draft, setDraft] = useState3(draftFromEntry({}, { defaultRemindDays }));
   const [error, setError] = useState3("");
@@ -10693,7 +10712,7 @@ function GoogleWizard({ t, ctx }) {
       await refresh();
       return result;
     } catch (err) {
-      setMessage(err?.message ? String(err.message) : t("errors.unknown"));
+      setMessage(errorText(t, err));
       return null;
     } finally {
       setBusy("");
@@ -10706,6 +10725,7 @@ function GoogleWizard({ t, ctx }) {
         () => void api.googleAuthStatus().then((state2) => {
           setAuthState(state2.state);
           if (state2.state === "done") void refresh();
+        }).catch(() => {
         }),
         1500
       );
@@ -10715,6 +10735,7 @@ function GoogleWizard({ t, ctx }) {
       void api.googleAuthStatus().then((state2) => {
         setAuthState(state2.state);
         if (state2.state === "done") void refresh();
+      }).catch(() => {
       });
     }, 1500);
     return () => clearInterval(timer);

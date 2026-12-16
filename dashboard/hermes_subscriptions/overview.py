@@ -220,12 +220,10 @@ def build_overview(
         (entry.get("amount"), entry["currency"]) for entry in upcoming_horizon
     )
     horizon_paid_by_currency = sum_by_currency(
-        (entry.get("amount"), entry["currency"]) for entry in upcoming_horizon if entry.get("paid_this_month")
+        (entry.get("amount"), entry["currency"]) for entry in upcoming_horizon if entry.get("next_paid")
     )
     horizon_unpaid_by_currency = sum_by_currency(
-        (entry.get("amount"), entry["currency"])
-        for entry in upcoming_horizon
-        if not entry.get("paid_this_month")
+        (entry.get("amount"), entry["currency"]) for entry in upcoming_horizon if not entry.get("next_paid")
     )
 
     frozen_month_charges = _charges_for_entries(frozen_entries, month_start, month_end, today)

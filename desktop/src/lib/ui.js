@@ -99,6 +99,8 @@ export const FALLBACK = {
   'chat.frozen_set': '{name} is frozen.',
   'chat.unfrozen_set': '{name} is unfrozen.',
   'chat.edit_hint': 'Nothing to change. Use field=value, e.g. amount=20 currency=USD period=monthly day=15.',
+  'chat.help':
+    'Commands:\n• list — all subscriptions\n• add <name> [amount] [currency] [period] [day] — add a subscription\n• edit <name> field=value — change fields\n• delete <name> — remove a subscription\n• paid|unpaid <name> [YYYY-MM] — mark a month paid\n• freeze|unfreeze <name> [note=...] — pause or resume\n• status — counts, calendar and sync state\n• upcoming [days] — upcoming charges\n• month [YYYY-MM] — charges for a month\n• sync — start calendar sync\n• lang <code> — set chat reply language\n• <text> — search subscriptions',
   about_dataPath: 'Data folder',
   about_diagnosticsHint: 'Diagnostics (no secrets)',
   about_license: 'License',

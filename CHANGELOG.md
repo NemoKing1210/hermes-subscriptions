@@ -19,6 +19,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   defaults and mutations used by both chat and agent tools.
 - New localized errors `subscription_exists` and `subscription_ambiguous` and `chat.*` replies in
   all 14 catalogs.
+- `/subscriptions help` (aliases `помощь`, `справка`) lists the chat subcommands in the active
+  locale.
+- The server-side default reminder days from Settings now apply to new subscriptions created via
+  chat, agent tools and the API, not only via the desktop editor.
+
+### Fixed
+
+- Upcoming-horizon paid/unpaid totals now use the paid state of the next charge instead of the
+  current month's charge, fixing splits near month boundaries.
+- Subscription "today" now follows the Hermes timezone (matching Telegram reminders) instead of UTC
+  when no clock is injected.
+- Chat `period=` flags accept the same English/Russian aliases as positional values.
+- CSV export neutralizes spreadsheet formula prefixes in exported text cells.
+- The desktop subscription editor no longer resets a draft while the config query is loading.
+- The Google OAuth wizard localizes backend errors and ignores failed status polls.
+- Upcoming horizon options in the desktop now include 180 and 365 days to match General settings.
 
 ## [1.1.0] - 2026-12-16
 

@@ -16,6 +16,9 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 NUMBER_RE = re.compile(r"^\d+(?:[.,]\d+)?$")
 
 _COMMAND_ALIASES = {
+    "help": "help",
+    "помощь": "help",
+    "справка": "help",
     "status": "status",
     "статус": "status",
     "upcoming": "upcoming",
@@ -330,6 +333,8 @@ def _split_flags(tokens: list[str], allowed: set[str]) -> tuple[list[str], dict]
                 name = "remind_days"
             if name not in allowed:
                 raise error("validation_error", field=key.strip())
+            if name == "period":
+                value = _period_value(value) or value
             flags[name] = value
         else:
             positionals.append(token)
@@ -471,6 +476,10 @@ def _freeze(service, rest: str, locale: str, frozen: bool) -> str:
     return i18n.translate(key, locale, name=entry["name"])
 
 
+def _help(locale: str) -> str:
+    return i18n.translate("chat.help", locale)
+
+
 def render_chat(service, raw_args: str, locale: str = "en") -> str:
     args = (raw_args or "").strip()
     if not args:
@@ -480,6 +489,8 @@ def render_chat(service, raw_args: str, locale: str = "en") -> str:
     rest = parts[1] if len(parts) > 1 else ""
     words = args.split()
     command = _COMMAND_ALIASES.get(head)
+    if command == "help":
+        return _help(locale)
     if command == "status":
         return _status(service, locale)
     if command == "upcoming":

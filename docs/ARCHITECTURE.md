@@ -92,7 +92,7 @@ See [CALENDAR.md](CALENDAR.md) for markers, merge rules and OAuth.
 ## Chat and agent tools
 
 `chat.py` renders the localized `/subscriptions` command: read-only views (`status`, `upcoming`,
-`month`, search) plus write subcommands (`list`, `add`, `edit`, `delete`, `paid`/`unpaid`,
+`month`, search, `help`) plus write subcommands (`list`, `add`, `edit`, `delete`, `paid`/`unpaid`,
 `freeze`/`unfreeze`) with positional/key=value parsing, quoting and RU/EN aliases. `agent_tools.py`
 registers seven tools in the `subscriptions` toolset through `ctx.register_tool()` (declared in
 `plugin.yaml` as `provides_tools`): list, overview, add, update, delete, set paid and set frozen.

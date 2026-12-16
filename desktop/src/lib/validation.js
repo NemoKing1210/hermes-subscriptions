@@ -21,8 +21,14 @@ export function normalizeCurrencyInput(value) {
   return /^[A-Za-z]{3}$/.test(raw) ? raw.toUpperCase() : ''
 }
 
+export const DEFAULT_REMIND_DAYS = [3, 1]
+
+export function pickDefaultRemindDays(configured) {
+  return Array.isArray(configured) ? configured : DEFAULT_REMIND_DAYS
+}
+
 export function draftFromEntry(entry = {}, options = {}) {
-  const defaultRemind = options.defaultRemindDays || [3, 1]
+  const defaultRemind = pickDefaultRemindDays(options.defaultRemindDays)
   return {
     id: entry.id || undefined,
     name: entry.name || '',

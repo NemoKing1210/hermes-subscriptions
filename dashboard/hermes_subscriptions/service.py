@@ -41,6 +41,15 @@ CSV_HEADER = [
     "paid_months",
 ]
 
+_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _csv_cell(value):
+    """Neutralize spreadsheet formula injection in exported text cells."""
+    if isinstance(value, str) and value.startswith(_FORMULA_PREFIXES):
+        return "'" + value
+    return value
+
 
 def _idle_sync_status() -> dict:
     return {
@@ -146,7 +155,9 @@ class Service:
         return moment.astimezone(UTC)
 
     def _today(self):
-        return self._now().date()
+        if self._now_fn is not None:
+            return self._now().date()
+        return notifications.local_today()
 
     def _iso_now(self) -> str:
         return self._now().strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -366,18 +377,18 @@ class Service:
         for entry in entries:
             writer.writerow(
                 [
-                    entry.get("id", ""),
-                    entry.get("name", ""),
+                    _csv_cell(entry.get("id", "")),
+                    _csv_cell(entry.get("name", "")),
                     "" if entry.get("amount") is None else entry.get("amount"),
-                    entry.get("currency", ""),
-                    entry.get("period", ""),
+                    _csv_cell(entry.get("currency", "")),
+                    _csv_cell(entry.get("period", "")),
                     entry.get("day", ""),
                     entry.get("month", ""),
                     entry.get("weekday", ""),
-                    entry.get("date", ""),
+                    _csv_cell(entry.get("date", "")),
                     ";".join(str(day) for day in entry.get("remind_days") or []),
-                    entry.get("note", ""),
-                    entry.get("category", ""),
+                    _csv_cell(entry.get("note", "")),
+                    _csv_cell(entry.get("category", "")),
                     "true" if entry.get("frozen") else "false",
                     ";".join(entry.get("paid_months") or []),
                 ]

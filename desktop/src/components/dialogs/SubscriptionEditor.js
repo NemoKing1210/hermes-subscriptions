@@ -22,7 +22,12 @@ import { useEffect, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { CURRENCIES, ID, PERIODS } from '../../const.js'
-import { draftFromEntry, payloadFromDraft, validateDraft } from '../../lib/validation.js'
+import {
+  draftFromEntry,
+  payloadFromDraft,
+  pickDefaultRemindDays,
+  validateDraft,
+} from '../../lib/validation.js'
 import { errorText } from '../../lib/ui.js'
 
 function weekdayName(locale, index) {
@@ -56,7 +61,7 @@ export function SubscriptionEditor({ open, entry, onClose, t, locale = 'en' }) {
     queryFn: () => api.config(),
     staleTime: 60_000,
   })
-  const defaultRemindDays = configQuery.data?.general?.defaultRemindDays || [3, 1]
+  const defaultRemindDays = pickDefaultRemindDays(configQuery.data?.general?.defaultRemindDays)
   const isNew = !entry || !entry.id
   const [draft, setDraft] = useState(draftFromEntry({}, { defaultRemindDays }))
   const [error, setError] = useState('')

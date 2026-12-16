@@ -29,7 +29,7 @@ def register(ctx) -> None:
         handler=handle_subscriptions,
         description="Subscriptions: totals, upcoming charges, list/add/edit/delete, paid/frozen, calendar sync",
         args_hint=(
-            "[list|add <name> [amount] [currency] [period] [day] [field=value]"
+            "[help|list|add <name> [amount] [currency] [period] [day] [field=value]"
             "|edit <name> field=value|delete <name>|paid|unpaid <name> [YYYY-MM]"
             "|freeze|unfreeze <name>|status|upcoming [days]|month [YYYY-MM]|sync|lang <code>|<search>]"
         ),

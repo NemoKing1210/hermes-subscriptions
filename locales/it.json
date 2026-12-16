@@ -109,7 +109,8 @@
     "unpaid_set": "{name} non è più segnato come pagato per {month}.",
     "frozen_set": "{name} è congelato.",
     "unfrozen_set": "{name} è scongelato.",
-    "edit_hint": "Nulla da modificare. Usa field=value, ad esempio amount=20 currency=USD period=monthly day=15."
+    "edit_hint": "Nulla da modificare. Usa field=value, ad esempio amount=20 currency=USD period=monthly day=15.",
+    "help": "Comandi:\n• list — tutte le sottoscrizioni\n• add <nome> [importo] [valuta] [periodo] [giorno] — aggiungi una sottoscrizione\n• edit <nome> field=value — modifica i campi\n• delete <nome> — elimina una sottoscrizione\n• paid|unpaid <nome> [AAAA-MM] — segna un mese come pagato\n• freeze|unfreeze <nome> [note=...] — sospendi o riprendi\n• status — conteggio, calendario e stato della sincronizzazione\n• upcoming [giorni] — prossimi addebiti\n• month [AAAA-MM] — addebiti di un mese\n• sync — avvia la sincronizzazione del calendario\n• lang <codice> — lingua delle risposte della chat\n• <testo> — cerca sottoscrizioni"
   },
   "about_dataPath": "Cartella dei dati",
   "about_diagnosticsHint": "Diagnostica (senza segreti)",

@@ -109,7 +109,8 @@
     "unpaid_set": "Marcação de paga de {name} em {month} removida.",
     "frozen_set": "{name} está congelada.",
     "unfrozen_set": "{name} está descongelada.",
-    "edit_hint": "Nada para alterar. Use field=value, por exemplo amount=20 currency=USD period=monthly day=15."
+    "edit_hint": "Nada para alterar. Use field=value, por exemplo amount=20 currency=USD period=monthly day=15.",
+    "help": "Comandos:\n• list — todas as assinaturas\n• add <nome> [valor] [moeda] [período] [dia] — adicionar uma assinatura\n• edit <nome> field=value — alterar campos\n• delete <nome> — remover uma assinatura\n• paid|unpaid <nome> [AAAA-MM] — marcar um mês como pago\n• freeze|unfreeze <nome> [note=...] — pausar ou retomar\n• status — contagem, calendário e estado da sincronização\n• upcoming [dias] — próximas cobranças\n• month [AAAA-MM] — cobranças de um mês\n• sync — iniciar a sincronização do calendário\n• lang <código> — idioma das respostas do chat\n• <texto> — pesquisar assinaturas"
   },
   "about_dataPath": "Pasta de dados",
   "about_diagnosticsHint": "Diagnóstico (sem segredos)",

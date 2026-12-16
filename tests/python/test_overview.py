@@ -212,3 +212,22 @@ def test_empty_overview_has_safe_shape():
     assert data["yearly"]["total_all"] == 0.0
     assert data["insights"]["per_day"] == 0.0
     assert len(data["timeline"]) == 12
+
+
+def test_horizon_paid_uses_next_charge_not_current_month():
+    entry = make(
+        name="NextMonthPaid",
+        amount=10,
+        currency="USD",
+        period="monthly",
+        day=5,
+        paid_months=["2027-02"],
+    )
+    data = build_overview([entry], today=date(2027, 1, 25), rates={}, base="USD", days_horizon=30)
+    upcoming = data["upcoming"][0]
+    assert upcoming["next_charge"] == "2027-02-05"
+    assert upcoming["next_paid"] is True
+    assert upcoming["paid_this_month"] is False
+    assert data["horizon"]["paid_by_currency"] == {"USD": 10}
+    assert data["horizon"]["unpaid_by_currency"] == {}
+    assert data["horizon"]["paid_total"]["value"] == 10.0

@@ -16,7 +16,7 @@ export const TAB_IDS = TABS.map((tab) => tab.id)
 export const FILTERS = ['all', 'recurring', 'oneoff', 'paid', 'frozen']
 export const SORTS = ['date', 'year', 'amount', 'name']
 export const PERIODS = ['monthly', 'quarterly', 'yearly', 'weekly', 'once']
-export const HORIZONS = [14, 30, 60, 90]
+export const HORIZONS = [14, 30, 60, 90, 180, 365]
 export const CURRENCIES = [
   'USD',
   'EUR',

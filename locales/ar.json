@@ -109,7 +109,8 @@
     "unpaid_set": "تمت إزالة علامة الدفع عن {name} لشهر {month}.",
     "frozen_set": "تم تجميد {name}.",
     "unfrozen_set": "تم إلغاء تجميد {name}.",
-    "edit_hint": "لا يوجد شيء للتغيير. استخدم field=value، مثل amount=20 currency=USD period=monthly day=15."
+    "edit_hint": "لا يوجد شيء للتغيير. استخدم field=value، مثل amount=20 currency=USD period=monthly day=15.",
+    "help": "الأوامر:\n• list — كل الاشتراكات\n• add <الاسم> [المبلغ] [العملة] [الفترة] [اليوم] — إضافة اشتراك\n• edit <الاسم> field=value — تعديل الحقول\n• delete <الاسم> — حذف اشتراك\n• paid|unpaid <الاسم> [YYYY-MM] — تعليم شهر كمدفوع\n• freeze|unfreeze <الاسم> [note=...] — إيقاف مؤقت أو استئناف\n• status — العدد والتقويم وحالة المزامنة\n• upcoming [أيام] — الرسوم القادمة\n• month [YYYY-MM] — رسوم شهر\n• sync — بدء مزامنة التقويم\n• lang <الرمز> — لغة ردود المحادثة\n• <نص> — البحث في الاشتراكات"
   },
   "about_dataPath": "مجلد البيانات",
   "about_diagnosticsHint": "التشخيص (بدون أسرار)",

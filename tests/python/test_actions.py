@@ -119,3 +119,19 @@ def test_delete_paid_and_frozen_delegate(tmp_path, monkeypatch):
     removed = actions.delete_subscription(service, "Streaming")
     assert removed["name"] == "Streaming"
     assert [entry["name"] for entry in service.list_subscriptions()] == ["iCloud", "Cloud Pro"]
+
+
+def test_create_uses_configured_default_remind_days(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch)
+    service.update_config({"general": {"defaultRemindDays": [7, 2]}})
+    created = actions.create_subscription(service, {"name": "Configured", "period": "monthly"})
+    assert created["remind_days"] == [2, 7]
+
+
+def test_create_explicit_remind_days_override_configured_default(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch)
+    service.update_config({"general": {"defaultRemindDays": [7, 2]}})
+    created = actions.create_subscription(
+        service, {"name": "Explicit", "period": "monthly", "remind_days": [1]}
+    )
+    assert created["remind_days"] == [1]

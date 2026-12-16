@@ -109,7 +109,8 @@
     "unpaid_set": "Позначку про оплату «{name}» за {month} знято.",
     "frozen_set": "«{name}» заморожено.",
     "unfrozen_set": "«{name}» розморожено.",
-    "edit_hint": "Нічого змінювати. Використовуйте field=value, наприклад amount=20 currency=USD period=monthly day=15."
+    "edit_hint": "Нічого змінювати. Використовуйте field=value, наприклад amount=20 currency=USD period=monthly day=15.",
+    "help": "Команди:\n• list — усі підписки\n• add <назва> [сума] [валюта] [період] [день] — додати підписку\n• edit <назва> field=value — змінити поля\n• delete <назва> — видалити підписку\n• paid|unpaid <назва> [РРРР-ММ] — позначити місяць сплаченим\n• freeze|unfreeze <назва> [note=...] — заморозити або розморозити\n• status — кількість, календар і синхронізація\n• upcoming [днів] — найближчі списання\n• month [РРРР-ММ] — списання за місяць\n• sync — запустити синхронізацію календаря\n• lang <код> — мова відповідей чату\n• <текст> — пошук підписок"
   },
   "about_dataPath": "Папка даних",
   "about_diagnosticsHint": "Діагностика (без секретів)",
