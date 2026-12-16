@@ -47,9 +47,9 @@ def monthly(name="Streaming", **overrides):
 
 def test_health_and_crud(tmp_path, monkeypatch):
     service = make_service(tmp_path, monkeypatch)
-    assert VERSION == "1.2.1"
+    assert VERSION == "1.2.2"
     health = service.health()
-    assert health["version"] == "1.2.1"
+    assert health["version"] == "1.2.2"
     assert health["subscriptions"] == 0
     assert health["frozen"] == 0
     assert health["connected"] is False
@@ -161,7 +161,7 @@ def test_clear_cache_diagnostics_and_no_secrets(tmp_path, monkeypatch):
     assert "CLIENT_SECRET_VALUE" not in text
     assert "REFRESH_SECRET_VALUE" not in text
     assert "ACCESS_SECRET_VALUE" not in text
-    assert diagnostics["version"] == "1.2.1"
+    assert diagnostics["version"] == "1.2.2"
     assert diagnostics["data_dir"] == str(tmp_path / "data")
     assert "paths" in diagnostics
 

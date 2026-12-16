@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-16
+
+### Fixed
+
+- Browser preview now runs on the shared `@nemoking/hermes-plugin-preview` framework: the plugin
+  keeps only its preview wiring and backend adapters (`preview/preview.js`,
+  `preview/static-backend.js`, `preview/backend.py`, `preview/scenarios.json`) instead of copied
+  shell, theme, SDK, server and build files, and the preview scripts delegate to `hermes-preview`.
+
 ## [1.2.1] - 2026-12-16
 
 ### Fixed
@@ -111,7 +120,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Linux/macOS/Windows friendly Python 3.11+ stdlib-only runtime, node:test JS suite, pytest suite,
   CI and release workflows, documentation, issue forms and PR template.
 
-[Unreleased]: https://github.com/NemoKing1210/hermes-subscriptions/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/NemoKing1210/hermes-subscriptions/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.2.2
 [1.2.1]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.2.1
 [1.2.0]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.2.0
 [1.1.0]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.1.0

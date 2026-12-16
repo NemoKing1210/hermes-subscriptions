@@ -1,7 +1,7 @@
 /**
  * Browser-side preview backend adapter for the shared preview framework.
  *
- * Mirrors the demo scenarios and REST surface of `preview/api.py` without a
+ * Mirrors the demo scenarios and REST surface of `preview/backend.py` without a
  * Python process: routing, persistence, scenario reset and downloads are owned
  * by `@nemoking/hermes-plugin-preview`; this module owns the domain logic.
  */
@@ -1840,7 +1840,7 @@ function diagnostics(state) {
   files.subscriptions = JSON.stringify(state.subscriptions).length
   files.config = JSON.stringify(state.config).length
   return {
-    version: '1.2.1',
+    version: '1.2.2',
     data_dir: 'preview://browser',
     paths,
     files,
@@ -2121,7 +2121,7 @@ function handleRequest(ctx) {
     const google = state.google
     const entries = state.subscriptions
     return {
-      version: '1.2.1',
+      version: '1.2.2',
       subscriptions: entries.length,
       frozen: entries.filter((entry) => entry.frozen).length,
       connected: Boolean(google.connected),

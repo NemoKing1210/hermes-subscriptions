@@ -43,7 +43,7 @@ def test_health_config_and_locale_routes(tmp_path, monkeypatch):
     client, _service = make_client(tmp_path, monkeypatch)
     health = client.get("/health")
     assert health.status_code == 200
-    assert health.json()["version"] == "1.2.1"
+    assert health.json()["version"] == "1.2.2"
     assert client.get("/config").json()["general"]["baseCurrency"] == "RUB"
     updated = client.put("/config", json={"patch": {"general": {"defaultTab": "year"}}})
     assert updated.status_code == 200
@@ -130,7 +130,7 @@ def test_overview_cache_export_diagnostics_routes(tmp_path, monkeypatch):
 
     diagnostics = client.get("/diagnostics")
     assert diagnostics.status_code == 200
-    assert diagnostics.json()["version"] == "1.2.1"
+    assert diagnostics.json()["version"] == "1.2.2"
 
 
 def test_overview_history_and_import_routes(tmp_path, monkeypatch):

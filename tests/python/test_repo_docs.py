@@ -162,13 +162,34 @@ def test_pages_workflow_deploys_static_preview():
     import yaml
 
     assert isinstance(yaml.safe_load(pages), dict)
-    package = (ROOT / "package.json").read_text(encoding="utf-8")
-    assert "preview:build" in package
-    build_script = (ROOT / "scripts/build-preview.mjs").read_text(encoding="utf-8")
-    assert "process.env.PREVIEW_STATIC" in build_script
-    main = (ROOT / "preview/main.js").read_text(encoding="utf-8")
-    assert "process.env.PREVIEW_STATIC" in main
-    assert "createStaticBackend" in main
+    import json
+
+    package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    assert package["scripts"]["preview"] == "hermes-preview dev"
+    assert package["scripts"]["preview:open"] == "hermes-preview dev --open"
+    assert package["scripts"]["preview:build"] == "hermes-preview build"
+    assert "@nemoking/hermes-plugin-preview" in package["devDependencies"]
+    assert "@vscode/codicons" not in package["devDependencies"]
+    preview = (ROOT / "preview/preview.js").read_text(encoding="utf-8")
+    assert "definePreview" in preview
+    static_backend = (ROOT / "preview/static-backend.js").read_text(encoding="utf-8")
+    assert "defineStaticBackend" in static_backend
+    assert (ROOT / "preview/backend.py").is_file()
+    for copied in (
+        "preview/sdk.js",
+        "preview/shell.js",
+        "preview/shell.css",
+        "preview/styles.css",
+        "preview/state.js",
+        "preview/lib/preferences.js",
+        "preview/main.js",
+        "preview/api.py",
+        "preview/static-api.js",
+        "preview/index.html",
+        "scripts/preview.mjs",
+        "scripts/build-preview.mjs",
+    ):
+        assert not (ROOT / copied).exists(), f"{copied} should be provided by the preview framework"
 
 
 def test_github_templates_and_dependabot_exist():

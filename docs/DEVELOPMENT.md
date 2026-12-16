@@ -91,16 +91,18 @@ npm run preview        # http://127.0.0.1:4173, live-reloads on desktop/src edit
 npm run preview:open   # same, opening the default browser
 ```
 
-The sandbox bundles the real desktop page and settings with a mock `@hermes/plugin-sdk`
-(`preview/sdk.js`), runs the real stdlib Python service over a small local API (`preview/api.py`)
-against git-ignored `.preview-data/`, and simulates Google Calendar. Its Storybook-style shell has an
-Explorer sidebar (views, settings sections, scenarios), a canvas toolbar with width and zoom
-controls, a Controls panel (width/height presets, numeric and slider sizing, draggable resize edges,
-background patterns, frame, theme, locale, scenario), focus mode and keyboard shortcuts. `Reset
-scenario data` restores the seeded scenario. `npm run preview:build` produces a static build in
-`dist/preview/` (using the browser-side `preview/static-api.js` backend) that
-`.github/workflows/pages.yml` deploys to GitHub Pages on pushes to `main`. See
-[preview/README.md](../preview/README.md) for details.
+The sandbox is provided by the shared
+[`@nemoking/hermes-plugin-preview`](https://github.com/NemoKing1210/hermes-plugin-preview)
+framework (`hermes-preview` CLI). The plugin keeps only its adapters: `preview/preview.js` wires the
+real desktop page and settings, `preview/backend.py` runs the real stdlib Python service over a
+small local API against git-ignored `.preview-data/` and simulates Google Calendar, and
+`preview/static-backend.js` mirrors the domain routes in the browser for static builds. The
+framework supplies the Storybook-style shell (Explorer sidebar, canvas toolbar, Controls panel,
+themes, Codicons, 14 locales, scenarios, focus mode, keyboard shortcuts, live reload and
+`localStorage` preferences). `Reset scenario data` restores the seeded scenario. `npm run
+preview:build` produces a static build in `dist/preview/` that `.github/workflows/pages.yml`
+deploys to GitHub Pages on pushes to `main`. See [preview/README.md](../preview/README.md) for
+details.
 
 ### Manual checks in the desktop
 

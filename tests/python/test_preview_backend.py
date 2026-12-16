@@ -75,9 +75,7 @@ def test_demo_health_overview_and_reset_scenarios(tmp_path):
     assert calendar_google["needs_import_review"] is True
     preview = backend.handle("POST", "/integrations/google/import/preview", {}, {})
     assert preview["total"] == 2
-    preview_all = backend.handle(
-        "POST", "/integrations/google/import/preview", {}, {"includeUnmarked": True}
-    )
+    preview_all = backend.handle("POST", "/integrations/google/import/preview", {}, {"includeUnmarked": True})
     assert preview_all["total"] == 3
 
     assert backend.reset("does-not-exist") == "demo"

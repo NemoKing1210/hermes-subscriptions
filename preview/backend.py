@@ -374,9 +374,7 @@ class PreviewBackend(BasePreviewBackend):
                     self.google["conflicts"] = _resolve_seed_value(list(conflicts), today, now_iso)
                 import_items = google_seed.get("import_items")
                 if isinstance(import_items, list):
-                    self.google["import_items"] = _resolve_seed_value(
-                        list(import_items), today, now_iso
-                    )
+                    self.google["import_items"] = _resolve_seed_value(list(import_items), today, now_iso)
             self.service = Service(
                 self.data_dir,
                 http_client=OfflineHttp(),

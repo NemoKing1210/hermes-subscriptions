@@ -4,13 +4,16 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(`../../desktop/src/${path}`, import.meta.url), 'utf8')
 
-test('preview uses the same plugin icon in the toolbar and browser tab', () => {
-  const html = readFileSync(new URL('../../preview/index.html', import.meta.url), 'utf8')
+test('preview config declares the plugin identity and icon', () => {
   const config = JSON.parse(readFileSync(new URL('../../preview/config.json', import.meta.url), 'utf8'))
-  const favicon = html.match(/<link rel="icon" type="image\/png" href="([^"]+)"/)
 
-  assert.ok(favicon, 'preview should declare a PNG favicon')
-  assert.equal(config.icon, favicon[1], 'preview config should reuse the favicon URL')
+  assert.equal(config.title, 'Hermes Subscriptions')
+  assert.equal(config.subtitle, 'Preview sandbox')
+  assert.equal(config.apiBase, '/api/plugins/hermes-subscriptions')
+  assert.equal(config.storageKey, 'hermes-subscriptions-preview')
+  assert.equal(config.icon, './plugin-icon.png')
+  assert.equal(config.iconFile, 'docs/assets/plugin-icon.png')
+  assert.ok(statSync(new URL('../../desktop/assets/plugin-icon.png', import.meta.url)).size > 0)
 })
 
 test('page is wrapped in an error boundary', () => {
