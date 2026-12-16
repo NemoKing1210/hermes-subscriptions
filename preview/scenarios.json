@@ -1,0 +1,343 @@
+{
+  "$schema": "../node_modules/@nemoking/hermes-plugin-preview/schemas/scenarios.schema.json",
+  "scenarios": {
+    "demo": {
+      "label": "Demo data",
+      "description": "11 subscriptions across periods, currencies and categories",
+      "subscriptions": [
+        {
+          "id": "sub-netflix",
+          "name": "Netflix",
+          "amount": 15.99,
+          "currency": "USD",
+          "period": "monthly",
+          "day": 5,
+          "category": "Entertainment",
+          "note": "Standard plan",
+          "remind_days": [3, 1],
+          "paid_months": ["@month"]
+        },
+        {
+          "id": "sub-spotify",
+          "name": "Spotify Family",
+          "amount": 10.99,
+          "currency": "EUR",
+          "period": "monthly",
+          "day": 12,
+          "category": "Music",
+          "note": "Shared with family",
+          "remind_days": [2],
+          "paid_months": ["@month"]
+        },
+        {
+          "id": "sub-yandex",
+          "name": "Yandex Plus",
+          "amount": 399,
+          "currency": "RUB",
+          "period": "monthly",
+          "day": 18,
+          "category": "Services",
+          "note": "",
+          "remind_days": [3, 1]
+        },
+        {
+          "id": "sub-adobe",
+          "name": "Adobe Creative Cloud",
+          "amount": 29.99,
+          "currency": "USD",
+          "period": "monthly",
+          "day": 22,
+          "category": "Software",
+          "note": "Photography plan",
+          "remind_days": [5, 1]
+        },
+        {
+          "id": "sub-notion",
+          "name": "Notion Plus",
+          "amount": 96,
+          "currency": "USD",
+          "period": "yearly",
+          "month": "@monthNumber",
+          "day": 28,
+          "category": "Productivity",
+          "note": "Annual renewal",
+          "remind_days": [7, 1]
+        },
+        {
+          "id": "sub-copilot",
+          "name": "GitHub Copilot",
+          "amount": 10,
+          "currency": "USD",
+          "period": "monthly",
+          "day": 1,
+          "category": "Software",
+          "remind_days": [1],
+          "paid_months": ["@month"]
+        },
+        {
+          "id": "sub-domain",
+          "name": "Domain renewal",
+          "amount": 12,
+          "currency": "EUR",
+          "period": "yearly",
+          "month": "@monthNumber",
+          "day": 30,
+          "category": "Hosting",
+          "note": "example.dev",
+          "remind_days": [7, 3, 1]
+        },
+        {
+          "id": "sub-fitness",
+          "name": "Fitness Club",
+          "amount": 4500,
+          "currency": "RUB",
+          "period": "quarterly",
+          "month": "@monthNumber",
+          "day": 20,
+          "category": "Health",
+          "note": "Quarterly membership",
+          "remind_days": [3, 1]
+        },
+        {
+          "id": "sub-backblaze",
+          "name": "Backblaze Backup",
+          "amount": 79,
+          "currency": "USD",
+          "period": "once",
+          "date": "@today+20d",
+          "category": "Hardware",
+          "note": "Annual plan",
+          "remind_days": [3]
+        },
+        {
+          "id": "sub-coffee",
+          "name": "Coffee Box",
+          "amount": 24,
+          "currency": "USD",
+          "period": "weekly",
+          "weekday": "@weekday+2",
+          "category": "Food",
+          "note": "Weekly delivery",
+          "remind_days": [1]
+        },
+        {
+          "id": "sub-icloud",
+          "name": "iCloud+ 50GB",
+          "amount": 0.99,
+          "currency": "USD",
+          "period": "monthly",
+          "day": 15,
+          "category": "Cloud",
+          "note": "Paused while travelling",
+          "remind_days": [1],
+          "frozen": true,
+          "frozen_since": "@today-21d",
+          "frozen_note": "Paused until spring"
+        }
+      ],
+      "google": {
+        "connected": true,
+        "needs_import_review": false
+      }
+    },
+    "frozen": {
+      "label": "Frozen & warnings",
+      "description": "Frozen entries, missing amounts and an incomplete conversion",
+      "subscriptions": [
+        {
+          "id": "sub-old-gym",
+          "name": "Old Gym",
+          "amount": 35,
+          "currency": "USD",
+          "period": "monthly",
+          "day": 4,
+          "category": "Health",
+          "note": "Frozen subscription",
+          "remind_days": [1],
+          "frozen": true,
+          "frozen_since": "@today-60d",
+          "frozen_note": "Moved to another city"
+        },
+        {
+          "id": "sub-unused-cloud",
+          "name": "Unused Cloud Storage",
+          "amount": 99,
+          "currency": "EUR",
+          "period": "yearly",
+          "month": "@monthNumber",
+          "day": 10,
+          "category": "Cloud",
+          "frozen": true,
+          "frozen_since": "@today-14d"
+        },
+        {
+          "id": "sub-mystery",
+          "name": "Mystery Service",
+          "currency": "USD",
+          "period": "monthly",
+          "day": 10,
+          "category": "Services",
+          "note": "No amount set — should raise a warning",
+          "remind_days": [1]
+        },
+        {
+          "id": "sub-warranty",
+          "name": "Warranty reminder",
+          "currency": "USD",
+          "period": "once",
+          "date": "@today+10d",
+          "category": "Other",
+          "note": "Reminder only (no amount)"
+        },
+        {
+          "id": "sub-tokyo",
+          "name": "Tokyo Pass",
+          "amount": 1200,
+          "currency": "JPY",
+          "period": "monthly",
+          "day": 25,
+          "category": "Travel",
+          "note": "JPY rate omitted on purpose — incomplete conversion",
+          "remind_days": [3]
+        },
+        {
+          "id": "sub-saas",
+          "name": "Design SaaS",
+          "amount": 18.5,
+          "currency": "USD",
+          "period": "monthly",
+          "day": 9,
+          "category": "Software",
+          "remind_days": [3, 1]
+        },
+        {
+          "id": "sub-annual-vpn",
+          "name": "VPN Annual",
+          "amount": 59.99,
+          "currency": "USD",
+          "period": "yearly",
+          "month": "@monthNumber",
+          "day": 26,
+          "category": "Software",
+          "remind_days": [7, 1]
+        }
+      ],
+      "google": {
+        "connected": true,
+        "needs_import_review": false
+      }
+    },
+    "calendar": {
+      "label": "Calendar conflicts & import",
+      "description": "Connected calendar with import review and open conflicts",
+      "extends": "demo",
+      "google": {
+        "connected": true,
+        "needs_import_review": true,
+        "conflicts": [
+          {
+            "id": "conflict-amount-note",
+            "kind": "field_conflict",
+            "subscriptionId": "sub-netflix",
+            "eventId": "evt-netflix-1",
+            "version": 1,
+            "createdAt": "@now",
+            "updatedAt": "@now",
+            "base": { "name": "Netflix", "amount": 15.99, "note": "Standard plan" },
+            "local": { "name": "Netflix", "amount": 17.99, "note": "Standard plan" },
+            "remote": { "name": "Netflix", "amount": 15.99, "note": "Family plan" },
+            "suggested": { "name": "Netflix", "amount": 15.99, "note": "Standard plan" },
+            "fields": [
+              { "field": "amount", "base": 15.99, "local": 17.99, "remote": 15.99 },
+              { "field": "note", "base": "Standard plan", "local": "Standard plan", "remote": "Family plan" }
+            ],
+            "localRevision": 2
+          },
+          {
+            "id": "conflict-adobe-remote",
+            "kind": "remote_deleted",
+            "subscriptionId": "sub-adobe",
+            "eventId": "evt-adobe-9",
+            "version": 1,
+            "createdAt": "@now",
+            "updatedAt": "@now",
+            "base": { "name": "Adobe Creative Cloud", "amount": 29.99 },
+            "local": { "name": "Adobe Creative Cloud", "amount": 29.99 },
+            "remote": null,
+            "suggested": { "name": "Adobe Creative Cloud", "amount": 29.99 },
+            "fields": [],
+            "localRevision": 1
+          }
+        ],
+        "import_items": [
+          {
+            "remoteId": "evt-import-1",
+            "source": "managed",
+            "fields": {
+              "id": "sub-youtube",
+              "name": "YouTube Premium",
+              "amount": 11.99,
+              "currency": "USD",
+              "period": "monthly",
+              "day": 14,
+              "category": "Entertainment",
+              "note": "Imported from calendar",
+              "remind_days": [3, 1]
+            },
+            "confidence": "high",
+            "rawSummary": "YouTube Premium",
+            "matchedSubscriptionId": null,
+            "duplicateOf": null,
+            "parseNote": null
+          },
+          {
+            "remoteId": "evt-import-2",
+            "source": "unmarked",
+            "fields": {
+              "name": "Netflix",
+              "amount": 15.99,
+              "currency": "USD",
+              "period": "monthly",
+              "day": 5,
+              "category": "Entertainment",
+              "remind_days": [3, 1]
+            },
+            "confidence": "medium",
+            "rawSummary": "Netflix subscription",
+            "matchedSubscriptionId": "sub-netflix",
+            "duplicateOf": "sub-netflix",
+            "parseNote": "Matches an existing subscription"
+          },
+          {
+            "remoteId": "evt-import-3",
+            "source": "managed",
+            "fields": {
+              "id": "sub-dropbox",
+              "name": "Dropbox Plus",
+              "amount": 9.99,
+              "currency": "USD",
+              "period": "monthly",
+              "day": 8,
+              "category": "Cloud",
+              "remind_days": [3]
+            },
+            "confidence": "high",
+            "rawSummary": "Dropbox Plus",
+            "matchedSubscriptionId": null,
+            "duplicateOf": null,
+            "parseNote": null
+          }
+        ]
+      }
+    },
+    "empty": {
+      "label": "Empty / onboarding",
+      "description": "No subscriptions or credentials — exercise the wizard",
+      "subscriptions": [],
+      "google": {
+        "connected": false,
+        "needs_import_review": false
+      }
+    }
+  }
+}

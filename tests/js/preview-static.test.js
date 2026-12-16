@@ -1,6 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { createStaticBackend } from '../../preview/static-api.js'
+import { readFileSync } from 'node:fs'
+import { createStaticEngine } from '@nemoking/hermes-plugin-preview'
+import backend from '../../preview/static-backend.js'
+
+const dataset = JSON.parse(readFileSync(new URL('../../preview/scenarios.json', import.meta.url), 'utf8'))
+const SCENARIOS = Object.keys(dataset.scenarios)
 
 function memoryStorage() {
   const map = new Map()
@@ -14,18 +19,53 @@ function memoryStorage() {
 const NOW = new Date(2026, 11, 15, 12, 0, 0)
 
 function makeBackend(overrides = {}) {
-  const storage = overrides.storage || memoryStorage()
-  return createStaticBackend({
-    storageKey: 'preview-test-backend',
+  const storage = overrides.storage !== undefined ? overrides.storage : memoryStorage()
+  const download = overrides.download || (() => {})
+  return createStaticEngine({
+    backend,
+    config: {
+      storageKey: 'preview-test',
+      apiBase: '/api/plugins/hermes-subscriptions',
+      ...(overrides.config || {}),
+    },
+    dataset,
+    scenarios: SCENARIOS,
     storage,
-    nowFn: () => NOW,
-    ...overrides,
+    download,
+    now: overrides.now || (() => new Date(NOW.getTime())),
   })
 }
 
+test('scenarios dataset declares the four preview scenarios', () => {
+  assert.deepEqual(SCENARIOS, ['demo', 'frozen', 'calendar', 'empty'])
+  assert.equal(dataset.scenarios.demo.label, 'Demo data')
+  assert.equal(
+    dataset.scenarios.demo.description,
+    '11 subscriptions across periods, currencies and categories'
+  )
+  assert.equal(dataset.scenarios.frozen.label, 'Frozen & warnings')
+  assert.equal(
+    dataset.scenarios.frozen.description,
+    'Frozen entries, missing amounts and an incomplete conversion'
+  )
+  assert.equal(dataset.scenarios.calendar.label, 'Calendar conflicts & import')
+  assert.equal(
+    dataset.scenarios.calendar.description,
+    'Connected calendar with import review and open conflicts'
+  )
+  assert.equal(dataset.scenarios.empty.label, 'Empty / onboarding')
+  assert.equal(dataset.scenarios.empty.description, 'No subscriptions or credentials — exercise the wizard')
+  assert.equal(dataset.scenarios.demo.subscriptions.length, 11)
+  assert.equal(dataset.scenarios.frozen.subscriptions.length, 7)
+  assert.equal(dataset.scenarios.calendar.extends, 'demo')
+  assert.equal(dataset.scenarios.calendar.google.conflicts.length, 2)
+  assert.equal(dataset.scenarios.calendar.google.import_items.length, 3)
+  assert.equal(dataset.scenarios.empty.subscriptions.length, 0)
+})
+
 test('static backend seeds the demo scenario with a full overview', async () => {
   const api = makeBackend()
-  assert.deepEqual(api.state(), { scenario: 'demo' })
+  assert.deepEqual(await api.state(), { scenario: 'demo' })
 
   const health = await api.request('/health')
   assert.equal(health.version, '1.2.1')
@@ -115,19 +155,19 @@ test('static backend supports subscription, paid, freeze and config mutations', 
 test('static backend scenarios match the dev sandbox seeds', async () => {
   const api = makeBackend()
 
-  api.reset('frozen')
+  await api.reset('frozen')
   const frozen = await api.request('/overview')
   assert.ok(frozen.warnings.some((warning) => warning.code === 'missing_amount'))
   assert.ok(frozen.month.total.missing.includes('JPY'))
 
-  api.reset('empty')
+  await api.reset('empty')
   const empty = await api.request('/overview')
   assert.equal(empty.entries.length, 0)
   const emptyGoogle = await api.request('/integrations/google')
   assert.equal(emptyGoogle.connected, false)
   assert.equal(emptyGoogle.state, 'not_configured')
 
-  api.reset('calendar')
+  await api.reset('calendar')
   const google = await api.request('/integrations/google')
   assert.equal(google.connected, true)
   assert.equal(google.conflicts_count, 2)
@@ -166,7 +206,7 @@ test('static backend scenarios match the dev sandbox seeds', async () => {
 
 test('static backend simulates Google auth, sync and disconnect', async () => {
   const api = makeBackend()
-  api.reset('empty')
+  await api.reset('empty')
 
   await assert.rejects(
     api.request('/integrations/google/auth/start', { method: 'POST', body: {} }),
@@ -201,8 +241,28 @@ test('static backend simulates Google auth, sync and disconnect', async () => {
   const disconnected = await api.request('/integrations/google/disconnect', { method: 'POST', body: {} })
   assert.equal(disconnected.disconnected, true)
   assert.equal((await api.request('/integrations/google')).connected, false)
+})
 
-  api.dispose()
+test('static backend completes simulated Google auth and sync over time', async () => {
+  let current = new Date(2026, 11, 15, 12, 0, 0)
+  const api = makeBackend({ now: () => new Date(current.getTime()) })
+  await api.reset('empty')
+  await api.request('/integrations/google/client', {
+    method: 'POST',
+    body: { json: '{"installed":{"client_id":"demo-client"}}' },
+  })
+  await api.request('/integrations/google/auth/start', { method: 'POST', body: {} })
+  assert.equal((await api.request('/integrations/google/auth/status')).state, 'pending')
+  current = new Date(2026, 11, 15, 12, 0, 3)
+  assert.equal((await api.request('/integrations/google/auth/status')).state, 'ready')
+  assert.equal((await api.request('/integrations/google')).connected, true)
+
+  await api.request('/integrations/google/sync', { method: 'POST', body: {} })
+  current = new Date(2026, 11, 15, 12, 0, 10)
+  const finished = await api.request('/integrations/google/sync/status')
+  assert.equal(finished.running, false)
+  assert.equal(finished.phase, 'done')
+  assert.equal(finished.error, null)
 })
 
 test('static backend persists state and supports export', async () => {
@@ -218,19 +278,30 @@ test('static backend persists state and supports export', async () => {
     (await second.request('/subscriptions')).items.some((item) => item.id === 'sub-persist'),
     true
   )
-  second.reset('frozen')
+  await second.reset('frozen')
   const third = makeBackend({ storage })
-  assert.deepEqual(third.state(), { scenario: 'frozen' })
+  assert.deepEqual(await third.state(), { scenario: 'frozen' })
 
-  third.reset('demo')
-  const json = third.exportData('json')
-  const parsed = JSON.parse(json.body)
+  const downloads = []
+  const exporter = makeBackend({ storage, download: (payload) => downloads.push(payload) })
+  await exporter.reset('demo')
+  const jsonResult = await exporter.request('/export?format=json')
+  assert.equal(jsonResult, null)
+  assert.equal(downloads.length, 1)
+  assert.equal(downloads[0].contentType, 'application/json')
+  const parsed = JSON.parse(downloads[0].content)
   assert.equal(parsed.subscriptions.length, 11)
-  assert.match(json.filename, /^subscriptions-\d{4}-\d{2}-\d{2}\.json$/)
+  assert.match(downloads[0].filename, /^subscriptions-\d{4}-\d{2}-\d{2}\.json$/)
 
-  const csv = third.exportData('csv')
-  assert.match(csv.body, /^id,name,amount,currency/)
-  assert.match(csv.filename, /\.csv$/)
+  await exporter.request('/export?format=csv')
+  assert.equal(downloads.length, 2)
+  assert.match(downloads[1].content, /^id,name,amount,currency/)
+  assert.match(downloads[1].contentType, /^text\/csv/)
+  assert.match(downloads[1].filename, /\.csv$/)
+
+  await exporter.request('/export')
+  assert.equal(downloads.length, 3)
+  assert.match(downloads[2].filename, /\.json$/)
 })
 
 test('static backend reports structured errors', async () => {
@@ -246,5 +317,13 @@ test('static backend reports structured errors', async () => {
   await assert.rejects(
     api.request('/does-not-exist'),
     (error) => error.code === 'not_found' && error.status === 404
+  )
+  await assert.rejects(
+    api.request('/export?format=pdf'),
+    (error) => error.code === 'bad_request' && error.status === 400 && error.params.field === 'format'
+  )
+  await assert.rejects(
+    api.request('/config', { method: 'PUT', body: {} }),
+    (error) => error.code === 'bad_request'
   )
 })
