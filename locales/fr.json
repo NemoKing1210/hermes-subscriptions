@@ -110,7 +110,9 @@
     "frozen_set": "{name} est gelé.",
     "unfrozen_set": "{name} est dégelé.",
     "edit_hint": "Rien à modifier. Utilisez field=value, par exemple amount=20 currency=USD period=monthly day=15.",
-    "help": "Commandes :\n• list — tous les abonnements\n• add <nom> [montant] [devise] [période] [jour] — ajouter un abonnement\n• edit <nom> field=value — modifier des champs\n• delete <nom> — supprimer un abonnement\n• paid|unpaid <nom> [AAAA-MM] — marquer un mois comme payé\n• freeze|unfreeze <nom> [note=...] — suspendre ou reprendre\n• status — décompte, calendrier et état de synchronisation\n• upcoming [jours] — prochains prélèvements\n• month [AAAA-MM] — prélèvements d’un mois\n• sync — lancer la synchronisation du calendrier\n• lang <code> — langue des réponses du chat\n• <texte> — rechercher des abonnements"
+    "help": "Commandes :\n• list — tous les abonnements\n• add <nom> [montant] [devise] [période] [jour] — ajouter un abonnement\n• edit <nom> field=value — modifier des champs\n• delete <nom> — supprimer un abonnement\n• paid|unpaid <nom> [AAAA-MM] — marquer un mois comme payé\n• freeze|unfreeze <nom> [note=...] — suspendre ou reprendre\n• status — décompte, calendrier et état de synchronisation\n• upcoming [jours] — prochains prélèvements\n• month [AAAA-MM] — prélèvements d’un mois\n• sync — lancer la synchronisation du calendrier\n• lang <code> — langue des réponses du chat\n• <texte> — rechercher des abonnements",
+    "paid_bulk_set": "{count} abonnements marqués comme payés pour {month}.",
+    "unpaid_bulk_set": "{count} abonnements marqués comme non payés pour {month}."
   },
   "about_dataPath": "Dossier des données",
   "about_diagnosticsHint": "Diagnostic (sans secrets)",
@@ -467,5 +469,19 @@
   "telegram_nextRun": "Prochaine exécution",
   "telegram_never": "Jamais",
   "telegram_todayCount": "Rappels pour aujourd’hui : {count}",
-  "telegram_reminderHint": "Utilise les jours de rappel de chaque abonnement et le jour du débit ; les abonnements payés ou gelés sont ignorés."
+  "telegram_reminderHint": "Utilise les jours de rappel de chaque abonnement et le jour du débit ; les abonnements payés ou gelés sont ignorés.",
+  "historyTitle": "Mois passés",
+  "historyHint": "Prélèvements des 12 derniers mois",
+  "telegram_previewTitle": "Digest du jour",
+  "telegram_previewEmpty": "Rien à échéance aujourd’hui.",
+  "settings_import": "Importer un JSON",
+  "settings_importHint": "Fusionner ou restaurer des abonnements depuis un fichier JSON exporté",
+  "settings_importMerge": "Fusionner",
+  "settings_importReplace": "Remplacer",
+  "settings_importReplaceHint": "Remplacer supprime tous les abonnements actuels après avoir enregistré une sauvegarde.",
+  "settings_importPreview": "{count} entrées prêtes : {created} nouvelles, {updated} mises à jour",
+  "settings_importErrors": "{count} entrées en erreur",
+  "settings_importApply": "Appliquer l’import",
+  "settings_importDone": "Import appliqué",
+  "settings_importBackup": "Sauvegarde enregistrée sous {name}"
 }

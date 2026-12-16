@@ -251,3 +251,14 @@ def test_chat_add_uses_configured_default_remind_days(tmp_path, monkeypatch):
     service.chat_reply("add Configured", "en")
     entry = next(item for item in service.list_subscriptions() if item["name"] == "Configured")
     assert entry["remind_days"] == [5]
+
+
+def test_paid_bulk_marks_and_clears_all_matching_month(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch, default_entries())
+    paid = service.chat_reply("paid all 2026-12", "en")
+    assert "2" in paid and "2026-12" in paid
+    assert all("2026-12" in entry.get("paid_months", []) for entry in service.list_subscriptions())
+
+    unpaid = service.chat_reply("неоплачено всё 2026-12", "ru")
+    assert "2026-12" in unpaid
+    assert all("2026-12" not in entry.get("paid_months", []) for entry in service.list_subscriptions())

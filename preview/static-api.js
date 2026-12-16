@@ -779,10 +779,11 @@ function sumCharges(charges) {
 
 function buildOverview(
   entries,
-  { today, rates, base, daysHorizon = 30, monthsAhead = 12, now = utcIso(new Date()) } = {}
+  { today, rates, base, daysHorizon = 30, monthsAhead = 12, historyMonths = 0, now = utcIso(new Date()) } = {}
 ) {
   const horizonDays = Math.max(1, Math.min(Number(daysHorizon) || 30, 730))
   const months = Math.max(1, Math.min(Number(monthsAhead) || 12, 36))
+  const historyCount = Math.max(0, Math.min(Number(historyMonths) || 0, 36))
   const normalized = entries
     .filter((raw) => raw && typeof raw === 'object' && !Array.isArray(raw))
     .map((raw) => normalizeStoredSubscription(raw, { today, now }))
@@ -842,6 +843,29 @@ function buildOverview(
       month,
       label: `${pad(month)}.${year}`,
       is_current: index === 0,
+      charges,
+      by_currency: byCurrency,
+      paid_by_currency: paidMap,
+      unpaid_by_currency: unpaidMap,
+      total: baseTotal(byCurrency, base, rates),
+      paid_total: baseTotal(paidMap, base, rates),
+      unpaid_total: baseTotal(unpaidMap, base, rates),
+    })
+  }
+  const history = []
+  for (let offset = -historyCount; offset < 0; offset += 1) {
+    const [year, month] = shiftMonth(today.getFullYear(), today.getMonth() + 1, offset)
+    const start = new Date(year, month - 1, 1)
+    const end = new Date(year, month, 0)
+    const charges = chargesForEntries(active, start, end, today)
+    const byCurrency = sumCharges(charges)
+    const paidMap = sumCharges(charges.filter((charge) => charge.paid))
+    const unpaidMap = sumCharges(charges.filter((charge) => !charge.paid))
+    history.push({
+      year,
+      month,
+      label: `${pad(month)}.${year}`,
+      is_current: false,
       charges,
       by_currency: byCurrency,
       paid_by_currency: paidMap,
@@ -1025,6 +1049,7 @@ function buildOverview(
       total_all: totalAll,
     },
     timeline,
+    history,
     categories,
     rates,
     warnings,
@@ -1764,7 +1789,7 @@ export function createStaticBackend(options = {}) {
     }
   }
 
-  function overview(days = 30, months = 12) {
+  function overview(days = 30, months = 12, history = 12) {
     const config = state.config
     const base = resolveBaseCurrency(config.general.baseCurrency, state.clientLocale || 'en')
     const convertEnabled = Boolean(config.general.convert)
@@ -1777,6 +1802,7 @@ export function createStaticBackend(options = {}) {
       base,
       daysHorizon: Number(days) || 30,
       monthsAhead: Number(months) || 12,
+      historyMonths: Number(history) || 0,
       now: isoNow(),
     })
     data.generated_at = isoNow()
@@ -2344,7 +2370,8 @@ export function createStaticBackend(options = {}) {
       return { locale: state.clientLocale }
     }
     if (method === 'GET' && path === '/overview') {
-      return overview(Number(query.get('days') || 30), Number(query.get('months') || 12))
+      const history = query.has('history') ? Number(query.get('history')) : 12
+      return overview(Number(query.get('days') || 30), Number(query.get('months') || 12), history)
     }
     if (method === 'GET' && path === '/subscriptions') {
       return { items: clone(state.subscriptions) }

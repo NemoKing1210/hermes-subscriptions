@@ -23,6 +23,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   locale.
 - The server-side default reminder days from Settings now apply to new subscriptions created via
   chat, agent tools and the API, not only via the desktop editor.
+- JSON import with preview and `merge`/`replace` modes (`POST /import`, Data settings section), with
+  per-entry structured validation errors and an automatic backup before replacing.
+- Bulk paid marking in chat (`/subscriptions paid all [YYYY-MM]`) and the
+  `subscriptions_set_paid_bulk` agent tool.
+- Past-months history in the overview payload and desktop Year/Month views.
+- Today's Telegram digest preview in the overview status and Notifications settings.
+- Cross-process file locking for JSON persistence and rotating corrupt-file quarantine backups.
+- RTL direction support for Arabic in the page, settings shell and directive chip with logical CSS
+  properties.
+- CI Python coverage gate (80% minimum) and `pytest-cov` dev dependency.
 
 ### Fixed
 

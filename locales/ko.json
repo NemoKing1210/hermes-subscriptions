@@ -110,7 +110,9 @@
     "frozen_set": "{name}이(가) 동결되었습니다.",
     "unfrozen_set": "{name}의 동결이 해제되었습니다.",
     "edit_hint": "변경할 항목이 없습니다. field=value 형식으로 입력하세요. 예: amount=20 currency=USD period=monthly day=15.",
-    "help": "명령:\n• list — 모든 구독\n• add <이름> [금액] [통화] [주기] [일] — 구독 추가\n• edit <이름> field=value — 필드 변경\n• delete <이름> — 구독 삭제\n• paid|unpaid <이름> [YYYY-MM] — 월을 결제 완료로 표시\n• freeze|unfreeze <이름> [note=...] — 일시중지 또는 재개\n• status — 개수, 캘린더, 동기화 상태\n• upcoming [일] — 예정된 결제\n• month [YYYY-MM] — 월별 결제\n• sync — 캘린더 동기화 시작\n• lang <코드> — 채팅 응답 언어\n• <텍스트> — 구독 검색"
+    "help": "명령:\n• list — 모든 구독\n• add <이름> [금액] [통화] [주기] [일] — 구독 추가\n• edit <이름> field=value — 필드 변경\n• delete <이름> — 구독 삭제\n• paid|unpaid <이름> [YYYY-MM] — 월을 결제 완료로 표시\n• freeze|unfreeze <이름> [note=...] — 일시중지 또는 재개\n• status — 개수, 캘린더, 동기화 상태\n• upcoming [일] — 예정된 결제\n• month [YYYY-MM] — 월별 결제\n• sync — 캘린더 동기화 시작\n• lang <코드> — 채팅 응답 언어\n• <텍스트> — 구독 검색",
+    "paid_bulk_set": "{month}에 대해 {count}개 구독을 결제 완료로 표시했습니다.",
+    "unpaid_bulk_set": "{month}에 대해 {count}개 구독의 결제 완료 표시를 해제했습니다."
   },
   "about_dataPath": "데이터 폴더",
   "about_diagnosticsHint": "진단 정보(비밀 없음)",
@@ -467,5 +469,19 @@
   "telegram_nextRun": "다음 실행",
   "telegram_never": "없음",
   "telegram_todayCount": "오늘의 알림: {count}",
-  "telegram_reminderHint": "각 구독의 알림 일수와 결제일을 사용하며, 결제 완료 및 동결된 구독은 건너뜁니다."
+  "telegram_reminderHint": "각 구독의 알림 일수와 결제일을 사용하며, 결제 완료 및 동결된 구독은 건너뜁니다.",
+  "historyTitle": "지난 달",
+  "historyHint": "지난 12개월 결제",
+  "telegram_previewTitle": "오늘의 요약",
+  "telegram_previewEmpty": "오늘 예정된 알림이 없습니다.",
+  "settings_import": "JSON 가져오기",
+  "settings_importHint": "내보낸 JSON 파일에서 구독 병합 또는 복원",
+  "settings_importMerge": "병합",
+  "settings_importReplace": "교체",
+  "settings_importReplaceHint": "교체하면 백업을 저장한 후 현재 모든 구독이 제거됩니다.",
+  "settings_importPreview": "{count}개 항목 준비됨: 신규 {created}, 업데이트 {updated}",
+  "settings_importErrors": "{count}개 항목에 오류가 있습니다",
+  "settings_importApply": "가져오기 적용",
+  "settings_importDone": "가져오기가 적용되었습니다",
+  "settings_importBackup": "백업이 {name}(으)로 저장되었습니다"
 }

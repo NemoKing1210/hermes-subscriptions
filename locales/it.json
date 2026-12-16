@@ -110,7 +110,9 @@
     "frozen_set": "{name} è congelato.",
     "unfrozen_set": "{name} è scongelato.",
     "edit_hint": "Nulla da modificare. Usa field=value, ad esempio amount=20 currency=USD period=monthly day=15.",
-    "help": "Comandi:\n• list — tutte le sottoscrizioni\n• add <nome> [importo] [valuta] [periodo] [giorno] — aggiungi una sottoscrizione\n• edit <nome> field=value — modifica i campi\n• delete <nome> — elimina una sottoscrizione\n• paid|unpaid <nome> [AAAA-MM] — segna un mese come pagato\n• freeze|unfreeze <nome> [note=...] — sospendi o riprendi\n• status — conteggio, calendario e stato della sincronizzazione\n• upcoming [giorni] — prossimi addebiti\n• month [AAAA-MM] — addebiti di un mese\n• sync — avvia la sincronizzazione del calendario\n• lang <codice> — lingua delle risposte della chat\n• <testo> — cerca sottoscrizioni"
+    "help": "Comandi:\n• list — tutte le sottoscrizioni\n• add <nome> [importo] [valuta] [periodo] [giorno] — aggiungi una sottoscrizione\n• edit <nome> field=value — modifica i campi\n• delete <nome> — elimina una sottoscrizione\n• paid|unpaid <nome> [AAAA-MM] — segna un mese come pagato\n• freeze|unfreeze <nome> [note=...] — sospendi o riprendi\n• status — conteggio, calendario e stato della sincronizzazione\n• upcoming [giorni] — prossimi addebiti\n• month [AAAA-MM] — addebiti di un mese\n• sync — avvia la sincronizzazione del calendario\n• lang <codice> — lingua delle risposte della chat\n• <testo> — cerca sottoscrizioni",
+    "paid_bulk_set": "{count} abbonamenti segnati come pagati per {month}.",
+    "unpaid_bulk_set": "{count} abbonamenti segnati come non pagati per {month}."
   },
   "about_dataPath": "Cartella dei dati",
   "about_diagnosticsHint": "Diagnostica (senza segreti)",
@@ -467,5 +469,19 @@
   "telegram_nextRun": "Prossima esecuzione",
   "telegram_never": "Mai",
   "telegram_todayCount": "Promemoria per oggi: {count}",
-  "telegram_reminderHint": "Usa i giorni di promemoria di ogni abbonamento e il giorno dell’addebito; abbonamenti pagati o congelati vengono saltati."
+  "telegram_reminderHint": "Usa i giorni di promemoria di ogni abbonamento e il giorno dell’addebito; abbonamenti pagati o congelati vengono saltati.",
+  "historyTitle": "Mesi passati",
+  "historyHint": "Addebiti degli ultimi 12 mesi",
+  "telegram_previewTitle": "Riepilogo di oggi",
+  "telegram_previewEmpty": "Niente in scadenza oggi.",
+  "settings_import": "Importa JSON",
+  "settings_importHint": "Unisci o ripristina abbonamenti da un file JSON esportato",
+  "settings_importMerge": "Unisci",
+  "settings_importReplace": "Sostituisci",
+  "settings_importReplaceHint": "Sostituisci rimuove tutti gli abbonamenti attuali dopo aver salvato un backup.",
+  "settings_importPreview": "{count} voci pronte: {created} nuove, {updated} aggiornate",
+  "settings_importErrors": "{count} voci con errori",
+  "settings_importApply": "Applica importazione",
+  "settings_importDone": "Importazione applicata",
+  "settings_importBackup": "Backup salvato come {name}"
 }

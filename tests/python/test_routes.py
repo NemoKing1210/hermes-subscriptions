@@ -131,3 +131,44 @@ def test_overview_cache_export_diagnostics_routes(tmp_path, monkeypatch):
     diagnostics = client.get("/diagnostics")
     assert diagnostics.status_code == 200
     assert diagnostics.json()["version"] == "1.1.0"
+
+
+def test_overview_history_and_import_routes(tmp_path, monkeypatch):
+    client, service = make_client(tmp_path, monkeypatch)
+    service.save_subscription(monthly())
+    overview = client.get("/overview?days=30&months=12&history=2")
+    assert overview.status_code == 200
+    data = overview.json()
+    assert [month["label"] for month in data["history"]] == ["10.2026", "11.2026"]
+    empty_history = client.get("/overview?history=0").json()
+    assert empty_history["history"] == []
+
+
+def test_import_route_preview_and_apply(tmp_path, monkeypatch):
+    client, service = make_client(tmp_path, monkeypatch)
+    service.save_subscription(monthly())
+    payload = {
+        "data": {
+            "subscriptions": [
+                {"name": "Streaming", "amount": 12, "currency": "USD", "period": "monthly", "day": 15},
+                {"name": "Extra", "amount": 4, "currency": "USD", "period": "monthly", "day": 2},
+            ]
+        },
+        "mode": "merge",
+        "preview": True,
+    }
+    preview = client.post("/import", json=payload)
+    assert preview.status_code == 200
+    assert preview.json()["ok"] is True and preview.json()["applied"] is False
+    assert preview.json()["counts"] == {"created": 1, "updated": 1, "skipped": 0}
+    assert len(service.list_subscriptions()) == 1
+
+    payload["preview"] = False
+    applied = client.post("/import", json=payload)
+    assert applied.status_code == 200
+    assert applied.json()["applied"] is True
+    assert sorted(entry["name"] for entry in service.list_subscriptions()) == ["Extra", "Streaming"]
+
+    bad = client.post("/import", json={"data": "{broken"})
+    assert bad.status_code == 400
+    assert bad.json()["code"] == "bad_request"

@@ -25,6 +25,7 @@ def test_plugin_manifest_fields():
         "subscriptions_update",
         "subscriptions_delete",
         "subscriptions_set_paid",
+        "subscriptions_set_paid_bulk",
         "subscriptions_set_frozen",
     ]
 

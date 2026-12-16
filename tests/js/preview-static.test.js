@@ -39,6 +39,7 @@ test('static backend seeds the demo scenario with a full overview', async () => 
   assert.equal(overview.base_currency, 'USD')
   assert.equal(overview.entries.length, 11)
   assert.equal(overview.timeline.length, 12)
+  assert.equal(overview.history.length, 12)
   assert.equal(overview.month.year, 2026)
   assert.equal(overview.month.month, 12)
   assert.ok(overview.month.charges.length > 0)

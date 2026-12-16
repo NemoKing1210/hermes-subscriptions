@@ -202,3 +202,143 @@ def test_csv_export_escapes_spreadsheet_formulas(tmp_path, monkeypatch):
     assert row[1].startswith("'=")
     assert row[10].startswith("'+")
     assert row[11].startswith("'@")
+
+
+def test_overview_includes_past_history(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch, [monthly()])
+    service.update_config({"general": {"convert": False}})
+    data = service.overview(days=30, months=12, history=2)
+    assert [month["label"] for month in data["history"]] == ["10.2026", "11.2026"]
+    assert data["history"][-1]["by_currency"] == {"USD": 10}
+
+
+def test_import_preview_and_merge_json(tmp_path, monkeypatch):
+    service = make_service(
+        tmp_path,
+        monkeypatch,
+        [monthly(id="sub-1", name="Streaming"), monthly(id="sub-2", name="Cloud", amount=5)],
+    )
+    imported = {
+        "subscriptions": [
+            {
+                "id": "sub-1",
+                "name": "Streaming",
+                "amount": 15,
+                "currency": "USD",
+                "period": "monthly",
+                "day": 15,
+                "remind_days": [2],
+            },
+            {"name": "Cloud", "amount": 7, "currency": "USD", "period": "monthly", "day": 20},
+            {
+                "id": "sub-3",
+                "name": "New One",
+                "amount": 3,
+                "currency": "EUR",
+                "period": "yearly",
+                "day": 5,
+                "month": 4,
+            },
+        ]
+    }
+    preview = service.import_data({"data": json.dumps(imported), "mode": "merge", "preview": True})
+    assert preview["ok"] is True
+    assert preview["applied"] is False
+    assert preview["preview"] is True
+    assert preview["counts"] == {"created": 1, "updated": 2, "skipped": 0}
+    assert [item["action"] for item in preview["changes"]] == ["update", "update", "create"]
+    assert {entry["id"]: entry["amount"] for entry in service.list_subscriptions()} == {
+        "sub-1": 10,
+        "sub-2": 5,
+    }
+
+    applied = service.import_data({"data": imported, "mode": "merge"})
+    assert applied["ok"] is True
+    assert applied["applied"] is True
+    entries = {entry["name"]: entry for entry in service.list_subscriptions()}
+    assert entries["Streaming"]["id"] == "sub-1"
+    assert entries["Streaming"]["amount"] == 15
+    assert entries["Streaming"]["remind_days"] == [2]
+    assert entries["Cloud"]["id"] == "sub-2"
+    assert entries["Cloud"]["amount"] == 7
+    assert entries["New One"]["id"] == "sub-3"
+    assert entries["New One"]["period"] == "yearly"
+    assert not list((tmp_path / "data").glob("subscriptions.backup-*.json"))
+
+
+def test_import_replace_replaces_all_and_creates_backup(tmp_path, monkeypatch):
+    service = make_service(
+        tmp_path, monkeypatch, [monthly(id="sub-1", name="Streaming"), monthly(id="sub-2", name="Cloud")]
+    )
+    incoming = [
+        {
+            "name": "Only",
+            "amount": 9,
+            "currency": "USD",
+            "period": "monthly",
+            "day": 1,
+            "created_at": "2025-01-02T03:04:05Z",
+            "updated_at": "2025-02-03T04:05:06Z",
+            "revision": 4,
+        }
+    ]
+    result = service.import_data({"data": incoming, "mode": "replace"})
+    assert result["ok"] is True and result["applied"] is True
+    assert result["counts"] == {"created": 1, "updated": 0, "skipped": 0}
+    backup_name = result["backup"]
+    assert backup_name.startswith("subscriptions.backup-") and backup_name.endswith(".json")
+    backup = json.loads((tmp_path / "data" / backup_name).read_text(encoding="utf-8"))
+    assert [entry["name"] for entry in backup["subscriptions"]] == ["Streaming", "Cloud"]
+
+    entries = service.list_subscriptions()
+    assert [entry["name"] for entry in entries] == ["Only"]
+    assert entries[0]["created_at"] == "2025-01-02T03:04:05Z"
+    assert entries[0]["updated_at"] == "2025-02-03T04:05:06Z"
+    assert entries[0]["revision"] == 4
+
+
+def test_import_reports_structured_errors_and_rejects_invalid_payloads(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch, [monthly(id="sub-1", name="Streaming")])
+    payload = {
+        "subscriptions": [
+            {"name": "Good", "amount": 1, "currency": "USD", "period": "monthly", "day": 1},
+            {"name": "", "amount": 1},
+            {"name": "BadAmount", "amount": "nope", "currency": "USD", "period": "monthly", "day": 1},
+        ]
+    }
+    preview = service.import_data({"data": payload, "mode": "merge", "preview": True})
+    assert preview["ok"] is False
+    assert preview["applied"] is False
+    assert preview["counts"] == {"created": 1, "updated": 0, "skipped": 2}
+    errors = {item["index"]: item for item in preview["errors"]}
+    assert errors[1]["code"] == "invalid_name"
+    assert errors[2]["code"] == "invalid_amount"
+    applied = service.import_data({"data": payload, "mode": "merge"})
+    assert applied["ok"] is False and applied["applied"] is False
+    assert [entry["name"] for entry in service.list_subscriptions()] == ["Streaming"]
+
+    for bad in ({"data": "{not json"}, {"data": 5}, {"data": {"subscriptions": "nope"}}):
+        with pytest.raises(PluginError) as caught:
+            service.import_data(bad)
+        assert caught.value.code == "bad_request"
+        assert caught.value.params["field"] == "data"
+    with pytest.raises(PluginError) as bad_mode:
+        service.import_data({"data": [], "mode": "wipe"})
+    assert bad_mode.value.code == "bad_request"
+    assert bad_mode.value.params["field"] == "mode"
+    with pytest.raises(PluginError) as bad_preview:
+        service.import_data({"data": [], "preview": "yes"})
+    assert bad_preview.value.code == "bad_request"
+    assert bad_preview.value.params["field"] == "preview"
+
+
+def test_import_rejects_duplicate_names_on_replace(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch)
+    duplicate = [
+        {"name": "Same", "amount": 1, "currency": "USD", "period": "monthly", "day": 1},
+        {"name": "same", "amount": 2, "currency": "USD", "period": "monthly", "day": 2},
+    ]
+    result = service.import_data({"data": duplicate, "mode": "replace"})
+    assert result["ok"] is False
+    assert result["errors"][0]["code"] == "subscription_exists"
+    assert service.list_subscriptions() == []

@@ -12,7 +12,7 @@ Hermes process
 │       └── hermes_subscriptions/   → stdlib-only domain package
 │           ├── paths.py            data locations (plugin_data_dir, config/state paths)
 │           ├── errors.py           PluginError + structured codes
-│           ├── storage.py          atomic JSON + JsonStore + quarantine
+│           ├── storage.py          atomic JSON, cross-process locks, JsonStore + quarantine
 │           ├── constants.py        periods, sync fields, policy enums
 │           ├── models.py           validation, normalization, snapshots, signatures
 │           ├── schedule.py         next_charge, charges_between, per_year, is_paid
@@ -21,7 +21,8 @@ Hermes process
 │           ├── money.py            currency codes, rates, base conversion
 │           ├── currency.py         base currency + open.er-api.com cache
 │           ├── http.py             urllib client with limits
-│           ├── overview.py         totals, timeline, categories, insights
+│           ├── overview.py         totals, forward timeline, past history, categories, insights
+│           ├── importer.py         JSON import parsing and merge/replace planning
 │           ├── actions.py          shared resolve/create/update/delete/paid/frozen helpers
 │           ├── agent_tools.py      Hermes agent tool schemas, handlers and registration
 │           ├── chat.py             localized /subscriptions replies and subcommands
@@ -93,9 +94,10 @@ See [CALENDAR.md](CALENDAR.md) for markers, merge rules and OAuth.
 
 `chat.py` renders the localized `/subscriptions` command: read-only views (`status`, `upcoming`,
 `month`, search, `help`) plus write subcommands (`list`, `add`, `edit`, `delete`, `paid`/`unpaid`,
-`freeze`/`unfreeze`) with positional/key=value parsing, quoting and RU/EN aliases. `agent_tools.py`
-registers seven tools in the `subscriptions` toolset through `ctx.register_tool()` (declared in
-`plugin.yaml` as `provides_tools`): list, overview, add, update, delete, set paid and set frozen.
+`freeze`/`unfreeze`, plus `paid all`/`unpaid all` for a month) with positional/key=value parsing,
+quoting and RU/EN aliases. `agent_tools.py` registers eight tools in the `subscriptions` toolset
+through `ctx.register_tool()` (declared in `plugin.yaml` as `provides_tools`): list, overview, add,
+update, delete, set paid, bulk set paid and set frozen.
 Handlers accept `(args, **kwargs)` and always return JSON strings, never raising; failures carry a
 structured `code`, `params` and localized `message`.
 
@@ -108,7 +110,8 @@ through `Service` so atomic persistence and Google Calendar sync debounce stay c
 
 `notifications.py` computes a deterministic digest for a date from the stored subscriptions
 (per-subscription `remind_days` plus the charge day; paid and frozen entries are skipped) and formats
-it through the plugin locale catalogs. `telegram.py` writes a small shim under
+it through the plugin locale catalogs; `telegram_status` exposes the same digest as a live preview.
+`telegram.py` writes a small shim under
 `$HERMES_HOME/scripts/` and creates/updates a Hermes cron job named `hermes-subscriptions-telegram`
 with `no_agent=True`, `deliver` set to `telegram` (home channel) or an explicit `telegram:<chat_id>`,
 and a daily schedule from the configured `HH:MM`. Hermes' gateway scheduler runs the script and
@@ -123,6 +126,8 @@ Everything lives under `plugin_data_dir("hermes-subscriptions")` (or `$HERMES_HO
 | File | Contents |
 | --- | --- |
 | `subscriptions.json` | `{version: 1, subscriptions: [...]}` — source of truth |
+| `subscriptions.backup-*.json` | Snapshot written before a replace import |
+| `*.lock` | Cross-process lock files next to mutable JSON documents |
 | `config.json` | Versioned general settings, normalized on read |
 | `state.json` | Client/chat locale, sync worker status |
 | `integrations/google/credentials.json` | OAuth client + tokens (owner-only permissions, never exposed) |
@@ -131,9 +136,11 @@ Everything lives under `plugin_data_dir("hermes-subscriptions")` (or `$HERMES_HO
 | `cache/rates.json` | Exchange-rate cache (12 h TTL, keyed by base currency) |
 | `$HERMES_HOME/scripts/hermes-subscriptions-reminders.py` | Generated cron shim that calls `notifications_cli` (managed by the plugin) |
 
-Writes go through `write_json_atomic` (temp file + fsync + `os.replace`). Reads tolerate missing,
-truncated or older-schema files; corrupt documents are quarantined as `*.corrupt` and defaults are
-returned.
+Writes go through `write_json_atomic` (unique temp file + fsync + `os.replace`) guarded by
+reentrant thread and cross-process file locks; read-modify-write store operations hold the same lock.
+Reads tolerate missing, truncated or older-schema files; corrupt documents are quarantined as
+`*.corrupt` (rotated to at most `MAX_QUARANTINE_COPIES` backups) and defaults are returned.
+CSV export prefixes text cells that start with a spreadsheet formula character with `'`.
 
 ## Desktop registration
 

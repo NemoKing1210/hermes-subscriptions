@@ -9,7 +9,7 @@ from collections.abc import Callable
 from . import actions, i18n
 from .constants import PERIODS
 from .errors import PluginError, error
-from .schedule import next_charge
+from .schedule import month_key, next_charge
 
 logger = logging.getLogger(__name__)
 
@@ -201,6 +201,27 @@ TOOL_SCHEMAS: tuple[dict, ...] = (
         },
     },
     {
+        "name": "subscriptions_set_paid_bulk",
+        "description": (
+            "Mark every subscription that charges in a month as paid or unpaid. Defaults to the "
+            "current month and paid=true. Returns the touched count and affected subscriptions."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "month": {
+                    "type": "string",
+                    "description": "Month in YYYY-MM format. Defaults to the current month.",
+                },
+                "paid": {
+                    "type": "boolean",
+                    "description": "True to mark paid, false to clear the paid mark. Default true.",
+                },
+            },
+            "required": [],
+        },
+    },
+    {
         "name": "subscriptions_set_frozen",
         "description": (
             "Freeze (pause) or unfreeze a subscription. Frozen subscriptions are excluded from "
@@ -388,6 +409,25 @@ def build_handlers(service_factory: Callable[[], object] | None = None) -> dict[
                     paid = _bool_arg(payload, "paid", True)
                     updated = actions.set_paid(service, query, month, paid)
                     return _dump({"ok": True, "subscription": _row(updated, today)})
+
+                if name == "subscriptions_set_paid_bulk":
+                    raw_month = str(payload.get("month") or "").strip()
+                    paid = _bool_arg(payload, "paid", True)
+                    touched = service.set_paid_bulk(raw_month, paid)
+                    raw_target = raw_month[:7] if raw_month else ""
+                    target = month_key(today) if raw_target in ("", "current") else raw_target
+                    names = {entry.get("id"): entry.get("name") for entry in service.list_subscriptions()}
+                    return _dump(
+                        {
+                            "ok": True,
+                            "month": target,
+                            "paid": paid,
+                            "touched": len(touched),
+                            "subscriptions": [
+                                {"id": sub_id, "name": names.get(sub_id, "")} for sub_id in touched
+                            ],
+                        }
+                    )
 
                 if name == "subscriptions_set_frozen":
                     query = str(payload.get("subscription") or "").strip()

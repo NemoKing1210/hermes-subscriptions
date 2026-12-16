@@ -15,6 +15,15 @@ import zhHant from '../../locales/zh-hant.json' with { type: 'json' }
 
 export const BUNDLES = { ar, de, en, es, fr, it, ja, ko, pt, ru, tr, uk, zh, 'zh-hant': zhHant }
 
+export function isRtlLocale(locale) {
+  const code = String(locale || '')
+    .trim()
+    .toLowerCase()
+    .replace('_', '-')
+    .split('-')[0]
+  return ['ar', 'he', 'fa', 'ur'].includes(code)
+}
+
 const PLACEHOLDER = /\{(\w+)\}/g
 
 export function format(template, params = {}) {

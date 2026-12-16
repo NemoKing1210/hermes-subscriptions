@@ -92,3 +92,60 @@ test('upcoming horizon options cover settings horizon values', async () => {
     assert.ok(HORIZONS.includes(value), String(value))
   }
 })
+
+test('history views combine past months with future timeline', () => {
+  const app = read('pages/App.js')
+  assert.match(app, /history:\s*12/)
+  const month = read('pages/MonthView.js')
+  assert.match(month, /data\.history/)
+  const year = read('pages/YearView.js')
+  assert.match(year, /data\.history/)
+  assert.match(year, /historyTitle/)
+  assert.match(year, /historyHint/)
+})
+
+test('notifications section renders the today digest preview', () => {
+  const section = read('pages/settings/NotificationsSection.js')
+  assert.match(section, /data\?\.preview/)
+  assert.match(section, /telegram_previewTitle/)
+  assert.match(section, /telegram_previewEmpty/)
+  assert.match(section, /hs-digest/)
+})
+
+test('data section supports JSON import with preview and modes', () => {
+  const section = read('pages/settings/DataSection.js')
+  assert.match(section, /importData/)
+  assert.match(section, /settings_import/)
+  assert.match(section, /SegmentedControl/)
+  assert.match(section, /settings_importMerge/)
+  assert.match(section, /settings_importReplace/)
+  assert.match(section, /type:\s*'file'/)
+})
+
+test('api client exposes importData', async () => {
+  const { createApi } = await import('../../desktop/src/api.js')
+  const calls = []
+  const api = createApi((path, opts) => {
+    calls.push([path, opts])
+    return Promise.resolve({ ok: true })
+  })
+  await api.importData({ data: [], mode: 'merge', preview: true })
+  assert.equal(calls[0][0], '/import')
+  assert.equal(calls[0][1].method, 'POST')
+  assert.deepEqual(calls[0][1].body, { data: [], mode: 'merge', preview: true })
+})
+
+test('RTL locales set dir and plugin styles use logical properties', () => {
+  const app = read('pages/App.js')
+  assert.match(app, /isRtlLocale/)
+  assert.match(app, /dir:/)
+  const settings = read('pages/SettingsPage.js')
+  assert.match(settings, /isRtlLocale/)
+  assert.match(settings, /dir:/)
+  const index = read('index.js')
+  assert.match(index, /isRtlLocale/)
+  const css = read('styles.css')
+  assert.doesNotMatch(css, /margin-left\s*:|margin-right\s*:|padding-left\s*:|padding-right\s*:/)
+  assert.doesNotMatch(css, /border-left\s*:|border-right\s*:/)
+  assert.doesNotMatch(css, /text-align:\s*(?:left|right)\b/)
+})

@@ -110,7 +110,9 @@
     "frozen_set": "تم تجميد {name}.",
     "unfrozen_set": "تم إلغاء تجميد {name}.",
     "edit_hint": "لا يوجد شيء للتغيير. استخدم field=value، مثل amount=20 currency=USD period=monthly day=15.",
-    "help": "الأوامر:\n• list — كل الاشتراكات\n• add <الاسم> [المبلغ] [العملة] [الفترة] [اليوم] — إضافة اشتراك\n• edit <الاسم> field=value — تعديل الحقول\n• delete <الاسم> — حذف اشتراك\n• paid|unpaid <الاسم> [YYYY-MM] — تعليم شهر كمدفوع\n• freeze|unfreeze <الاسم> [note=...] — إيقاف مؤقت أو استئناف\n• status — العدد والتقويم وحالة المزامنة\n• upcoming [أيام] — الرسوم القادمة\n• month [YYYY-MM] — رسوم شهر\n• sync — بدء مزامنة التقويم\n• lang <الرمز> — لغة ردود المحادثة\n• <نص> — البحث في الاشتراكات"
+    "help": "الأوامر:\n• list — كل الاشتراكات\n• add <الاسم> [المبلغ] [العملة] [الفترة] [اليوم] — إضافة اشتراك\n• edit <الاسم> field=value — تعديل الحقول\n• delete <الاسم> — حذف اشتراك\n• paid|unpaid <الاسم> [YYYY-MM] — تعليم شهر كمدفوع\n• freeze|unfreeze <الاسم> [note=...] — إيقاف مؤقت أو استئناف\n• status — العدد والتقويم وحالة المزامنة\n• upcoming [أيام] — الرسوم القادمة\n• month [YYYY-MM] — رسوم شهر\n• sync — بدء مزامنة التقويم\n• lang <الرمز> — لغة ردود المحادثة\n• <نص> — البحث في الاشتراكات",
+    "paid_bulk_set": "تم تعليم {count} اشتراكات كمدفوعة لشهر {month}.",
+    "unpaid_bulk_set": "تم إلغاء تعليم {count} اشتراكات كمدفوعة لشهر {month}."
   },
   "about_dataPath": "مجلد البيانات",
   "about_diagnosticsHint": "التشخيص (بدون أسرار)",
@@ -467,5 +469,19 @@
   "telegram_nextRun": "التشغيل التالي",
   "telegram_never": "أبدًا",
   "telegram_todayCount": "التذكيرات اليوم: {count}",
-  "telegram_reminderHint": "يستخدم أيام التذكير لكل اشتراك ويوم الخصم؛ يتم تخطي الاشتراكات المدفوعة والمجمّدة."
+  "telegram_reminderHint": "يستخدم أيام التذكير لكل اشتراك ويوم الخصم؛ يتم تخطي الاشتراكات المدفوعة والمجمّدة.",
+  "historyTitle": "الأشهر الماضية",
+  "historyHint": "الرسوم خلال آخر 12 شهرًا",
+  "telegram_previewTitle": "ملخص اليوم",
+  "telegram_previewEmpty": "لا توجد تذكيرات مستحقة اليوم.",
+  "settings_import": "استيراد JSON",
+  "settings_importHint": "دمج أو استعادة الاشتراكات من ملف JSON مُصدَّر",
+  "settings_importMerge": "دمج",
+  "settings_importReplace": "استبدال",
+  "settings_importReplaceHint": "الاستبدال يزيل جميع الاشتراكات الحالية بعد حفظ نسخة احتياطية.",
+  "settings_importPreview": "{count} إدخالات جاهزة: {created} جديدة، {updated} محدثة",
+  "settings_importErrors": "{count} إدخالات بها أخطاء",
+  "settings_importApply": "تطبيق الاستيراد",
+  "settings_importDone": "تم تطبيق الاستيراد",
+  "settings_importBackup": "تم حفظ النسخة الاحتياطية باسم {name}"
 }

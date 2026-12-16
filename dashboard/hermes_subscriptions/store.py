@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 from . import config as config_module
+from . import importer
 from .constants import STORE_VERSION
 from .errors import error
 from .models import (
@@ -18,7 +19,7 @@ from .models import (
     utc_now,
 )
 from .schedule import charges_between, month_key
-from .storage import JsonStore
+from .storage import JsonStore, file_lock, write_json_atomic
 
 
 def _resolve_month(raw, today: date | None = None) -> str:
@@ -79,7 +80,7 @@ class SubscriptionStore:
     # -- subscriptions ------------------------------------------------------
 
     def load_subscriptions(self) -> list[dict]:
-        with self._lock:
+        with self._lock, file_lock(self.subscriptions_store.path):
             raw = self.subscriptions_store.read(None)
             if raw is None:
                 if self.subscriptions_store.last_error:
@@ -131,12 +132,12 @@ class SubscriptionStore:
             return entries
 
     def save_subscriptions(self, entries: list[dict]) -> None:
-        with self._lock:
+        with self._lock, file_lock(self.subscriptions_store.path):
             self.subscriptions_store.write({"version": STORE_VERSION, "subscriptions": list(entries)})
             self.last_load_error = None
 
     def get_subscription(self, sub_id: str) -> dict:
-        with self._lock:
+        with self._lock, file_lock(self.subscriptions_store.path):
             for entry in self.load_subscriptions():
                 if entry["id"] == sub_id:
                     return entry
@@ -145,7 +146,7 @@ class SubscriptionStore:
     def upsert_subscription(self, payload: dict) -> tuple[str, dict]:
         if not isinstance(payload, dict):
             raise error("bad_request", status=400)
-        with self._lock:
+        with self._lock, file_lock(self.subscriptions_store.path):
             entries = self.load_subscriptions()
             existing_index = None
             existing = None
@@ -175,7 +176,7 @@ class SubscriptionStore:
             return action, entry
 
     def delete_subscription(self, sub_id: str) -> dict:
-        with self._lock:
+        with self._lock, file_lock(self.subscriptions_store.path):
             entries = self.load_subscriptions()
             for index, entry in enumerate(entries):
                 if entry["id"] == sub_id:
@@ -193,7 +194,7 @@ class SubscriptionStore:
         today: date,
     ) -> dict[str, dict]:
         """Apply sync patches/deletes under the store lock without clobbering concurrent edits."""
-        with self._lock:
+        with self._lock, file_lock(self.subscriptions_store.path):
             entries = self.load_subscriptions()
             by_id = {entry["id"]: entry for entry in entries}
             order = [entry["id"] for entry in entries]
@@ -217,7 +218,7 @@ class SubscriptionStore:
     # -- paid / frozen ------------------------------------------------------
 
     def set_paid(self, sub_id: str, month: str, paid: bool, today: date | None = None) -> dict:
-        with self._lock:
+        with self._lock, file_lock(self.subscriptions_store.path):
             target = _resolve_month(month, today)
             entries = self.load_subscriptions()
             for index, entry in enumerate(entries):
@@ -230,7 +231,7 @@ class SubscriptionStore:
         raise error("subscription_not_found", status=404, id=sub_id)
 
     def set_paid_bulk(self, month: str, paid: bool, today: date | None = None) -> list[str]:
-        with self._lock:
+        with self._lock, file_lock(self.subscriptions_store.path):
             target = _resolve_month(month, today)
             year, number = int(target[:4]), int(target[5:7])
             start = date(year, number, 1)
@@ -255,7 +256,7 @@ class SubscriptionStore:
         note: str | None = None,
         today: date | None = None,
     ) -> dict:
-        with self._lock:
+        with self._lock, file_lock(self.subscriptions_store.path):
             today = today or date.today()
             entries = self.load_subscriptions()
             for index, entry in enumerate(entries):
@@ -282,18 +283,53 @@ class SubscriptionStore:
                 return entry
         raise error("subscription_not_found", status=404, id=sub_id)
 
+    def import_subscriptions(
+        self,
+        raw_items: list,
+        *,
+        mode: str,
+        now: str,
+        today: date,
+        preview: bool = False,
+        backup_path: Path | None = None,
+    ) -> dict:
+        with self._lock, file_lock(self.subscriptions_store.path):
+            existing = self.load_subscriptions()
+            plan = importer.plan_import(existing, raw_items, mode=mode, now=now, today=today)
+            result = {
+                "mode": mode,
+                "preview": preview,
+                "ok": not plan["errors"],
+                "applied": False,
+                "backup": None,
+                "counts": plan["counts"],
+                "changes": plan["changes"],
+                "errors": plan["errors"],
+            }
+            if plan["errors"] or preview:
+                return result
+            if backup_path is not None:
+                write_json_atomic(
+                    backup_path,
+                    {"version": STORE_VERSION, "exported_at": now, "subscriptions": existing},
+                )
+                result["backup"] = backup_path.name
+            self.save_subscriptions(plan["entries"])
+            result["applied"] = True
+            return result
+
     # -- config / state -----------------------------------------------------
 
     def load_config(self) -> dict:
-        with self._lock:
+        with self._lock, file_lock(self.config_store.path):
             return config_module.load_config(self.data_dir / "config.json")
 
     def update_config(self, patch: dict) -> dict:
-        with self._lock:
+        with self._lock, file_lock(self.config_store.path):
             return config_module.save_config(self.data_dir / "config.json", patch)
 
     def load_state(self) -> dict:
-        with self._lock:
+        with self._lock, file_lock(self.state_store.path):
             raw = self.state_store.read({})
             if self.state_store.last_error:
                 self._quarantine(self.state_store)
@@ -302,13 +338,13 @@ class SubscriptionStore:
             return raw if isinstance(raw, dict) else {}
 
     def save_state(self, state: dict) -> None:
-        with self._lock:
+        with self._lock, file_lock(self.state_store.path):
             self.state_store.write(state)
 
     def update_state(self, patch: dict) -> dict:
         if not isinstance(patch, dict):
             raise error("bad_request", status=400)
-        with self._lock:
+        with self._lock, file_lock(self.state_store.path):
             state_file = self.data_dir / "state.json"
             store = JsonStore(state_file)
             raw = store.read({})

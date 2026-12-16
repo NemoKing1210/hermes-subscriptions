@@ -17,4 +17,5 @@ provides_tools:
   - subscriptions_update
   - subscriptions_delete
   - subscriptions_set_paid
+  - subscriptions_set_paid_bulk
   - subscriptions_set_frozen

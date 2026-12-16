@@ -37,18 +37,22 @@ include `bad_request`, `subscription_not_found`, `not_found`, `invalid_name`, `i
 | `GET` | `/config` | — | normalized config (`general`, `notifications.telegram`) |
 | `PUT` | `/config` | `{"patch": {...}}` | config after merge |
 | `POST` | `/client-locale` | `{"locale": "ru"}` | `{locale}` |
-| `GET` | `/overview` | `days=30&months=12` | entries, month, horizon, yearly, timeline, categories, insights, frozen, warnings, rates metadata, integration summary |
+| `GET` | `/overview` | `days=30&months=12&history=12` | entries, month, horizon, yearly, timeline, history (past months), categories, insights, frozen, warnings, rates metadata, integration summary |
 | `GET` | `/subscriptions` | — | `{items: [...]}` |
 | `POST` | `/subscriptions` | subscription fields (+ optional `id`) | `{ok, entry}` |
 | `DELETE` | `/subscriptions/{id}` | `confirm=true` | `{ok, removed}`; missing confirm → 400 |
 | `POST` | `/subscriptions/{id}/freeze` | `{frozen, note?}` | `{ok, entry}` |
 | `POST` | `/paid` | `{id, month, paid}` | `{ok, entry}` |
 | `POST` | `/paid/bulk` | `{month, paid}` | `{ok, touched}` |
+| `POST` | `/import` | `{"data": <exported JSON or list>, "mode": "merge"\|"replace", "preview"?: bool}` | `{ok, applied, backup, counts: {created, updated, skipped}, changes, errors}` |
 | `POST` | `/cache/clear` | `{"kind": "rates"}` | `{cleared: ["rates"]}` |
 | `GET` | `/export` | `format=json\|csv` | file download with `Content-Disposition`; text cells that begin with a spreadsheet formula character are prefixed with `'` in CSV |
 | `GET` | `/diagnostics` | — | paths, versions, sizes, last sync, no secrets |
 
-`month` accepts `current`, empty, or `YYYY-MM`. `days` is clamped (1..730) and `months` (1..36).
+`month` accepts `current`, empty, or `YYYY-MM`. `days` is clamped (1..730), `months` (1..36) and
+`history` (0..36). Import matches existing entries by id first and then by case-insensitive exact
+name; preview never writes, any per-entry error blocks apply, and a replace import writes
+`subscriptions.backup-YYYYMMDD-HHMMSS.json` before replacing the store.
 Amounts in overview converted totals are objects `{value, complete, missing}`; per-currency maps are
 keyed by ISO 4217 code. "Today" for overview, chat, paid/frozen defaults and reminders follows the
 Hermes timezone (`hermes_time` when available), matching the Telegram reminder digest.
@@ -57,14 +61,15 @@ Hermes timezone (`hermes_time` when available), matching the Telegram reminder d
 
 | Method | Path | Body / query | Returns |
 | --- | --- | --- | --- |
-| `GET` | `/integrations/telegram` | — | `{provider, available, enabled, time, target, today_count, job, targets, gateway, script}` |
+| `GET` | `/integrations/telegram` | — | `{provider, available, enabled, time, target, today_count, preview, job, targets, gateway, script}` |
 | `POST` | `/integrations/telegram` | `{enabled?, time?, target?}` | status after syncing the Hermes cron job |
 | `POST` | `/integrations/telegram/test` | — | `{ok: true}` after sending a localized test message |
 
 `time` is `HH:MM` (24-hour) and `target` is `telegram` (Hermes home channel) or
 `telegram:<chat_id>[:<thread>]`. Enabling creates or updates the no-agent Hermes cron job and the
 generated script shim; disabling removes them. Errors use `invalid_time`, `invalid_target`,
-`telegram_unavailable` and `telegram_failed`. The plugin never returns or stores Telegram bot tokens.
+`telegram_unavailable` and `telegram_failed`. `preview` is the localized digest text for today
+(empty when nothing is due). The plugin never returns or stores Telegram bot tokens.
 
 ## Google Calendar integration
 

@@ -87,9 +87,11 @@ def build_overview(
     base: str,
     days_horizon: int = 30,
     months_ahead: int = 12,
+    history_months: int = 0,
 ) -> dict:
     days_horizon = max(1, min(int(days_horizon), 730))
     months_ahead = max(1, min(int(months_ahead), 36))
+    history_months = max(0, min(int(history_months), 36))
     normalized = [normalize_stored_subscription(raw, today=today) for raw in entries if isinstance(raw, dict)]
     active_raw = [entry for entry in normalized if not entry.get("frozen")]
     frozen_raw = [entry for entry in normalized if entry.get("frozen")]
@@ -175,6 +177,32 @@ def build_overview(
                 "month": month,
                 "label": f"{month:02d}.{year}",
                 "is_current": index == 0,
+                "charges": charges,
+                "by_currency": by_currency,
+                "paid_by_currency": paid_map,
+                "unpaid_by_currency": unpaid_map,
+                "total": base_total(by_currency, base, rates),
+                "paid_total": base_total(paid_map, base, rates),
+                "unpaid_total": base_total(unpaid_map, base, rates),
+            }
+        )
+
+    history = []
+    for offset in range(-history_months, 0):
+        year, month = shift_month(today.year, today.month, offset)
+        start = date(year, month, 1)
+        after_year, after_month = shift_month(year, month, 1)
+        end = date(after_year, after_month, 1) - timedelta(days=1)
+        charges = _charges_for_entries(active, start, end, today)
+        by_currency = _sum_charges(charges)
+        paid_map = _sum_charges([charge for charge in charges if charge["paid"]])
+        unpaid_map = _sum_charges([charge for charge in charges if not charge["paid"]])
+        history.append(
+            {
+                "year": year,
+                "month": month,
+                "label": f"{month:02d}.{year}",
+                "is_current": False,
                 "charges": charges,
                 "by_currency": by_currency,
                 "paid_by_currency": paid_map,
@@ -359,6 +387,7 @@ def build_overview(
             "total_all": total_all,
         },
         "timeline": timeline,
+        "history": history,
         "categories": categories,
         "rates": rates,
         "warnings": warnings,

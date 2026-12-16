@@ -15,7 +15,7 @@ from .constants import (
     TABS,
 )
 from .errors import error
-from .storage import JsonStore, write_json_atomic
+from .storage import JsonStore, file_lock, write_json_atomic
 
 BASE_CURRENCY_RE = re.compile(r"^[A-Za-z]{3}$")
 TIME_RE = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
@@ -146,16 +146,18 @@ def normalize_config(raw) -> dict:
 
 
 def load_config(path: Path) -> dict:
-    store = JsonStore(Path(path))
-    raw = store.read(None)
-    if raw is None:
-        if store.last_error:
+    path = Path(path)
+    store = JsonStore(path)
+    with file_lock(path):
+        raw = store.read(None)
+        if raw is None:
+            if store.last_error:
+                store.quarantine()
+            return copy.deepcopy(DEFAULT_CONFIG)
+        if not isinstance(raw, dict):
             store.quarantine()
-        return copy.deepcopy(DEFAULT_CONFIG)
-    if not isinstance(raw, dict):
-        store.quarantine()
-        return copy.deepcopy(DEFAULT_CONFIG)
-    return normalize_config(raw)
+            return copy.deepcopy(DEFAULT_CONFIG)
+        return normalize_config(raw)
 
 
 def _merge(base, patch):
@@ -172,7 +174,8 @@ def save_config(path: Path, patch) -> dict:
     if not isinstance(patch, dict):
         raise error("bad_request", status=400)
     path = Path(path)
-    current = load_config(path)
-    normalized = normalize_config(_merge(current, patch))
-    write_json_atomic(path, normalized)
-    return normalized
+    with file_lock(path):
+        current = load_config(path)
+        normalized = normalize_config(_merge(current, patch))
+        write_json_atomic(path, normalized)
+        return normalized

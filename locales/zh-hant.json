@@ -110,7 +110,9 @@
     "frozen_set": "{name} 已凍結。",
     "unfrozen_set": "{name} 已解凍。",
     "edit_hint": "沒有要變更的內容。請使用 field=value，例如 amount=20 currency=USD period=monthly day=15。",
-    "help": "指令：\n• list — 所有訂閱\n• add <名稱> [金額] [貨幣] [週期] [日期] — 新增訂閱\n• edit <名稱> field=value — 修改欄位\n• delete <名稱> — 刪除訂閱\n• paid|unpaid <名稱> [YYYY-MM] — 標記某月已付款\n• freeze|unfreeze <名稱> [note=...] — 凍結或恢復\n• status — 數量、行事曆與同步狀態\n• upcoming [天數] — 近期扣款\n• month [YYYY-MM] — 某月扣款\n• sync — 開始行事曆同步\n• lang <代碼> — 設定聊天回覆語言\n• <文字> — 搜尋訂閱"
+    "help": "指令：\n• list — 所有訂閱\n• add <名稱> [金額] [貨幣] [週期] [日期] — 新增訂閱\n• edit <名稱> field=value — 修改欄位\n• delete <名稱> — 刪除訂閱\n• paid|unpaid <名稱> [YYYY-MM] — 標記某月已付款\n• freeze|unfreeze <名稱> [note=...] — 凍結或恢復\n• status — 數量、行事曆與同步狀態\n• upcoming [天數] — 近期扣款\n• month [YYYY-MM] — 某月扣款\n• sync — 開始行事曆同步\n• lang <代碼> — 設定聊天回覆語言\n• <文字> — 搜尋訂閱",
+    "paid_bulk_set": "已將 {count} 個訂閱標記為 {month} 已付款。",
+    "unpaid_bulk_set": "已清除 {count} 個訂閱在 {month} 的已付款標記。"
   },
   "about_dataPath": "資料資料夾",
   "about_diagnosticsHint": "診斷資訊（不含機密）",
@@ -467,5 +469,19 @@
   "telegram_nextRun": "下次執行",
   "telegram_never": "從未",
   "telegram_todayCount": "今日提醒：{count}",
-  "telegram_reminderHint": "使用每個訂閱的提醒天數和扣款日；已付款和已凍結的訂閱會被略過。"
+  "telegram_reminderHint": "使用每個訂閱的提醒天數和扣款日；已付款和已凍結的訂閱會被略過。",
+  "historyTitle": "過去的月份",
+  "historyHint": "最近 12 個月的扣款",
+  "telegram_previewTitle": "今日摘要",
+  "telegram_previewEmpty": "今天沒有到期提醒。",
+  "settings_import": "匯入 JSON",
+  "settings_importHint": "從匯出的 JSON 檔案合併或還原訂閱",
+  "settings_importMerge": "合併",
+  "settings_importReplace": "取代",
+  "settings_importReplaceHint": "取代會在儲存備份後移除所有目前訂閱。",
+  "settings_importPreview": "已就緒 {count} 筆：新增 {created}，更新 {updated}",
+  "settings_importErrors": "{count} 筆記錄有錯誤",
+  "settings_importApply": "套用匯入",
+  "settings_importDone": "匯入已套用",
+  "settings_importBackup": "備份已儲存為 {name}"
 }

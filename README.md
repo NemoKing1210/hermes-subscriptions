@@ -26,24 +26,25 @@ gateway.
 ## Features
 
 - **Overview** — month and year totals, paid ahead vs planned, spending structure donut, 12-month
-  timeline, top subscriptions, insights and frozen totals.
-- **Month / Upcoming / Year / All** — 12 month chips, 14/30/60/90 day horizons, year table with
-  paid/planned split, search, filters and sorting.
+  forward timeline plus 12-month past history, top subscriptions, insights and frozen totals.
+- **Month / Upcoming / Year / All** — 12 month chips, 14/30/60/90/180/365 day horizons, year table
+  with paid/planned split, past-months table, search, filters and sorting.
 - **Subscription editor** — flexible periods (monthly, quarterly, yearly, weekly, once), ISO
   currencies, reminders, categories, notes and freezing.
-- **Local-first storage** — versioned JSON in Hermes `plugin-data`, atomic writes, atomic
-  `id`/`revision`/`updated_at` tracking.
+- **Local-first storage** — versioned JSON in Hermes `plugin-data`, atomic writes with cross-process
+  locking, stable `id` plus `revision`/`updated_at` change tracking, rotating corrupt-file backups.
 - **Google Calendar integration (optional)** — self-contained OAuth with loopback + PKCE, create or
   select a calendar, import existing marked events, push and pull changes, and resolve
   conflicts field by field.
 - **Three-way merge** — base snapshots, automatic non-conflicting merges, explicit conflict queue
   with `Hermes wins` / `Calendar wins` / ask policy.
 - **Telegram reminders (optional)** — daily digest of upcoming charges delivered to your Telegram
-  home channel or a chosen chat through the Hermes gateway, scheduled as a no-agent Hermes cron job.
-- **Chat** — `/subscriptions` summary, `list`, `add`, `edit`, `delete`, `paid`/`unpaid`,
-  `freeze`/`unfreeze`, `status`, `upcoming [days]`, `month [YYYY-MM]`, `sync`, `lang <code>` and
-  search — plus Hermes agent tools so natural-language requests work in any Hermes chat, including
-  the Telegram gateway bot.
+  home channel or a chosen chat through the Hermes gateway, scheduled as a no-agent Hermes cron job,
+  with a live preview of today's digest in Settings.
+- **Chat** — `/subscriptions` summary, `help`, `list`, `add`, `edit`, `delete`, `paid`/`unpaid`
+  (single or `all` for a month), `freeze`/`unfreeze`, `status`, `upcoming [days]`,
+  `month [YYYY-MM]`, `sync`, `lang <code>` and search — plus eight Hermes agent tools so
+  natural-language requests work in any Hermes chat, including the Telegram gateway bot.
 - **14 languages** — English, Russian, Ukrainian, Spanish, Portuguese (Brazil), German, French,
   Italian, Turkish, Chinese (Simplified and Traditional), Japanese, Korean and Arabic.
 - **Private by design** — no telemetry, no analytics, no third-party servers of ours.
@@ -88,9 +89,9 @@ automatically.
 | Section | What it controls |
 | --- | --- |
 | **General** | Base currency, converted totals, default tab, upcoming horizon, default reminder days, composer button |
-| **Notifications** | Telegram reminders: enable toggle, daily send time, delivery chat, status, test message |
+| **Notifications** | Telegram reminders: enable toggle, daily send time, delivery chat, today's digest preview, status, test message |
 | **Calendars** | Google Calendar connection, OAuth client/token, calendar selection/creation, import, conflict and sync policy, sync now, disconnect |
-| **Data** | JSON/CSV export, exchange-rate cache, paths, diagnostics |
+| **Data** | JSON/CSV export, JSON import (merge or replace with preview and backup), exchange-rate cache, paths, diagnostics |
 | **About** | Version, repository, license, outbound hosts, data folder, diagnostics |
 
 ## Telegram notifications
@@ -101,8 +102,8 @@ time and delivery chat (default: the configured Telegram home channel), and enab
 The plugin installs a small script shim in `~/.hermes/scripts/` and registers a daily Hermes cron
 job in no-agent mode; its stdout is delivered verbatim by the gateway (no LLM tokens are spent).
 The digest includes each subscription's reminder days plus the charge day, and skips paid and frozen
-subscriptions. Use **Send test message** to check delivery. The Hermes gateway must be running for
-cron jobs to fire.
+subscriptions. Settings shows a live preview of today's digest before you enable the job. Use
+**Send test message** to check delivery. The Hermes gateway must be running for cron jobs to fire.
 
 ## Calendar integration
 
@@ -153,6 +154,7 @@ flag. See [SECURITY.md](SECURITY.md).
 /subscriptions edit Streaming amount=12 period=yearly
 /subscriptions delete Netflix
 /subscriptions paid Netflix 2026-12   mark a month paid (default: current month)
+/subscriptions paid all 2026-12       mark every subscription charging that month paid
 /subscriptions unpaid Netflix         clear the paid mark
 /subscriptions freeze Netflix note=paused
 /subscriptions unfreeze Netflix
@@ -176,9 +178,10 @@ aliases work for every subcommand (`список`, `добавь`, `измени
 
 ### Natural language with Hermes agent tools
 
-The plugin registers seven Hermes tools in the `subscriptions` toolset:
+The plugin registers eight Hermes tools in the `subscriptions` toolset:
 `subscriptions_list`, `subscriptions_overview`, `subscriptions_add`, `subscriptions_update`,
-`subscriptions_delete`, `subscriptions_set_paid` and `subscriptions_set_frozen`. The Hermes agent —
+`subscriptions_delete`, `subscriptions_set_paid`, `subscriptions_set_paid_bulk` and
+`subscriptions_set_frozen`. The Hermes agent —
 including the Telegram gateway bot — can therefore answer free-form messages such as
 “Какие у меня есть подписки?” or “Добавь подписку на Command Code GOAT” and ask for missing details
 before writing. Both the tools and the slash command share the same action layer, so changes appear

@@ -52,6 +52,7 @@ export function createApi(rest) {
     setPaid: (id, month, paid) => post('/paid', { id, month, paid }),
     setPaidBulk: (month, paid) => post('/paid/bulk', { month, paid }),
     clearCache: (kind) => post('/cache/clear', { kind }),
+    importData: (body) => post('/import', body),
     exportUrl: (format = 'json') => `${EXPORT_BASE_URL}/export?format=${encodeURIComponent(format)}`,
     diagnostics: () => get('/diagnostics'),
     telegramStatus: () => get('/integrations/telegram'),

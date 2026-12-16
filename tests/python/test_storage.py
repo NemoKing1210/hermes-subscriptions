@@ -76,3 +76,61 @@ def test_constants_match_spec():
     assert STORE_VERSION == 1
     assert DEFAULT_REMIND_DAYS == (3, 1)
     assert (MAX_NAME_LEN, MAX_NOTE_LEN, MAX_CATEGORY_LEN) == (120, 2000, 60)
+
+
+def test_file_lock_is_reentrant_and_serializes_other_processes(tmp_path):
+    import subprocess
+    import sys
+    import time
+    from pathlib import Path
+
+    from hermes_subscriptions.storage import file_lock
+
+    target = tmp_path / "data.json"
+    with file_lock(target), file_lock(target):
+        pass
+
+    marker = tmp_path / "waiting.txt"
+    out = tmp_path / "acquired.txt"
+    dashboard = Path(__file__).resolve().parents[2] / "dashboard"
+    script = (
+        "import sys, pathlib\n"
+        f"sys.path.insert(0, {str(dashboard)!r})\n"
+        "from hermes_subscriptions.storage import file_lock\n"
+        "target, marker, out = map(pathlib.Path, sys.argv[1:4])\n"
+        "marker.write_text('waiting', encoding='utf-8')\n"
+        "with file_lock(target):\n"
+        "    out.write_text('acquired', encoding='utf-8')\n"
+    )
+    with file_lock(target):
+        child = subprocess.Popen([sys.executable, "-c", script, str(target), str(marker), str(out)])
+        try:
+            deadline = time.monotonic() + 10
+            while not marker.exists() and time.monotonic() < deadline:
+                time.sleep(0.02)
+            assert marker.exists(), "child did not start"
+            time.sleep(0.3)
+            assert not out.exists(), "child acquired a held process lock"
+        finally:
+            child.kill() if out.exists() else None
+    child.wait(timeout=10)
+    assert child.returncode == 0
+    assert out.exists()
+
+
+def test_quarantine_rotates_and_caps_backups(tmp_path):
+    from hermes_subscriptions import storage
+
+    path = tmp_path / "broken.json"
+    store = JsonStore(path)
+    max_copies = storage.MAX_QUARANTINE_COPIES
+    assert max_copies >= 2
+    for index in range(1, max_copies + 3):
+        path.write_text("{" + str(index), encoding="utf-8")
+        store.read({})
+        store.quarantine()
+    corrupt = sorted(tmp_path.glob("broken.json.corrupt*"))
+    assert len(corrupt) == max_copies
+    assert (tmp_path / "broken.json.corrupt").read_text(encoding="utf-8") == "{3"
+    newest = tmp_path / f"broken.json.corrupt-{max_copies - 1}"
+    assert newest.read_text(encoding="utf-8") == "{" + str(max_copies + 2)

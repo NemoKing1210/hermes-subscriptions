@@ -4,6 +4,7 @@ import {
   TabsList,
   TabsTrigger,
   queryClient,
+  useI18n,
   usePluginI18n,
   useQuery,
 } from '@hermes/plugin-sdk'
@@ -15,6 +16,7 @@ import { ImportDialog } from '../components/dialogs/ImportDialog.js'
 import { SyncDialog } from '../components/dialogs/SyncDialog.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { ID } from '../const.js'
+import { isRtlLocale } from '../i18n.js'
 import { mergeDeep } from '../lib/settings.js'
 import { makeT } from '../lib/ui.js'
 import { SETTINGS_SECTIONS } from '../lib/options.js'
@@ -34,6 +36,7 @@ const TITLES = {
 
 export function SettingsPage({ section = 'general', ctx }) {
   const t = makeT(usePluginI18n(ID))
+  const { locale } = useI18n()
   const [activeSection, setActiveSection] = useState(section)
   const api = getApi()
   const config = useQuery({ queryKey: [ID, 'config'], queryFn: () => api.config() })
@@ -104,6 +107,7 @@ export function SettingsPage({ section = 'general', ctx }) {
 
   return jsxs('div', {
     className: 'hs-settings-section',
+    dir: isRtlLocale(locale) ? 'rtl' : 'ltr',
     children: [
       jsx(Tabs, {
         onValueChange: (value) => setActiveSection(value),

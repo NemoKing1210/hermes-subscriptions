@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .errors import error
 from .money import normalize_currency
-from .storage import JsonStore, write_json_atomic
+from .storage import JsonStore, file_lock, write_json_atomic
 
 RATES_URL = "https://open.er-api.com/v6/latest/{base}"
 RATES_TTL_SECONDS = 43200
@@ -144,8 +144,10 @@ class RatesService:
                 "date": _parse_date(payload, now),
                 "rates": rates,
             }
-            cache[base] = fresh
-            write_json_atomic(self.cache_path, cache)
+            with file_lock(self.cache_path):
+                latest = self._read_cache()
+                latest[base] = fresh
+                write_json_atomic(self.cache_path, latest)
             return self._result(base, fresh)
         except Exception as exc:  # noqa: BLE001 — rates are optional, never break totals
             message = exc.detail if hasattr(exc, "detail") else str(exc)

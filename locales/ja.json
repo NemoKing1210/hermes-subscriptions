@@ -110,7 +110,9 @@
     "frozen_set": "{name} を凍結しました。",
     "unfrozen_set": "{name} を解除しました。",
     "edit_hint": "変更する項目がありません。field=value の形式で指定してください（例: amount=20 currency=USD period=monthly day=15）。",
-    "help": "コマンド:\n• list — すべてのサブスクリプション\n• add <名前> [金額] [通貨] [期間] [日] — サブスクリプションを追加\n• edit <名前> field=value — 項目を変更\n• delete <名前> — サブスクリプションを削除\n• paid|unpaid <名前> [YYYY-MM] — 月を支払済みにする\n• freeze|unfreeze <名前> [note=...] — 一時停止または再開\n• status — 件数、カレンダー、同期状態\n• upcoming [日数] — 今後の請求\n• month [YYYY-MM] — 月ごとの請求\n• sync — カレンダー同期を開始\n• lang <コード> — チャット応答の言語\n• <テキスト> — サブスクリプションを検索"
+    "help": "コマンド:\n• list — すべてのサブスクリプション\n• add <名前> [金額] [通貨] [期間] [日] — サブスクリプションを追加\n• edit <名前> field=value — 項目を変更\n• delete <名前> — サブスクリプションを削除\n• paid|unpaid <名前> [YYYY-MM] — 月を支払済みにする\n• freeze|unfreeze <名前> [note=...] — 一時停止または再開\n• status — 件数、カレンダー、同期状態\n• upcoming [日数] — 今後の請求\n• month [YYYY-MM] — 月ごとの請求\n• sync — カレンダー同期を開始\n• lang <コード> — チャット応答の言語\n• <テキスト> — サブスクリプションを検索",
+    "paid_bulk_set": "{month} の {count} 件のサブスクリプションを支払済みにしました。",
+    "unpaid_bulk_set": "{month} の {count} 件の支払済みマークを解除しました。"
   },
   "about_dataPath": "データフォルダー",
   "about_diagnosticsHint": "診断情報（機密情報なし）",
@@ -467,5 +469,19 @@
   "telegram_nextRun": "次回の実行",
   "telegram_never": "なし",
   "telegram_todayCount": "今日のリマインダー：{count}",
-  "telegram_reminderHint": "各サブスクリプションのリマインダー日と請求日を使用します。支払い済みおよび凍結中のサブスクリプションはスキップされます。"
+  "telegram_reminderHint": "各サブスクリプションのリマインダー日と請求日を使用します。支払い済みおよび凍結中のサブスクリプションはスキップされます。",
+  "historyTitle": "過去の月",
+  "historyHint": "直近 12 か月の請求",
+  "telegram_previewTitle": "今日のダイジェスト",
+  "telegram_previewEmpty": "今日の通知はありません。",
+  "settings_import": "JSON をインポート",
+  "settings_importHint": "エクスポートした JSON ファイルからサブスクリプションを統合または復元",
+  "settings_importMerge": "統合",
+  "settings_importReplace": "置換",
+  "settings_importReplaceHint": "置換すると、バックアップを保存したうえで現在のすべてのサブスクリプションを削除します。",
+  "settings_importPreview": "{count} 件の準備完了: 新規 {created}、更新 {updated}",
+  "settings_importErrors": "{count} 件にエラーがあります",
+  "settings_importApply": "インポートを適用",
+  "settings_importDone": "インポートを適用しました",
+  "settings_importBackup": "バックアップを {name} として保存しました"
 }

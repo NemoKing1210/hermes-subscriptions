@@ -444,6 +444,22 @@ export const FALLBACK = {
   telegram_todayCount: 'Reminders due today: {count}',
   telegram_reminderHint:
     'Uses each subscription\u2019s reminder days and the charge day; paid and frozen subscriptions are skipped.',
+  'chat.paid_bulk_set': '{count} subscriptions marked paid for {month}.',
+  'chat.unpaid_bulk_set': '{count} subscriptions marked unpaid for {month}.',
+  historyTitle: 'Past months',
+  historyHint: 'Charges from the last 12 months',
+  telegram_previewTitle: "Today's digest",
+  telegram_previewEmpty: 'Nothing due today.',
+  settings_import: 'Import JSON',
+  settings_importHint: 'Merge or restore subscriptions from an exported JSON file',
+  settings_importMerge: 'Merge',
+  settings_importReplace: 'Replace',
+  settings_importReplaceHint: 'Replacing removes all current subscriptions after saving a backup.',
+  settings_importPreview: '{count} entries ready: {created} new, {updated} updated',
+  settings_importErrors: '{count} entries have errors',
+  settings_importApply: 'Apply import',
+  settings_importDone: 'Import applied',
+  settings_importBackup: 'Backup saved as {name}',
 }
 
 export function makeT(t) {

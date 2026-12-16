@@ -110,7 +110,9 @@
     "frozen_set": "{name} donduruldu.",
     "unfrozen_set": "{name} çözüldü.",
     "edit_hint": "Değiştirilecek bir şey yok. field=value kullanın, ör. amount=20 currency=USD period=monthly day=15.",
-    "help": "Komutlar:\n• list — tüm abonelikler\n• add <ad> [tutar] [para birimi] [dönem] [gün] — abonelik ekle\n• edit <ad> field=value — alanları değiştir\n• delete <ad> — aboneliği sil\n• paid|unpaid <ad> [YYYY-AA] — bir ayı ödenmiş olarak işaretle\n• freeze|unfreeze <ad> [note=...] — duraklat veya devam et\n• status — sayılar, takvim ve senkronizasyon durumu\n• upcoming [gün] — yaklaşan ödemeler\n• month [YYYY-AA] — bir ayın ödemeleri\n• sync — takvim senkronizasyonunu başlat\n• lang <kod> — sohbet yanıt dili\n• <metin> — aboneliklerde ara"
+    "help": "Komutlar:\n• list — tüm abonelikler\n• add <ad> [tutar] [para birimi] [dönem] [gün] — abonelik ekle\n• edit <ad> field=value — alanları değiştir\n• delete <ad> — aboneliği sil\n• paid|unpaid <ad> [YYYY-AA] — bir ayı ödenmiş olarak işaretle\n• freeze|unfreeze <ad> [note=...] — duraklat veya devam et\n• status — sayılar, takvim ve senkronizasyon durumu\n• upcoming [gün] — yaklaşan ödemeler\n• month [YYYY-AA] — bir ayın ödemeleri\n• sync — takvim senkronizasyonunu başlat\n• lang <kod> — sohbet yanıt dili\n• <metin> — aboneliklerde ara",
+    "paid_bulk_set": "{month} için {count} abonelik ödenmiş olarak işaretlendi.",
+    "unpaid_bulk_set": "{month} için {count} aboneliğin ödenmiş işareti kaldırıldı."
   },
   "about_dataPath": "Veri klasörü",
   "about_diagnosticsHint": "Tanılama (gizli bilgi yok)",
@@ -467,5 +469,19 @@
   "telegram_nextRun": "Sonraki çalışma",
   "telegram_never": "Asla",
   "telegram_todayCount": "Bugünkü hatırlatıcılar: {count}",
-  "telegram_reminderHint": "Her aboneliğin hatırlatma günlerini ve ücret gününü kullanır; ödenmiş ve dondurulmuş abonelikler atlanır."
+  "telegram_reminderHint": "Her aboneliğin hatırlatma günlerini ve ücret gününü kullanır; ödenmiş ve dondurulmuş abonelikler atlanır.",
+  "historyTitle": "Geçmiş aylar",
+  "historyHint": "Son 12 ayın ödemeleri",
+  "telegram_previewTitle": "Bugünün özeti",
+  "telegram_previewEmpty": "Bugün vadesi gelen ödeme yok.",
+  "settings_import": "JSON içe aktar",
+  "settings_importHint": "Dışa aktarılan bir JSON dosyasından abonelikleri birleştir veya geri yükle",
+  "settings_importMerge": "Birleştir",
+  "settings_importReplace": "Değiştir",
+  "settings_importReplaceHint": "Değiştirmek, yedek kaydıktan sonra tüm mevcut abonelikleri siler.",
+  "settings_importPreview": "{count} kayıt hazır: {created} yeni, {updated} güncellendi",
+  "settings_importErrors": "{count} kayıtta hata var",
+  "settings_importApply": "İçe aktarmayı uygula",
+  "settings_importDone": "İçe aktarma uygulandı",
+  "settings_importBackup": "Yedek {name} olarak kaydedildi"
 }

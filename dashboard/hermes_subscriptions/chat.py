@@ -454,11 +454,15 @@ def _paid(service, rest: str, locale: str, paid: bool) -> str:
     if tokens and MONTH_RE.match(tokens[-1]):
         month = tokens.pop()
     query = " ".join(tokens).strip()
+    target = month or month_key(service._today())
+    if query.casefold() in {"all", "*", "все", "всё"}:
+        touched = service.set_paid_bulk(month, paid)
+        key = "chat.paid_bulk_set" if paid else "chat.unpaid_bulk_set"
+        return i18n.translate(key, locale, count=len(touched), month=target)
     try:
         entry = actions.set_paid(service, query, month, paid)
     except PluginError as exc:
         return _action_error(exc, locale)
-    target = month or month_key(service._today())
     key = "chat.paid_set" if paid else "chat.unpaid_set"
     return i18n.translate(key, locale, name=entry["name"], month=target)
 

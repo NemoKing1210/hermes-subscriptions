@@ -121,6 +121,16 @@ export function NotificationsSection({ t }) {
               title: t('telegram_todayCount', { count: data?.today_count ?? 0 }),
               description: t('telegram_reminderHint'),
             }),
+            jsxs('div', {
+              className: 'hs-stack hs-stack--sm',
+              children: [
+                jsx('span', { className: 'hs-field__label', children: t('telegram_previewTitle') }),
+                jsx('div', {
+                  className: 'hs-digest hs-note',
+                  children: data?.preview || t('telegram_previewEmpty'),
+                }),
+              ],
+            }),
             jsx(ListRow, {
               title: t('telegram_lastRun'),
               description: lastRun,

@@ -47,6 +47,7 @@ def test_schemas_cover_all_tools_and_period_enum():
         "subscriptions_update",
         "subscriptions_delete",
         "subscriptions_set_paid",
+        "subscriptions_set_paid_bulk",
         "subscriptions_set_frozen",
     ]
     for schema in agent_tools.TOOL_SCHEMAS:
@@ -231,3 +232,19 @@ def test_add_tool_uses_configured_default_remind_days(tmp_path, monkeypatch):
     result = parse(handlers["subscriptions_add"]({"name": "Configured", "period": "monthly"}))
     assert result["ok"] is True
     assert result["subscription"]["remind_days"] == [1, 6]
+
+
+def test_bulk_paid_tool_marks_entries_and_reports_names(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch, default_entries())
+    handlers = agent_tools.build_handlers(lambda: service)
+    result = parse(handlers["subscriptions_set_paid_bulk"]({"month": "2026-12"}))
+    assert result["ok"] is True
+    assert result["month"] == "2026-12"
+    assert result["paid"] is True
+    assert result["touched"] == 2
+    assert {item["name"] for item in result["subscriptions"]} == {"Streaming", "Cloud"}
+    assert all("2026-12" in entry.get("paid_months", []) for entry in service.list_subscriptions())
+
+    cleared = parse(handlers["subscriptions_set_paid_bulk"]({"month": "2026-12", "paid": False}))
+    assert cleared["ok"] is True and cleared["touched"] == 2
+    assert all("2026-12" not in entry.get("paid_months", []) for entry in service.list_subscriptions())

@@ -42,7 +42,7 @@ jobs:
           ruff format --check .
 
       - name: Test Python
-        run: python -m pytest -q
+        run: python -m pytest -q --cov=hermes_subscriptions --cov-report=term-missing --cov-fail-under=80
 
       - name: Install Node dependencies
         run: npm ci

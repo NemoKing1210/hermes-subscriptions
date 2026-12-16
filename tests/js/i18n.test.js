@@ -61,3 +61,13 @@ test('tp selects plural category and formats params', () => {
   assert.equal(tp(tFor(ru), 'items', 'ru', 5), '5 предметов')
   assert.equal(tp(tFor({}), 'items', 'en', 2), 'items')
 })
+
+test('isRtlLocale detects Arabic and ignores other locales', async () => {
+  const { isRtlLocale } = await import('../../desktop/src/i18n.js')
+  assert.equal(isRtlLocale('ar'), true)
+  assert.equal(isRtlLocale('ar-SA'), true)
+  assert.equal(isRtlLocale('en'), false)
+  assert.equal(isRtlLocale('ru'), false)
+  assert.equal(isRtlLocale('zh-hant'), false)
+  assert.equal(isRtlLocale(null), false)
+})

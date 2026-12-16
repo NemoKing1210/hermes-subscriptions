@@ -231,3 +231,30 @@ def test_horizon_paid_uses_next_charge_not_current_month():
     assert data["horizon"]["paid_by_currency"] == {"USD": 10}
     assert data["horizon"]["unpaid_by_currency"] == {}
     assert data["horizon"]["paid_total"]["value"] == 10.0
+
+
+def test_history_covers_past_months_with_charges_and_totals():
+    data = build_overview(dataset(), today=TODAY, rates=RATES, base=BASE, months_ahead=12, history_months=2)
+    history = data["history"]
+    assert [month["label"] for month in history] == ["10.2026", "11.2026"]
+    assert all(month["is_current"] is False for month in history)
+    november = history[-1]
+    names = [charge["name"] for charge in november["charges"]]
+    assert names.count("Gym") == 5
+    assert "Streaming" in names and "Cloud" in names and "Insurance" in names
+    streaming = next(charge for charge in november["charges"] if charge["name"] == "Streaming")
+    assert streaming["date"] == "2026-11-15"
+    assert streaming["paid"] is False
+    assert streaming["passed"] is True
+    assert november["by_currency"] == {"USD": 15, "RUB": 500, "EUR": 30}
+    assert november["total"]["value"] == 620.0
+    assert all("Frozen" != charge["name"] for charge in november["charges"])
+    october = history[0]
+    assert october["by_currency"] == {"USD": 15, "RUB": 400}
+
+
+def test_history_is_clamped_and_empty_by_default():
+    assert build_overview([], today=TODAY, rates={}, base=BASE)["history"] == []
+    clamped = build_overview([], today=TODAY, rates={}, base=BASE, history_months=999)
+    assert len(clamped["history"]) == 36
+    assert build_overview([], today=TODAY, rates={}, base=BASE, history_months=-3)["history"] == []

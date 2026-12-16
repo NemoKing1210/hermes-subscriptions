@@ -36,6 +36,7 @@ import { PageHeader } from '../components/PageHeader.js'
 import { Notice, Section } from '../components/ui.js'
 import { ID, TABS } from '../const.js'
 import { currencyLine, formatMoney, monthLabel } from '../format.js'
+import { isRtlLocale } from '../i18n.js'
 import { monthKeyFromLabel, syncDue } from '../lib/labels.js'
 import { makeT, toastError } from '../lib/ui.js'
 import {
@@ -89,7 +90,7 @@ export function App({ ctx }) {
   })
   const overviewQuery = useQuery({
     queryKey: [ID, 'overview', horizon],
-    queryFn: () => api.overview({ days: horizon, months: 12 }),
+    queryFn: () => api.overview({ days: horizon, months: 12, history: 12 }),
     staleTime: 30_000,
   })
   const healthQuery = useQuery({
@@ -256,6 +257,7 @@ export function App({ ctx }) {
 
   return jsxs('div', {
     className: 'hs-page',
+    dir: isRtlLocale(locale) ? 'rtl' : 'ltr',
     children: [
       jsx(PageHeader, {
         children: jsxs('header', {

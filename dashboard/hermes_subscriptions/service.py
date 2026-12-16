@@ -11,7 +11,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import chat, i18n, notifications, paths
+from . import chat, i18n, importer, notifications, paths
 from . import overview as overview_module
 from .constants import AUTO_SYNC, CONFLICT_POLICIES, STORE_VERSION
 from .currency import RatesService, resolve_base_currency
@@ -257,7 +257,7 @@ class Service:
             "storage_corrupt": getattr(self.store, "last_load_error", None) == "storage_corrupt",
         }
 
-    def overview(self, days: int = 30, months: int = 12) -> dict:
+    def overview(self, days: int = 30, months: int = 12, history: int = 12) -> dict:
         config = self.get_config()
         state = self.store.load_state()
         client_locale = state.get("client_locale") or "en"
@@ -283,6 +283,7 @@ class Service:
             base=base,
             days_horizon=days,
             months_ahead=months,
+            history_months=history,
         )
         data["generated_at"] = self._iso_now()
         data["base_currency"] = base
@@ -346,6 +347,36 @@ class Service:
         touched = self.store.set_paid_bulk(month, paid, today=self._today())
         self._after_local_mutation()
         return touched
+
+    def import_data(self, payload: dict) -> dict:
+        if not isinstance(payload, dict):
+            raise error("bad_request", status=400)
+        mode = str(payload.get("mode") or "merge").strip().lower()
+        if mode not in ("merge", "replace"):
+            raise error("bad_request", status=400, field="mode")
+        preview = payload.get("preview", False)
+        if not isinstance(preview, bool):
+            raise error("bad_request", status=400, field="preview")
+        raw_items = importer.parse_import_payload(payload.get("data"))
+        backup_path = None
+        if mode == "replace" and not preview:
+            stamp = self._now().strftime("%Y%m%d-%H%M%S")
+            backup_path = self.data_dir / f"subscriptions.backup-{stamp}.json"
+            counter = 1
+            while backup_path.exists():
+                backup_path = self.data_dir / f"subscriptions.backup-{stamp}-{counter}.json"
+                counter += 1
+        result = self.store.import_subscriptions(
+            raw_items,
+            mode=mode,
+            now=self._iso_now(),
+            today=self._today(),
+            preview=preview,
+            backup_path=backup_path,
+        )
+        if result.get("applied"):
+            self._after_local_mutation()
+        return result
 
     # -- cache / export / diagnostics ---------------------------------------
 
@@ -706,7 +737,11 @@ class Service:
     def telegram_status(self) -> dict:
         config = self.get_config()["notifications"]["telegram"]
         status = dict(self._telegram().status())
-        reminders = notifications.collect_reminders(self.store.load_subscriptions(), self._today())
+        entries = self.store.load_subscriptions()
+        today = self._today()
+        reminders = notifications.collect_reminders(entries, today)
+        state = self.store.load_state()
+        locale = i18n.resolve(state.get("chat_locale") or state.get("client_locale") or "en")
         status.update(
             {
                 "provider": "telegram",
@@ -714,6 +749,7 @@ class Service:
                 "time": config["time"],
                 "target": config["target"],
                 "today_count": len(reminders),
+                "preview": notifications.reminder_message(entries, today, locale),
             }
         )
         return status

@@ -110,7 +110,9 @@
     "frozen_set": "{name} is frozen.",
     "unfrozen_set": "{name} is unfrozen.",
     "edit_hint": "Nothing to change. Use field=value, e.g. amount=20 currency=USD period=monthly day=15.",
-    "help": "Commands:\n• list — all subscriptions\n• add <name> [amount] [currency] [period] [day] — add a subscription\n• edit <name> field=value — change fields\n• delete <name> — remove a subscription\n• paid|unpaid <name> [YYYY-MM] — mark a month paid\n• freeze|unfreeze <name> [note=...] — pause or resume\n• status — counts, calendar and sync state\n• upcoming [days] — upcoming charges\n• month [YYYY-MM] — charges for a month\n• sync — start calendar sync\n• lang <code> — set chat reply language\n• <text> — search subscriptions"
+    "help": "Commands:\n• list — all subscriptions\n• add <name> [amount] [currency] [period] [day] — add a subscription\n• edit <name> field=value — change fields\n• delete <name> — remove a subscription\n• paid|unpaid <name> [YYYY-MM] — mark a month paid\n• freeze|unfreeze <name> [note=...] — pause or resume\n• status — counts, calendar and sync state\n• upcoming [days] — upcoming charges\n• month [YYYY-MM] — charges for a month\n• sync — start calendar sync\n• lang <code> — set chat reply language\n• <text> — search subscriptions",
+    "paid_bulk_set": "{count} subscriptions marked paid for {month}.",
+    "unpaid_bulk_set": "{count} subscriptions marked unpaid for {month}."
   },
   "about_dataPath": "Data folder",
   "about_diagnosticsHint": "Diagnostics (no secrets)",
@@ -467,5 +469,19 @@
   "telegram_nextRun": "Next run",
   "telegram_never": "Never",
   "telegram_todayCount": "Reminders due today: {count}",
-  "telegram_reminderHint": "Uses each subscription’s reminder days and the charge day; paid and frozen subscriptions are skipped."
+  "telegram_reminderHint": "Uses each subscription’s reminder days and the charge day; paid and frozen subscriptions are skipped.",
+  "historyTitle": "Past months",
+  "historyHint": "Charges from the last 12 months",
+  "telegram_previewTitle": "Today's digest",
+  "telegram_previewEmpty": "Nothing due today.",
+  "settings_import": "Import JSON",
+  "settings_importHint": "Merge or restore subscriptions from an exported JSON file",
+  "settings_importMerge": "Merge",
+  "settings_importReplace": "Replace",
+  "settings_importReplaceHint": "Replacing removes all current subscriptions after saving a backup.",
+  "settings_importPreview": "{count} entries ready: {created} new, {updated} updated",
+  "settings_importErrors": "{count} entries have errors",
+  "settings_importApply": "Apply import",
+  "settings_importDone": "Import applied",
+  "settings_importBackup": "Backup saved as {name}"
 }

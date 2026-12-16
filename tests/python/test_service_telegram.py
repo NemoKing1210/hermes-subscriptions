@@ -183,3 +183,20 @@ def test_telegram_routes(tmp_path, monkeypatch):
     listing = client.get("/integrations")
     assert listing.status_code == 200
     assert any(item["provider"] == "telegram" for item in listing.json()["items"])
+
+
+def test_status_includes_localized_digest_preview(tmp_path, monkeypatch):
+    bridge = FakeBridge()
+    service = make_service(tmp_path, monkeypatch, bridge)
+    service.save_subscription(monthly())
+    status = service.telegram_status()
+    assert "Netflix" in status["preview"]
+    assert status["preview"].splitlines()[0] == i18n.translate("chat.upcoming_header", "en")
+
+    service.store.update_state({"client_locale": "ru"})
+    russian = service.telegram_status()
+    assert russian["preview"].splitlines()[0] == i18n.translate("chat.upcoming_header", "ru")
+    assert "Netflix" in russian["preview"]
+
+    empty = make_service(tmp_path / "empty", monkeypatch, FakeBridge())
+    assert empty.telegram_status()["preview"] == ""

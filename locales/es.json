@@ -110,7 +110,9 @@
     "frozen_set": "{name} está congelada.",
     "unfrozen_set": "{name} está descongelada.",
     "edit_hint": "Nada que cambiar. Usa field=value, por ejemplo amount=20 currency=USD period=monthly day=15.",
-    "help": "Comandos:\n• list — todas las suscripciones\n• add <nombre> [importe] [moneda] [periodo] [día] — añadir una suscripción\n• edit <nombre> field=value — cambiar campos\n• delete <nombre> — eliminar una suscripción\n• paid|unpaid <nombre> [AAAA-MM] — marcar un mes como pagado\n• freeze|unfreeze <nombre> [note=...] — pausar o reanudar\n• status — recuento, calendario y estado de sincronización\n• upcoming [días] — próximos cargos\n• month [AAAA-MM] — cargos de un mes\n• sync — iniciar la sincronización del calendario\n• lang <código> — idioma de las respuestas del chat\n• <texto> — buscar suscripciones"
+    "help": "Comandos:\n• list — todas las suscripciones\n• add <nombre> [importe] [moneda] [periodo] [día] — añadir una suscripción\n• edit <nombre> field=value — cambiar campos\n• delete <nombre> — eliminar una suscripción\n• paid|unpaid <nombre> [AAAA-MM] — marcar un mes como pagado\n• freeze|unfreeze <nombre> [note=...] — pausar o reanudar\n• status — recuento, calendario y estado de sincronización\n• upcoming [días] — próximos cargos\n• month [AAAA-MM] — cargos de un mes\n• sync — iniciar la sincronización del calendario\n• lang <código> — idioma de las respuestas del chat\n• <texto> — buscar suscripciones",
+    "paid_bulk_set": "{count} suscripciones marcadas como pagadas para {month}.",
+    "unpaid_bulk_set": "{count} suscripciones marcadas como no pagadas para {month}."
   },
   "about_dataPath": "Carpeta de datos",
   "about_diagnosticsHint": "Diagnóstico (sin secretos)",
@@ -467,5 +469,19 @@
   "telegram_nextRun": "Próxima ejecución",
   "telegram_never": "Nunca",
   "telegram_todayCount": "Recordatorios para hoy: {count}",
-  "telegram_reminderHint": "Usa los días de recordatorio de cada suscripción y el día del cargo; las suscripciones pagadas o congeladas se omiten."
+  "telegram_reminderHint": "Usa los días de recordatorio de cada suscripción y el día del cargo; las suscripciones pagadas o congeladas se omiten.",
+  "historyTitle": "Meses pasados",
+  "historyHint": "Cargos de los últimos 12 meses",
+  "telegram_previewTitle": "Resumen de hoy",
+  "telegram_previewEmpty": "Nada pendiente hoy.",
+  "settings_import": "Importar JSON",
+  "settings_importHint": "Combinar o restaurar suscripciones desde un archivo JSON exportado",
+  "settings_importMerge": "Combinar",
+  "settings_importReplace": "Reemplazar",
+  "settings_importReplaceHint": "Reemplazar elimina todas las suscripciones actuales después de guardar una copia.",
+  "settings_importPreview": "{count} entradas listas: {created} nuevas, {updated} actualizadas",
+  "settings_importErrors": "{count} entradas con errores",
+  "settings_importApply": "Aplicar importación",
+  "settings_importDone": "Importación aplicada",
+  "settings_importBackup": "Copia de seguridad guardada como {name}"
 }

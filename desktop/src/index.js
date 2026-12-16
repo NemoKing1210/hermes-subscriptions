@@ -8,13 +8,14 @@ import {
   TRANSCRIPT_DIRECTIVE_AREA,
   host,
   icons,
+  useI18n,
   usePluginI18n,
   useQuery,
 } from '@hermes/plugin-sdk'
 import { jsx } from 'react/jsx-runtime'
 import { getApi, setRest } from './api.js'
 import { ID, PAGE_PATH, TAB_IDS } from './const.js'
-import { BUNDLES } from './i18n.js'
+import { BUNDLES, isRtlLocale } from './i18n.js'
 import { chipText, parseChipAttrs } from './lib/chips.js'
 import { injectStyles } from './lib/styles.js'
 import { App } from './pages/App.js'
@@ -43,12 +44,14 @@ function ComposerButton({ label }) {
 
 function SubscriptionsChip(props) {
   const t = usePluginI18n(ID)
+  const { locale } = useI18n()
   const attrs = parseChipAttrs(props?.attrs || {})
   const text = chipText(attrs, t)
   return jsx(Tip, {
     label: t('openPageTip'),
     children: jsx(Button, {
       'aria-label': text,
+      dir: isRtlLocale(locale) ? 'rtl' : 'ltr',
       onClick: () => {
         if (attrs.filter) $filter.set(attrs.filter)
         $tab.set(attrs.view || (attrs.filter ? 'all' : 'overview'))

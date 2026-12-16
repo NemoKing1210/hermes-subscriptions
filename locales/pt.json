@@ -110,7 +110,9 @@
     "frozen_set": "{name} está congelada.",
     "unfrozen_set": "{name} está descongelada.",
     "edit_hint": "Nada para alterar. Use field=value, por exemplo amount=20 currency=USD period=monthly day=15.",
-    "help": "Comandos:\n• list — todas as assinaturas\n• add <nome> [valor] [moeda] [período] [dia] — adicionar uma assinatura\n• edit <nome> field=value — alterar campos\n• delete <nome> — remover uma assinatura\n• paid|unpaid <nome> [AAAA-MM] — marcar um mês como pago\n• freeze|unfreeze <nome> [note=...] — pausar ou retomar\n• status — contagem, calendário e estado da sincronização\n• upcoming [dias] — próximas cobranças\n• month [AAAA-MM] — cobranças de um mês\n• sync — iniciar a sincronização do calendário\n• lang <código> — idioma das respostas do chat\n• <texto> — pesquisar assinaturas"
+    "help": "Comandos:\n• list — todas as assinaturas\n• add <nome> [valor] [moeda] [período] [dia] — adicionar uma assinatura\n• edit <nome> field=value — alterar campos\n• delete <nome> — remover uma assinatura\n• paid|unpaid <nome> [AAAA-MM] — marcar um mês como pago\n• freeze|unfreeze <nome> [note=...] — pausar ou retomar\n• status — contagem, calendário e estado da sincronização\n• upcoming [dias] — próximas cobranças\n• month [AAAA-MM] — cobranças de um mês\n• sync — iniciar a sincronização do calendário\n• lang <código> — idioma das respostas do chat\n• <texto> — pesquisar assinaturas",
+    "paid_bulk_set": "{count} assinaturas marcadas como pagas para {month}.",
+    "unpaid_bulk_set": "{count} assinaturas marcadas como não pagas para {month}."
   },
   "about_dataPath": "Pasta de dados",
   "about_diagnosticsHint": "Diagnóstico (sem segredos)",
@@ -467,5 +469,19 @@
   "telegram_nextRun": "Próxima execução",
   "telegram_never": "Nunca",
   "telegram_todayCount": "Lembretes para hoje: {count}",
-  "telegram_reminderHint": "Usa os dias de lembrete de cada assinatura e o dia da cobrança; assinaturas pagas ou congeladas são ignoradas."
+  "telegram_reminderHint": "Usa os dias de lembrete de cada assinatura e o dia da cobrança; assinaturas pagas ou congeladas são ignoradas.",
+  "historyTitle": "Meses anteriores",
+  "historyHint": "Cobranças dos últimos 12 meses",
+  "telegram_previewTitle": "Resumo de hoje",
+  "telegram_previewEmpty": "Nada pendente hoje.",
+  "settings_import": "Importar JSON",
+  "settings_importHint": "Mesclar ou restaurar assinaturas de um arquivo JSON exportado",
+  "settings_importMerge": "Mesclar",
+  "settings_importReplace": "Substituir",
+  "settings_importReplaceHint": "Substituir remove todas as assinaturas atuais após salvar um backup.",
+  "settings_importPreview": "{count} entradas prontas: {created} novas, {updated} atualizadas",
+  "settings_importErrors": "{count} entradas com erros",
+  "settings_importApply": "Aplicar importação",
+  "settings_importDone": "Importação aplicada",
+  "settings_importBackup": "Backup salvo como {name}"
 }

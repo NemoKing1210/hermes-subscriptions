@@ -15,8 +15,9 @@ import { currencyLine, formatMoney, monthLabel } from '../format.js'
 import { $month } from '../state.js'
 
 export function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit }) {
+  const months = [...(data.history || []), ...data.timeline]
   const selected = useValue($month) || (data.timeline[0] && data.timeline[0].label)
-  const month = data.timeline.find((item) => item.label === selected) || data.timeline[0]
+  const month = months.find((item) => item.label === selected) || data.timeline[0] || months[0]
   const allPaid = month.charges.length > 0 && month.charges.every((charge) => charge.paid)
   const base = data.base_currency
   const entryById = new Map((data.entries || []).map((entry) => [entry.id, entry]))
@@ -38,7 +39,7 @@ export function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, on
                 children: jsx(SelectValue, {}),
               }),
               jsx(SelectContent, {
-                children: data.timeline.map((item) =>
+                children: months.map((item) =>
                   jsx(
                     SelectItem,
                     {

@@ -66,8 +66,8 @@ async def client_locale(body: dict = Body(default_factory=dict)):
 
 
 @router.get("/overview")
-async def overview(days: int = Query(30), months: int = Query(12)):
-    return await _run(lambda: get_service().overview(days=days, months=months))
+async def overview(days: int = Query(30), months: int = Query(12), history: int = Query(12)):
+    return await _run(lambda: get_service().overview(days=days, months=months, history=history))
 
 
 @router.get("/subscriptions")
@@ -134,6 +134,11 @@ async def set_paid_bulk(body: dict = Body(default_factory=dict)):
         return {"ok": True, "touched": touched}
 
     return await _run(apply)
+
+
+@router.post("/import")
+async def import_data(body: dict = Body(default_factory=dict)):
+    return await _run(lambda: get_service().import_data(_require_dict(body)))
 
 
 @router.post("/cache/clear")

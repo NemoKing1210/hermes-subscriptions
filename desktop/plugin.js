@@ -9,6 +9,7 @@ import {
   TRANSCRIPT_DIRECTIVE_AREA,
   host as host11,
   icons as icons8,
+  useI18n as useI18n3,
   usePluginI18n as usePluginI18n3,
   useQuery as useQuery14
 } from "@hermes/plugin-sdk";
@@ -106,6 +107,7 @@ function createApi(rest) {
     setPaid: (id, month, paid) => post("/paid", { id, month, paid }),
     setPaidBulk: (month, paid) => post("/paid/bulk", { month, paid }),
     clearCache: (kind) => post("/cache/clear", { kind }),
+    importData: (body) => post("/import", body),
     exportUrl: (format2 = "json") => `${EXPORT_BASE_URL}/export?format=${encodeURIComponent(format2)}`,
     diagnostics: () => get("/diagnostics"),
     telegramStatus: () => get("/integrations/telegram"),
@@ -246,7 +248,9 @@ var ar_default = {
     frozen_set: "تم تجميد {name}.",
     unfrozen_set: "تم إلغاء تجميد {name}.",
     edit_hint: "لا يوجد شيء للتغيير. استخدم field=value، مثل amount=20 currency=USD period=monthly day=15.",
-    help: "الأوامر:\n• list — كل الاشتراكات\n• add <الاسم> [المبلغ] [العملة] [الفترة] [اليوم] — إضافة اشتراك\n• edit <الاسم> field=value — تعديل الحقول\n• delete <الاسم> — حذف اشتراك\n• paid|unpaid <الاسم> [YYYY-MM] — تعليم شهر كمدفوع\n• freeze|unfreeze <الاسم> [note=...] — إيقاف مؤقت أو استئناف\n• status — العدد والتقويم وحالة المزامنة\n• upcoming [أيام] — الرسوم القادمة\n• month [YYYY-MM] — رسوم شهر\n• sync — بدء مزامنة التقويم\n• lang <الرمز> — لغة ردود المحادثة\n• <نص> — البحث في الاشتراكات"
+    help: "الأوامر:\n• list — كل الاشتراكات\n• add <الاسم> [المبلغ] [العملة] [الفترة] [اليوم] — إضافة اشتراك\n• edit <الاسم> field=value — تعديل الحقول\n• delete <الاسم> — حذف اشتراك\n• paid|unpaid <الاسم> [YYYY-MM] — تعليم شهر كمدفوع\n• freeze|unfreeze <الاسم> [note=...] — إيقاف مؤقت أو استئناف\n• status — العدد والتقويم وحالة المزامنة\n• upcoming [أيام] — الرسوم القادمة\n• month [YYYY-MM] — رسوم شهر\n• sync — بدء مزامنة التقويم\n• lang <الرمز> — لغة ردود المحادثة\n• <نص> — البحث في الاشتراكات",
+    paid_bulk_set: "تم تعليم {count} اشتراكات كمدفوعة لشهر {month}.",
+    unpaid_bulk_set: "تم إلغاء تعليم {count} اشتراكات كمدفوعة لشهر {month}."
   },
   about_dataPath: "مجلد البيانات",
   about_diagnosticsHint: "التشخيص (بدون أسرار)",
@@ -603,7 +607,21 @@ var ar_default = {
   telegram_nextRun: "التشغيل التالي",
   telegram_never: "أبدًا",
   telegram_todayCount: "التذكيرات اليوم: {count}",
-  telegram_reminderHint: "يستخدم أيام التذكير لكل اشتراك ويوم الخصم؛ يتم تخطي الاشتراكات المدفوعة والمجمّدة."
+  telegram_reminderHint: "يستخدم أيام التذكير لكل اشتراك ويوم الخصم؛ يتم تخطي الاشتراكات المدفوعة والمجمّدة.",
+  historyTitle: "الأشهر الماضية",
+  historyHint: "الرسوم خلال آخر 12 شهرًا",
+  telegram_previewTitle: "ملخص اليوم",
+  telegram_previewEmpty: "لا توجد تذكيرات مستحقة اليوم.",
+  settings_import: "استيراد JSON",
+  settings_importHint: "دمج أو استعادة الاشتراكات من ملف JSON مُصدَّر",
+  settings_importMerge: "دمج",
+  settings_importReplace: "استبدال",
+  settings_importReplaceHint: "الاستبدال يزيل جميع الاشتراكات الحالية بعد حفظ نسخة احتياطية.",
+  settings_importPreview: "{count} إدخالات جاهزة: {created} جديدة، {updated} محدثة",
+  settings_importErrors: "{count} إدخالات بها أخطاء",
+  settings_importApply: "تطبيق الاستيراد",
+  settings_importDone: "تم تطبيق الاستيراد",
+  settings_importBackup: "تم حفظ النسخة الاحتياطية باسم {name}"
 };
 
 // locales/de.json
@@ -719,7 +737,9 @@ var de_default = {
     frozen_set: "{name} ist eingefroren.",
     unfrozen_set: "{name} ist aufgetaut.",
     edit_hint: "Nichts zu ändern. Verwende field=value, z. B. amount=20 currency=USD period=monthly day=15.",
-    help: "Befehle:\n• list — alle Abonnements\n• add <Name> [Betrag] [Währung] [Zeitraum] [Tag] — Abonnement hinzufügen\n• edit <Name> field=value — Felder ändern\n• delete <Name> — Abonnement entfernen\n• paid|unpaid <Name> [JJJJ-MM] — einen Monat als bezahlt markieren\n• freeze|unfreeze <Name> [note=...] — pausieren oder fortsetzen\n• status — Anzahl, Kalender und Sync-Status\n• upcoming [Tage] — kommende Abbuchungen\n• month [JJJJ-MM] — Abbuchungen eines Monats\n• sync — Kalendersynchronisierung starten\n• lang <Code> — Sprache der Chat-Antworten\n• <Text> — Abonnements durchsuchen"
+    help: "Befehle:\n• list — alle Abonnements\n• add <Name> [Betrag] [Währung] [Zeitraum] [Tag] — Abonnement hinzufügen\n• edit <Name> field=value — Felder ändern\n• delete <Name> — Abonnement entfernen\n• paid|unpaid <Name> [JJJJ-MM] — einen Monat als bezahlt markieren\n• freeze|unfreeze <Name> [note=...] — pausieren oder fortsetzen\n• status — Anzahl, Kalender und Sync-Status\n• upcoming [Tage] — kommende Abbuchungen\n• month [JJJJ-MM] — Abbuchungen eines Monats\n• sync — Kalendersynchronisierung starten\n• lang <Code> — Sprache der Chat-Antworten\n• <Text> — Abonnements durchsuchen",
+    paid_bulk_set: "{count} Abonnements für {month} als bezahlt markiert.",
+    unpaid_bulk_set: "{count} Abonnements für {month} als nicht bezahlt markiert."
   },
   about_dataPath: "Datenordner",
   about_diagnosticsHint: "Diagnose (keine Geheimnisse)",
@@ -1076,7 +1096,21 @@ var de_default = {
   telegram_nextRun: "Nächster Lauf",
   telegram_never: "Nie",
   telegram_todayCount: "Heute fällige Erinnerungen: {count}",
-  telegram_reminderHint: "Nutzt die Erinnerungstage und den Belastungstag jeder Subscription; bezahlte und eingefrorene Abos werden übersprungen."
+  telegram_reminderHint: "Nutzt die Erinnerungstage und den Belastungstag jeder Subscription; bezahlte und eingefrorene Abos werden übersprungen.",
+  historyTitle: "Vergangene Monate",
+  historyHint: "Abbuchungen der letzten 12 Monate",
+  telegram_previewTitle: "Heutige Übersicht",
+  telegram_previewEmpty: "Heute ist nichts fällig.",
+  settings_import: "JSON importieren",
+  settings_importHint: "Abonnements aus einer exportierten JSON-Datei zusammenführen oder wiederherstellen",
+  settings_importMerge: "Zusammenführen",
+  settings_importReplace: "Ersetzen",
+  settings_importReplaceHint: "Ersetzen entfernt alle aktuellen Abonnements, nachdem eine Sicherung gespeichert wurde.",
+  settings_importPreview: "{count} Einträge bereit: {created} neu, {updated} aktualisiert",
+  settings_importErrors: "{count} Einträge mit Fehlern",
+  settings_importApply: "Import anwenden",
+  settings_importDone: "Import angewendet",
+  settings_importBackup: "Sicherung gespeichert als {name}"
 };
 
 // locales/en.json
@@ -1192,7 +1226,9 @@ var en_default = {
     frozen_set: "{name} is frozen.",
     unfrozen_set: "{name} is unfrozen.",
     edit_hint: "Nothing to change. Use field=value, e.g. amount=20 currency=USD period=monthly day=15.",
-    help: "Commands:\n• list — all subscriptions\n• add <name> [amount] [currency] [period] [day] — add a subscription\n• edit <name> field=value — change fields\n• delete <name> — remove a subscription\n• paid|unpaid <name> [YYYY-MM] — mark a month paid\n• freeze|unfreeze <name> [note=...] — pause or resume\n• status — counts, calendar and sync state\n• upcoming [days] — upcoming charges\n• month [YYYY-MM] — charges for a month\n• sync — start calendar sync\n• lang <code> — set chat reply language\n• <text> — search subscriptions"
+    help: "Commands:\n• list — all subscriptions\n• add <name> [amount] [currency] [period] [day] — add a subscription\n• edit <name> field=value — change fields\n• delete <name> — remove a subscription\n• paid|unpaid <name> [YYYY-MM] — mark a month paid\n• freeze|unfreeze <name> [note=...] — pause or resume\n• status — counts, calendar and sync state\n• upcoming [days] — upcoming charges\n• month [YYYY-MM] — charges for a month\n• sync — start calendar sync\n• lang <code> — set chat reply language\n• <text> — search subscriptions",
+    paid_bulk_set: "{count} subscriptions marked paid for {month}.",
+    unpaid_bulk_set: "{count} subscriptions marked unpaid for {month}."
   },
   about_dataPath: "Data folder",
   about_diagnosticsHint: "Diagnostics (no secrets)",
@@ -1549,7 +1585,21 @@ var en_default = {
   telegram_nextRun: "Next run",
   telegram_never: "Never",
   telegram_todayCount: "Reminders due today: {count}",
-  telegram_reminderHint: "Uses each subscription’s reminder days and the charge day; paid and frozen subscriptions are skipped."
+  telegram_reminderHint: "Uses each subscription’s reminder days and the charge day; paid and frozen subscriptions are skipped.",
+  historyTitle: "Past months",
+  historyHint: "Charges from the last 12 months",
+  telegram_previewTitle: "Today's digest",
+  telegram_previewEmpty: "Nothing due today.",
+  settings_import: "Import JSON",
+  settings_importHint: "Merge or restore subscriptions from an exported JSON file",
+  settings_importMerge: "Merge",
+  settings_importReplace: "Replace",
+  settings_importReplaceHint: "Replacing removes all current subscriptions after saving a backup.",
+  settings_importPreview: "{count} entries ready: {created} new, {updated} updated",
+  settings_importErrors: "{count} entries have errors",
+  settings_importApply: "Apply import",
+  settings_importDone: "Import applied",
+  settings_importBackup: "Backup saved as {name}"
 };
 
 // locales/es.json
@@ -1665,7 +1715,9 @@ var es_default = {
     frozen_set: "{name} está congelada.",
     unfrozen_set: "{name} está descongelada.",
     edit_hint: "Nada que cambiar. Usa field=value, por ejemplo amount=20 currency=USD period=monthly day=15.",
-    help: "Comandos:\n• list — todas las suscripciones\n• add <nombre> [importe] [moneda] [periodo] [día] — añadir una suscripción\n• edit <nombre> field=value — cambiar campos\n• delete <nombre> — eliminar una suscripción\n• paid|unpaid <nombre> [AAAA-MM] — marcar un mes como pagado\n• freeze|unfreeze <nombre> [note=...] — pausar o reanudar\n• status — recuento, calendario y estado de sincronización\n• upcoming [días] — próximos cargos\n• month [AAAA-MM] — cargos de un mes\n• sync — iniciar la sincronización del calendario\n• lang <código> — idioma de las respuestas del chat\n• <texto> — buscar suscripciones"
+    help: "Comandos:\n• list — todas las suscripciones\n• add <nombre> [importe] [moneda] [periodo] [día] — añadir una suscripción\n• edit <nombre> field=value — cambiar campos\n• delete <nombre> — eliminar una suscripción\n• paid|unpaid <nombre> [AAAA-MM] — marcar un mes como pagado\n• freeze|unfreeze <nombre> [note=...] — pausar o reanudar\n• status — recuento, calendario y estado de sincronización\n• upcoming [días] — próximos cargos\n• month [AAAA-MM] — cargos de un mes\n• sync — iniciar la sincronización del calendario\n• lang <código> — idioma de las respuestas del chat\n• <texto> — buscar suscripciones",
+    paid_bulk_set: "{count} suscripciones marcadas como pagadas para {month}.",
+    unpaid_bulk_set: "{count} suscripciones marcadas como no pagadas para {month}."
   },
   about_dataPath: "Carpeta de datos",
   about_diagnosticsHint: "Diagnóstico (sin secretos)",
@@ -2022,7 +2074,21 @@ var es_default = {
   telegram_nextRun: "Próxima ejecución",
   telegram_never: "Nunca",
   telegram_todayCount: "Recordatorios para hoy: {count}",
-  telegram_reminderHint: "Usa los días de recordatorio de cada suscripción y el día del cargo; las suscripciones pagadas o congeladas se omiten."
+  telegram_reminderHint: "Usa los días de recordatorio de cada suscripción y el día del cargo; las suscripciones pagadas o congeladas se omiten.",
+  historyTitle: "Meses pasados",
+  historyHint: "Cargos de los últimos 12 meses",
+  telegram_previewTitle: "Resumen de hoy",
+  telegram_previewEmpty: "Nada pendiente hoy.",
+  settings_import: "Importar JSON",
+  settings_importHint: "Combinar o restaurar suscripciones desde un archivo JSON exportado",
+  settings_importMerge: "Combinar",
+  settings_importReplace: "Reemplazar",
+  settings_importReplaceHint: "Reemplazar elimina todas las suscripciones actuales después de guardar una copia.",
+  settings_importPreview: "{count} entradas listas: {created} nuevas, {updated} actualizadas",
+  settings_importErrors: "{count} entradas con errores",
+  settings_importApply: "Aplicar importación",
+  settings_importDone: "Importación aplicada",
+  settings_importBackup: "Copia de seguridad guardada como {name}"
 };
 
 // locales/fr.json
@@ -2138,7 +2204,9 @@ var fr_default = {
     frozen_set: "{name} est gelé.",
     unfrozen_set: "{name} est dégelé.",
     edit_hint: "Rien à modifier. Utilisez field=value, par exemple amount=20 currency=USD period=monthly day=15.",
-    help: "Commandes :\n• list — tous les abonnements\n• add <nom> [montant] [devise] [période] [jour] — ajouter un abonnement\n• edit <nom> field=value — modifier des champs\n• delete <nom> — supprimer un abonnement\n• paid|unpaid <nom> [AAAA-MM] — marquer un mois comme payé\n• freeze|unfreeze <nom> [note=...] — suspendre ou reprendre\n• status — décompte, calendrier et état de synchronisation\n• upcoming [jours] — prochains prélèvements\n• month [AAAA-MM] — prélèvements d’un mois\n• sync — lancer la synchronisation du calendrier\n• lang <code> — langue des réponses du chat\n• <texte> — rechercher des abonnements"
+    help: "Commandes :\n• list — tous les abonnements\n• add <nom> [montant] [devise] [période] [jour] — ajouter un abonnement\n• edit <nom> field=value — modifier des champs\n• delete <nom> — supprimer un abonnement\n• paid|unpaid <nom> [AAAA-MM] — marquer un mois comme payé\n• freeze|unfreeze <nom> [note=...] — suspendre ou reprendre\n• status — décompte, calendrier et état de synchronisation\n• upcoming [jours] — prochains prélèvements\n• month [AAAA-MM] — prélèvements d’un mois\n• sync — lancer la synchronisation du calendrier\n• lang <code> — langue des réponses du chat\n• <texte> — rechercher des abonnements",
+    paid_bulk_set: "{count} abonnements marqués comme payés pour {month}.",
+    unpaid_bulk_set: "{count} abonnements marqués comme non payés pour {month}."
   },
   about_dataPath: "Dossier des données",
   about_diagnosticsHint: "Diagnostic (sans secrets)",
@@ -2495,7 +2563,21 @@ var fr_default = {
   telegram_nextRun: "Prochaine exécution",
   telegram_never: "Jamais",
   telegram_todayCount: "Rappels pour aujourd’hui : {count}",
-  telegram_reminderHint: "Utilise les jours de rappel de chaque abonnement et le jour du débit ; les abonnements payés ou gelés sont ignorés."
+  telegram_reminderHint: "Utilise les jours de rappel de chaque abonnement et le jour du débit ; les abonnements payés ou gelés sont ignorés.",
+  historyTitle: "Mois passés",
+  historyHint: "Prélèvements des 12 derniers mois",
+  telegram_previewTitle: "Digest du jour",
+  telegram_previewEmpty: "Rien à échéance aujourd’hui.",
+  settings_import: "Importer un JSON",
+  settings_importHint: "Fusionner ou restaurer des abonnements depuis un fichier JSON exporté",
+  settings_importMerge: "Fusionner",
+  settings_importReplace: "Remplacer",
+  settings_importReplaceHint: "Remplacer supprime tous les abonnements actuels après avoir enregistré une sauvegarde.",
+  settings_importPreview: "{count} entrées prêtes : {created} nouvelles, {updated} mises à jour",
+  settings_importErrors: "{count} entrées en erreur",
+  settings_importApply: "Appliquer l’import",
+  settings_importDone: "Import appliqué",
+  settings_importBackup: "Sauvegarde enregistrée sous {name}"
 };
 
 // locales/it.json
@@ -2611,7 +2693,9 @@ var it_default = {
     frozen_set: "{name} è congelato.",
     unfrozen_set: "{name} è scongelato.",
     edit_hint: "Nulla da modificare. Usa field=value, ad esempio amount=20 currency=USD period=monthly day=15.",
-    help: "Comandi:\n• list — tutte le sottoscrizioni\n• add <nome> [importo] [valuta] [periodo] [giorno] — aggiungi una sottoscrizione\n• edit <nome> field=value — modifica i campi\n• delete <nome> — elimina una sottoscrizione\n• paid|unpaid <nome> [AAAA-MM] — segna un mese come pagato\n• freeze|unfreeze <nome> [note=...] — sospendi o riprendi\n• status — conteggio, calendario e stato della sincronizzazione\n• upcoming [giorni] — prossimi addebiti\n• month [AAAA-MM] — addebiti di un mese\n• sync — avvia la sincronizzazione del calendario\n• lang <codice> — lingua delle risposte della chat\n• <testo> — cerca sottoscrizioni"
+    help: "Comandi:\n• list — tutte le sottoscrizioni\n• add <nome> [importo] [valuta] [periodo] [giorno] — aggiungi una sottoscrizione\n• edit <nome> field=value — modifica i campi\n• delete <nome> — elimina una sottoscrizione\n• paid|unpaid <nome> [AAAA-MM] — segna un mese come pagato\n• freeze|unfreeze <nome> [note=...] — sospendi o riprendi\n• status — conteggio, calendario e stato della sincronizzazione\n• upcoming [giorni] — prossimi addebiti\n• month [AAAA-MM] — addebiti di un mese\n• sync — avvia la sincronizzazione del calendario\n• lang <codice> — lingua delle risposte della chat\n• <testo> — cerca sottoscrizioni",
+    paid_bulk_set: "{count} abbonamenti segnati come pagati per {month}.",
+    unpaid_bulk_set: "{count} abbonamenti segnati come non pagati per {month}."
   },
   about_dataPath: "Cartella dei dati",
   about_diagnosticsHint: "Diagnostica (senza segreti)",
@@ -2968,7 +3052,21 @@ var it_default = {
   telegram_nextRun: "Prossima esecuzione",
   telegram_never: "Mai",
   telegram_todayCount: "Promemoria per oggi: {count}",
-  telegram_reminderHint: "Usa i giorni di promemoria di ogni abbonamento e il giorno dell’addebito; abbonamenti pagati o congelati vengono saltati."
+  telegram_reminderHint: "Usa i giorni di promemoria di ogni abbonamento e il giorno dell’addebito; abbonamenti pagati o congelati vengono saltati.",
+  historyTitle: "Mesi passati",
+  historyHint: "Addebiti degli ultimi 12 mesi",
+  telegram_previewTitle: "Riepilogo di oggi",
+  telegram_previewEmpty: "Niente in scadenza oggi.",
+  settings_import: "Importa JSON",
+  settings_importHint: "Unisci o ripristina abbonamenti da un file JSON esportato",
+  settings_importMerge: "Unisci",
+  settings_importReplace: "Sostituisci",
+  settings_importReplaceHint: "Sostituisci rimuove tutti gli abbonamenti attuali dopo aver salvato un backup.",
+  settings_importPreview: "{count} voci pronte: {created} nuove, {updated} aggiornate",
+  settings_importErrors: "{count} voci con errori",
+  settings_importApply: "Applica importazione",
+  settings_importDone: "Importazione applicata",
+  settings_importBackup: "Backup salvato come {name}"
 };
 
 // locales/ja.json
@@ -3084,7 +3182,9 @@ var ja_default = {
     frozen_set: "{name} を凍結しました。",
     unfrozen_set: "{name} を解除しました。",
     edit_hint: "変更する項目がありません。field=value の形式で指定してください（例: amount=20 currency=USD period=monthly day=15）。",
-    help: "コマンド:\n• list — すべてのサブスクリプション\n• add <名前> [金額] [通貨] [期間] [日] — サブスクリプションを追加\n• edit <名前> field=value — 項目を変更\n• delete <名前> — サブスクリプションを削除\n• paid|unpaid <名前> [YYYY-MM] — 月を支払済みにする\n• freeze|unfreeze <名前> [note=...] — 一時停止または再開\n• status — 件数、カレンダー、同期状態\n• upcoming [日数] — 今後の請求\n• month [YYYY-MM] — 月ごとの請求\n• sync — カレンダー同期を開始\n• lang <コード> — チャット応答の言語\n• <テキスト> — サブスクリプションを検索"
+    help: "コマンド:\n• list — すべてのサブスクリプション\n• add <名前> [金額] [通貨] [期間] [日] — サブスクリプションを追加\n• edit <名前> field=value — 項目を変更\n• delete <名前> — サブスクリプションを削除\n• paid|unpaid <名前> [YYYY-MM] — 月を支払済みにする\n• freeze|unfreeze <名前> [note=...] — 一時停止または再開\n• status — 件数、カレンダー、同期状態\n• upcoming [日数] — 今後の請求\n• month [YYYY-MM] — 月ごとの請求\n• sync — カレンダー同期を開始\n• lang <コード> — チャット応答の言語\n• <テキスト> — サブスクリプションを検索",
+    paid_bulk_set: "{month} の {count} 件のサブスクリプションを支払済みにしました。",
+    unpaid_bulk_set: "{month} の {count} 件の支払済みマークを解除しました。"
   },
   about_dataPath: "データフォルダー",
   about_diagnosticsHint: "診断情報（機密情報なし）",
@@ -3441,7 +3541,21 @@ var ja_default = {
   telegram_nextRun: "次回の実行",
   telegram_never: "なし",
   telegram_todayCount: "今日のリマインダー：{count}",
-  telegram_reminderHint: "各サブスクリプションのリマインダー日と請求日を使用します。支払い済みおよび凍結中のサブスクリプションはスキップされます。"
+  telegram_reminderHint: "各サブスクリプションのリマインダー日と請求日を使用します。支払い済みおよび凍結中のサブスクリプションはスキップされます。",
+  historyTitle: "過去の月",
+  historyHint: "直近 12 か月の請求",
+  telegram_previewTitle: "今日のダイジェスト",
+  telegram_previewEmpty: "今日の通知はありません。",
+  settings_import: "JSON をインポート",
+  settings_importHint: "エクスポートした JSON ファイルからサブスクリプションを統合または復元",
+  settings_importMerge: "統合",
+  settings_importReplace: "置換",
+  settings_importReplaceHint: "置換すると、バックアップを保存したうえで現在のすべてのサブスクリプションを削除します。",
+  settings_importPreview: "{count} 件の準備完了: 新規 {created}、更新 {updated}",
+  settings_importErrors: "{count} 件にエラーがあります",
+  settings_importApply: "インポートを適用",
+  settings_importDone: "インポートを適用しました",
+  settings_importBackup: "バックアップを {name} として保存しました"
 };
 
 // locales/ko.json
@@ -3557,7 +3671,9 @@ var ko_default = {
     frozen_set: "{name}이(가) 동결되었습니다.",
     unfrozen_set: "{name}의 동결이 해제되었습니다.",
     edit_hint: "변경할 항목이 없습니다. field=value 형식으로 입력하세요. 예: amount=20 currency=USD period=monthly day=15.",
-    help: "명령:\n• list — 모든 구독\n• add <이름> [금액] [통화] [주기] [일] — 구독 추가\n• edit <이름> field=value — 필드 변경\n• delete <이름> — 구독 삭제\n• paid|unpaid <이름> [YYYY-MM] — 월을 결제 완료로 표시\n• freeze|unfreeze <이름> [note=...] — 일시중지 또는 재개\n• status — 개수, 캘린더, 동기화 상태\n• upcoming [일] — 예정된 결제\n• month [YYYY-MM] — 월별 결제\n• sync — 캘린더 동기화 시작\n• lang <코드> — 채팅 응답 언어\n• <텍스트> — 구독 검색"
+    help: "명령:\n• list — 모든 구독\n• add <이름> [금액] [통화] [주기] [일] — 구독 추가\n• edit <이름> field=value — 필드 변경\n• delete <이름> — 구독 삭제\n• paid|unpaid <이름> [YYYY-MM] — 월을 결제 완료로 표시\n• freeze|unfreeze <이름> [note=...] — 일시중지 또는 재개\n• status — 개수, 캘린더, 동기화 상태\n• upcoming [일] — 예정된 결제\n• month [YYYY-MM] — 월별 결제\n• sync — 캘린더 동기화 시작\n• lang <코드> — 채팅 응답 언어\n• <텍스트> — 구독 검색",
+    paid_bulk_set: "{month}에 대해 {count}개 구독을 결제 완료로 표시했습니다.",
+    unpaid_bulk_set: "{month}에 대해 {count}개 구독의 결제 완료 표시를 해제했습니다."
   },
   about_dataPath: "데이터 폴더",
   about_diagnosticsHint: "진단 정보(비밀 없음)",
@@ -3914,7 +4030,21 @@ var ko_default = {
   telegram_nextRun: "다음 실행",
   telegram_never: "없음",
   telegram_todayCount: "오늘의 알림: {count}",
-  telegram_reminderHint: "각 구독의 알림 일수와 결제일을 사용하며, 결제 완료 및 동결된 구독은 건너뜁니다."
+  telegram_reminderHint: "각 구독의 알림 일수와 결제일을 사용하며, 결제 완료 및 동결된 구독은 건너뜁니다.",
+  historyTitle: "지난 달",
+  historyHint: "지난 12개월 결제",
+  telegram_previewTitle: "오늘의 요약",
+  telegram_previewEmpty: "오늘 예정된 알림이 없습니다.",
+  settings_import: "JSON 가져오기",
+  settings_importHint: "내보낸 JSON 파일에서 구독 병합 또는 복원",
+  settings_importMerge: "병합",
+  settings_importReplace: "교체",
+  settings_importReplaceHint: "교체하면 백업을 저장한 후 현재 모든 구독이 제거됩니다.",
+  settings_importPreview: "{count}개 항목 준비됨: 신규 {created}, 업데이트 {updated}",
+  settings_importErrors: "{count}개 항목에 오류가 있습니다",
+  settings_importApply: "가져오기 적용",
+  settings_importDone: "가져오기가 적용되었습니다",
+  settings_importBackup: "백업이 {name}(으)로 저장되었습니다"
 };
 
 // locales/pt.json
@@ -4030,7 +4160,9 @@ var pt_default = {
     frozen_set: "{name} está congelada.",
     unfrozen_set: "{name} está descongelada.",
     edit_hint: "Nada para alterar. Use field=value, por exemplo amount=20 currency=USD period=monthly day=15.",
-    help: "Comandos:\n• list — todas as assinaturas\n• add <nome> [valor] [moeda] [período] [dia] — adicionar uma assinatura\n• edit <nome> field=value — alterar campos\n• delete <nome> — remover uma assinatura\n• paid|unpaid <nome> [AAAA-MM] — marcar um mês como pago\n• freeze|unfreeze <nome> [note=...] — pausar ou retomar\n• status — contagem, calendário e estado da sincronização\n• upcoming [dias] — próximas cobranças\n• month [AAAA-MM] — cobranças de um mês\n• sync — iniciar a sincronização do calendário\n• lang <código> — idioma das respostas do chat\n• <texto> — pesquisar assinaturas"
+    help: "Comandos:\n• list — todas as assinaturas\n• add <nome> [valor] [moeda] [período] [dia] — adicionar uma assinatura\n• edit <nome> field=value — alterar campos\n• delete <nome> — remover uma assinatura\n• paid|unpaid <nome> [AAAA-MM] — marcar um mês como pago\n• freeze|unfreeze <nome> [note=...] — pausar ou retomar\n• status — contagem, calendário e estado da sincronização\n• upcoming [dias] — próximas cobranças\n• month [AAAA-MM] — cobranças de um mês\n• sync — iniciar a sincronização do calendário\n• lang <código> — idioma das respostas do chat\n• <texto> — pesquisar assinaturas",
+    paid_bulk_set: "{count} assinaturas marcadas como pagas para {month}.",
+    unpaid_bulk_set: "{count} assinaturas marcadas como não pagas para {month}."
   },
   about_dataPath: "Pasta de dados",
   about_diagnosticsHint: "Diagnóstico (sem segredos)",
@@ -4387,7 +4519,21 @@ var pt_default = {
   telegram_nextRun: "Próxima execução",
   telegram_never: "Nunca",
   telegram_todayCount: "Lembretes para hoje: {count}",
-  telegram_reminderHint: "Usa os dias de lembrete de cada assinatura e o dia da cobrança; assinaturas pagas ou congeladas são ignoradas."
+  telegram_reminderHint: "Usa os dias de lembrete de cada assinatura e o dia da cobrança; assinaturas pagas ou congeladas são ignoradas.",
+  historyTitle: "Meses anteriores",
+  historyHint: "Cobranças dos últimos 12 meses",
+  telegram_previewTitle: "Resumo de hoje",
+  telegram_previewEmpty: "Nada pendente hoje.",
+  settings_import: "Importar JSON",
+  settings_importHint: "Mesclar ou restaurar assinaturas de um arquivo JSON exportado",
+  settings_importMerge: "Mesclar",
+  settings_importReplace: "Substituir",
+  settings_importReplaceHint: "Substituir remove todas as assinaturas atuais após salvar um backup.",
+  settings_importPreview: "{count} entradas prontas: {created} novas, {updated} atualizadas",
+  settings_importErrors: "{count} entradas com erros",
+  settings_importApply: "Aplicar importação",
+  settings_importDone: "Importação aplicada",
+  settings_importBackup: "Backup salvo como {name}"
 };
 
 // locales/ru.json
@@ -4503,7 +4649,9 @@ var ru_default = {
     frozen_set: "«{name}» заморожена.",
     unfrozen_set: "«{name}» разморожена.",
     edit_hint: "Нечего менять. Используйте field=value, например amount=20 currency=USD period=monthly day=15.",
-    help: "Команды:\n• list — все подписки\n• add <название> [сумма] [валюта] [период] [день] — добавить подписку\n• edit <название> field=value — изменить поля\n• delete <название> — удалить подписку\n• paid|unpaid <название> [ГГГГ-ММ] — отметить месяц оплаченным\n• freeze|unfreeze <название> [note=...] — заморозить или разморозить\n• status — количество, календарь и синхронизация\n• upcoming [дней] — ближайшие списания\n• month [ГГГГ-ММ] — списания за месяц\n• sync — запустить синхронизацию календаря\n• lang <код> — язык ответов чата\n• <текст> — поиск по подпискам"
+    help: "Команды:\n• list — все подписки\n• add <название> [сумма] [валюта] [период] [день] — добавить подписку\n• edit <название> field=value — изменить поля\n• delete <название> — удалить подписку\n• paid|unpaid <название> [ГГГГ-ММ] — отметить месяц оплаченным\n• freeze|unfreeze <название> [note=...] — заморозить или разморозить\n• status — количество, календарь и синхронизация\n• upcoming [дней] — ближайшие списания\n• month [ГГГГ-ММ] — списания за месяц\n• sync — запустить синхронизацию календаря\n• lang <код> — язык ответов чата\n• <текст> — поиск по подпискам",
+    paid_bulk_set: "Оплаченными за {month} отмечено подписок: {count}.",
+    unpaid_bulk_set: "Отметка об оплате за {month} снята с подписок: {count}."
   },
   about_dataPath: "Папка данных",
   about_diagnosticsHint: "Диагностика (без секретов)",
@@ -4860,7 +5008,21 @@ var ru_default = {
   telegram_nextRun: "Следующий запуск",
   telegram_never: "Никогда",
   telegram_todayCount: "Напоминаний на сегодня: {count}",
-  telegram_reminderHint: "Использует дни напоминаний каждой подписки и день списания; оплаченные и замороженные подписки пропускаются."
+  telegram_reminderHint: "Использует дни напоминаний каждой подписки и день списания; оплаченные и замороженные подписки пропускаются.",
+  historyTitle: "Прошлые месяцы",
+  historyHint: "Списания за последние 12 месяцев",
+  telegram_previewTitle: "Дайджест на сегодня",
+  telegram_previewEmpty: "Сегодня напоминаний нет.",
+  settings_import: "Импорт JSON",
+  settings_importHint: "Объединить или восстановить подписки из экспортированного JSON-файла",
+  settings_importMerge: "Объединить",
+  settings_importReplace: "Заменить",
+  settings_importReplaceHint: "Замена удалит все текущие подписки после создания резервной копии.",
+  settings_importPreview: "Записей к импорту: {count} — новых: {created}, обновлённых: {updated}",
+  settings_importErrors: "Ошибок в записях: {count}",
+  settings_importApply: "Применить импорт",
+  settings_importDone: "Импорт применён",
+  settings_importBackup: "Резервная копия сохранена как {name}"
 };
 
 // locales/tr.json
@@ -4976,7 +5138,9 @@ var tr_default = {
     frozen_set: "{name} donduruldu.",
     unfrozen_set: "{name} çözüldü.",
     edit_hint: "Değiştirilecek bir şey yok. field=value kullanın, ör. amount=20 currency=USD period=monthly day=15.",
-    help: "Komutlar:\n• list — tüm abonelikler\n• add <ad> [tutar] [para birimi] [dönem] [gün] — abonelik ekle\n• edit <ad> field=value — alanları değiştir\n• delete <ad> — aboneliği sil\n• paid|unpaid <ad> [YYYY-AA] — bir ayı ödenmiş olarak işaretle\n• freeze|unfreeze <ad> [note=...] — duraklat veya devam et\n• status — sayılar, takvim ve senkronizasyon durumu\n• upcoming [gün] — yaklaşan ödemeler\n• month [YYYY-AA] — bir ayın ödemeleri\n• sync — takvim senkronizasyonunu başlat\n• lang <kod> — sohbet yanıt dili\n• <metin> — aboneliklerde ara"
+    help: "Komutlar:\n• list — tüm abonelikler\n• add <ad> [tutar] [para birimi] [dönem] [gün] — abonelik ekle\n• edit <ad> field=value — alanları değiştir\n• delete <ad> — aboneliği sil\n• paid|unpaid <ad> [YYYY-AA] — bir ayı ödenmiş olarak işaretle\n• freeze|unfreeze <ad> [note=...] — duraklat veya devam et\n• status — sayılar, takvim ve senkronizasyon durumu\n• upcoming [gün] — yaklaşan ödemeler\n• month [YYYY-AA] — bir ayın ödemeleri\n• sync — takvim senkronizasyonunu başlat\n• lang <kod> — sohbet yanıt dili\n• <metin> — aboneliklerde ara",
+    paid_bulk_set: "{month} için {count} abonelik ödenmiş olarak işaretlendi.",
+    unpaid_bulk_set: "{month} için {count} aboneliğin ödenmiş işareti kaldırıldı."
   },
   about_dataPath: "Veri klasörü",
   about_diagnosticsHint: "Tanılama (gizli bilgi yok)",
@@ -5333,7 +5497,21 @@ var tr_default = {
   telegram_nextRun: "Sonraki çalışma",
   telegram_never: "Asla",
   telegram_todayCount: "Bugünkü hatırlatıcılar: {count}",
-  telegram_reminderHint: "Her aboneliğin hatırlatma günlerini ve ücret gününü kullanır; ödenmiş ve dondurulmuş abonelikler atlanır."
+  telegram_reminderHint: "Her aboneliğin hatırlatma günlerini ve ücret gününü kullanır; ödenmiş ve dondurulmuş abonelikler atlanır.",
+  historyTitle: "Geçmiş aylar",
+  historyHint: "Son 12 ayın ödemeleri",
+  telegram_previewTitle: "Bugünün özeti",
+  telegram_previewEmpty: "Bugün vadesi gelen ödeme yok.",
+  settings_import: "JSON içe aktar",
+  settings_importHint: "Dışa aktarılan bir JSON dosyasından abonelikleri birleştir veya geri yükle",
+  settings_importMerge: "Birleştir",
+  settings_importReplace: "Değiştir",
+  settings_importReplaceHint: "Değiştirmek, yedek kaydıktan sonra tüm mevcut abonelikleri siler.",
+  settings_importPreview: "{count} kayıt hazır: {created} yeni, {updated} güncellendi",
+  settings_importErrors: "{count} kayıtta hata var",
+  settings_importApply: "İçe aktarmayı uygula",
+  settings_importDone: "İçe aktarma uygulandı",
+  settings_importBackup: "Yedek {name} olarak kaydedildi"
 };
 
 // locales/uk.json
@@ -5449,7 +5627,9 @@ var uk_default = {
     frozen_set: "«{name}» заморожено.",
     unfrozen_set: "«{name}» розморожено.",
     edit_hint: "Нічого змінювати. Використовуйте field=value, наприклад amount=20 currency=USD period=monthly day=15.",
-    help: "Команди:\n• list — усі підписки\n• add <назва> [сума] [валюта] [період] [день] — додати підписку\n• edit <назва> field=value — змінити поля\n• delete <назва> — видалити підписку\n• paid|unpaid <назва> [РРРР-ММ] — позначити місяць сплаченим\n• freeze|unfreeze <назва> [note=...] — заморозити або розморозити\n• status — кількість, календар і синхронізація\n• upcoming [днів] — найближчі списання\n• month [РРРР-ММ] — списання за місяць\n• sync — запустити синхронізацію календаря\n• lang <код> — мова відповідей чату\n• <текст> — пошук підписок"
+    help: "Команди:\n• list — усі підписки\n• add <назва> [сума] [валюта] [період] [день] — додати підписку\n• edit <назва> field=value — змінити поля\n• delete <назва> — видалити підписку\n• paid|unpaid <назва> [РРРР-ММ] — позначити місяць сплаченим\n• freeze|unfreeze <назва> [note=...] — заморозити або розморозити\n• status — кількість, календар і синхронізація\n• upcoming [днів] — найближчі списання\n• month [РРРР-ММ] — списання за місяць\n• sync — запустити синхронізацію календаря\n• lang <код> — мова відповідей чату\n• <текст> — пошук підписок",
+    paid_bulk_set: "Оплаченими за {month} позначено підписок: {count}.",
+    unpaid_bulk_set: "Позначку про оплату за {month} знято з підписок: {count}."
   },
   about_dataPath: "Папка даних",
   about_diagnosticsHint: "Діагностика (без секретів)",
@@ -5806,7 +5986,21 @@ var uk_default = {
   telegram_nextRun: "Наступний запуск",
   telegram_never: "Ніколи",
   telegram_todayCount: "Нагадувань на сьогодні: {count}",
-  telegram_reminderHint: "Використовує дні нагадувань кожної підписки й день списання; оплачені та заморожені підписки пропускаються."
+  telegram_reminderHint: "Використовує дні нагадувань кожної підписки й день списання; оплачені та заморожені підписки пропускаються.",
+  historyTitle: "Минулі місяці",
+  historyHint: "Списання за останні 12 місяців",
+  telegram_previewTitle: "Дайджест на сьогодні",
+  telegram_previewEmpty: "Сьогодні нагадувань немає.",
+  settings_import: "Імпорт JSON",
+  settings_importHint: "Об’єднати або відновити підписки з експортованого JSON-файлу",
+  settings_importMerge: "Об’єднати",
+  settings_importReplace: "Замінити",
+  settings_importReplaceHint: "Заміна видалить усі поточні підписки після створення резервної копії.",
+  settings_importPreview: "Записів до імпорту: {count} — нових: {created}, оновлених: {updated}",
+  settings_importErrors: "Помилок у записах: {count}",
+  settings_importApply: "Застосувати імпорт",
+  settings_importDone: "Імпорт застосовано",
+  settings_importBackup: "Резервну копію збережено як {name}"
 };
 
 // locales/zh.json
@@ -5922,7 +6116,9 @@ var zh_default = {
     frozen_set: "{name} 已冻结。",
     unfrozen_set: "{name} 已解冻。",
     edit_hint: "没有要更改的内容。请使用 field=value，例如 amount=20 currency=USD period=monthly day=15。",
-    help: "命令：\n• list — 所有订阅\n• add <名称> [金额] [货币] [周期] [日期] — 添加订阅\n• edit <名称> field=value — 修改字段\n• delete <名称> — 删除订阅\n• paid|unpaid <名称> [YYYY-MM] — 标记某月已付款\n• freeze|unfreeze <名称> [note=...] — 冻结或恢复\n• status — 数量、日历和同步状态\n• upcoming [天数] — 近期扣费\n• month [YYYY-MM] — 某月扣费\n• sync — 开始日历同步\n• lang <代码> — 设置聊天回复语言\n• <文本> — 搜索订阅"
+    help: "命令：\n• list — 所有订阅\n• add <名称> [金额] [货币] [周期] [日期] — 添加订阅\n• edit <名称> field=value — 修改字段\n• delete <名称> — 删除订阅\n• paid|unpaid <名称> [YYYY-MM] — 标记某月已付款\n• freeze|unfreeze <名称> [note=...] — 冻结或恢复\n• status — 数量、日历和同步状态\n• upcoming [天数] — 近期扣费\n• month [YYYY-MM] — 某月扣费\n• sync — 开始日历同步\n• lang <代码> — 设置聊天回复语言\n• <文本> — 搜索订阅",
+    paid_bulk_set: "已将 {count} 个订阅标记为 {month} 已付款。",
+    unpaid_bulk_set: "已清除 {count} 个订阅在 {month} 的已付款标记。"
   },
   about_dataPath: "数据文件夹",
   about_diagnosticsHint: "诊断信息（不含机密）",
@@ -6279,7 +6475,21 @@ var zh_default = {
   telegram_nextRun: "下次运行",
   telegram_never: "从未",
   telegram_todayCount: "今日提醒：{count}",
-  telegram_reminderHint: "使用每个订阅的提醒天数和扣款日；已支付和已冻结的订阅会被跳过。"
+  telegram_reminderHint: "使用每个订阅的提醒天数和扣款日；已支付和已冻结的订阅会被跳过。",
+  historyTitle: "过去的月份",
+  historyHint: "最近 12 个月的扣费",
+  telegram_previewTitle: "今日摘要",
+  telegram_previewEmpty: "今天没有到期提醒。",
+  settings_import: "导入 JSON",
+  settings_importHint: "从导出的 JSON 文件合并或恢复订阅",
+  settings_importMerge: "合并",
+  settings_importReplace: "替换",
+  settings_importReplaceHint: "替换会在保存备份后移除所有当前订阅。",
+  settings_importPreview: "已就绪 {count} 条：新增 {created}，更新 {updated}",
+  settings_importErrors: "{count} 条记录有错误",
+  settings_importApply: "应用导入",
+  settings_importDone: "导入已应用",
+  settings_importBackup: "备份已保存为 {name}"
 };
 
 // locales/zh-hant.json
@@ -6395,7 +6605,9 @@ var zh_hant_default = {
     frozen_set: "{name} 已凍結。",
     unfrozen_set: "{name} 已解凍。",
     edit_hint: "沒有要變更的內容。請使用 field=value，例如 amount=20 currency=USD period=monthly day=15。",
-    help: "指令：\n• list — 所有訂閱\n• add <名稱> [金額] [貨幣] [週期] [日期] — 新增訂閱\n• edit <名稱> field=value — 修改欄位\n• delete <名稱> — 刪除訂閱\n• paid|unpaid <名稱> [YYYY-MM] — 標記某月已付款\n• freeze|unfreeze <名稱> [note=...] — 凍結或恢復\n• status — 數量、行事曆與同步狀態\n• upcoming [天數] — 近期扣款\n• month [YYYY-MM] — 某月扣款\n• sync — 開始行事曆同步\n• lang <代碼> — 設定聊天回覆語言\n• <文字> — 搜尋訂閱"
+    help: "指令：\n• list — 所有訂閱\n• add <名稱> [金額] [貨幣] [週期] [日期] — 新增訂閱\n• edit <名稱> field=value — 修改欄位\n• delete <名稱> — 刪除訂閱\n• paid|unpaid <名稱> [YYYY-MM] — 標記某月已付款\n• freeze|unfreeze <名稱> [note=...] — 凍結或恢復\n• status — 數量、行事曆與同步狀態\n• upcoming [天數] — 近期扣款\n• month [YYYY-MM] — 某月扣款\n• sync — 開始行事曆同步\n• lang <代碼> — 設定聊天回覆語言\n• <文字> — 搜尋訂閱",
+    paid_bulk_set: "已將 {count} 個訂閱標記為 {month} 已付款。",
+    unpaid_bulk_set: "已清除 {count} 個訂閱在 {month} 的已付款標記。"
   },
   about_dataPath: "資料資料夾",
   about_diagnosticsHint: "診斷資訊（不含機密）",
@@ -6752,11 +6964,29 @@ var zh_hant_default = {
   telegram_nextRun: "下次執行",
   telegram_never: "從未",
   telegram_todayCount: "今日提醒：{count}",
-  telegram_reminderHint: "使用每個訂閱的提醒天數和扣款日；已付款和已凍結的訂閱會被略過。"
+  telegram_reminderHint: "使用每個訂閱的提醒天數和扣款日；已付款和已凍結的訂閱會被略過。",
+  historyTitle: "過去的月份",
+  historyHint: "最近 12 個月的扣款",
+  telegram_previewTitle: "今日摘要",
+  telegram_previewEmpty: "今天沒有到期提醒。",
+  settings_import: "匯入 JSON",
+  settings_importHint: "從匯出的 JSON 檔案合併或還原訂閱",
+  settings_importMerge: "合併",
+  settings_importReplace: "取代",
+  settings_importReplaceHint: "取代會在儲存備份後移除所有目前訂閱。",
+  settings_importPreview: "已就緒 {count} 筆：新增 {created}，更新 {updated}",
+  settings_importErrors: "{count} 筆記錄有錯誤",
+  settings_importApply: "套用匯入",
+  settings_importDone: "匯入已套用",
+  settings_importBackup: "備份已儲存為 {name}"
 };
 
 // desktop/src/i18n.js
 var BUNDLES = { ar: ar_default, de: de_default, en: en_default, es: es_default, fr: fr_default, it: it_default, ja: ja_default, ko: ko_default, pt: pt_default, ru: ru_default, tr: tr_default, uk: uk_default, zh: zh_default, "zh-hant": zh_hant_default };
+function isRtlLocale(locale) {
+  const code = String(locale || "").trim().toLowerCase().replace("_", "-").split("-")[0];
+  return ["ar", "he", "fa", "ur"].includes(code);
+}
 var PLACEHOLDER = /\{(\w+)\}/g;
 function format(template, params = {}) {
   if (typeof template !== "string") return "";
@@ -7322,7 +7552,23 @@ var FALLBACK = {
   telegram_nextRun: "Next run",
   telegram_never: "Never",
   telegram_todayCount: "Reminders due today: {count}",
-  telegram_reminderHint: "Uses each subscription’s reminder days and the charge day; paid and frozen subscriptions are skipped."
+  telegram_reminderHint: "Uses each subscription’s reminder days and the charge day; paid and frozen subscriptions are skipped.",
+  "chat.paid_bulk_set": "{count} subscriptions marked paid for {month}.",
+  "chat.unpaid_bulk_set": "{count} subscriptions marked unpaid for {month}.",
+  historyTitle: "Past months",
+  historyHint: "Charges from the last 12 months",
+  telegram_previewTitle: "Today's digest",
+  telegram_previewEmpty: "Nothing due today.",
+  settings_import: "Import JSON",
+  settings_importHint: "Merge or restore subscriptions from an exported JSON file",
+  settings_importMerge: "Merge",
+  settings_importReplace: "Replace",
+  settings_importReplaceHint: "Replacing removes all current subscriptions after saving a backup.",
+  settings_importPreview: "{count} entries ready: {created} new, {updated} updated",
+  settings_importErrors: "{count} entries have errors",
+  settings_importApply: "Apply import",
+  settings_importDone: "Import applied",
+  settings_importBackup: "Backup saved as {name}"
 };
 function makeT(t) {
   const translate2 = typeof t === "function" ? t : () => "";
@@ -9267,8 +9513,9 @@ import {
 } from "@hermes/plugin-sdk";
 import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
 function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit }) {
+  const months = [...data.history || [], ...data.timeline];
   const selected = useValue6($month) || data.timeline[0] && data.timeline[0].label;
-  const month = data.timeline.find((item) => item.label === selected) || data.timeline[0];
+  const month = months.find((item) => item.label === selected) || data.timeline[0] || months[0];
   const allPaid = month.charges.length > 0 && month.charges.every((charge) => charge.paid);
   const base = data.base_currency;
   const entryById = new Map((data.entries || []).map((entry) => [entry.id, entry]));
@@ -9289,7 +9536,7 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit })
                 children: jsx16(SelectValue4, {})
               }),
               jsx16(SelectContent4, {
-                children: data.timeline.map(
+                children: months.map(
                   (item) => jsx16(
                     SelectItem4,
                     {
@@ -9898,6 +10145,7 @@ import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
 function YearView({ data, t, locale }) {
   const base = data.base_currency;
   const yearly = data.yearly;
+  const history = data.history || [];
   const openMonth = (label) => {
     $month.set(label);
     $tab.set("month");
@@ -9992,7 +10240,60 @@ function YearView({ data, t, locale }) {
             )
           ]
         })
-      })
+      }),
+      history.length ? jsx21(Section, {
+        hint: t("historyHint"),
+        title: t("historyTitle"),
+        children: jsx21("div", {
+          className: "hs-table",
+          children: [
+            jsxs17("div", {
+              className: "hs-table__head",
+              role: "row",
+              children: [
+                jsx21("span", { className: "hs-table__cell hs-col--grow", children: t("monthCol") }),
+                jsx21("span", { className: "hs-table__cell hs-col--count", children: t("countCol") }),
+                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("totalCol") }),
+                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("paidCol") }),
+                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("plannedCol") })
+              ]
+            }),
+            ...[...history].reverse().map(
+              (month) => jsxs17(
+                RowButton,
+                {
+                  "aria-label": `${monthLabel(month.year, month.month, locale)}: ${formatMoney(month.total.value, base, locale)}`,
+                  className: "hs-table__row",
+                  onClick: () => openMonth(month.label),
+                  children: [
+                    jsx21("span", {
+                      className: "hs-table__cell hs-col--grow",
+                      children: monthLabel(month.year, month.month, locale)
+                    }),
+                    jsx21("span", {
+                      className: "hs-table__cell hs-col--count hs-num",
+                      children: month.charges.length
+                    }),
+                    jsx21("span", {
+                      className: "hs-table__cell hs-col--money hs-num",
+                      children: formatMoney(month.total.value, base, locale)
+                    }),
+                    jsx21("span", {
+                      className: "hs-table__cell hs-col--money hs-num hs-tone-success",
+                      children: month.paid_total.value ? formatMoney(month.paid_total.value, base, locale) : "—"
+                    }),
+                    jsx21("span", {
+                      className: "hs-table__cell hs-col--money hs-num hs-row__meta",
+                      children: formatMoney(month.unpaid_total.value, base, locale)
+                    })
+                  ]
+                },
+                month.label
+              )
+            )
+          ]
+        })
+      }) : null
     ]
   });
 }
@@ -10028,7 +10329,7 @@ function App({ ctx }) {
   });
   const overviewQuery = useQuery5({
     queryKey: [ID, "overview", horizon],
-    queryFn: () => api.overview({ days: horizon, months: 12 }),
+    queryFn: () => api.overview({ days: horizon, months: 12, history: 12 }),
     staleTime: 3e4
   });
   const healthQuery = useQuery5({
@@ -10177,6 +10478,7 @@ function App({ ctx }) {
   const showWelcome = (data.entries || []).length === 0 && !editing;
   return jsxs18("div", {
     className: "hs-page",
+    dir: isRtlLocale(locale) ? "rtl" : "ltr",
     children: [
       jsx22(PageHeader, {
         children: jsxs18("header", {
@@ -10436,10 +10738,11 @@ import {
   TabsList as TabsList2,
   TabsTrigger as TabsTrigger2,
   queryClient as queryClient13,
+  useI18n as useI18n2,
   usePluginI18n as usePluginI18n2,
   useQuery as useQuery13
 } from "@hermes/plugin-sdk";
-import { useCallback as useCallback2, useEffect as useEffect9, useRef as useRef2, useState as useState11 } from "react";
+import { useCallback as useCallback2, useEffect as useEffect9, useRef as useRef3, useState as useState12 } from "react";
 import { jsx as jsx32, jsxs as jsxs28 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
@@ -11159,7 +11462,8 @@ function CalendarsSection({ t, ctx }) {
 }
 
 // desktop/src/pages/settings/DataSection.js
-import { Button as Button18, ListRow as ListRow6, host as host9, useQuery as useQuery11, queryClient as queryClient11 } from "@hermes/plugin-sdk";
+import { Button as Button18, ListRow as ListRow6, SegmentedControl as SegmentedControl5, host as host9, queryClient as queryClient11, useQuery as useQuery11 } from "@hermes/plugin-sdk";
+import { useRef as useRef2, useState as useState10 } from "react";
 import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
 function DataSection({ t }) {
   const api = getApi();
@@ -11168,6 +11472,12 @@ function DataSection({ t }) {
     queryFn: () => api.diagnostics(),
     staleTime: 3e4
   });
+  const fileRef = useRef2(null);
+  const [mode, setMode] = useState10("merge");
+  const [importText, setImportText] = useState10("");
+  const [preview, setPreview] = useState10(null);
+  const [importError, setImportError] = useState10("");
+  const [busy, setBusy] = useState10("");
   const clearRates = async () => {
     try {
       await api.clearCache("rates");
@@ -11177,7 +11487,62 @@ function DataSection({ t }) {
       host9.notify({ kind: "error", message: errorText(t, err) });
     }
   };
+  const runPreview = async (text, nextMode) => {
+    setBusy("preview");
+    setImportError("");
+    setPreview(null);
+    try {
+      const result = await api.importData({ data: text, mode: nextMode, preview: true });
+      setPreview(result);
+    } catch (err) {
+      setImportError(errorText(t, err));
+    } finally {
+      setBusy("");
+    }
+  };
+  const onFile = async (event) => {
+    const input = event.target;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file) return;
+    try {
+      const text = await file.text();
+      setImportText(text);
+      await runPreview(text, mode);
+    } catch (err) {
+      setImportError(errorText(t, err));
+    }
+  };
+  const changeMode = (value) => {
+    setMode(value);
+    if (importText) void runPreview(importText, value);
+    else setPreview(null);
+  };
+  const cancelImport = () => {
+    setPreview(null);
+    setImportText("");
+    setImportError("");
+  };
+  const applyImport = async () => {
+    if (!importText) return;
+    setBusy("apply");
+    setImportError("");
+    try {
+      const result = await api.importData({ data: importText, mode, preview: false });
+      setPreview(result);
+      if (result.applied) {
+        host9.notify({ kind: "info", message: t("settings_importDone") });
+        await queryClient11.invalidateQueries?.({ queryKey: [ID] });
+      }
+    } catch (err) {
+      setImportError(errorText(t, err));
+    } finally {
+      setBusy("");
+    }
+  };
   const paths = diagnostics.data?.paths || {};
+  const importErrors = preview?.errors || [];
+  const readyCount = (preview?.changes || []).length;
   return jsxs25(Section, {
     children: [
       jsx29(ListRow6, {
@@ -11201,6 +11566,93 @@ function DataSection({ t }) {
           ]
         })
       }),
+      jsx29("input", {
+        accept: ".json,application/json",
+        "aria-hidden": "true",
+        onChange: (event) => void onFile(event),
+        ref: fileRef,
+        style: { display: "none" },
+        tabIndex: -1,
+        type: "file"
+      }),
+      jsx29(ListRow6, {
+        title: t("settings_import"),
+        description: t("settings_importHint"),
+        action: jsx29(Button18, {
+          disabled: busy === "preview",
+          onClick: () => fileRef.current?.click(),
+          size: "xs",
+          variant: "secondary",
+          children: t("settings_import")
+        })
+      }),
+      importError ? jsx29("p", { className: "hs-error", role: "alert", children: importError }) : null,
+      preview ? jsxs25("div", {
+        className: "hs-stack hs-stack--sm",
+        children: [
+          jsx29(SegmentedControl5, {
+            onChange: changeMode,
+            options: [
+              { id: "merge", label: t("settings_importMerge") },
+              { id: "replace", label: t("settings_importReplace") }
+            ],
+            value: mode
+          }),
+          mode === "replace" ? jsx29("div", { className: "hs-note", children: t("settings_importReplaceHint") }) : null,
+          jsx29("div", {
+            className: "hs-note",
+            children: t("settings_importPreview", {
+              count: readyCount,
+              created: preview.counts?.created ?? 0,
+              updated: preview.counts?.updated ?? 0
+            })
+          }),
+          importErrors.length ? jsxs25("div", {
+            className: "hs-stack hs-stack--sm",
+            children: [
+              jsx29("div", {
+                className: "hs-error",
+                children: t("settings_importErrors", { count: importErrors.length })
+              }),
+              ...importErrors.map(
+                (item, index) => jsx29(
+                  "div",
+                  {
+                    className: "hs-note",
+                    children: `${item.name || `#${item.index + 1}`}: ${errorText(t, {
+                      code: item.code,
+                      params: item.params
+                    })}`
+                  },
+                  `${item.index}-${index}`
+                )
+              )
+            ]
+          }) : null,
+          preview.applied ? jsx29("div", { className: "hs-note hs-tone-success", children: t("settings_importDone") }) : null,
+          preview.applied && preview.backup ? jsx29("div", {
+            className: "hs-note",
+            children: t("settings_importBackup", { name: preview.backup })
+          }) : null,
+          jsxs25("div", {
+            className: "hs-toolbar",
+            children: [
+              preview.applied || preview.ok === false ? null : jsx29(Button18, {
+                disabled: busy === "apply" || importErrors.length > 0,
+                onClick: () => void applyImport(),
+                size: "xs",
+                children: t("settings_importApply")
+              }),
+              jsx29(Button18, {
+                onClick: cancelImport,
+                size: "xs",
+                variant: "ghost",
+                children: preview.applied ? t("close") : t("cancel")
+              })
+            ].filter(Boolean)
+          })
+        ].filter(Boolean)
+      }) : null,
       jsx29(ListRow6, {
         title: t("settings_rates"),
         description: t("settings_ratesHint"),
@@ -11314,7 +11766,7 @@ function GeneralSection({ config, save, t }) {
 
 // desktop/src/pages/settings/NotificationsSection.js
 import { Badge as Badge10, Button as Button19, Input as Input6, ListRow as ListRow8, ToggleRow as ToggleRow3, host as host10, queryClient as queryClient12, useQuery as useQuery12 } from "@hermes/plugin-sdk";
-import { useEffect as useEffect8, useState as useState10 } from "react";
+import { useEffect as useEffect8, useState as useState11 } from "react";
 import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
 var TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 function NotificationsSection({ t }) {
@@ -11325,9 +11777,9 @@ function NotificationsSection({ t }) {
     staleTime: 5e3
   });
   const data = status.data;
-  const [timeDraft, setTimeDraft] = useState10(data?.time ?? "09:00");
-  const [testing, setTesting] = useState10(false);
-  const [error, setError] = useState10("");
+  const [timeDraft, setTimeDraft] = useState11(data?.time ?? "09:00");
+  const [testing, setTesting] = useState11(false);
+  const [error, setError] = useState11("");
   useEffect8(() => {
     if (data?.time) setTimeDraft(data.time);
   }, [data?.time]);
@@ -11418,6 +11870,16 @@ function NotificationsSection({ t }) {
               title: t("telegram_todayCount", { count: data?.today_count ?? 0 }),
               description: t("telegram_reminderHint")
             }),
+            jsxs27("div", {
+              className: "hs-stack hs-stack--sm",
+              children: [
+                jsx31("span", { className: "hs-field__label", children: t("telegram_previewTitle") }),
+                jsx31("div", {
+                  className: "hs-digest hs-note",
+                  children: data?.preview || t("telegram_previewEmpty")
+                })
+              ]
+            }),
             jsx31(ListRow8, {
               title: t("telegram_lastRun"),
               description: lastRun
@@ -11454,12 +11916,13 @@ var TITLES = {
 };
 function SettingsPage({ section = "general", ctx }) {
   const t = makeT(usePluginI18n2(ID));
-  const [activeSection, setActiveSection] = useState11(section);
+  const { locale } = useI18n2();
+  const [activeSection, setActiveSection] = useState12(section);
   const api = getApi();
   const config = useQuery13({ queryKey: [ID, "config"], queryFn: () => api.config() });
-  const pending = useRef2({});
-  const timer = useRef2(null);
-  const [status, setStatus] = useState11("idle");
+  const pending = useRef3({});
+  const timer = useRef3(null);
+  const [status, setStatus] = useState12("idle");
   const flush = useCallback2(async () => {
     const patch = pending.current;
     pending.current = {};
@@ -11517,6 +11980,7 @@ function SettingsPage({ section = "general", ctx }) {
   };
   return jsxs28("div", {
     className: "hs-settings-section",
+    dir: isRtlLocale(locale) ? "rtl" : "ltr",
     children: [
       jsx32(Tabs2, {
         onValueChange: (value) => setActiveSection(value),
@@ -11564,7 +12028,7 @@ function settingsPage(ctx, pick) {
 }
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 16px 20px;\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: right;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__days {\n  flex-shrink: 0;\n  width: 96px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__base {\n  flex-shrink: 0;\n  width: 90px;\n  text-align: right;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-left: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n\n  .hs-row__days,\n  .hs-row__base {\n    display: none;\n  }\n\n  .hs-list .hs-row {\n    flex-wrap: wrap;\n  }\n\n  .hs-col--money {\n    width: 72px;\n  }\n\n  .hs-col--count {\n    width: 32px;\n  }\n}\n\n@container (max-width: 820px) {\n  .hs-header__meta,\n  .hs-btn-label {\n    display: none;\n  }\n}\n\n.hs-header {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  flex-wrap: nowrap;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-header__icon {\n  flex-shrink: 0;\n  width: 20px;\n  height: 20px;\n  border-radius: var(--radius-sm);\n  object-fit: contain;\n}\n\n.hs-header__title {\n  flex-shrink: 1;\n  min-width: 0;\n  margin: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  flex-wrap: nowrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 4px;\n  flex-shrink: 0;\n}\n\n.hs-tabs-list {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  height: auto;\n}\n\n.hs-tabs-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: right;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  display: flex;\n  flex-direction: column;\n  font-size: 0.8125rem;\n}\n\n.hs-table__head,\n.hs-table__row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px;\n  text-align: left;\n}\n\n.hs-table__head {\n  color: var(--ui-text-tertiary);\n  font-size: 0.75rem;\n  font-weight: 500;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-table__row {\n  width: 100%;\n  border: none;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  cursor: pointer;\n}\n\n.hs-table__row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hs-table__row:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-table__cell {\n  min-width: 0;\n}\n\n.hs-table__cell--current {\n  color: var(--ui-text-primary);\n  font-weight: 600;\n}\n\n.hs-col--grow {\n  flex: 1;\n}\n\n.hs-col--count {\n  width: 44px;\n  text-align: right;\n}\n\n.hs-col--money {\n  width: 96px;\n  text-align: right;\n}\n\n.hs-tone-success {\n  color: var(--ui-green);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.hs-toolbar__label {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-toolbar__right {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-left: auto;\n}\n\n.hs-toolbar__meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px;\n  margin-left: auto;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar {\n  display: flex;\n  flex-direction: column;\n  gap: 0;\n  min-width: 0;\n}\n\n.hs-calendar__weekdays {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  padding-bottom: 6px;\n}\n\n.hs-calendar__weekday {\n  text-align: center;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__grid {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n  background: var(--ui-stroke-tertiary);\n  overflow: hidden;\n  border-radius: var(--radius-sm);\n}\n\n.hs-calendar__cell {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n  min-height: 92px;\n  padding: 6px;\n  background: var(--ui-surface-background);\n}\n\n.hs-calendar__cell--blank {\n  background: var(--ui-bg-secondary);\n}\n\n.hs-calendar__cell.is-selected {\n  background: color-mix(in srgb, var(--ui-accent) 9%, var(--ui-surface-background));\n}\n\n.hs-calendar__cell.is-today .hs-calendar__day {\n  color: var(--ui-accent);\n  font-weight: 700;\n}\n\n.hs-calendar__day {\n  align-self: flex-start;\n  padding: 2px 4px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 0.75rem;\n  font-weight: 500;\n  line-height: 1;\n  cursor: pointer;\n}\n\n.hs-calendar__day:hover {\n  background: var(--chrome-action-hover);\n  color: var(--ui-text-primary);\n}\n\n.hs-calendar__events {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.hs-calendar__event {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 1px;\n  width: 100%;\n  min-width: 0;\n  padding: 3px 5px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 0.6875rem;\n  line-height: 1.2;\n  text-align: left;\n  cursor: pointer;\n}\n\n.hs-calendar__event:hover {\n  background: var(--ui-control-active-background);\n}\n\n.hs-calendar__event--paid {\n  background: color-mix(in srgb, var(--ui-green) 14%, var(--ui-bg-tertiary));\n}\n\n.hs-calendar__event--passed:not(.hs-calendar__event--paid) {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__event-name {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-weight: 500;\n}\n\n.hs-calendar__event-amount {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--ui-text-secondary);\n  font-size: 0.6875rem;\n}\n\n.hs-calendar__event-amount--compact {\n  display: none;\n}\n\n.hs-calendar__event--paid .hs-calendar__event-amount {\n  color: var(--ui-green);\n}\n\n.hs-calendar__detail {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 14px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-calendar__detail-title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n@container (max-width: 620px) {\n  .hs-calendar__weekday {\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__cell {\n    min-height: 58px;\n    padding: 2px;\n    gap: 2px;\n  }\n\n  .hs-calendar__day {\n    padding: 1px 2px;\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__event {\n    padding: 2px;\n  }\n\n  .hs-calendar__event-name {\n    display: none;\n  }\n\n  .hs-calendar__event-amount {\n    overflow: visible;\n    text-overflow: clip;\n    white-space: normal;\n    overflow-wrap: normal;\n    font-size: 0.65625rem;\n    line-height: 1.1;\n  }\n\n  .hs-calendar__event-amount--full {\n    display: none;\n  }\n\n  .hs-calendar__event-amount--compact {\n    display: inline;\n  }\n}\n\n.hs-search {\n  width: 13rem;\n  max-width: 100%;\n}\n\n.hs-row--muted .hs-subrow__name {\n  color: var(--ui-text-secondary);\n}\n\n.hs-subrow__main {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-subrow__title {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-subrow__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-subrow__meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  gap: 4px;\n}\n\n.hs-tone-warn {\n  color: var(--ui-orange);\n}\n\n.hs-step {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-step__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n}\n\n.hs-danger-section {\n  padding-top: 16px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 4px 0;\n}\n\n.hs-form__group {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form__group:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-form__row {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 12px;\n}\n\n.hs-field {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-field__label {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-secondary);\n}\n\n.hs-field__hint {\n  font-weight: 400;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-form__switch {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-conflict__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-conflict__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-conflict__actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-list {\n  display: flex;\n  flex-direction: column;\n  max-height: 360px;\n  overflow-y: auto;\n}\n\n.hs-import-row {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-import-row:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-import-row__head {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-row__name {\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-import-row__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-chart {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-chart__legend {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.hs-chart__legend-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n\n.hs-chart__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n}\n\n.hs-chart__plot {\n  display: flex;\n  align-items: flex-end;\n  gap: 6px;\n  height: 176px;\n}\n\n.hs-chart__bar {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  justify-content: flex-end;\n  min-width: 0;\n  height: 100%;\n  padding: 2px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: inherit;\n  cursor: default;\n}\n\n.hs-chart__bar--pick {\n  cursor: pointer;\n}\n\n.hs-chart__bar--active {\n  background: var(--ui-control-active-background);\n}\n\n.hs-chart__value {\n  height: 12px;\n  font-size: 0.65625rem;\n}\n\n.hs-chart__stack {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  width: 100%;\n}\n\n.hs-chart__paid {\n  background: var(--ui-green);\n}\n\n.hs-chart__planned {\n  background: var(--ui-accent);\n}\n\n.hs-chart__planned--muted {\n  opacity: 0.6;\n}\n\n.hs-chart__label {\n  font-size: 0.65625rem;\n}\n\n.hs-chart__label--current {\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-chart-empty {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 160px;\n}\n\n.hs-donut {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n\n.hs-donut__legend {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 200px;\n}\n\n.hs-donut__item {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hs-donut__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 999px;\n}\n\n.hs-donut__label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-donut__share {\n  width: 40px;\n  text-align: right;\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-tertiary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font-size: 0.75rem;\n  white-space: pre-wrap;\n  max-height: 240px;\n  overflow: auto;\n}\n\n.hs-paths {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding-top: 4px;\n}\n\n.hs-path-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-path-row__key {\n  flex-shrink: 0;\n  min-width: 140px;\n  color: var(--ui-text-secondary);\n}\n\n.hs-path-row__value {\n  min-width: 0;\n  word-break: break-all;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    gap: 4px;\n  }\n\n  .hs-header__count {\n    display: none;\n  }\n\n  .hs-header__actions {\n    gap: 4px;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 6px;\n  height: auto;\n  margin-bottom: 14px;\n}\n";
+var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 16px 20px;\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: end;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__days {\n  flex-shrink: 0;\n  width: 96px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__base {\n  flex-shrink: 0;\n  width: 90px;\n  text-align: end;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-inline-start: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n\n  .hs-row__days,\n  .hs-row__base {\n    display: none;\n  }\n\n  .hs-list .hs-row {\n    flex-wrap: wrap;\n  }\n\n  .hs-col--money {\n    width: 72px;\n  }\n\n  .hs-col--count {\n    width: 32px;\n  }\n}\n\n@container (max-width: 820px) {\n  .hs-header__meta,\n  .hs-btn-label {\n    display: none;\n  }\n}\n\n.hs-header {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  flex-wrap: nowrap;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-header__icon {\n  flex-shrink: 0;\n  width: 20px;\n  height: 20px;\n  border-radius: var(--radius-sm);\n  object-fit: contain;\n}\n\n.hs-header__title {\n  flex-shrink: 1;\n  min-width: 0;\n  margin: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  flex-wrap: nowrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 4px;\n  flex-shrink: 0;\n}\n\n.hs-tabs-list {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  height: auto;\n}\n\n.hs-tabs-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: end;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  display: flex;\n  flex-direction: column;\n  font-size: 0.8125rem;\n}\n\n.hs-table__head,\n.hs-table__row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px;\n  text-align: start;\n}\n\n.hs-table__head {\n  color: var(--ui-text-tertiary);\n  font-size: 0.75rem;\n  font-weight: 500;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-table__row {\n  width: 100%;\n  border: none;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  cursor: pointer;\n}\n\n.hs-table__row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hs-table__row:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-table__cell {\n  min-width: 0;\n}\n\n.hs-table__cell--current {\n  color: var(--ui-text-primary);\n  font-weight: 600;\n}\n\n.hs-col--grow {\n  flex: 1;\n}\n\n.hs-col--count {\n  width: 44px;\n  text-align: end;\n}\n\n.hs-col--money {\n  width: 96px;\n  text-align: end;\n}\n\n.hs-tone-success {\n  color: var(--ui-green);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.hs-toolbar__label {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-toolbar__right {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-toolbar__meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px;\n  margin-inline-start: auto;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar {\n  display: flex;\n  flex-direction: column;\n  gap: 0;\n  min-width: 0;\n}\n\n.hs-calendar__weekdays {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  padding-bottom: 6px;\n}\n\n.hs-calendar__weekday {\n  text-align: center;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__grid {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n  background: var(--ui-stroke-tertiary);\n  overflow: hidden;\n  border-radius: var(--radius-sm);\n}\n\n.hs-calendar__cell {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n  min-height: 92px;\n  padding: 6px;\n  background: var(--ui-surface-background);\n}\n\n.hs-calendar__cell--blank {\n  background: var(--ui-bg-secondary);\n}\n\n.hs-calendar__cell.is-selected {\n  background: color-mix(in srgb, var(--ui-accent) 9%, var(--ui-surface-background));\n}\n\n.hs-calendar__cell.is-today .hs-calendar__day {\n  color: var(--ui-accent);\n  font-weight: 700;\n}\n\n.hs-calendar__day {\n  align-self: flex-start;\n  padding: 2px 4px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 0.75rem;\n  font-weight: 500;\n  line-height: 1;\n  cursor: pointer;\n}\n\n.hs-calendar__day:hover {\n  background: var(--chrome-action-hover);\n  color: var(--ui-text-primary);\n}\n\n.hs-calendar__events {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.hs-calendar__event {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 1px;\n  width: 100%;\n  min-width: 0;\n  padding: 3px 5px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 0.6875rem;\n  line-height: 1.2;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hs-calendar__event:hover {\n  background: var(--ui-control-active-background);\n}\n\n.hs-calendar__event--paid {\n  background: color-mix(in srgb, var(--ui-green) 14%, var(--ui-bg-tertiary));\n}\n\n.hs-calendar__event--passed:not(.hs-calendar__event--paid) {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__event-name {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-weight: 500;\n}\n\n.hs-calendar__event-amount {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--ui-text-secondary);\n  font-size: 0.6875rem;\n}\n\n.hs-calendar__event-amount--compact {\n  display: none;\n}\n\n.hs-calendar__event--paid .hs-calendar__event-amount {\n  color: var(--ui-green);\n}\n\n.hs-calendar__detail {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 14px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-calendar__detail-title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n@container (max-width: 620px) {\n  .hs-calendar__weekday {\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__cell {\n    min-height: 58px;\n    padding: 2px;\n    gap: 2px;\n  }\n\n  .hs-calendar__day {\n    padding: 1px 2px;\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__event {\n    padding: 2px;\n  }\n\n  .hs-calendar__event-name {\n    display: none;\n  }\n\n  .hs-calendar__event-amount {\n    overflow: visible;\n    text-overflow: clip;\n    white-space: normal;\n    overflow-wrap: normal;\n    font-size: 0.65625rem;\n    line-height: 1.1;\n  }\n\n  .hs-calendar__event-amount--full {\n    display: none;\n  }\n\n  .hs-calendar__event-amount--compact {\n    display: inline;\n  }\n}\n\n.hs-search {\n  width: 13rem;\n  max-width: 100%;\n}\n\n.hs-row--muted .hs-subrow__name {\n  color: var(--ui-text-secondary);\n}\n\n.hs-subrow__main {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-subrow__title {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-subrow__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-subrow__meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  gap: 4px;\n}\n\n.hs-tone-warn {\n  color: var(--ui-orange);\n}\n\n.hs-step {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-step__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n}\n\n.hs-danger-section {\n  padding-top: 16px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 4px 0;\n}\n\n.hs-form__group {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form__group:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-form__row {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 12px;\n}\n\n.hs-field {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-field__label {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-secondary);\n}\n\n.hs-field__hint {\n  font-weight: 400;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-form__switch {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-conflict__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-conflict__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-conflict__actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-list {\n  display: flex;\n  flex-direction: column;\n  max-height: 360px;\n  overflow-y: auto;\n}\n\n.hs-import-row {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-import-row:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-import-row__head {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-row__name {\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-import-row__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-chart {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-chart__legend {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.hs-chart__legend-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n\n.hs-chart__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n}\n\n.hs-chart__plot {\n  display: flex;\n  align-items: flex-end;\n  gap: 6px;\n  height: 176px;\n}\n\n.hs-chart__bar {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  justify-content: flex-end;\n  min-width: 0;\n  height: 100%;\n  padding: 2px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: inherit;\n  cursor: default;\n}\n\n.hs-chart__bar--pick {\n  cursor: pointer;\n}\n\n.hs-chart__bar--active {\n  background: var(--ui-control-active-background);\n}\n\n.hs-chart__value {\n  height: 12px;\n  font-size: 0.65625rem;\n}\n\n.hs-chart__stack {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  width: 100%;\n}\n\n.hs-chart__paid {\n  background: var(--ui-green);\n}\n\n.hs-chart__planned {\n  background: var(--ui-accent);\n}\n\n.hs-chart__planned--muted {\n  opacity: 0.6;\n}\n\n.hs-chart__label {\n  font-size: 0.65625rem;\n}\n\n.hs-chart__label--current {\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-chart-empty {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 160px;\n}\n\n.hs-donut {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n\n.hs-donut__legend {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 200px;\n}\n\n.hs-donut__item {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hs-donut__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 999px;\n}\n\n.hs-donut__label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-donut__share {\n  width: 40px;\n  text-align: end;\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-digest {\n  white-space: pre-line;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-tertiary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font-size: 0.75rem;\n  white-space: pre-wrap;\n  max-height: 240px;\n  overflow: auto;\n}\n\n.hs-paths {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding-top: 4px;\n}\n\n.hs-path-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-path-row__key {\n  flex-shrink: 0;\n  min-width: 140px;\n  color: var(--ui-text-secondary);\n}\n\n.hs-path-row__value {\n  min-width: 0;\n  word-break: break-all;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    gap: 4px;\n  }\n\n  .hs-header__count {\n    display: none;\n  }\n\n  .hs-header__actions {\n    gap: 4px;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 6px;\n  height: auto;\n  margin-bottom: 14px;\n}\n";
 
 // desktop/src/index.js
 function ComposerButton({ label }) {
@@ -11587,12 +12051,14 @@ function ComposerButton({ label }) {
 }
 function SubscriptionsChip(props) {
   const t = usePluginI18n3(ID);
+  const { locale } = useI18n3();
   const attrs = parseChipAttrs(props?.attrs || {});
   const text = chipText(attrs, t);
   return jsx33(Tip6, {
     label: t("openPageTip"),
     children: jsx33(Button20, {
       "aria-label": text,
+      dir: isRtlLocale(locale) ? "rtl" : "ltr",
       onClick: () => {
         if (attrs.filter) $filter.set(attrs.filter);
         $tab.set(attrs.view || (attrs.filter ? "all" : "overview"));

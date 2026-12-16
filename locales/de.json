@@ -110,7 +110,9 @@
     "frozen_set": "{name} ist eingefroren.",
     "unfrozen_set": "{name} ist aufgetaut.",
     "edit_hint": "Nichts zu ändern. Verwende field=value, z. B. amount=20 currency=USD period=monthly day=15.",
-    "help": "Befehle:\n• list — alle Abonnements\n• add <Name> [Betrag] [Währung] [Zeitraum] [Tag] — Abonnement hinzufügen\n• edit <Name> field=value — Felder ändern\n• delete <Name> — Abonnement entfernen\n• paid|unpaid <Name> [JJJJ-MM] — einen Monat als bezahlt markieren\n• freeze|unfreeze <Name> [note=...] — pausieren oder fortsetzen\n• status — Anzahl, Kalender und Sync-Status\n• upcoming [Tage] — kommende Abbuchungen\n• month [JJJJ-MM] — Abbuchungen eines Monats\n• sync — Kalendersynchronisierung starten\n• lang <Code> — Sprache der Chat-Antworten\n• <Text> — Abonnements durchsuchen"
+    "help": "Befehle:\n• list — alle Abonnements\n• add <Name> [Betrag] [Währung] [Zeitraum] [Tag] — Abonnement hinzufügen\n• edit <Name> field=value — Felder ändern\n• delete <Name> — Abonnement entfernen\n• paid|unpaid <Name> [JJJJ-MM] — einen Monat als bezahlt markieren\n• freeze|unfreeze <Name> [note=...] — pausieren oder fortsetzen\n• status — Anzahl, Kalender und Sync-Status\n• upcoming [Tage] — kommende Abbuchungen\n• month [JJJJ-MM] — Abbuchungen eines Monats\n• sync — Kalendersynchronisierung starten\n• lang <Code> — Sprache der Chat-Antworten\n• <Text> — Abonnements durchsuchen",
+    "paid_bulk_set": "{count} Abonnements für {month} als bezahlt markiert.",
+    "unpaid_bulk_set": "{count} Abonnements für {month} als nicht bezahlt markiert."
   },
   "about_dataPath": "Datenordner",
   "about_diagnosticsHint": "Diagnose (keine Geheimnisse)",
@@ -467,5 +469,19 @@
   "telegram_nextRun": "Nächster Lauf",
   "telegram_never": "Nie",
   "telegram_todayCount": "Heute fällige Erinnerungen: {count}",
-  "telegram_reminderHint": "Nutzt die Erinnerungstage und den Belastungstag jeder Subscription; bezahlte und eingefrorene Abos werden übersprungen."
+  "telegram_reminderHint": "Nutzt die Erinnerungstage und den Belastungstag jeder Subscription; bezahlte und eingefrorene Abos werden übersprungen.",
+  "historyTitle": "Vergangene Monate",
+  "historyHint": "Abbuchungen der letzten 12 Monate",
+  "telegram_previewTitle": "Heutige Übersicht",
+  "telegram_previewEmpty": "Heute ist nichts fällig.",
+  "settings_import": "JSON importieren",
+  "settings_importHint": "Abonnements aus einer exportierten JSON-Datei zusammenführen oder wiederherstellen",
+  "settings_importMerge": "Zusammenführen",
+  "settings_importReplace": "Ersetzen",
+  "settings_importReplaceHint": "Ersetzen entfernt alle aktuellen Abonnements, nachdem eine Sicherung gespeichert wurde.",
+  "settings_importPreview": "{count} Einträge bereit: {created} neu, {updated} aktualisiert",
+  "settings_importErrors": "{count} Einträge mit Fehlern",
+  "settings_importApply": "Import anwenden",
+  "settings_importDone": "Import angewendet",
+  "settings_importBackup": "Sicherung gespeichert als {name}"
 }
