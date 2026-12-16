@@ -44,6 +44,11 @@ changing calendar or sync code.
     catalogs); the frontend translates. Never return a localized sentence from the API.
 12. **`docs/superpowers/` and `.superpowers/` are local working artifacts.** They are git-ignored;
     never commit them and never remove them from `.gitignore`.
+13. **Every change bumps the version.** Do not leave work only under `[Unreleased]`. Choose the
+    SemVer bump for the change: MAJOR for a breaking change to stored data or a public route, MINOR
+    for a new feature, PATCH for fixes, docs, refactors and other small edits. Update every version
+    source listed under [Releasing](#releasing), add the `CHANGELOG.md` entry, and rebuild the
+    bundle in the same change.
 
 ## Commands (Windows, no `just`/`make`)
 
@@ -62,9 +67,10 @@ The full gate is `just ci`, or all of the above on Windows. A change is not done
 ## Releasing
 
 The version is written in several places and all of them must agree; editing one is never enough.
+Every completed change bumps the version — there is no long-lived `[Unreleased]` section.
 
 1. Pick the number with SemVer. MAJOR for a breaking change to stored data or a public route, MINOR
-   for a new feature, PATCH for fixes only.
+   for a new feature, PATCH for fixes (bug fixes, docs, refactors and other small edits).
 2. Update the tests first (`tests/python/test_manifest.py` checks version agreement).
 3. Bump every version source: `plugin.yaml` (what Hermes displays), `package.json` and
    `package-lock.json`, `pyproject.toml`, and `VERSION` in

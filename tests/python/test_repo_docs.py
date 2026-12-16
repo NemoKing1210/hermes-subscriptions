@@ -92,6 +92,8 @@ def test_agents_rules_and_readme_references():
         "Locales stay in lockstep",
         "Atomic writes",
         "docs/superpowers/",
+        "Every change bumps the version",
+        "PATCH for fixes",
     ):
         assert phrase in agents, phrase
     claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
