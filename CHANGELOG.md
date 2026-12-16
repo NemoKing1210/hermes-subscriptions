@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-16
+
+### Fixed
+
+- Browser preview now mirrors Hermes Desktop's `nous` light and dark theme tokens, radii, shadows
+  and typography instead of the placeholder palette.
+- Browser preview `Codicon` renders the Hermes `@vscode/codicons` font in the dev server and static
+  build instead of hand-drawn SVG paths.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added
@@ -102,7 +111,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Linux/macOS/Windows friendly Python 3.11+ stdlib-only runtime, node:test JS suite, pytest suite,
   CI and release workflows, documentation, issue forms and PR template.
 
-[Unreleased]: https://github.com/NemoKing1210/hermes-subscriptions/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/NemoKing1210/hermes-subscriptions/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.2.1
 [1.2.0]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.2.0
 [1.1.0]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.1.0
 [1.0.0]: https://github.com/NemoKing1210/hermes-subscriptions/releases/tag/v1.0.0

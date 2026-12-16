@@ -109,7 +109,7 @@ and deploys it with the official GitHub Pages actions. To publish it once, open
 | `preview/shell.js` | Generic Storybook-style shell: sidebar, canvas toolbar, controls, resizing, shortcuts |
 | `preview/shell.css` | Shell layout and control styles |
 | `preview/lib/preferences.js` | DOM-free preference model, presets, URL query helpers and width/zoom stepping |
-| `preview/sdk.js` | Mock `@hermes/plugin-sdk` primitives and query/i18n shims |
+| `preview/sdk.js` | Mock `@hermes/plugin-sdk` primitives and query/i18n shims; `Codicon` uses the same `@vscode/codicons` font as Hermes |
 | `preview/styles.css` | Light/dark theme tokens and mock primitive styles |
 | `preview/state.js` | Shared atoms (locale, route, toasts) |
 | `preview/api.py` | Stdlib HTTP API backed by the plugin service + simulated Google |

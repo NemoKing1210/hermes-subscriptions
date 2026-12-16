@@ -122,30 +122,12 @@ function makeIcon(name) {
 
 export const icons = Object.fromEntries(Object.keys(ICON_PATHS).map((name) => [name, makeIcon(name)]))
 
-const CALENDAR_PATHS = [
-  'M8 2v4',
-  'M16 2v4',
-  'M3 10h18',
-  'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
-]
-
-export function Codicon({ name, size = 14, className, style, ...rest }) {
-  const paths = name === 'calendar' ? CALENDAR_PATHS : ICON_PATHS.CircleIcon
-  return jsx('svg', {
+export function Codicon({ name, size, spinning = false, className, style, ...rest }) {
+  return jsx('i', {
     'aria-hidden': 'true',
-    className: cx('pv-codicon', className),
-    fill: 'none',
-    height: size,
-    stroke: 'currentColor',
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    strokeWidth: 1.8,
-    style,
-    viewBox: '0 0 24 24',
-    width: size,
-    xmlns: 'http://www.w3.org/2000/svg',
+    className: cx('codicon', `codicon-${name}`, spinning && 'codicon-modifier-spin', className),
+    style: { ...(size != null && size !== '' ? { fontSize: size } : {}), ...style },
     ...rest,
-    children: paths.map((d) => jsx('path', { d }, d)),
   })
 }
 
@@ -412,7 +394,7 @@ export function SearchField({ value, onChange, onClear, placeholder, containerCl
   return jsxs('div', {
     className: cx('pv-search', containerClassName),
     children: [
-      jsx(icons.Search, { size: 14, className: 'pv-search__icon' }),
+      jsx(Codicon, { name: 'search', size: 14, className: 'pv-search__icon' }),
       jsx('input', {
         'aria-label': placeholder,
         className: 'pv-search__input',

@@ -31,6 +31,7 @@ const DATA_DIR = path.join(ROOT, '.preview-data')
 const CONFIG = JSON.parse(readFileSync(path.join(PREVIEW, 'config.json'), 'utf8'))
 const API_BASE = String(CONFIG.apiBase || '').replace(/\/$/, '')
 const ICON_ROUTE = CONFIG.icon ? `/${String(CONFIG.icon).replace(/^\.?\//, '')}` : null
+const CODICON_DIR = path.join(ROOT, 'node_modules', '@vscode', 'codicons', 'dist')
 
 const args = process.argv.slice(2)
 const wantOpen = args.includes('--open')
@@ -282,6 +283,14 @@ async function main() {
     }
     if (pathname === '/shell.css') {
       serveFile(res, path.join(PREVIEW, 'shell.css'), 'text/css; charset=utf-8')
+      return
+    }
+    if (pathname === '/codicon.css') {
+      serveFile(res, path.join(CODICON_DIR, 'codicon.css'), 'text/css; charset=utf-8')
+      return
+    }
+    if (pathname === '/codicon.ttf') {
+      serveFile(res, path.join(CODICON_DIR, 'codicon.ttf'), 'font/ttf')
       return
     }
     if (ICON_ROUTE && pathname === ICON_ROUTE) {

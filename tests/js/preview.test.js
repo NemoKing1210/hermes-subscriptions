@@ -133,6 +133,55 @@ test('query helpers round-trip shareable preferences', () => {
   assert.deepEqual(normalizePrefs({ ...DEFAULT_PREFS, ...prefsFromQuery(query) }), custom)
 })
 
+test('preview themes replicate Hermes nous light and dark tokens', () => {
+  const css = readFileSync(new URL('../../preview/styles.css', import.meta.url), 'utf8')
+  const darkStart = css.indexOf("[data-theme='dark']")
+  const light = css.slice(0, darkStart)
+  const dark = css.slice(darkStart)
+
+  assert.doesNotMatch(css, /#6f55f2|#8b75ff/, 'the old placeholder accents must be gone')
+  assert.match(light, /--ui-accent:\s*var\(--theme-midground\)/)
+  assert.match(light, /--ui-text-primary:\s*color-mix\(in srgb, var\(--ui-base\) 94%, transparent\)/)
+  assert.match(light, /--ui-stroke-secondary:\s*color-mix\(/)
+  assert.match(light, /--ui-surface-background:\s*var\(--ui-bg-editor\)/)
+  assert.match(light, /--ui-sidebar-surface-background:\s*var\(--ui-bg-sidebar\)/)
+  assert.match(light, /--radius-scalar:\s*0\.2/)
+
+  assert.match(light, /--theme-foreground:\s*#1f2328/)
+  assert.match(light, /--theme-primary:\s*#0053fd/)
+  assert.match(light, /--theme-background-seed:\s*#ffffff/)
+  assert.match(light, /--theme-mix-chrome:\s*92%/)
+  assert.match(light, /--ui-green:\s*#1f8a65/)
+  assert.match(light, /--ui-red:\s*#cf2d56/)
+  assert.match(light, /--dt-primary-foreground:\s*#ffffff/)
+  assert.match(light, /--dt-destructive:\s*#cf222e/)
+
+  assert.match(dark, /--theme-foreground:\s*#e6edf3/)
+  assert.match(dark, /--theme-primary:\s*#4a84fe/)
+  assert.match(dark, /--theme-background-seed:\s*#0d1117/)
+  assert.match(dark, /--theme-mix-chrome:\s*74%/)
+  assert.match(dark, /--theme-mix-card:\s*38%/)
+  assert.match(dark, /--ui-green:\s*#55a583/)
+  assert.match(dark, /--ui-red:\s*#e75e78/)
+  assert.match(dark, /--dt-primary-foreground:\s*#161616/)
+  assert.match(dark, /--dt-destructive:\s*#f85149/)
+})
+
+test('preview serves the Hermes codicon font for SDK icons', () => {
+  const html = readFileSync(new URL('../../preview/index.html', import.meta.url), 'utf8')
+  const sdk = readFileSync(new URL('../../preview/sdk.js', import.meta.url), 'utf8')
+  const server = readFileSync(new URL('../../scripts/preview.mjs', import.meta.url), 'utf8')
+  const builder = readFileSync(new URL('../../scripts/build-preview.mjs', import.meta.url), 'utf8')
+  const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'))
+
+  assert.match(html, /<link rel="stylesheet" href="\.\/codicon\.css"/)
+  assert.match(sdk, /className: cx\('codicon', `codicon-\$\{name\}`/)
+  assert.ok(pkg.devDependencies['@vscode/codicons'], 'codicons must be a devDependency')
+  assert.match(server, /pathname === '\/codicon\.css'/)
+  assert.match(server, /pathname === '\/codicon\.ttf'/)
+  assert.match(builder, /codicon\.ttf/)
+})
+
 test('viewport size presets animate width and height without lag during drag', () => {
   const css = readFileSync(new URL('../../preview/shell.css', import.meta.url), 'utf8')
   const slotRule = css.match(/\.pv-window-slot\s*\{[^}]*\}/)?.[0] || ''

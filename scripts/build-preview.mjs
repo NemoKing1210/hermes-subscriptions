@@ -19,6 +19,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const PREVIEW = path.join(ROOT, 'preview')
 const OUT = path.join(ROOT, 'dist', 'preview')
+const CODICON_DIR = path.join(ROOT, 'node_modules', '@vscode', 'codicons', 'dist')
 
 const CONFIG = JSON.parse(readFileSync(path.join(PREVIEW, 'config.json'), 'utf8'))
 
@@ -44,6 +45,8 @@ await build({
 
 cpSync(path.join(PREVIEW, 'styles.css'), path.join(OUT, 'preview.css'))
 cpSync(path.join(PREVIEW, 'shell.css'), path.join(OUT, 'shell.css'))
+cpSync(path.join(CODICON_DIR, 'codicon.css'), path.join(OUT, 'codicon.css'))
+cpSync(path.join(CODICON_DIR, 'codicon.ttf'), path.join(OUT, 'codicon.ttf'))
 
 const title = `${CONFIG.title} · ${CONFIG.subtitle}`
 const html = readFileSync(path.join(PREVIEW, 'index.html'), 'utf8').replace(
