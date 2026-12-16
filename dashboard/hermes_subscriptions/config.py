@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import math
 import re
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from .constants import (
     DEFAULT_NOTIFY_TIME,
     DEFAULT_REMIND_DAYS,
     DEFAULT_TELEGRAM_TARGET,
+    MAX_CATEGORY_LEN,
     MAX_REMIND_DAY,
     TABS,
 )
@@ -19,7 +21,8 @@ from .storage import JsonStore, file_lock, write_json_atomic
 
 BASE_CURRENCY_RE = re.compile(r"^[A-Za-z]{3}$")
 TIME_RE = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
-TARGET_RE = re.compile(r"^telegram(?::[^\s]+)?$")
+TARGET_RE = re.compile(r"^[a-z][a-z0-9_-]*(?::[^\s]+)?$")
+NOTIFY_SCHEDULES = ("daily", "weekly")
 
 DEFAULT_CONFIG: dict = {
     "version": CONFIG_VERSION,
@@ -37,6 +40,14 @@ DEFAULT_CONFIG: dict = {
             "time": "09:00",
             "target": "telegram",
         },
+        "schedule": "daily",
+        "weekday": 0,
+        "remind_on_day": True,
+    },
+    "budgets": {
+        "monthly": 0.0,
+        "yearly": 0.0,
+        "categories": {},
     },
 }
 
@@ -116,6 +127,30 @@ def _remind_days(value) -> list[int]:
     return sorted(result)
 
 
+def _budget_amount(value) -> float:
+    if isinstance(value, bool) or value is None:
+        return 0.0
+    try:
+        number = float(str(value).strip().replace(",", "."))
+    except (TypeError, ValueError):
+        return 0.0
+    if not math.isfinite(number) or number <= 0:
+        return 0.0
+    return round(number, 2)
+
+
+def _category_budgets(value) -> dict[str, float]:
+    if not isinstance(value, dict):
+        return {}
+    result: dict[str, float] = {}
+    for key, amount in value.items():
+        name = str(key or "").strip()[:MAX_CATEGORY_LEN]
+        limit = _budget_amount(amount)
+        if name and limit > 0:
+            result[name] = limit
+    return dict(sorted(result.items()))
+
+
 def normalize_config(raw) -> dict:
     source = _dict(raw)
     general = _dict(source.get("general"))
@@ -123,6 +158,10 @@ def normalize_config(raw) -> dict:
     notifications = _dict(source.get("notifications"))
     telegram = _dict(notifications.get("telegram"))
     telegram_defaults = DEFAULT_CONFIG["notifications"]["telegram"]
+    budgets = _dict(source.get("budgets"))
+    schedule = notifications.get("schedule")
+    if not isinstance(schedule, str) or schedule.strip().lower() not in NOTIFY_SCHEDULES:
+        schedule = "daily"
     return {
         "version": CONFIG_VERSION,
         "general": {
@@ -141,6 +180,14 @@ def normalize_config(raw) -> dict:
                 "time": normalize_notify_time(telegram.get("time")),
                 "target": normalize_target(telegram.get("target")),
             },
+            "schedule": schedule.strip().lower(),
+            "weekday": _int(notifications.get("weekday"), 0, 0, 6),
+            "remind_on_day": _bool(notifications.get("remind_on_day"), True),
+        },
+        "budgets": {
+            "monthly": _budget_amount(budgets.get("monthly")),
+            "yearly": _budget_amount(budgets.get("yearly")),
+            "categories": _category_budgets(budgets.get("categories")),
         },
     }
 

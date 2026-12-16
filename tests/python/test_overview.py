@@ -258,3 +258,70 @@ def test_history_is_clamped_and_empty_by_default():
     clamped = build_overview([], today=TODAY, rates={}, base=BASE, history_months=999)
     assert len(clamped["history"]) == 36
     assert build_overview([], today=TODAY, rates={}, base=BASE, history_months=-3)["history"] == []
+
+
+def test_budgets_and_forecast_blocks():
+    data = build_overview(
+        dataset(),
+        today=TODAY,
+        rates=RATES,
+        base=BASE,
+        months_ahead=12,
+        budgets={
+            "monthly": 400.0,
+            "yearly": 10000.0,
+            "categories": {"Entertainment": 100.0, "Finance": 1.0},
+        },
+    )
+    budgets = data["budgets"]
+    monthly = budgets["monthly"]
+    assert monthly["enabled"] is True
+    assert monthly["limit"] == 400.0
+    assert monthly["spent"] == 430.0
+    assert monthly["remaining"] == -30.0
+    assert monthly["exceeded"] is True
+    assert monthly["percent"] == 107.5
+    yearly = budgets["yearly"]
+    assert yearly["spent"] == data["yearly"]["total_all"]
+    assert yearly["exceeded"] is False
+    categories = {row["category"]: row for row in budgets["categories"]}
+    assert list(categories) == ["Entertainment", "Finance"]
+    assert categories["Entertainment"]["spent"] == 30.0
+    assert categories["Entertainment"]["exceeded"] is False
+    assert categories["Finance"]["spent"] == 0.0
+    forecast = data["forecast"]
+    assert forecast["months"] == 12
+    expected = round(sum(month["total"]["value"] for month in data["timeline"]), 2)
+    assert forecast["total"]["value"] == expected
+    assert forecast["average_month"] == round(expected / 12, 2)
+    disabled = build_overview([], today=TODAY, rates={}, base="USD")["budgets"]
+    assert disabled["monthly"]["enabled"] is False
+    assert disabled["monthly"]["limit"] == 0.0
+    assert disabled["categories"] == []
+
+
+def test_price_changes_insight_uses_history():
+    first = make(name="Streaming", amount=10, currency="USD", period="monthly", day=15)
+    changed = build_subscription(
+        {
+            "name": "Streaming",
+            "amount": 15,
+            "currency": "USD",
+            "period": "monthly",
+            "day": 15,
+        },
+        existing=first,
+        now="2027-01-01T00:00:00Z",
+        today=date(2027, 1, 5),
+    )
+    data = build_overview([changed], today=date(2027, 1, 5), rates={"USD": 2.0, "RUB": 1.0}, base="RUB")
+    changes = data["insights"]["price_changes"]
+    assert len(changes) == 1
+    item = changes[0]
+    assert item["name"] == "Streaming"
+    assert item["previous_amount"] == 10
+    assert item["previous_currency"] == "USD"
+    assert item["amount"] == 15
+    assert item["currency"] == "USD"
+    assert item["delta_base_year"] == 120.0
+    assert data["insights"]["price_delta_year"] == 120.0

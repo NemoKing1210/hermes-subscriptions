@@ -77,7 +77,13 @@ def file_lock(path: Path):
             finally:
                 depths[key] -= 1
             return
-        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        if not lock_path.parent.is_dir():
+            depths[key] = 1
+            try:
+                yield
+            finally:
+                depths.pop(key, None)
+            return
         handle = None
         try:
             handle = stack.enter_context(open(lock_path, "a+b"))

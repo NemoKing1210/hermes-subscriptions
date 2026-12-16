@@ -1092,11 +1092,11 @@ function stripConverted(node) {
 }
 
 const TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/
-const TELEGRAM_TARGET_RE = /^telegram(?::[^\s]+)?$/
+const TELEGRAM_TARGET_RE = /^[a-z][a-z0-9_-]*(?::[^\s]+)?$/
 
 function defaultConfig() {
   return {
-    version: 2,
+    version: 3,
     general: {
       baseCurrency: 'auto',
       convert: true,
@@ -1111,7 +1111,11 @@ function defaultConfig() {
         time: '09:00',
         target: 'telegram',
       },
+      schedule: 'daily',
+      weekday: 0,
+      remind_on_day: true,
     },
+    budgets: { monthly: 0, yearly: 0, categories: {} },
   }
 }
 
@@ -1163,8 +1167,31 @@ function normalizeConfig(raw) {
     !Array.isArray(notifications.telegram)
       ? notifications.telegram
       : {}
+  const budgetsSource =
+    source.budgets && typeof source.budgets === 'object' && !Array.isArray(source.budgets)
+      ? source.budgets
+      : {}
+  const budgetAmount = (value) => {
+    if (typeof value === 'boolean' || value === null || value === undefined) return 0
+    const number = Number(String(value).trim().replace(',', '.'))
+    return Number.isFinite(number) && number > 0 ? round2(number) : 0
+  }
+  const categoryBudgets = {}
+  if (
+    budgetsSource.categories &&
+    typeof budgetsSource.categories === 'object' &&
+    !Array.isArray(budgetsSource.categories)
+  ) {
+    for (const [rawName, rawAmount] of Object.entries(budgetsSource.categories)) {
+      const name = String(rawName || '')
+        .trim()
+        .slice(0, MAX_CATEGORY_LEN)
+      const amount = budgetAmount(rawAmount)
+      if (name && amount > 0) categoryBudgets[name] = amount
+    }
+  }
   return {
-    version: 2,
+    version: 3,
     general: {
       baseCurrency,
       convert: typeof general.convert === 'boolean' ? general.convert : defaults.convert,
@@ -1188,6 +1215,17 @@ function normalizeConfig(raw) {
             ? telegram.target.trim()
             : 'telegram',
       },
+      schedule: ['daily', 'weekly'].includes(notifications.schedule) ? notifications.schedule : 'daily',
+      weekday:
+        Number.isInteger(notifications.weekday) && notifications.weekday >= 0 && notifications.weekday <= 6
+          ? notifications.weekday
+          : 0,
+      remind_on_day: typeof notifications.remind_on_day === 'boolean' ? notifications.remind_on_day : true,
+    },
+    budgets: {
+      monthly: budgetAmount(budgetsSource.monthly),
+      yearly: budgetAmount(budgetsSource.yearly),
+      categories: categoryBudgets,
     },
   }
 }
@@ -1997,6 +2035,73 @@ export function createStaticBackend(options = {}) {
     }
   }
 
+  function importSubscriptions(body) {
+    if (!body || typeof body !== 'object') throw apiError('bad_request', 400, { field: 'data' })
+    let raw = body.data
+    if (typeof raw === 'string') {
+      if ((body.format || 'auto') === 'csv') throw apiError('bad_request', 400, { field: 'data' })
+      try {
+        raw = JSON.parse(raw)
+      } catch {
+        throw apiError('bad_request', 400, { field: 'data' })
+      }
+    }
+    const items = Array.isArray(raw)
+      ? raw
+      : raw && Array.isArray(raw.subscriptions)
+        ? raw.subscriptions
+        : null
+    if (!items) throw apiError('bad_request', 400, { field: 'data' })
+    const mode = String(body.mode || 'merge').toLowerCase()
+    if (!['merge', 'replace'].includes(mode)) throw apiError('bad_request', 400, { field: 'mode' })
+    const preview = Boolean(body.preview)
+    const result = mode === 'replace' ? [] : state.subscriptions.map((entry) => ({ ...entry }))
+    const errors = []
+    const changes = []
+    let created = 0
+    let updated = 0
+    items.forEach((rawItem, index) => {
+      if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) {
+        errors.push({ index, name: '', code: 'bad_request', params: { field: 'subscriptions' } })
+        return
+      }
+      const name = String(rawItem.name || '').trim()
+      if (!name) {
+        errors.push({ index, name: '', code: 'invalid_name', params: {} })
+        return
+      }
+      if (rawItem.amount !== undefined && rawItem.amount !== null && rawItem.amount !== '') {
+        const amount = Number(String(rawItem.amount).replace(',', '.'))
+        if (!Number.isFinite(amount) || amount < 0) {
+          errors.push({ index, name, code: 'invalid_amount', params: {} })
+          return
+        }
+      }
+      const entry = normalizeStoredSubscription(rawItem, { today: currentToday(), now: isoNow() })
+      if (mode === 'merge') {
+        let target = result.findIndex((item) => item.id === entry.id)
+        if (target === -1)
+          target = result.findIndex((item) => item.name.trim().toLowerCase() === name.toLowerCase())
+        if (target !== -1) {
+          result[target] = { ...result[target], ...entry, id: result[target].id }
+          updated += 1
+          changes.push({ index, action: 'update', id: result[target].id, name })
+          return
+        }
+      }
+      result.push(entry)
+      created += 1
+      changes.push({ index, action: 'create', id: entry.id, name })
+    })
+    const counts = { created, updated, skipped: errors.length }
+    if (errors.length || preview) {
+      return { ok: !errors.length, applied: false, preview, mode, counts, changes, errors }
+    }
+    state.subscriptions = result
+    persist()
+    return { ok: true, applied: true, preview: false, mode, counts, changes, errors, backup: null }
+  }
+
   function diagnostics() {
     const google = state.google
     const googleState = {
@@ -2048,25 +2153,41 @@ export function createStaticBackend(options = {}) {
       targets: [{ id: 'telegram:1144568245', name: 'Preview chat', type: 'dm' }],
       gateway: { running: true, connected: true, state: 'connected' },
       script: 'hermes-subscriptions-reminders.py',
+      schedule: state.config.notifications.schedule || 'daily',
+      weekday: state.config.notifications.weekday ?? 0,
+      remind_on_day: state.config.notifications.remind_on_day !== false,
       today_count: 0,
+      preview: '',
     }
   }
 
   function updateTelegram(body) {
-    const current = state.config.notifications.telegram
+    const notifications = state.config.notifications
+    const current = notifications.telegram
     const enabled = 'enabled' in body ? body.enabled : current.enabled
     const time = 'time' in body ? body.time : current.time
     const target = 'target' in body ? body.target : current.target
+    const schedule = 'schedule' in body ? body.schedule : notifications.schedule || 'daily'
+    const weekday = 'weekday' in body ? body.weekday : (notifications.weekday ?? 0)
+    const remindOnDay = 'remind_on_day' in body ? body.remind_on_day : notifications.remind_on_day !== false
     if (typeof enabled !== 'boolean') throw apiError('bad_request', 400, { field: 'enabled' })
     if (typeof time !== 'string' || !TIME_RE.test(time.trim())) throw apiError('invalid_time', 400)
     if (typeof target !== 'string' || !TELEGRAM_TARGET_RE.test(target.trim())) {
       throw apiError('invalid_target', 400)
     }
+    if (!['daily', 'weekly'].includes(schedule)) throw apiError('bad_request', 400, { field: 'schedule' })
+    if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6) {
+      throw apiError('bad_request', 400, { field: 'weekday' })
+    }
+    if (typeof remindOnDay !== 'boolean') throw apiError('bad_request', 400, { field: 'remind_on_day' })
     state.config.notifications.telegram = {
       enabled,
       time: time.trim(),
       target: target.trim(),
     }
+    state.config.notifications.schedule = schedule
+    state.config.notifications.weekday = weekday
+    state.config.notifications.remind_on_day = remindOnDay
     if (enabled) {
       state.telegramJob = {
         id: 'preview-telegram-job',
@@ -2415,6 +2536,11 @@ export function createStaticBackend(options = {}) {
       if (!body || typeof body.kind !== 'string') throw apiError('bad_request')
       if (body.kind !== 'rates') throw apiError('bad_request', 400, { field: 'kind' })
       return { cleared: ['rates'] }
+    }
+    if (method === 'GET' && path === '/backups') return { items: [] }
+    if (method === 'GET' && path === '/trash') return { items: [] }
+    if (method === 'POST' && path === '/import') {
+      return importSubscriptions(body)
     }
     if (method === 'GET' && path === '/diagnostics') return diagnostics()
     if (method === 'GET' && path === '/export') {

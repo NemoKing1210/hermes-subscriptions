@@ -150,7 +150,8 @@ def test_targets_and_gateway_status_read_hermes_files(tmp_path):
                     "telegram": [
                         {"id": "1144568245", "name": "Me", "type": "dm", "thread_id": None},
                         {"id": "-100123", "name": "Chat", "type": "group", "thread_id": 7},
-                    ]
+                    ],
+                    "discord": [{"id": "999", "name": "Discord chat", "type": "channel"}],
                 }
             }
         ),
@@ -167,8 +168,9 @@ def test_targets_and_gateway_status_read_hermes_files(tmp_path):
     )
     bridge = make_bridge(tmp_path)
     assert bridge.targets() == [
-        {"id": "telegram:1144568245", "name": "Me", "type": "dm"},
-        {"id": "telegram:-100123:7", "name": "Chat", "type": "group"},
+        {"id": "telegram:1144568245", "name": "Me", "type": "dm", "platform": "telegram"},
+        {"id": "telegram:-100123:7", "name": "Chat", "type": "group", "platform": "telegram"},
+        {"id": "discord:999", "name": "Discord chat", "type": "channel", "platform": "discord"},
     ]
     gateway = bridge.gateway()
     assert gateway["connected"] is True
@@ -218,3 +220,11 @@ def test_send_uses_injected_sender_and_reports_errors(tmp_path):
     with pytest.raises(PluginError) as caught:
         broken.send("telegram", "hello")
     assert caught.value.code == "telegram_failed"
+
+
+def test_weekly_schedule_expression_from_bridge(tmp_path):
+    cron = FakeCronApi()
+    bridge = make_bridge(tmp_path, cron)
+    job = bridge.sync_job("09:30", "telegram:42", schedule="weekly", weekday=4)
+    assert job["id"] == "job-1"
+    assert cron.created[0]["schedule"] == "30 9 * * 5"

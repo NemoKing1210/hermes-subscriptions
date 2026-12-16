@@ -16,6 +16,9 @@ test-py:
 test-js:
     npm test
 
+test-js-coverage:
+    npm run test:coverage
+
 test: test-py test-js
 
 lint:

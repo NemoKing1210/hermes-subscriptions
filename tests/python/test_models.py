@@ -257,3 +257,39 @@ def test_stored_normalization_tolerates_junk():
     assert entry["paid_months"] == ["2026-10"]
     assert entry["revision"] == 1
     assert entry["created_at"] == NOW
+
+
+def test_price_history_records_initial_and_changes():
+    entry = build_subscription(make_payload(), now=NOW, today=TODAY)
+    assert entry["price_history"] == [{"at": NOW, "amount": 15.99, "currency": "USD"}]
+    changed = build_subscription(
+        make_payload(amount=19.99), existing=entry, now="2027-01-01T00:00:00Z", today=TODAY
+    )
+    assert changed["price_history"] == [
+        {"at": NOW, "amount": 15.99, "currency": "USD"},
+        {"at": "2027-01-01T00:00:00Z", "amount": 19.99, "currency": "USD"},
+    ]
+    same = build_subscription(
+        make_payload(amount=19.99), existing=changed, now="2027-02-01T00:00:00Z", today=TODAY
+    )
+    assert same["price_history"] == changed["price_history"]
+    normalized = normalize_stored_subscription(changed, now=NOW, today=TODAY)
+    assert normalized["price_history"] == changed["price_history"]
+    assert "price_history" not in snapshot_of(changed)
+
+    restored = build_subscription(make_payload(price_history=changed["price_history"]), now=NOW, today=TODAY)
+    assert restored["price_history"] == changed["price_history"]
+
+    tolerant = normalize_stored_subscription(
+        {
+            "name": "Tolerant",
+            "price_history": [
+                {"at": "t1", "amount": 1, "currency": "usd"},
+                {"at": "", "amount": 2},
+                "bad",
+            ],
+        },
+        now=NOW,
+        today=TODAY,
+    )
+    assert tolerant["price_history"] == [{"at": "t1", "amount": 1, "currency": "USD"}]

@@ -24,7 +24,7 @@ AUTO_SYNC: tuple[str, ...] = ("off", "6h", "daily", "weekly")
 TABS: tuple[str, ...] = ("overview", "month", "calendar", "upcoming", "year", "all")
 
 STORE_VERSION = 1
-CONFIG_VERSION = 2
+CONFIG_VERSION = 3
 DEFAULT_REMIND_DAYS: tuple[int, ...] = (3, 1)
 MAX_NAME_LEN = 120
 MAX_NOTE_LEN = 2000

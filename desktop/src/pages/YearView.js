@@ -9,6 +9,7 @@ export function YearView({ data, t, locale }) {
   const base = data.base_currency
   const yearly = data.yearly
   const history = data.history || []
+  const forecast = data.forecast || null
   const openMonth = (label) => {
     $month.set(label)
     $tab.set('month')
@@ -38,7 +39,17 @@ export function YearView({ data, t, locale }) {
             sub: t('yearAllHint'),
             value: formatMoney(yearly.total_all, base, locale),
           }),
-        ],
+          forecast
+            ? jsx(Metric, {
+                icon: icons.BarChart3,
+                label: t('forecastTitle'),
+                sub: t('forecastAverage', {
+                  amount: formatMoney(forecast.average_month, base, locale),
+                }),
+                value: formatMoney(forecast.total?.value, base, locale),
+              })
+            : null,
+        ].filter(Boolean),
       }),
       jsx(Section, {
         hint: t('timelineHint'),
@@ -107,60 +118,69 @@ export function YearView({ data, t, locale }) {
         }),
       }),
       history.length
-        ? jsx(Section, {
+        ? jsxs(Section, {
             hint: t('historyHint'),
             title: t('historyTitle'),
-            children: jsx('div', {
-              className: 'hs-table',
-              children: [
-                jsxs('div', {
-                  className: 'hs-table__head',
-                  role: 'row',
-                  children: [
-                    jsx('span', { className: 'hs-table__cell hs-col--grow', children: t('monthCol') }),
-                    jsx('span', { className: 'hs-table__cell hs-col--count', children: t('countCol') }),
-                    jsx('span', { className: 'hs-table__cell hs-col--money', children: t('totalCol') }),
-                    jsx('span', { className: 'hs-table__cell hs-col--money', children: t('paidCol') }),
-                    jsx('span', { className: 'hs-table__cell hs-col--money', children: t('plannedCol') }),
-                  ],
-                }),
-                ...[...history].reverse().map((month) =>
-                  jsxs(
-                    RowButton,
-                    {
-                      'aria-label': `${monthLabel(month.year, month.month, locale)}: ${formatMoney(month.total.value, base, locale)}`,
-                      className: 'hs-table__row',
-                      onClick: () => openMonth(month.label),
-                      children: [
-                        jsx('span', {
-                          className: 'hs-table__cell hs-col--grow',
-                          children: monthLabel(month.year, month.month, locale),
-                        }),
-                        jsx('span', {
-                          className: 'hs-table__cell hs-col--count hs-num',
-                          children: month.charges.length,
-                        }),
-                        jsx('span', {
-                          className: 'hs-table__cell hs-col--money hs-num',
-                          children: formatMoney(month.total.value, base, locale),
-                        }),
-                        jsx('span', {
-                          className: 'hs-table__cell hs-col--money hs-num hs-tone-success',
-                          children: month.paid_total.value
-                            ? formatMoney(month.paid_total.value, base, locale)
-                            : '—',
-                        }),
-                        jsx('span', {
-                          className: 'hs-table__cell hs-col--money hs-num hs-row__meta',
-                          children: formatMoney(month.unpaid_total.value, base, locale),
-                        }),
-                      ],
-                    },
-                    month.label
-                  )
-                ),
-              ],
-            }),
+            children: [
+              jsx(MonthBars, {
+                labels: { paid: t('paid'), planned: t('planned') },
+                locale,
+                onPick: openMonth,
+                selected: null,
+                timeline: history,
+              }),
+              jsx('div', {
+                className: 'hs-table',
+                children: [
+                  jsxs('div', {
+                    className: 'hs-table__head',
+                    role: 'row',
+                    children: [
+                      jsx('span', { className: 'hs-table__cell hs-col--grow', children: t('monthCol') }),
+                      jsx('span', { className: 'hs-table__cell hs-col--count', children: t('countCol') }),
+                      jsx('span', { className: 'hs-table__cell hs-col--money', children: t('totalCol') }),
+                      jsx('span', { className: 'hs-table__cell hs-col--money', children: t('paidCol') }),
+                      jsx('span', { className: 'hs-table__cell hs-col--money', children: t('plannedCol') }),
+                    ],
+                  }),
+                  ...[...history].reverse().map((month) =>
+                    jsxs(
+                      RowButton,
+                      {
+                        'aria-label': `${monthLabel(month.year, month.month, locale)}: ${formatMoney(month.total.value, base, locale)}`,
+                        className: 'hs-table__row',
+                        onClick: () => openMonth(month.label),
+                        children: [
+                          jsx('span', {
+                            className: 'hs-table__cell hs-col--grow',
+                            children: monthLabel(month.year, month.month, locale),
+                          }),
+                          jsx('span', {
+                            className: 'hs-table__cell hs-col--count hs-num',
+                            children: month.charges.length,
+                          }),
+                          jsx('span', {
+                            className: 'hs-table__cell hs-col--money hs-num',
+                            children: formatMoney(month.total.value, base, locale),
+                          }),
+                          jsx('span', {
+                            className: 'hs-table__cell hs-col--money hs-num hs-tone-success',
+                            children: month.paid_total.value
+                              ? formatMoney(month.paid_total.value, base, locale)
+                              : '—',
+                          }),
+                          jsx('span', {
+                            className: 'hs-table__cell hs-col--money hs-num hs-row__meta',
+                            children: formatMoney(month.unpaid_total.value, base, locale),
+                          }),
+                        ],
+                      },
+                      month.label
+                    )
+                  ),
+                ],
+              }),
+            ],
           })
         : null,
     ],

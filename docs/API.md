@@ -44,15 +44,23 @@ include `bad_request`, `subscription_not_found`, `not_found`, `invalid_name`, `i
 | `POST` | `/subscriptions/{id}/freeze` | `{frozen, note?}` | `{ok, entry}` |
 | `POST` | `/paid` | `{id, month, paid}` | `{ok, entry}` |
 | `POST` | `/paid/bulk` | `{month, paid}` | `{ok, touched}` |
-| `POST` | `/import` | `{"data": <exported JSON or list>, "mode": "merge"\|"replace", "preview"?: bool}` | `{ok, applied, backup, counts: {created, updated, skipped}, changes, errors}` |
+| `POST` | `/import` | `{"data": <exported JSON/CSV or list>, "format"?: "auto"\|"json"\|"csv", "mode": "merge"\|"replace", "preview"?: bool}` | `{ok, applied, backup, counts: {created, updated, skipped}, changes, errors}` |
+| `GET` | `/backups` | — | `{items: [{name, size, subscriptions}]}` newest first (keeps at most 5 replace-import backups) |
+| `POST` | `/backups/{name}/restore` | — | replaces subscriptions with that backup (creating a backup of current first) |
+| `DELETE` | `/backups/{name}` | — | `{ok, removed}` |
+| `GET` | `/trash` | — | `{items: [{trash_id, deleted_at, entry}]}` recently deleted subscriptions |
+| `POST` | `/trash/{trash_id}/restore` | — | `{ok, entry, trash_id}` |
+| `DELETE` | `/trash/{trash_id}` | — | `{ok, removed}` permanently deletes a trash item |
 | `POST` | `/cache/clear` | `{"kind": "rates"}` | `{cleared: ["rates"]}` |
-| `GET` | `/export` | `format=json\|csv` | file download with `Content-Disposition`; text cells that begin with a spreadsheet formula character are prefixed with `'` in CSV |
+| `GET` | `/export` | `format=json\|csv\|ics` | file download with `Content-Disposition`; text cells that begin with a spreadsheet formula character are prefixed with `'` in CSV; ICS includes RRULEs and VALARMs |
 | `GET` | `/diagnostics` | — | paths, versions, sizes, last sync, no secrets |
 
 `month` accepts `current`, empty, or `YYYY-MM`. `days` is clamped (1..730), `months` (1..36) and
-`history` (0..36). Import matches existing entries by id first and then by case-insensitive exact
-name; preview never writes, any per-entry error blocks apply, and a replace import writes
-`subscriptions.backup-YYYYMMDD-HHMMSS.json` before replacing the store.
+`history` (0..36). Overview includes `budgets` (monthly/yearly/category progress against configured
+limits), `forecast` (next 12 months total and average) and `insights.price_changes` from stored price
+history. Import matches existing entries by id first and then by case-insensitive exact name; preview
+never writes, any per-entry error blocks apply, and a replace import writes
+`subscriptions.backup-YYYYMMDD-HHMMSS.json` (kept newest 5) before replacing the store.
 Amounts in overview converted totals are objects `{value, complete, missing}`; per-currency maps are
 keyed by ISO 4217 code. "Today" for overview, chat, paid/frozen defaults and reminders follows the
 Hermes timezone (`hermes_time` when available), matching the Telegram reminder digest.
@@ -65,9 +73,11 @@ Hermes timezone (`hermes_time` when available), matching the Telegram reminder d
 | `POST` | `/integrations/telegram` | `{enabled?, time?, target?}` | status after syncing the Hermes cron job |
 | `POST` | `/integrations/telegram/test` | — | `{ok: true}` after sending a localized test message |
 
-`time` is `HH:MM` (24-hour) and `target` is `telegram` (Hermes home channel) or
-`telegram:<chat_id>[:<thread>]`. Enabling creates or updates the no-agent Hermes cron job and the
-generated script shim; disabling removes them. Errors use `invalid_time`, `invalid_target`,
+`time` is `HH:MM` (24-hour). `schedule` is `daily` or `weekly` with `weekday` 0..6 (0 = Monday),
+`remind_on_day` toggles charge-day reminders, and `target` may be any Hermes gateway target such as
+`telegram` or `telegram:<chat_id>[:<thread>]` (targets come from the gateway channel directory).
+Enabling creates or updates the no-agent Hermes cron job and the generated script shim; disabling
+removes them. Errors use `invalid_time`, `invalid_target`,
 `telegram_unavailable` and `telegram_failed`. `preview` is the localized digest text for today
 (empty when nothing is due). The plugin never returns or stores Telegram bot tokens.
 

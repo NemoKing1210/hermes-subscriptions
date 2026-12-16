@@ -141,6 +141,36 @@ async def import_data(body: dict = Body(default_factory=dict)):
     return await _run(lambda: get_service().import_data(_require_dict(body)))
 
 
+@router.get("/backups")
+async def list_backups():
+    return await _run(lambda: get_service().list_backups())
+
+
+@router.post("/backups/{name}/restore")
+async def restore_backup(name: str):
+    return await _run(lambda: get_service().restore_backup(name))
+
+
+@router.delete("/backups/{name}")
+async def delete_backup(name: str):
+    return await _run(lambda: get_service().delete_backup(name))
+
+
+@router.get("/trash")
+async def list_trash():
+    return await _run(lambda: get_service().list_trash())
+
+
+@router.post("/trash/{trash_id}/restore")
+async def restore_trash(trash_id: str):
+    return await _run(lambda: get_service().restore_trash(trash_id))
+
+
+@router.delete("/trash/{trash_id}")
+async def delete_trash(trash_id: str):
+    return await _run(lambda: get_service().delete_trash(trash_id))
+
+
 @router.post("/cache/clear")
 async def clear_cache(body: dict = Body(default_factory=dict)):
     def apply():

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from ...errors import error
 from ...http import HttpClient
-from ...storage import JsonStore, write_json_atomic
+from ...storage import JsonStore, file_lock, write_json_atomic
 from ..base import (
     CalendarInfo,
     EventRecord,
@@ -98,20 +98,23 @@ class GoogleProvider:
         self.clear_local()
 
     def clear_local(self) -> None:
-        try:
-            self.credentials_path.unlink()
-        except FileNotFoundError:
-            pass
-        write_json_atomic(self.settings_path, {})
+        with file_lock(self.credentials_path):
+            try:
+                self.credentials_path.unlink()
+            except FileNotFoundError:
+                pass
+        with file_lock(self.settings_path):
+            write_json_atomic(self.settings_path, {})
 
     # -- calendar selection -------------------------------------------------
 
     def _load_settings(self) -> dict:
-        raw = self._settings_store.read({})
-        if self._settings_store.last_error:
-            self._settings_store.quarantine()
-            return {}
-        return raw if isinstance(raw, dict) else {}
+        with file_lock(self.settings_path):
+            raw = self._settings_store.read({})
+            if self._settings_store.last_error:
+                self._settings_store.quarantine()
+                return {}
+            return raw if isinstance(raw, dict) else {}
 
     def _calendar(self) -> dict | None:
         calendar = self._load_settings().get("calendar")
@@ -143,7 +146,8 @@ class GoogleProvider:
         if found is None:
             raise error("calendar_not_found", status=404, calendar=calendar_id)
         calendar = {"id": found.id, "summary": found.summary, "timeZone": found.time_zone}
-        write_json_atomic(self.settings_path, {"calendar": calendar})
+        with file_lock(self.settings_path):
+            write_json_atomic(self.settings_path, {"calendar": calendar})
         return calendar
 
     # -- events -------------------------------------------------------------

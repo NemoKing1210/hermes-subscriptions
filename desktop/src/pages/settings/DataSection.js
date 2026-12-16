@@ -4,38 +4,54 @@ import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { Section } from '../../components/ui.js'
 import { ID } from '../../const.js'
+import { formatMoney } from '../../format.js'
 import { errorText } from '../../lib/ui.js'
 
-export function DataSection({ t }) {
+export function DataSection({ t, locale = 'en' }) {
   const api = getApi()
   const diagnostics = useQuery({
     queryKey: [ID, 'diagnostics'],
     queryFn: () => api.diagnostics(),
     staleTime: 30_000,
   })
+  const backups = useQuery({
+    queryKey: [ID, 'backups'],
+    queryFn: () => api.listBackups(),
+    staleTime: 10_000,
+  })
+  const trash = useQuery({
+    queryKey: [ID, 'trash'],
+    queryFn: () => api.trash(),
+    staleTime: 10_000,
+  })
   const fileRef = useRef(null)
   const [mode, setMode] = useState('merge')
   const [importText, setImportText] = useState('')
+  const [importFormat, setImportFormat] = useState('json')
   const [preview, setPreview] = useState(null)
   const [importError, setImportError] = useState('')
   const [busy, setBusy] = useState('')
+
+  const refresh = async () => {
+    await queryClient.invalidateQueries?.({ queryKey: [ID] })
+  }
 
   const clearRates = async () => {
     try {
       await api.clearCache('rates')
       host.notify({ kind: 'info', message: t('settings_ratesCleared') })
-      await queryClient.invalidateQueries?.({ queryKey: [ID] })
+      await refresh()
     } catch (err) {
       host.notify({ kind: 'error', message: errorText(t, err) })
     }
   }
 
-  const runPreview = async (text, nextMode) => {
+  const runPreview = async (text, nextMode, format) => {
     setBusy('preview')
     setImportError('')
     setPreview(null)
     try {
-      const result = await api.importData({ data: text, mode: nextMode, preview: true })
+      const result = await api.importData({ data: text, mode: nextMode, preview: true, format })
       setPreview(result)
     } catch (err) {
       setImportError(errorText(t, err))
@@ -49,10 +65,13 @@ export function DataSection({ t }) {
     const file = input.files?.[0]
     input.value = ''
     if (!file) return
+    const isCsv = /\.csv$/i.test(file.name || '')
+    const format = isCsv ? 'csv' : 'json'
     try {
       const text = await file.text()
       setImportText(text)
-      await runPreview(text, mode)
+      setImportFormat(format)
+      await runPreview(text, mode, format)
     } catch (err) {
       setImportError(errorText(t, err))
     }
@@ -60,7 +79,7 @@ export function DataSection({ t }) {
 
   const changeMode = (value) => {
     setMode(value)
-    if (importText) void runPreview(importText, value)
+    if (importText) void runPreview(importText, value, importFormat)
     else setPreview(null)
   }
 
@@ -75,11 +94,16 @@ export function DataSection({ t }) {
     setBusy('apply')
     setImportError('')
     try {
-      const result = await api.importData({ data: importText, mode, preview: false })
+      const result = await api.importData({
+        data: importText,
+        mode,
+        preview: false,
+        format: importFormat,
+      })
       setPreview(result)
       if (result.applied) {
         host.notify({ kind: 'info', message: t('settings_importDone') })
-        await queryClient.invalidateQueries?.({ queryKey: [ID] })
+        await refresh()
       }
     } catch (err) {
       setImportError(errorText(t, err))
@@ -88,9 +112,61 @@ export function DataSection({ t }) {
     }
   }
 
+  const restoreBackup = async (name) => {
+    setBusy('backup-restore')
+    try {
+      await api.restoreBackup(name)
+      host.notify({ kind: 'info', message: t('settings_restoredDone') })
+      await refresh()
+    } catch (err) {
+      host.notify({ kind: 'error', message: errorText(t, err) })
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const deleteBackup = async (name) => {
+    setBusy('backup-delete')
+    try {
+      await api.deleteBackup(name)
+      await refresh()
+    } catch (err) {
+      host.notify({ kind: 'error', message: errorText(t, err) })
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const restoreTrash = async (trashId) => {
+    setBusy('trash-restore')
+    try {
+      await api.restoreTrash(trashId)
+      host.notify({ kind: 'info', message: t('settings_restoredDone') })
+      await refresh()
+    } catch (err) {
+      host.notify({ kind: 'error', message: errorText(t, err) })
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const deleteTrash = async (trashId) => {
+    setBusy('trash-delete')
+    try {
+      await api.deleteTrash(trashId)
+      await refresh()
+    } catch (err) {
+      host.notify({ kind: 'error', message: errorText(t, err) })
+    } finally {
+      setBusy('')
+    }
+  }
+
   const paths = diagnostics.data?.paths || {}
   const importErrors = preview?.errors || []
   const readyCount = (preview?.changes || []).length
+  const backupItems = backups.data?.items || []
+  const trashItems = trash.data?.items || []
 
   return jsxs(Section, {
     children: [
@@ -112,11 +188,17 @@ export function DataSection({ t }) {
               variant: 'secondary',
               children: 'CSV',
             }),
+            jsx(Button, {
+              onClick: () => window.open(api.exportUrl('ics'), '_blank', 'noopener,noreferrer'),
+              size: 'xs',
+              variant: 'secondary',
+              children: 'ICS',
+            }),
           ],
         }),
       }),
       jsx('input', {
-        accept: '.json,application/json',
+        accept: '.json,.csv,application/json,text/csv',
         'aria-hidden': 'true',
         onChange: (event) => void onFile(event),
         ref: fileRef,
@@ -214,6 +296,87 @@ export function DataSection({ t }) {
             ].filter(Boolean),
           })
         : null,
+      jsx(ListRow, {
+        title: t('settings_backups'),
+        description: t('settings_backupsHint'),
+      }),
+      backupItems.length
+        ? jsxs('div', {
+            className: 'hs-list',
+            children: backupItems.map((item) =>
+              jsxs(
+                'div',
+                {
+                  className: 'hs-row',
+                  children: [
+                    jsx('span', { className: 'hs-row__name hs-code', children: item.name }),
+                    jsx('span', {
+                      className: 'hs-row__meta',
+                      children:
+                        item.subscriptions === null || item.subscriptions === undefined
+                          ? String(item.size)
+                          : `${item.subscriptions} · ${item.size}`,
+                    }),
+                    jsx(Button, {
+                      disabled: busy === 'backup-restore',
+                      onClick: () => void restoreBackup(item.name),
+                      size: 'xs',
+                      variant: 'secondary',
+                      children: t('restore'),
+                    }),
+                    jsx(Button, {
+                      disabled: busy === 'backup-delete',
+                      onClick: () => void deleteBackup(item.name),
+                      size: 'xs',
+                      variant: 'ghost',
+                      children: t('remove'),
+                    }),
+                  ],
+                },
+                item.name
+              )
+            ),
+          })
+        : jsx('div', { className: 'hs-note', children: t('settings_backupsEmpty') }),
+      jsx(ListRow, {
+        title: t('trashTitle'),
+        description: t('trashHint'),
+      }),
+      trashItems.length
+        ? jsxs('div', {
+            className: 'hs-list',
+            children: trashItems.map((item) =>
+              jsxs(
+                'div',
+                {
+                  className: 'hs-row',
+                  children: [
+                    jsx('span', { className: 'hs-row__name', children: item.entry?.name || '—' }),
+                    jsx('span', {
+                      className: 'hs-row__meta',
+                      children: formatMoney(item.entry?.amount, item.entry?.currency, locale),
+                    }),
+                    jsx(Button, {
+                      disabled: busy === 'trash-restore',
+                      onClick: () => void restoreTrash(item.trash_id),
+                      size: 'xs',
+                      variant: 'secondary',
+                      children: t('restore'),
+                    }),
+                    jsx(Button, {
+                      disabled: busy === 'trash-delete',
+                      onClick: () => void deleteTrash(item.trash_id),
+                      size: 'xs',
+                      variant: 'ghost',
+                      children: t('remove'),
+                    }),
+                  ],
+                },
+                item.trash_id
+              )
+            ),
+          })
+        : jsx('div', { className: 'hs-note', children: t('trashEmpty') }),
       jsx(ListRow, {
         title: t('settings_rates'),
         description: t('settings_ratesHint'),

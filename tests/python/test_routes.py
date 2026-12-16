@@ -172,3 +172,41 @@ def test_import_route_preview_and_apply(tmp_path, monkeypatch):
     bad = client.post("/import", json={"data": "{broken"})
     assert bad.status_code == 400
     assert bad.json()["code"] == "bad_request"
+
+
+def test_backups_trash_and_ics_routes(tmp_path, monkeypatch):
+    client, service = make_client(tmp_path, monkeypatch)
+    service.save_subscription(monthly())
+    ics = client.get("/export?format=ics")
+    assert ics.status_code == 200
+    assert ics.headers["content-type"].startswith("text/calendar")
+    assert "BEGIN:VCALENDAR" in ics.text
+
+    entry = service.list_subscriptions()[0]
+    client.delete(f"/subscriptions/{entry['id']}?confirm=true")
+    trash = client.get("/trash")
+    assert trash.status_code == 200 and len(trash.json()["items"]) == 1
+    trash_id = trash.json()["items"][0]["trash_id"]
+    restored = client.post(f"/trash/{trash_id}/restore")
+    assert restored.status_code == 200 and restored.json()["ok"] is True
+    assert client.get("/trash").json()["items"] == []
+
+    client.post("/import", json={"data": [monthly(name="Only")], "mode": "replace"})
+    backups = client.get("/backups")
+    assert backups.status_code == 200
+    items = backups.json()["items"]
+    assert len(items) == 1
+    restored_backup = client.post(f"/backups/{items[0]['name']}/restore")
+    assert restored_backup.status_code == 200
+    assert restored_backup.json()["restored"] == items[0]["name"]
+    deleted = client.delete(f"/backups/{items[0]['name']}")
+    assert deleted.status_code == 200
+    csv_import = client.post(
+        "/import",
+        json={
+            "data": "name,amount,currency,period,day\nCsvOne,4,USD,monthly,2\n",
+            "format": "csv",
+            "mode": "merge",
+        },
+    )
+    assert csv_import.status_code == 200 and csv_import.json()["applied"] is True

@@ -14,7 +14,7 @@ from hermes_subscriptions.errors import PluginError
 
 def test_default_config_shape():
     assert DEFAULT_CONFIG == {
-        "version": 2,
+        "version": 3,
         "general": {
             "baseCurrency": "auto",
             "convert": True,
@@ -29,9 +29,13 @@ def test_default_config_shape():
                 "time": "09:00",
                 "target": "telegram",
             },
+            "schedule": "daily",
+            "weekday": 0,
+            "remind_on_day": True,
         },
+        "budgets": {"monthly": 0.0, "yearly": 0.0, "categories": {}},
     }
-    assert CONFIG_VERSION == 2
+    assert CONFIG_VERSION == 3
     assert normalize_config({}) == DEFAULT_CONFIG
 
 
@@ -51,7 +55,7 @@ def test_normalize_config_clamps_and_drops_unknowns():
             "other": {"x": 1},
         }
     )
-    assert config["version"] == 2
+    assert config["version"] == 3
     assert config["general"]["baseCurrency"] == "EUR"
     assert config["general"]["convert"] is True
     assert config["general"]["defaultTab"] == "overview"
@@ -76,7 +80,7 @@ def test_save_config_merges_nested_general_and_roundtrips(tmp_path):
     assert updated["general"]["horizonDays"] == 90
     assert load_config(path) == updated
     on_disk = json.loads(path.read_text(encoding="utf-8"))
-    assert on_disk["version"] == 2
+    assert on_disk["version"] == 3
 
 
 def test_corrupt_config_returns_defaults_and_quarantines(tmp_path):
@@ -98,3 +102,34 @@ def test_non_dict_patch_raises_bad_request(tmp_path):
 def test_default_tab_accepts_calendar():
     config = normalize_config({"general": {"defaultTab": "calendar"}})
     assert config["general"]["defaultTab"] == "calendar"
+
+
+def test_normalize_budgets_and_notification_schedule():
+    config = normalize_config(
+        {
+            "notifications": {
+                "schedule": "weekly",
+                "weekday": 9,
+                "remind_on_day": False,
+            },
+            "budgets": {
+                "monthly": "150.555",
+                "yearly": -5,
+                "categories": {" Entertainment ": "40", "": 10, "Zero": 0, "Bad": "x"},
+            },
+        }
+    )
+    assert config["notifications"]["schedule"] == "weekly"
+    assert config["notifications"]["weekday"] == 6
+    assert config["notifications"]["remind_on_day"] is False
+    assert config["budgets"] == {
+        "monthly": 150.56,
+        "yearly": 0.0,
+        "categories": {"Entertainment": 40.0},
+    }
+    bad = normalize_config(
+        {"notifications": {"schedule": "hourly", "weekday": -1}, "budgets": {"monthly": True}}
+    )
+    assert bad["notifications"]["schedule"] == "daily"
+    assert bad["notifications"]["weekday"] == 0
+    assert bad["budgets"]["monthly"] == 0.0

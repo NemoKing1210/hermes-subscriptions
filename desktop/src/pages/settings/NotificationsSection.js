@@ -1,4 +1,15 @@
-import { Badge, Button, Input, ListRow, ToggleRow, host, queryClient, useQuery } from '@hermes/plugin-sdk'
+import {
+  Badge,
+  Button,
+  Input,
+  ListRow,
+  SegmentedControl,
+  ToggleRow,
+  host,
+  queryClient,
+  useI18n,
+  useQuery,
+} from '@hermes/plugin-sdk'
 import { useEffect, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
@@ -9,8 +20,17 @@ import { select } from './controls.js'
 
 const TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/
 
+function weekdayName(locale, index) {
+  try {
+    return new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(new Date(2024, 0, 1 + index))
+  } catch {
+    return String(index)
+  }
+}
+
 export function NotificationsSection({ t }) {
   const api = getApi()
+  const { locale } = useI18n()
   const status = useQuery({
     queryKey: [ID, 'telegram'],
     queryFn: () => api.telegramStatus(),
@@ -111,6 +131,33 @@ export function NotificationsSection({ t }) {
                 onChange: (event) => setTimeDraft(String(event.target.value || '')),
                 onBlur: commitTime,
               }),
+            }),
+            jsx(ListRow, {
+              title: t('telegram_schedule'),
+              action: jsx(SegmentedControl, {
+                onChange: (value) => void save({ schedule: value }),
+                options: [
+                  { id: 'daily', label: t('telegram_scheduleDaily') },
+                  { id: 'weekly', label: t('telegram_scheduleWeekly') },
+                ],
+                value: data?.schedule || 'daily',
+              }),
+            }),
+            (data?.schedule || 'daily') === 'weekly'
+              ? jsx(ListRow, {
+                  title: t('telegram_weekday'),
+                  action: select(
+                    String(data?.weekday ?? 0),
+                    [0, 1, 2, 3, 4, 5, 6].map((index) => [String(index), weekdayName(locale, index)]),
+                    (value) => void save({ weekday: Number(value) })
+                  ),
+                })
+              : null,
+            jsx(ToggleRow, {
+              checked: data?.remind_on_day !== false,
+              description: t('telegram_remindOnDayHint'),
+              label: t('telegram_remindOnDay'),
+              onChange: (value) => void save({ remind_on_day: !!value }),
             }),
             jsx(ListRow, {
               title: t('telegram_target'),

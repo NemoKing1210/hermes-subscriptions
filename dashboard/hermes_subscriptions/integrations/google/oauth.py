@@ -14,7 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from ...errors import PluginError, error
-from ...storage import JsonStore, write_json_atomic
+from ...storage import JsonStore, file_lock, write_json_atomic
 
 OAUTH_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token"
@@ -189,21 +189,23 @@ class GoogleOAuth:
         return now.astimezone(UTC)
 
     def load(self) -> dict | None:
-        store = JsonStore(self.credentials_path)
-        raw = store.read(None)
-        if store.last_error:
-            store.quarantine()
-            self.last_load_error = "storage_corrupt"
-            return None
-        if not isinstance(raw, dict):
-            return None
-        creds = dict(raw)
-        if not creds.get("access_token") and isinstance(creds.get("token"), str):
-            creds["access_token"] = creds["token"]
-        return creds
+        with file_lock(self.credentials_path):
+            store = JsonStore(self.credentials_path)
+            raw = store.read(None)
+            if store.last_error:
+                store.quarantine()
+                self.last_load_error = "storage_corrupt"
+                return None
+            if not isinstance(raw, dict):
+                return None
+            creds = dict(raw)
+            if not creds.get("access_token") and isinstance(creds.get("token"), str):
+                creds["access_token"] = creds["token"]
+            return creds
 
     def save(self, creds: dict) -> None:
-        write_json_atomic(self.credentials_path, creds, mode=0o600)
+        with file_lock(self.credentials_path):
+            write_json_atomic(self.credentials_path, creds, mode=0o600)
 
     def status(self) -> dict:
         creds = self.load()
@@ -250,17 +252,18 @@ class GoogleOAuth:
         client_secret = str(client.get("client_secret") or "").strip()
         if not client_id or not client_secret:
             raise error("google_bad_client", status=400)
-        creds = self.load() or {}
-        changed = creds.get("client_id") != client_id or creds.get("client_secret") != client_secret
-        creds["client_id"] = client_id
-        creds["client_secret"] = client_secret
-        if changed:
-            creds.pop("access_token", None)
-            creds.pop("expiry", None)
-            creds.pop("expired", None)
-            creds.pop("error", None)
-            creds.pop("refresh_token", None)
-        self.save(creds)
+        with file_lock(self.credentials_path):
+            creds = self.load() or {}
+            changed = creds.get("client_id") != client_id or creds.get("client_secret") != client_secret
+            creds["client_id"] = client_id
+            creds["client_secret"] = client_secret
+            if changed:
+                creds.pop("access_token", None)
+                creds.pop("expiry", None)
+                creds.pop("expired", None)
+                creds.pop("error", None)
+                creds.pop("refresh_token", None)
+            self.save(creds)
         return self.status()
 
     def build_auth_url(self, client_id: str, redirect_uri: str, state: str, challenge: str) -> str:
@@ -404,12 +407,13 @@ class GoogleOAuth:
                 ok = response.status == 200
             except PluginError:
                 ok = False
-        try:
-            self.credentials_path.unlink()
-        except FileNotFoundError:
-            pass
-        except OSError:
-            pass
+        with file_lock(self.credentials_path):
+            try:
+                self.credentials_path.unlink()
+            except FileNotFoundError:
+                pass
+            except OSError:
+                pass
         self.last_load_error = None
         return ok
 

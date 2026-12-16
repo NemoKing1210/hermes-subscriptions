@@ -342,3 +342,126 @@ def test_import_rejects_duplicate_names_on_replace(tmp_path, monkeypatch):
     assert result["ok"] is False
     assert result["errors"][0]["code"] == "subscription_exists"
     assert service.list_subscriptions() == []
+
+
+def test_import_csv_and_formula_roundtrip(tmp_path, monkeypatch):
+    source = make_service(tmp_path / "a", monkeypatch)
+    source.save_subscription(
+        monthly(
+            name="=Calc",
+            note="+SUM(A1:A2)",
+            category="@cat",
+            remind_days=[3, 1],
+            paid_months=["2026-12"],
+        )
+    )
+    body, _media, _name = source.export("csv")
+    target = make_service(tmp_path / "b", monkeypatch)
+    result = target.import_data({"data": body.decode("utf-8"), "format": "csv", "mode": "replace"})
+    assert result["ok"] is True and result["applied"] is True
+    entry = target.list_subscriptions()[0]
+    assert entry["name"] == "=Calc"
+    assert entry["note"] == "+SUM(A1:A2)"
+    assert entry["category"] == "@cat"
+    assert entry["remind_days"] == [1, 3]
+    assert entry["paid_months"] == ["2026-12"]
+
+    missing_day = target.import_data(
+        {
+            "data": "name,amount,currency,period\nFresh,3,USD,monthly\n",
+            "format": "csv",
+            "mode": "merge",
+            "preview": True,
+        }
+    )
+    assert missing_day["ok"] is True
+    assert missing_day["counts"] == {"created": 1, "updated": 0, "skipped": 0}
+    applied = target.import_data(
+        {"data": "name,amount,currency,period\nFresh,3,USD,monthly\n", "format": "csv"}
+    )
+    assert applied["applied"] is True
+    fresh = next(item for item in target.list_subscriptions() if item["name"] == "Fresh")
+    assert fresh["day"] == 15
+
+    for bad in ("amount,currency\n1,USD\n", "not a csv header"):
+        with pytest.raises(PluginError) as caught:
+            target.import_data({"data": bad, "format": "csv"})
+        assert caught.value.code == "bad_request"
+        assert caught.value.params["field"] == "data"
+    with pytest.raises(PluginError) as bad_format:
+        target.import_data({"data": "[]", "format": "xml"})
+    assert bad_format.value.code == "bad_request"
+    assert bad_format.value.params["field"] == "format"
+
+
+def test_backups_listing_restore_delete_and_prune(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch, [monthly(name="Streaming")])
+    replaced = service.import_data({"data": [monthly(name="Only")], "mode": "replace"})
+    backup_name = replaced["backup"]
+    backups = service.list_backups()["items"]
+    assert [item["name"] for item in backups] == [backup_name]
+    assert backups[0]["subscriptions"] == 1
+
+    restored = service.restore_backup(backup_name)
+    assert restored["ok"] is True and restored["restored"] == backup_name
+    assert [entry["name"] for entry in service.list_subscriptions()] == ["Streaming"]
+
+    current = service.list_backups()["items"]
+    assert len(current) == 2
+    removed = service.delete_backup(current[0]["name"])
+    assert removed == {"ok": True, "removed": current[0]["name"]}
+    assert len(service.list_backups()["items"]) == 1
+
+    with pytest.raises(PluginError) as bad_name:
+        service.delete_backup("../secrets.json")
+    assert bad_name.value.code == "bad_request"
+    with pytest.raises(PluginError) as missing:
+        service.restore_backup("subscriptions.backup-20000101-000000.json")
+    assert missing.value.code == "not_found"
+
+    for index in range(7):
+        service.import_data({"data": [monthly(name=f"Round {index}")], "mode": "replace"})
+    names = [item["name"] for item in service.list_backups()["items"]]
+    assert len(names) == service.MAX_BACKUP_COPIES if hasattr(service, "MAX_BACKUP_COPIES") else 5
+    assert len(names) == 5
+    assert names[0].endswith("-7.json")
+
+
+def test_trash_restore_collision_and_delete(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch, [monthly(name="Streaming")])
+    original = service.list_subscriptions()[0]
+    service.delete_subscription(original["id"])
+    items = service.list_trash()["items"]
+    assert len(items) == 1
+    assert items[0]["deleted_at"].startswith("2026-12-15T10:00:00")
+    assert items[0]["entry"]["name"] == "Streaming"
+    trash_id = items[0]["trash_id"]
+
+    restored = service.restore_trash(trash_id)
+    assert restored["ok"] is True
+    assert restored["entry"]["id"] == original["id"]
+    assert service.list_trash()["items"] == []
+
+    service.delete_subscription(original["id"])
+    service.save_subscription(monthly(name="Streaming"))
+    with pytest.raises(PluginError) as collision:
+        service.restore_trash(service.list_trash()["items"][0]["trash_id"])
+    assert collision.value.code == "subscription_exists"
+    assert len(service.list_trash()["items"]) == 1
+
+    trash_id = service.list_trash()["items"][0]["trash_id"]
+    assert service.delete_trash(trash_id) == {"ok": True, "removed": trash_id}
+    with pytest.raises(PluginError) as missing:
+        service.delete_trash(trash_id)
+    assert missing.value.code == "not_found"
+
+
+def test_export_ics(tmp_path, monkeypatch):
+    service = make_service(tmp_path, monkeypatch, [monthly(name="Streaming")])
+    body, media, filename = service.export("ics")
+    assert media.startswith("text/calendar")
+    assert filename == "subscriptions-2026-12-15.ics"
+    text = body.decode("utf-8")
+    assert "BEGIN:VCALENDAR" in text and "END:VCALENDAR" in text
+    assert "SUMMARY:" in text and "Streaming" in text
+    assert "RRULE:FREQ=MONTHLY;BYMONTHDAY=15" in text

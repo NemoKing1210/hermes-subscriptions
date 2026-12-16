@@ -41,12 +41,15 @@ def local_today() -> date:
     return datetime.now().astimezone().date()
 
 
-def schedule_expression(time_value: str) -> str:
+def schedule_expression(time_value: str, weekday: int | None = None) -> str:
     hour_text, minute_text = time_value.strip().split(":", 1)
-    return f"{int(minute_text)} {int(hour_text)} * * *"
+    if weekday is None:
+        return f"{int(minute_text)} {int(hour_text)} * * *"
+    cron_day = (int(weekday) + 1) % 7
+    return f"{int(minute_text)} {int(hour_text)} * * {cron_day}"
 
 
-def _lead_days(entry: dict) -> set[int]:
+def _lead_days(entry: dict, include_charge_day: bool = True) -> set[int]:
     raw = entry.get("remind_days")
     if isinstance(raw, str):
         items = [part for part in raw.replace(",", " ").split() if part]
@@ -66,17 +69,20 @@ def _lead_days(entry: dict) -> set[int]:
             continue
         if 0 <= number <= MAX_REMIND_DAY:
             days.add(number)
-    days.add(0)
+    if include_charge_day:
+        days.add(0)
     return days
 
 
-def collect_reminders(entries: list[dict], today: date) -> list[dict]:
+def collect_reminders(entries: list[dict], today: date, include_charge_day: bool = True) -> list[dict]:
     """Charges that should be reminded about on ``today``."""
     reminders: list[dict] = []
     for entry in entries or []:
         if not isinstance(entry, dict) or entry.get("frozen"):
             continue
-        lead_days = _lead_days(entry)
+        lead_days = _lead_days(entry, include_charge_day)
+        if not lead_days:
+            continue
         horizon = today + timedelta(days=max(lead_days))
         for charge in charges_between(entry, today, horizon):
             delta = (charge - today).days
@@ -106,8 +112,10 @@ def _relative_label(days: int, locale: str) -> str:
     return i18n.t_plural("labels.days_in", locale, days)
 
 
-def reminder_message(entries: list[dict], today: date, locale: str = "en") -> str:
-    reminders = collect_reminders(entries, today)
+def reminder_message(
+    entries: list[dict], today: date, locale: str = "en", include_charge_day: bool = True
+) -> str:
+    reminders = collect_reminders(entries, today, include_charge_day=include_charge_day)
     if not reminders:
         return ""
     lines = [i18n.translate("chat.upcoming_header", locale)]

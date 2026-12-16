@@ -7,6 +7,7 @@ from datetime import date, timedelta
 from .models import normalize_stored_subscription
 from .money import base_total, sum_by_currency, to_base
 from .schedule import (
+    PER_YEAR_FACTORS,
     charges_between,
     is_paid,
     month_key,
@@ -79,6 +80,22 @@ def _sum_charges(charges: list[dict]) -> dict[str, float]:
     return sum_by_currency((item.get("amount"), item["currency"]) for item in charges)
 
 
+def _budget_row(limit: float, total: dict) -> dict:
+    enabled = limit > 0
+    spent = total.get("value")
+    remaining = round(limit - spent, 2) if enabled and spent is not None else None
+    percent = round(spent / limit * 100, 1) if enabled and spent is not None else None
+    return {
+        "enabled": enabled,
+        "limit": limit,
+        "spent": spent,
+        "remaining": remaining,
+        "percent": percent,
+        "exceeded": bool(enabled and spent is not None and spent > limit),
+        "complete": bool(total.get("complete", True)),
+    }
+
+
 def build_overview(
     entries: list[dict],
     *,
@@ -88,6 +105,7 @@ def build_overview(
     days_horizon: int = 30,
     months_ahead: int = 12,
     history_months: int = 0,
+    budgets: dict | None = None,
 ) -> dict:
     days_horizon = max(1, min(int(days_horizon), 730))
     months_ahead = max(1, min(int(months_ahead), 36))
@@ -134,6 +152,7 @@ def build_overview(
     paid_by_currency = _sum_charges(paid_charges)
     unpaid_by_currency = _sum_charges(unpaid_charges)
     remainder_by_currency = _sum_charges(remainder_charges)
+    month_total = base_total(month_by_currency, base, rates)
 
     year_end = day_after_months(today, months_ahead)
     recurring = [entry for entry in active if entry["period"] != "once" and entry.get("per_year") is not None]
@@ -160,6 +179,11 @@ def build_overview(
     yearly_total = base_total(yearly_by_currency, base, rates)
     one_off_total = base_total(one_off_by_currency, base, rates)
     total_all = round(yearly_total["value"] + one_off_total["value"], 2)
+    year_all_total = {
+        "value": total_all,
+        "complete": bool(yearly_total["complete"] and one_off_total["complete"]),
+        "missing": sorted(set(yearly_total.get("missing") or []) | set(one_off_total.get("missing") or [])),
+    }
 
     timeline = []
     for index in range(months_ahead):
@@ -212,6 +236,70 @@ def build_overview(
                 "unpaid_total": base_total(unpaid_map, base, rates),
             }
         )
+
+    budget_map = budgets if isinstance(budgets, dict) else {}
+    month_by_category: dict[str, list[dict]] = {}
+    for charge in month_charges:
+        month_by_category.setdefault(charge.get("category") or "", []).append(charge)
+    budget_categories = []
+    for name, limit in (budget_map.get("categories") or {}).items():
+        try:
+            numeric_limit = max(0.0, round(float(limit), 2))
+        except (TypeError, ValueError):
+            continue
+        if numeric_limit <= 0:
+            continue
+        row = _budget_row(
+            numeric_limit, base_total(_sum_charges(month_by_category.get(name, [])), base, rates)
+        )
+        row["category"] = name
+        budget_categories.append(row)
+    budget_categories.sort(key=lambda row: row["category"])
+    budget_block = {
+        "monthly": _budget_row(max(0.0, round(float(budget_map.get("monthly") or 0), 2)), month_total),
+        "yearly": _budget_row(max(0.0, round(float(budget_map.get("yearly") or 0), 2)), year_all_total),
+        "categories": budget_categories,
+    }
+
+    price_changes = []
+    for entry in active:
+        entry_history = entry.get("price_history") or []
+        if len(entry_history) < 2 or entry.get("amount") is None:
+            continue
+        previous = entry_history[-2]
+        if (previous.get("amount"), previous.get("currency")) == (
+            entry.get("amount"),
+            entry["currency"],
+        ):
+            continue
+        factor = PER_YEAR_FACTORS.get(entry["period"], 0)
+        previous_year = round(float(previous["amount"]) * factor, 2) if factor else None
+        previous_base = (
+            to_base(previous_year, previous["currency"], base, rates) if previous_year is not None else None
+        )
+        current_base = entry.get("base_year")
+        delta = (
+            round(current_base - previous_base, 2)
+            if current_base is not None and previous_base is not None
+            else None
+        )
+        price_changes.append(
+            {
+                "id": entry["id"],
+                "name": entry["name"],
+                "previous_amount": previous["amount"],
+                "previous_currency": previous["currency"],
+                "amount": entry["amount"],
+                "currency": entry["currency"],
+                "changed_at": entry_history[-1].get("at"),
+                "delta_base_year": delta,
+            }
+        )
+    price_changes.sort(key=lambda item: str(item.get("changed_at") or ""), reverse=True)
+    price_delta_year = round(
+        sum(item["delta_base_year"] for item in price_changes if item.get("delta_base_year") is not None),
+        2,
+    )
 
     category_buckets: dict[str, dict] = {}
     for entry in active:
@@ -321,7 +409,7 @@ def build_overview(
             "label": month_key(today),
             "charges": month_charges,
             "by_currency": month_by_currency,
-            "total": base_total(month_by_currency, base, rates),
+            "total": month_total,
             "paid": {
                 "charges": paid_charges,
                 "by_currency": paid_by_currency,
@@ -376,6 +464,20 @@ def build_overview(
             "frozen_count": len(frozen_entries),
             "frozen_per_month": frozen_per_month,
             "frozen_per_year": frozen_year_total["value"],
+            "price_changes": price_changes,
+            "price_delta_year": price_delta_year,
+        },
+        "budgets": budget_block,
+        "forecast": {
+            "months": months_ahead,
+            "total": {
+                "value": round(sum(month["total"]["value"] for month in timeline), 2),
+                "complete": all(month["total"].get("complete", True) for month in timeline),
+                "missing": sorted(
+                    {cur for month in timeline for cur in (month["total"].get("missing") or [])}
+                ),
+            },
+            "average_month": round(sum(month["total"]["value"] for month in timeline) / months_ahead, 2),
         },
         "yearly": {
             "by_currency": yearly_by_currency,

@@ -21,7 +21,10 @@ def entry(**overrides):
 
 
 def test_config_has_telegram_notifications_defaults():
-    assert config_module.CONFIG_VERSION == 2
+    assert config_module.CONFIG_VERSION == 3
+    assert config_module.DEFAULT_CONFIG["notifications"]["schedule"] == "daily"
+    assert config_module.DEFAULT_CONFIG["notifications"]["weekday"] == 0
+    assert config_module.DEFAULT_CONFIG["notifications"]["remind_on_day"] is True
     assert config_module.DEFAULT_CONFIG["notifications"]["telegram"] == {
         "enabled": False,
         "time": "09:00",
@@ -37,7 +40,7 @@ def test_config_normalizes_notification_values_tolerantly():
                 "telegram": {
                     "enabled": "yes",
                     "time": "9:5",
-                    "target": "discord:1",
+                    "target": "not a target",
                 }
             }
         }
@@ -116,10 +119,14 @@ def test_time_and_target_helpers_and_schedule_expression():
     assert notifications.is_valid_target("telegram")
     assert notifications.is_valid_target("telegram:1144568245")
     assert notifications.is_valid_target("telegram:-100123:7")
-    assert not notifications.is_valid_target("discord:1")
+    assert notifications.is_valid_target("discord:1")
+    assert notifications.is_valid_target("slack:C123:thread")
     assert not notifications.is_valid_target("telegram:")
+    assert not notifications.is_valid_target("bad target!")
     assert notifications.schedule_expression("09:30") == "30 9 * * *"
     assert notifications.schedule_expression("00:05") == "5 0 * * *"
+    assert notifications.schedule_expression("09:30", 0) == "30 9 * * 1"
+    assert notifications.schedule_expression("09:30", 6) == "30 9 * * 0"
 
 
 def test_test_message_is_localized():
@@ -150,3 +157,15 @@ def test_reminder_cli_prints_message_or_nothing(tmp_path, monkeypatch):
         "Upcoming charges\n• in 3 days — Netflix — 10 USD"
     )
     assert notifications_cli.run(service, date(2027, 1, 1)) == ""
+
+
+def test_collect_reminders_can_skip_charge_day():
+    today = date(2026, 12, 15)
+    entries = [
+        entry(day=15, remind_days=[3]),
+        entry(id="sub-2", name="Soon", day=18, remind_days=[3]),
+    ]
+    reminders = notifications.collect_reminders(entries, today, include_charge_day=False)
+    assert [(item["name"], item["days"]) for item in reminders] == [("Soon", 3)]
+    assert notifications.collect_reminders(entries[:1], today, include_charge_day=False) == []
+    assert notifications.reminder_message(entries[:1], today, "en", include_charge_day=False) == ""

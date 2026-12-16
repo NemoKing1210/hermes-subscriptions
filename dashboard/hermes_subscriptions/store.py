@@ -21,6 +21,8 @@ from .models import (
 from .schedule import charges_between, month_key
 from .storage import JsonStore, file_lock, write_json_atomic
 
+MAX_TRASH_ENTRIES = 50
+
 
 def _resolve_month(raw, today: date | None = None) -> str:
     text = str(raw or "current").strip()[:7]
@@ -67,6 +69,7 @@ class SubscriptionStore:
         self.subscriptions_store = JsonStore(self.data_dir / "subscriptions.json")
         self.config_store = JsonStore(self.data_dir / "config.json")
         self.state_store = JsonStore(self.data_dir / "state.json")
+        self.trash_store = JsonStore(self.data_dir / "trash.json")
         self._lock = threading.RLock()
         self.last_load_error: str | None = None
         self.last_state_error: str | None = None
@@ -317,6 +320,64 @@ class SubscriptionStore:
             self.save_subscriptions(plan["entries"])
             result["applied"] = True
             return result
+
+    # -- trash --------------------------------------------------------------
+
+    def load_trash(self) -> list[dict]:
+        with self._lock, file_lock(self.trash_store.path):
+            raw = self.trash_store.read(None)
+            if raw is None:
+                if self.trash_store.last_error:
+                    self._quarantine(self.trash_store)
+                return []
+            items = raw.get("items") if isinstance(raw, dict) else raw if isinstance(raw, list) else []
+            result: list[dict] = []
+            for item in items or []:
+                if not isinstance(item, dict):
+                    continue
+                entry = item.get("entry")
+                if not isinstance(entry, dict):
+                    continue
+                trash_id = str(item.get("trash_id") or "").strip() or new_id()
+                deleted_at = str(item.get("deleted_at") or "").strip()
+                result.append(
+                    {
+                        "trash_id": trash_id,
+                        "deleted_at": deleted_at,
+                        "entry": normalize_stored_subscription(entry),
+                    }
+                )
+            return result[:MAX_TRASH_ENTRIES]
+
+    def _save_trash(self, items: list[dict]) -> None:
+        self.trash_store.write({"version": 1, "items": list(items)[:MAX_TRASH_ENTRIES]})
+
+    def add_trash(self, entry: dict, deleted_at: str) -> dict:
+        with self._lock, file_lock(self.trash_store.path):
+            items = self.load_trash()
+            item = {
+                "trash_id": new_id(),
+                "deleted_at": deleted_at,
+                "entry": normalize_stored_subscription(entry),
+            }
+            items.insert(0, item)
+            self._save_trash(items)
+            return item
+
+    def remove_trash(self, trash_id: str) -> dict:
+        with self._lock, file_lock(self.trash_store.path):
+            items = self.load_trash()
+            removed = None
+            kept: list[dict] = []
+            for item in items:
+                if item["trash_id"] == trash_id and removed is None:
+                    removed = item
+                else:
+                    kept.append(item)
+            if removed is None:
+                raise error("not_found", status=404, id=trash_id)
+            self._save_trash(kept)
+            return removed
 
     # -- config / state -----------------------------------------------------
 

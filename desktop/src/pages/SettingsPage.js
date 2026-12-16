@@ -21,6 +21,7 @@ import { mergeDeep } from '../lib/settings.js'
 import { makeT } from '../lib/ui.js'
 import { SETTINGS_SECTIONS } from '../lib/options.js'
 import { AboutSection } from './settings/AboutSection.js'
+import { BudgetsSection } from './settings/BudgetsSection.js'
 import { CalendarsSection } from './settings/CalendarsSection.js'
 import { DataSection } from './settings/DataSection.js'
 import { GeneralSection } from './settings/GeneralSection.js'
@@ -28,6 +29,7 @@ import { NotificationsSection } from './settings/NotificationsSection.js'
 
 const TITLES = {
   general: 'settings_general',
+  budgets: 'settings_budgets',
   notifications: 'settings_notifications',
   calendars: 'settings_calendars',
   data: 'settings_data',
@@ -97,7 +99,8 @@ export function SettingsPage({ section = 'general', ctx }) {
         ],
       })
     }
-    const shared = { api, config: config.data, t, ctx, save }
+    const shared = { api, config: config.data, locale, t, ctx, save }
+    if (activeSection === 'budgets') return jsx(BudgetsSection, shared)
     if (activeSection === 'notifications') return jsx(NotificationsSection, shared)
     if (activeSection === 'calendars') return jsx(CalendarsSection, shared)
     if (activeSection === 'data') return jsx(DataSection, shared)

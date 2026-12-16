@@ -22,7 +22,9 @@ Hermes process
 │           ├── currency.py         base currency + open.er-api.com cache
 │           ├── http.py             urllib client with limits
 │           ├── overview.py         totals, forward timeline, past history, categories, insights
-│           ├── importer.py         JSON import parsing and merge/replace planning
+│           ├── importer.py         JSON/CSV import parsing and merge/replace planning
+│           ├── ical.py             local .ics export (RRULEs, VALARMs, folding)
+│           ├── auto_sync.py        auto-sync cadence helpers for the service worker
 │           ├── actions.py          shared resolve/create/update/delete/paid/frozen helpers
 │           ├── agent_tools.py      Hermes agent tool schemas, handlers and registration
 │           ├── chat.py             localized /subscriptions replies and subcommands
@@ -106,12 +108,20 @@ case-insensitive substring, rejects duplicate names on create and rename, applie
 (configured base currency, today's day, inherited schedule fields on period change) and mutates
 through `Service` so atomic persistence and Google Calendar sync debounce stay consistent.
 
+## Background auto-sync
+
+`Service` exposes `maybe_run_scheduled_sync()` which checks the Google integration's `policy.autoSync`
+interval (`6h`, `daily`, `weekly`) against `lastSync.at`. The singleton service returned by
+`get_service()` starts a daemon worker thread that ticks every 60 seconds and runs it, so auto-sync
+continues even when the desktop page is closed; the desktop page keeps its on-open catch-up sync.
+
 ## Telegram notifications
 
 `notifications.py` computes a deterministic digest for a date from the stored subscriptions
 (per-subscription `remind_days` plus the charge day; paid and frozen entries are skipped) and formats
-it through the plugin locale catalogs; `telegram_status` exposes the same digest as a live preview.
-`telegram.py` writes a small shim under
+it through the plugin locale catalogs; `telegram_status` exposes the same digest as a live preview. Reminder cadence is daily or weekly
+(weekday 0 = Monday) and the charge-day reminder can be disabled; targets are discovered from every
+platform in Hermes' gateway channel directory. `telegram.py` writes a small shim under
 `$HERMES_HOME/scripts/` and creates/updates a Hermes cron job named `hermes-subscriptions-telegram`
 with `no_agent=True`, `deliver` set to `telegram` (home channel) or an explicit `telegram:<chat_id>`,
 and a daily schedule from the configured `HH:MM`. Hermes' gateway scheduler runs the script and
@@ -125,9 +135,10 @@ Everything lives under `plugin_data_dir("hermes-subscriptions")` (or `$HERMES_HO
 
 | File | Contents |
 | --- | --- |
-| `subscriptions.json` | `{version: 1, subscriptions: [...]}` — source of truth |
-| `subscriptions.backup-*.json` | Snapshot written before a replace import |
-| `*.lock` | Cross-process lock files next to mutable JSON documents |
+| `subscriptions.json` | `{version: 1, subscriptions: [...]}` — source of truth (includes price history) |
+| `subscriptions.backup-*.json` | Rotating snapshots written before a replace import (newest 5 kept) |
+| `trash.json` | Soft-deleted subscriptions with `trash_id` and `deleted_at` (newest 50 kept) |
+| `*.lock` | Cross-process lock files next to mutable JSON documents (including Google credentials/state) |
 | `config.json` | Versioned general settings, normalized on read |
 | `state.json` | Client/chat locale, sync worker status |
 | `integrations/google/credentials.json` | OAuth client + tokens (owner-only permissions, never exposed) |
@@ -140,7 +151,9 @@ Writes go through `write_json_atomic` (unique temp file + fsync + `os.replace`) 
 reentrant thread and cross-process file locks; read-modify-write store operations hold the same lock.
 Reads tolerate missing, truncated or older-schema files; corrupt documents are quarantined as
 `*.corrupt` (rotated to at most `MAX_QUARANTINE_COPIES` backups) and defaults are returned.
-CSV export prefixes text cells that start with a spreadsheet formula character with `'`.
+CSV export prefixes text cells that start with a spreadsheet formula character with `'`; CSV import
+unprotects those cells and fills schedule defaults for missing day/month/weekday values. Google OAuth
+credentials, provider settings and sync state also use the same file locks.
 
 ## Desktop registration
 

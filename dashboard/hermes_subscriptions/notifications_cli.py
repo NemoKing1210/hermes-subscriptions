@@ -12,7 +12,17 @@ def run(service, today: date | None = None) -> str:
     state = service.store.load_state()
     locale = i18n.resolve(state.get("chat_locale") or state.get("client_locale") or "en")
     entries = service.store.load_subscriptions()
-    return notifications.reminder_message(entries, today or notifications.local_today(), locale)
+    config = service.get_config() if hasattr(service, "get_config") else {}
+    notifications_config = config.get("notifications") if isinstance(config, dict) else None
+    include_charge_day = True
+    if isinstance(notifications_config, dict):
+        include_charge_day = notifications_config.get("remind_on_day", True) is not False
+    return notifications.reminder_message(
+        entries,
+        today or notifications.local_today(),
+        locale,
+        include_charge_day=include_charge_day,
+    )
 
 
 def main(argv=None) -> int:

@@ -1,19 +1,19 @@
 // desktop/src/index.js
 import {
-  Button as Button20,
+  Button as Button21,
   COMPOSER_AREAS,
   PALETTE_AREA,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
   Tip as Tip6,
   TRANSCRIPT_DIRECTIVE_AREA,
-  host as host11,
+  host as host12,
   icons as icons8,
-  useI18n as useI18n3,
+  useI18n as useI18n4,
   usePluginI18n as usePluginI18n3,
   useQuery as useQuery14
 } from "@hermes/plugin-sdk";
-import { jsx as jsx33 } from "react/jsx-runtime";
+import { jsx as jsx34 } from "react/jsx-runtime";
 
 // desktop/src/const.js
 var ID = "hermes-subscriptions";
@@ -108,6 +108,12 @@ function createApi(rest) {
     setPaidBulk: (month, paid) => post("/paid/bulk", { month, paid }),
     clearCache: (kind) => post("/cache/clear", { kind }),
     importData: (body) => post("/import", body),
+    listBackups: () => get("/backups"),
+    restoreBackup: (name) => post(`/backups/${encodeURIComponent(name)}/restore`),
+    deleteBackup: (name) => call(`/backups/${encodeURIComponent(name)}`, { method: "DELETE" }),
+    trash: () => get("/trash"),
+    restoreTrash: (id) => post(`/trash/${encodeURIComponent(id)}/restore`),
+    deleteTrash: (id) => call(`/trash/${encodeURIComponent(id)}`, { method: "DELETE" }),
     exportUrl: (format2 = "json") => `${EXPORT_BASE_URL}/export?format=${encodeURIComponent(format2)}`,
     diagnostics: () => get("/diagnostics"),
     telegramStatus: () => get("/integrations/telegram"),
@@ -495,7 +501,7 @@ var ar_default = {
   settings_dataPath: "مجلد بيانات الملحق",
   settings_defaultTab: "التبويب الافتراضي",
   settings_export: "تصدير البيانات",
-  settings_exportHint: "تنزيل الاشتراكات بصيغة JSON أو CSV",
+  settings_exportHint: "تنزيل الاشتراكات بصيغة JSON أو CSV أو ICS",
   settings_horizonDays: "أفق المدفوعات القادمة",
   settings_paths: "المسارات",
   settings_rates: "أسعار الصرف",
@@ -588,17 +594,17 @@ var ar_default = {
   tabCalendar: "التقويم",
   notify_test_message: "إشعار تجريبي من Hermes Subscriptions.",
   settings_notifications: "الإشعارات",
-  telegram_title: "إشعارات Telegram",
+  telegram_title: "إشعارات البوابة",
   telegram_statusHint: "تحقق يوميًا من الرسوم القادمة وأرسلها إلى Telegram",
   telegram_enabled: "تفعيل التذكيرات",
-  telegram_enabledHint: "يشغّل فحص Hermes cron اليومي دون استهلاك رموز LLM",
+  telegram_enabledHint: "يشغّل فحص Hermes cron مجدولًا دون استخدام رموز LLM",
   telegram_disabled: "متوقف",
   telegram_active: "نشط",
   telegram_unavailableHint: "Hermes cron غير متاح، لذا لا يمكن جدولة تذكيرات Telegram هنا.",
   telegram_time: "وقت الإرسال",
   telegram_timeHint: "الوقت المحلي في المنطقة الزمنية لـ Hermes (HH:MM)",
   telegram_target: "محادثة التسليم",
-  telegram_targetHint: "يستخدم بوابة Telegram في Hermes",
+  telegram_targetHint: "يستخدم بوابة Hermes",
   telegram_homeChannel: "القناة الرئيسية لـ Telegram",
   telegram_sendTest: "إرسال رسالة تجريبية",
   telegram_testing: "جارٍ الإرسال…",
@@ -612,8 +618,8 @@ var ar_default = {
   historyHint: "الرسوم خلال آخر 12 شهرًا",
   telegram_previewTitle: "ملخص اليوم",
   telegram_previewEmpty: "لا توجد تذكيرات مستحقة اليوم.",
-  settings_import: "استيراد JSON",
-  settings_importHint: "دمج أو استعادة الاشتراكات من ملف JSON مُصدَّر",
+  settings_import: "استيراد ملف",
+  settings_importHint: "دمج أو استعادة الاشتراكات من ملف JSON أو CSV مُصدَّر",
   settings_importMerge: "دمج",
   settings_importReplace: "استبدال",
   settings_importReplaceHint: "الاستبدال يزيل جميع الاشتراكات الحالية بعد حفظ نسخة احتياطية.",
@@ -621,7 +627,39 @@ var ar_default = {
   settings_importErrors: "{count} إدخالات بها أخطاء",
   settings_importApply: "تطبيق الاستيراد",
   settings_importDone: "تم تطبيق الاستيراد",
-  settings_importBackup: "تم حفظ النسخة الاحتياطية باسم {name}"
+  settings_importBackup: "تم حفظ النسخة الاحتياطية باسم {name}",
+  settings_budgets: "الميزانيات",
+  settings_monthlyBudget: "الميزانية الشهرية",
+  settings_monthlyBudgetHint: "العملة الأساسية؛ 0 للتعطيل",
+  settings_yearlyBudget: "الميزانية السنوية",
+  settings_categoryBudgets: "ميزانيات الفئات",
+  settings_categoryBudgetsHint: "سطر لكل فئة: الفئة=المبلغ (شهريًا)",
+  budgetRemaining: "المتبقي: {amount}",
+  budgetExceeded: "تجاوز الميزانية بمقدار {amount}",
+  forecastTitle: "الأشهر الـ 12 القادمة",
+  forecastAverage: "المتوسط: {amount}",
+  priceChangesTitle: "تغييرات الأسعار",
+  priceChangesHint: "أحدث تغييرات أسعار الاشتراكات",
+  telegram_schedule: "الجدول",
+  telegram_scheduleDaily: "يوميًا",
+  telegram_scheduleWeekly: "أسبوعيًا",
+  telegram_weekday: "يوم الأسبوع",
+  telegram_remindOnDay: "التذكير في يوم الخصم",
+  telegram_remindOnDayHint: "تضمين تذكير في يوم الخصم نفسه",
+  settings_backups: "النسخ الاحتياطية",
+  settings_backupsHint: "نسخ تلقائية تُنشأ قبل استيراد بالاستبدال",
+  settings_backupsEmpty: "لا توجد نسخ احتياطية بعد.",
+  settings_restoredDone: "تمت الاستعادة",
+  restore: "استعادة",
+  trashTitle: "المحذوفة مؤخرًا",
+  trashHint: "يمكن استعادة الاشتراكات المحذوفة هنا",
+  trashEmpty: "لا توجد اشتراكات محذوفة.",
+  bulkSelected: "تم تحديد {count}",
+  bulkCategory: "تعيين الفئة",
+  bulkClear: "مسح",
+  bulkDeleteTitle: "إزالة الاشتراكات المحددة؟",
+  selectAll: "تحديد الكل",
+  selectRow: "تحديد {name}"
 };
 
 // locales/de.json
@@ -984,7 +1022,7 @@ var de_default = {
   settings_dataPath: "Plugin-Datenordner",
   settings_defaultTab: "Standard-Tab",
   settings_export: "Daten exportieren",
-  settings_exportHint: "Abonnements als JSON oder CSV herunterladen",
+  settings_exportHint: "Abonnements als JSON, CSV oder ICS herunterladen",
   settings_horizonDays: "Vorschauzeitraum",
   settings_paths: "Pfade",
   settings_rates: "Wechselkurse",
@@ -1077,17 +1115,17 @@ var de_default = {
   tabCalendar: "Kalender",
   notify_test_message: "Testbenachrichtigung von Hermes Subscriptions.",
   settings_notifications: "Benachrichtigungen",
-  telegram_title: "Telegram-Benachrichtigungen",
+  telegram_title: "Gateway-Benachrichtigungen",
   telegram_statusHint: "Täglich anstehende Belastungen prüfen und an Telegram senden",
   telegram_enabled: "Erinnerungen aktivieren",
-  telegram_enabledHint: "Führt täglich eine Hermes-cron-Prüfung ohne LLM-Tokens aus",
+  telegram_enabledHint: "Führt eine geplante Hermes-Cron-Prüfung ohne LLM-Tokens aus",
   telegram_disabled: "Aus",
   telegram_active: "Aktiv",
   telegram_unavailableHint: "Hermes cron ist nicht verfügbar, daher können hier keine Telegram-Erinnerungen geplant werden.",
   telegram_time: "Sendezeit",
   telegram_timeHint: "Ortszeit in der Hermes-Zeitzone (HH:MM)",
   telegram_target: "Ziel-Chat",
-  telegram_targetHint: "Nutzt das Telegram-Gateway von Hermes",
+  telegram_targetHint: "Verwendet das Hermes-Gateway",
   telegram_homeChannel: "Telegram-Home-Channel",
   telegram_sendTest: "Testnachricht senden",
   telegram_testing: "Wird gesendet…",
@@ -1101,8 +1139,8 @@ var de_default = {
   historyHint: "Abbuchungen der letzten 12 Monate",
   telegram_previewTitle: "Heutige Übersicht",
   telegram_previewEmpty: "Heute ist nichts fällig.",
-  settings_import: "JSON importieren",
-  settings_importHint: "Abonnements aus einer exportierten JSON-Datei zusammenführen oder wiederherstellen",
+  settings_import: "Datei importieren",
+  settings_importHint: "Abonnements aus einer exportierten JSON- oder CSV-Datei zusammenführen oder wiederherstellen",
   settings_importMerge: "Zusammenführen",
   settings_importReplace: "Ersetzen",
   settings_importReplaceHint: "Ersetzen entfernt alle aktuellen Abonnements, nachdem eine Sicherung gespeichert wurde.",
@@ -1110,7 +1148,39 @@ var de_default = {
   settings_importErrors: "{count} Einträge mit Fehlern",
   settings_importApply: "Import anwenden",
   settings_importDone: "Import angewendet",
-  settings_importBackup: "Sicherung gespeichert als {name}"
+  settings_importBackup: "Sicherung gespeichert als {name}",
+  settings_budgets: "Budgets",
+  settings_monthlyBudget: "Monatsbudget",
+  settings_monthlyBudgetHint: "Basiswährung; 0 deaktiviert",
+  settings_yearlyBudget: "Jahresbudget",
+  settings_categoryBudgets: "Kategoriebudgets",
+  settings_categoryBudgetsHint: "Eine pro Zeile: Kategorie=Betrag (monatlich)",
+  budgetRemaining: "Verbleibend: {amount}",
+  budgetExceeded: "Überschritten um {amount}",
+  forecastTitle: "Nächste 12 Monate",
+  forecastAverage: "Durchschnitt: {amount}",
+  priceChangesTitle: "Preisänderungen",
+  priceChangesHint: "Letzte Preisaktualisierungen",
+  telegram_schedule: "Zeitplan",
+  telegram_scheduleDaily: "Täglich",
+  telegram_scheduleWeekly: "Wöchentlich",
+  telegram_weekday: "Wochentag",
+  telegram_remindOnDay: "Am Abbuchungstag erinnern",
+  telegram_remindOnDayHint: "Erinnerung am Abbuchungsdatum einschließen",
+  settings_backups: "Sicherungen",
+  settings_backupsHint: "Automatische Kopien vor einem Ersetzen-Import",
+  settings_backupsEmpty: "Noch keine Sicherungen.",
+  settings_restoredDone: "Wiederhergestellt",
+  restore: "Wiederherstellen",
+  trashTitle: "Kürzlich gelöscht",
+  trashHint: "Gelöschte Abonnements können hier wiederhergestellt werden",
+  trashEmpty: "Keine gelöschten Abonnements.",
+  bulkSelected: "{count} ausgewählt",
+  bulkCategory: "Kategorie setzen",
+  bulkClear: "Leeren",
+  bulkDeleteTitle: "Ausgewählte Abonnements entfernen?",
+  selectAll: "Alle auswählen",
+  selectRow: "{name} auswählen"
 };
 
 // locales/en.json
@@ -1473,7 +1543,7 @@ var en_default = {
   settings_dataPath: "Plugin data folder",
   settings_defaultTab: "Default tab",
   settings_export: "Export data",
-  settings_exportHint: "Download subscriptions as JSON or CSV",
+  settings_exportHint: "Download subscriptions as JSON, CSV or ICS",
   settings_horizonDays: "Upcoming horizon",
   settings_paths: "Paths",
   settings_rates: "Exchange rates",
@@ -1566,17 +1636,17 @@ var en_default = {
   tabCalendar: "Calendar",
   notify_test_message: "Test notification from Hermes Subscriptions.",
   settings_notifications: "Notifications",
-  telegram_title: "Telegram notifications",
+  telegram_title: "Gateway notifications",
   telegram_statusHint: "Check upcoming charges every day and send them to Telegram",
   telegram_enabled: "Enable reminders",
-  telegram_enabledHint: "Runs a daily Hermes cron check with no LLM tokens",
+  telegram_enabledHint: "Runs a scheduled Hermes cron check with no LLM tokens",
   telegram_disabled: "Off",
   telegram_active: "Active",
   telegram_unavailableHint: "Hermes cron is unavailable, so Telegram reminders cannot be scheduled here.",
   telegram_time: "Send time",
   telegram_timeHint: "Local time in the Hermes timezone (HH:MM)",
   telegram_target: "Delivery chat",
-  telegram_targetHint: "Uses the Hermes Telegram gateway",
+  telegram_targetHint: "Uses the Hermes gateway",
   telegram_homeChannel: "Telegram home channel",
   telegram_sendTest: "Send test message",
   telegram_testing: "Sending…",
@@ -1590,8 +1660,8 @@ var en_default = {
   historyHint: "Charges from the last 12 months",
   telegram_previewTitle: "Today's digest",
   telegram_previewEmpty: "Nothing due today.",
-  settings_import: "Import JSON",
-  settings_importHint: "Merge or restore subscriptions from an exported JSON file",
+  settings_import: "Import file",
+  settings_importHint: "Merge or restore subscriptions from an exported JSON or CSV file",
   settings_importMerge: "Merge",
   settings_importReplace: "Replace",
   settings_importReplaceHint: "Replacing removes all current subscriptions after saving a backup.",
@@ -1599,7 +1669,39 @@ var en_default = {
   settings_importErrors: "{count} entries have errors",
   settings_importApply: "Apply import",
   settings_importDone: "Import applied",
-  settings_importBackup: "Backup saved as {name}"
+  settings_importBackup: "Backup saved as {name}",
+  settings_budgets: "Budgets",
+  settings_monthlyBudget: "Monthly budget",
+  settings_monthlyBudgetHint: "Base currency; 0 disables",
+  settings_yearlyBudget: "Yearly budget",
+  settings_categoryBudgets: "Category budgets",
+  settings_categoryBudgetsHint: "One per line: Category=Amount (monthly)",
+  budgetRemaining: "Remaining: {amount}",
+  budgetExceeded: "Over budget by {amount}",
+  forecastTitle: "Next 12 months",
+  forecastAverage: "Average: {amount}",
+  priceChangesTitle: "Price changes",
+  priceChangesHint: "Recent subscription price updates",
+  telegram_schedule: "Schedule",
+  telegram_scheduleDaily: "Daily",
+  telegram_scheduleWeekly: "Weekly",
+  telegram_weekday: "Day of week",
+  telegram_remindOnDay: "Remind on the charge day",
+  telegram_remindOnDayHint: "Include a reminder on the charge date itself",
+  settings_backups: "Backups",
+  settings_backupsHint: "Automatic copies created before a replace import",
+  settings_backupsEmpty: "No backups yet.",
+  settings_restoredDone: "Restored",
+  restore: "Restore",
+  trashTitle: "Recently deleted",
+  trashHint: "Deleted subscriptions can be restored here",
+  trashEmpty: "No deleted subscriptions.",
+  bulkSelected: "{count} selected",
+  bulkCategory: "Set category",
+  bulkClear: "Clear",
+  bulkDeleteTitle: "Remove selected subscriptions?",
+  selectAll: "Select all",
+  selectRow: "Select {name}"
 };
 
 // locales/es.json
@@ -1962,7 +2064,7 @@ var es_default = {
   settings_dataPath: "Carpeta de datos del plugin",
   settings_defaultTab: "Pestaña predeterminada",
   settings_export: "Exportar datos",
-  settings_exportHint: "Descargar suscripciones como JSON o CSV",
+  settings_exportHint: "Descargar suscripciones como JSON, CSV o ICS",
   settings_horizonDays: "Horizonte próximo",
   settings_paths: "Rutas",
   settings_rates: "Tipos de cambio",
@@ -2055,17 +2157,17 @@ var es_default = {
   tabCalendar: "Calendario",
   notify_test_message: "Notificación de prueba de Hermes Subscriptions.",
   settings_notifications: "Notificaciones",
-  telegram_title: "Notificaciones de Telegram",
+  telegram_title: "Notificaciones del gateway",
   telegram_statusHint: "Revisa cada día los próximos cargos y envíalos a Telegram",
   telegram_enabled: "Activar recordatorios",
-  telegram_enabledHint: "Ejecuta una comprobación diaria de Hermes cron sin usar tokens del LLM",
+  telegram_enabledHint: "Ejecuta una comprobación programada de Hermes cron sin tokens de LLM",
   telegram_disabled: "Desactivado",
   telegram_active: "Activo",
   telegram_unavailableHint: "Hermes cron no está disponible, así que no se pueden programar recordatorios de Telegram aquí.",
   telegram_time: "Hora de envío",
   telegram_timeHint: "Hora local en la zona horaria de Hermes (HH:MM)",
   telegram_target: "Chat de entrega",
-  telegram_targetHint: "Usa la pasarela de Telegram de Hermes",
+  telegram_targetHint: "Usa el gateway de Hermes",
   telegram_homeChannel: "Canal principal de Telegram",
   telegram_sendTest: "Enviar mensaje de prueba",
   telegram_testing: "Enviando…",
@@ -2079,8 +2181,8 @@ var es_default = {
   historyHint: "Cargos de los últimos 12 meses",
   telegram_previewTitle: "Resumen de hoy",
   telegram_previewEmpty: "Nada pendiente hoy.",
-  settings_import: "Importar JSON",
-  settings_importHint: "Combinar o restaurar suscripciones desde un archivo JSON exportado",
+  settings_import: "Importar archivo",
+  settings_importHint: "Combinar o restaurar suscripciones desde un archivo JSON o CSV exportado",
   settings_importMerge: "Combinar",
   settings_importReplace: "Reemplazar",
   settings_importReplaceHint: "Reemplazar elimina todas las suscripciones actuales después de guardar una copia.",
@@ -2088,7 +2190,39 @@ var es_default = {
   settings_importErrors: "{count} entradas con errores",
   settings_importApply: "Aplicar importación",
   settings_importDone: "Importación aplicada",
-  settings_importBackup: "Copia de seguridad guardada como {name}"
+  settings_importBackup: "Copia de seguridad guardada como {name}",
+  settings_budgets: "Presupuestos",
+  settings_monthlyBudget: "Presupuesto mensual",
+  settings_monthlyBudgetHint: "Moneda base; 0 desactiva",
+  settings_yearlyBudget: "Presupuesto anual",
+  settings_categoryBudgets: "Presupuestos por categoría",
+  settings_categoryBudgetsHint: "Uno por línea: Categoría=Importe (mensual)",
+  budgetRemaining: "Restante: {amount}",
+  budgetExceeded: "Excedido por {amount}",
+  forecastTitle: "Próximos 12 meses",
+  forecastAverage: "Promedio: {amount}",
+  priceChangesTitle: "Cambios de precio",
+  priceChangesHint: "Últimas actualizaciones de precios",
+  telegram_schedule: "Programación",
+  telegram_scheduleDaily: "Diario",
+  telegram_scheduleWeekly: "Semanal",
+  telegram_weekday: "Día de la semana",
+  telegram_remindOnDay: "Recordar el día del cargo",
+  telegram_remindOnDayHint: "Incluir un recordatorio en la fecha del cargo",
+  settings_backups: "Copias de seguridad",
+  settings_backupsHint: "Copias automáticas creadas antes de una importación de reemplazo",
+  settings_backupsEmpty: "Aún no hay copias de seguridad.",
+  settings_restoredDone: "Restaurado",
+  restore: "Restaurar",
+  trashTitle: "Eliminados recientemente",
+  trashHint: "Las suscripciones eliminadas se pueden restaurar aquí",
+  trashEmpty: "No hay suscripciones eliminadas.",
+  bulkSelected: "{count} seleccionados",
+  bulkCategory: "Definir categoría",
+  bulkClear: "Limpiar",
+  bulkDeleteTitle: "¿Eliminar las suscripciones seleccionadas?",
+  selectAll: "Seleccionar todo",
+  selectRow: "Seleccionar {name}"
 };
 
 // locales/fr.json
@@ -2451,7 +2585,7 @@ var fr_default = {
   settings_dataPath: "Dossier de données du plugin",
   settings_defaultTab: "Onglet par défaut",
   settings_export: "Exporter les données",
-  settings_exportHint: "Télécharger les abonnements en JSON ou CSV",
+  settings_exportHint: "Télécharger les abonnements en JSON, CSV ou ICS",
   settings_horizonDays: "Horizon à venir",
   settings_paths: "Chemins",
   settings_rates: "Taux de change",
@@ -2544,17 +2678,17 @@ var fr_default = {
   tabCalendar: "Calendrier",
   notify_test_message: "Notification de test de Hermes Subscriptions.",
   settings_notifications: "Notifications",
-  telegram_title: "Notifications Telegram",
+  telegram_title: "Notifications via la passerelle",
   telegram_statusHint: "Vérifier chaque jour les prochains débits et les envoyer sur Telegram",
   telegram_enabled: "Activer les rappels",
-  telegram_enabledHint: "Lance une vérification quotidienne Hermes cron sans consommer de jetons LLM",
+  telegram_enabledHint: "Exécute une vérification planifiée Hermes cron sans jetons LLM",
   telegram_disabled: "Désactivé",
   telegram_active: "Actif",
   telegram_unavailableHint: "Hermes cron est indisponible, impossible de planifier les rappels Telegram ici.",
   telegram_time: "Heure d’envoi",
   telegram_timeHint: "Heure locale dans le fuseau horaire de Hermes (HH:MM)",
   telegram_target: "Discussion de livraison",
-  telegram_targetHint: "Utilise la passerelle Telegram de Hermes",
+  telegram_targetHint: "Utilise la passerelle Hermes",
   telegram_homeChannel: "Canal principal Telegram",
   telegram_sendTest: "Envoyer un message de test",
   telegram_testing: "Envoi…",
@@ -2568,8 +2702,8 @@ var fr_default = {
   historyHint: "Prélèvements des 12 derniers mois",
   telegram_previewTitle: "Digest du jour",
   telegram_previewEmpty: "Rien à échéance aujourd’hui.",
-  settings_import: "Importer un JSON",
-  settings_importHint: "Fusionner ou restaurer des abonnements depuis un fichier JSON exporté",
+  settings_import: "Importer un fichier",
+  settings_importHint: "Fusionner ou restaurer des abonnements depuis un fichier JSON ou CSV exporté",
   settings_importMerge: "Fusionner",
   settings_importReplace: "Remplacer",
   settings_importReplaceHint: "Remplacer supprime tous les abonnements actuels après avoir enregistré une sauvegarde.",
@@ -2577,7 +2711,39 @@ var fr_default = {
   settings_importErrors: "{count} entrées en erreur",
   settings_importApply: "Appliquer l’import",
   settings_importDone: "Import appliqué",
-  settings_importBackup: "Sauvegarde enregistrée sous {name}"
+  settings_importBackup: "Sauvegarde enregistrée sous {name}",
+  settings_budgets: "Budgets",
+  settings_monthlyBudget: "Budget mensuel",
+  settings_monthlyBudgetHint: "Devise de base ; 0 désactive",
+  settings_yearlyBudget: "Budget annuel",
+  settings_categoryBudgets: "Budgets par catégorie",
+  settings_categoryBudgetsHint: "Un par ligne : Catégorie=Montant (mensuel)",
+  budgetRemaining: "Restant : {amount}",
+  budgetExceeded: "Dépassement de {amount}",
+  forecastTitle: "12 prochains mois",
+  forecastAverage: "Moyenne : {amount}",
+  priceChangesTitle: "Changements de prix",
+  priceChangesHint: "Dernières mises à jour de prix",
+  telegram_schedule: "Planification",
+  telegram_scheduleDaily: "Quotidien",
+  telegram_scheduleWeekly: "Hebdomadaire",
+  telegram_weekday: "Jour de la semaine",
+  telegram_remindOnDay: "Rappeler le jour du prélèvement",
+  telegram_remindOnDayHint: "Inclure un rappel le jour même du prélèvement",
+  settings_backups: "Sauvegardes",
+  settings_backupsHint: "Copies automatiques créées avant un import de remplacement",
+  settings_backupsEmpty: "Aucune sauvegarde pour l’instant.",
+  settings_restoredDone: "Restauré",
+  restore: "Restaurer",
+  trashTitle: "Supprimés récemment",
+  trashHint: "Les abonnements supprimés peuvent être restaurés ici",
+  trashEmpty: "Aucun abonnement supprimé.",
+  bulkSelected: "{count} sélectionnés",
+  bulkCategory: "Définir la catégorie",
+  bulkClear: "Effacer",
+  bulkDeleteTitle: "Supprimer les abonnements sélectionnés ?",
+  selectAll: "Tout sélectionner",
+  selectRow: "Sélectionner {name}"
 };
 
 // locales/it.json
@@ -2940,7 +3106,7 @@ var it_default = {
   settings_dataPath: "Cartella dati del plugin",
   settings_defaultTab: "Scheda predefinita",
   settings_export: "Esporta dati",
-  settings_exportHint: "Scarica gli abbonamenti come JSON o CSV",
+  settings_exportHint: "Scarica gli abbonamenti in JSON, CSV o ICS",
   settings_horizonDays: "Orizzonte prossimo",
   settings_paths: "Percorsi",
   settings_rates: "Tassi di cambio",
@@ -3033,17 +3199,17 @@ var it_default = {
   tabCalendar: "Calendario",
   notify_test_message: "Notifica di prova da Hermes Subscriptions.",
   settings_notifications: "Notifiche",
-  telegram_title: "Notifiche Telegram",
+  telegram_title: "Notifiche gateway",
   telegram_statusHint: "Controlla ogni giorno gli addebiti imminenti e inviali su Telegram",
   telegram_enabled: "Abilita promemoria",
-  telegram_enabledHint: "Esegue un controllo giornaliero di Hermes cron senza usare token LLM",
+  telegram_enabledHint: "Esegue un controllo pianificato di Hermes cron senza token LLM",
   telegram_disabled: "Spento",
   telegram_active: "Attivo",
   telegram_unavailableHint: "Hermes cron non è disponibile, quindi qui non puoi pianificare promemoria Telegram.",
   telegram_time: "Orario di invio",
   telegram_timeHint: "Ora locale nel fuso orario di Hermes (HH:MM)",
   telegram_target: "Chat di consegna",
-  telegram_targetHint: "Usa il gateway Telegram di Hermes",
+  telegram_targetHint: "Usa il gateway Hermes",
   telegram_homeChannel: "Canale principale di Telegram",
   telegram_sendTest: "Invia messaggio di prova",
   telegram_testing: "Invio…",
@@ -3057,8 +3223,8 @@ var it_default = {
   historyHint: "Addebiti degli ultimi 12 mesi",
   telegram_previewTitle: "Riepilogo di oggi",
   telegram_previewEmpty: "Niente in scadenza oggi.",
-  settings_import: "Importa JSON",
-  settings_importHint: "Unisci o ripristina abbonamenti da un file JSON esportato",
+  settings_import: "Importa file",
+  settings_importHint: "Unisci o ripristina abbonamenti da un file JSON o CSV esportato",
   settings_importMerge: "Unisci",
   settings_importReplace: "Sostituisci",
   settings_importReplaceHint: "Sostituisci rimuove tutti gli abbonamenti attuali dopo aver salvato un backup.",
@@ -3066,7 +3232,39 @@ var it_default = {
   settings_importErrors: "{count} voci con errori",
   settings_importApply: "Applica importazione",
   settings_importDone: "Importazione applicata",
-  settings_importBackup: "Backup salvato come {name}"
+  settings_importBackup: "Backup salvato come {name}",
+  settings_budgets: "Budget",
+  settings_monthlyBudget: "Budget mensile",
+  settings_monthlyBudgetHint: "Valuta base; 0 disattiva",
+  settings_yearlyBudget: "Budget annuale",
+  settings_categoryBudgets: "Budget per categoria",
+  settings_categoryBudgetsHint: "Uno per riga: Categoria=Importo (mensile)",
+  budgetRemaining: "Rimanente: {amount}",
+  budgetExceeded: "Superato di {amount}",
+  forecastTitle: "Prossimi 12 mesi",
+  forecastAverage: "Media: {amount}",
+  priceChangesTitle: "Variazioni di prezzo",
+  priceChangesHint: "Ultimi aggiornamenti di prezzo",
+  telegram_schedule: "Pianificazione",
+  telegram_scheduleDaily: "Giornaliero",
+  telegram_scheduleWeekly: "Settimanale",
+  telegram_weekday: "Giorno della settimana",
+  telegram_remindOnDay: "Ricorda il giorno dell'addebito",
+  telegram_remindOnDayHint: "Includi un promemoria il giorno stesso dell'addebito",
+  settings_backups: "Backup",
+  settings_backupsHint: "Copie automatiche create prima di un'importazione sostitutiva",
+  settings_backupsEmpty: "Ancora nessun backup.",
+  settings_restoredDone: "Ripristinato",
+  restore: "Ripristina",
+  trashTitle: "Eliminati di recente",
+  trashHint: "Gli abbonamenti eliminati possono essere ripristinati qui",
+  trashEmpty: "Nessun abbonamento eliminato.",
+  bulkSelected: "{count} selezionati",
+  bulkCategory: "Imposta categoria",
+  bulkClear: "Cancella",
+  bulkDeleteTitle: "Rimuovere gli abbonamenti selezionati?",
+  selectAll: "Seleziona tutto",
+  selectRow: "Seleziona {name}"
 };
 
 // locales/ja.json
@@ -3429,7 +3627,7 @@ var ja_default = {
   settings_dataPath: "プラグインのデータフォルダー",
   settings_defaultTab: "デフォルトタブ",
   settings_export: "データをエクスポート",
-  settings_exportHint: "サブスクリプションを JSON または CSV でダウンロード",
+  settings_exportHint: "サブスクリプションを JSON、CSV、ICS でダウンロード",
   settings_horizonDays: "今後の表示期間",
   settings_paths: "パス",
   settings_rates: "為替レート",
@@ -3522,17 +3720,17 @@ var ja_default = {
   tabCalendar: "カレンダー",
   notify_test_message: "Hermes Subscriptions からのテスト通知です。",
   settings_notifications: "通知",
-  telegram_title: "Telegram 通知",
+  telegram_title: "ゲートウェイ通知",
   telegram_statusHint: "毎日まもなくの請求を確認して Telegram に送信します",
   telegram_enabled: "リマインダーを有効にする",
-  telegram_enabledHint: "LLM トークンを使わずに毎日 Hermes cron で確認します",
+  telegram_enabledHint: "LLM トークンを使わずに Hermes cron の定期チェックを実行",
   telegram_disabled: "オフ",
   telegram_active: "有効",
   telegram_unavailableHint: "Hermes cron を利用できないため、ここでは Telegram リマインダーを予約できません。",
   telegram_time: "送信時刻",
   telegram_timeHint: "Hermes のタイムゾーンでの現地時刻（HH:MM）",
   telegram_target: "配信チャット",
-  telegram_targetHint: "Hermes の Telegram ゲートウェイを使用します",
+  telegram_targetHint: "Hermes ゲートウェイを使用",
   telegram_homeChannel: "Telegram ホームチャンネル",
   telegram_sendTest: "テストメッセージを送信",
   telegram_testing: "送信中…",
@@ -3546,8 +3744,8 @@ var ja_default = {
   historyHint: "直近 12 か月の請求",
   telegram_previewTitle: "今日のダイジェスト",
   telegram_previewEmpty: "今日の通知はありません。",
-  settings_import: "JSON をインポート",
-  settings_importHint: "エクスポートした JSON ファイルからサブスクリプションを統合または復元",
+  settings_import: "ファイルをインポート",
+  settings_importHint: "エクスポートした JSON または CSV ファイルから統合または復元",
   settings_importMerge: "統合",
   settings_importReplace: "置換",
   settings_importReplaceHint: "置換すると、バックアップを保存したうえで現在のすべてのサブスクリプションを削除します。",
@@ -3555,7 +3753,39 @@ var ja_default = {
   settings_importErrors: "{count} 件にエラーがあります",
   settings_importApply: "インポートを適用",
   settings_importDone: "インポートを適用しました",
-  settings_importBackup: "バックアップを {name} として保存しました"
+  settings_importBackup: "バックアップを {name} として保存しました",
+  settings_budgets: "予算",
+  settings_monthlyBudget: "月次予算",
+  settings_monthlyBudgetHint: "基準通貨。0 で無効",
+  settings_yearlyBudget: "年次予算",
+  settings_categoryBudgets: "カテゴリ別予算",
+  settings_categoryBudgetsHint: "1 行に 1 件: カテゴリ=金額（月次）",
+  budgetRemaining: "残り: {amount}",
+  budgetExceeded: "予算超過: {amount}",
+  forecastTitle: "今後 12 か月",
+  forecastAverage: "平均: {amount}",
+  priceChangesTitle: "価格変更",
+  priceChangesHint: "最近のサブスクリプション価格変更",
+  telegram_schedule: "スケジュール",
+  telegram_scheduleDaily: "毎日",
+  telegram_scheduleWeekly: "毎週",
+  telegram_weekday: "曜日",
+  telegram_remindOnDay: "請求日にリマインド",
+  telegram_remindOnDayHint: "請求日当日のリマインダーを含める",
+  settings_backups: "バックアップ",
+  settings_backupsHint: "置換インポートの前に自動作成されたコピー",
+  settings_backupsEmpty: "バックアップはまだありません。",
+  settings_restoredDone: "復元しました",
+  restore: "復元",
+  trashTitle: "最近削除した項目",
+  trashHint: "削除したサブスクリプションはここから復元できます",
+  trashEmpty: "削除されたサブスクリプションはありません。",
+  bulkSelected: "{count} 件選択中",
+  bulkCategory: "カテゴリを設定",
+  bulkClear: "クリア",
+  bulkDeleteTitle: "選択したサブスクリプションを削除しますか？",
+  selectAll: "すべて選択",
+  selectRow: "{name} を選択"
 };
 
 // locales/ko.json
@@ -3918,7 +4148,7 @@ var ko_default = {
   settings_dataPath: "플러그인 데이터 폴더",
   settings_defaultTab: "기본 탭",
   settings_export: "데이터 내보내기",
-  settings_exportHint: "구독을 JSON 또는 CSV로 다운로드",
+  settings_exportHint: "구독을 JSON, CSV 또는 ICS로 다운로드",
   settings_horizonDays: "예정 기간",
   settings_paths: "경로",
   settings_rates: "환율",
@@ -4011,17 +4241,17 @@ var ko_default = {
   tabCalendar: "캘린더",
   notify_test_message: "Hermes Subscriptions의 테스트 알림입니다.",
   settings_notifications: "알림",
-  telegram_title: "Telegram 알림",
+  telegram_title: "게이트웨이 알림",
   telegram_statusHint: "매일 다가오는 결제를 확인해 Telegram으로 보냅니다",
   telegram_enabled: "알림 켜기",
-  telegram_enabledHint: "LLM 토큰 없이 매일 Hermes cron으로 확인합니다",
+  telegram_enabledHint: "LLM 토큰 없이 예약된 Hermes cron 검사 실행",
   telegram_disabled: "꺼짐",
   telegram_active: "활성",
   telegram_unavailableHint: "Hermes cron을 사용할 수 없어 여기서 Telegram 알림을 예약할 수 없습니다.",
   telegram_time: "전송 시간",
   telegram_timeHint: "Hermes 시간대의 현지 시간(HH:MM)",
   telegram_target: "수신 채팅",
-  telegram_targetHint: "Hermes Telegram 게이트웨이를 사용합니다",
+  telegram_targetHint: "Hermes 게이트웨이 사용",
   telegram_homeChannel: "Telegram 홈 채널",
   telegram_sendTest: "테스트 메시지 보내기",
   telegram_testing: "보내는 중…",
@@ -4035,8 +4265,8 @@ var ko_default = {
   historyHint: "지난 12개월 결제",
   telegram_previewTitle: "오늘의 요약",
   telegram_previewEmpty: "오늘 예정된 알림이 없습니다.",
-  settings_import: "JSON 가져오기",
-  settings_importHint: "내보낸 JSON 파일에서 구독 병합 또는 복원",
+  settings_import: "파일 가져오기",
+  settings_importHint: "내보낸 JSON 또는 CSV 파일에서 병합 또는 복원",
   settings_importMerge: "병합",
   settings_importReplace: "교체",
   settings_importReplaceHint: "교체하면 백업을 저장한 후 현재 모든 구독이 제거됩니다.",
@@ -4044,7 +4274,39 @@ var ko_default = {
   settings_importErrors: "{count}개 항목에 오류가 있습니다",
   settings_importApply: "가져오기 적용",
   settings_importDone: "가져오기가 적용되었습니다",
-  settings_importBackup: "백업이 {name}(으)로 저장되었습니다"
+  settings_importBackup: "백업이 {name}(으)로 저장되었습니다",
+  settings_budgets: "예산",
+  settings_monthlyBudget: "월간 예산",
+  settings_monthlyBudgetHint: "기본 통화, 0은 비활성화",
+  settings_yearlyBudget: "연간 예산",
+  settings_categoryBudgets: "카테고리 예산",
+  settings_categoryBudgetsHint: "한 줄에 하나: 카테고리=금액(월간)",
+  budgetRemaining: "남음: {amount}",
+  budgetExceeded: "초과 금액: {amount}",
+  forecastTitle: "다음 12개월",
+  forecastAverage: "평균: {amount}",
+  priceChangesTitle: "가격 변경",
+  priceChangesHint: "최근 구독 가격 변경",
+  telegram_schedule: "일정",
+  telegram_scheduleDaily: "매일",
+  telegram_scheduleWeekly: "매주",
+  telegram_weekday: "요일",
+  telegram_remindOnDay: "결제일에 알림",
+  telegram_remindOnDayHint: "결제일 당일에 알림 포함",
+  settings_backups: "백업",
+  settings_backupsHint: "교체 가져오기 전에 자동 생성된 사본",
+  settings_backupsEmpty: "아직 백업이 없습니다.",
+  settings_restoredDone: "복원됨",
+  restore: "복원",
+  trashTitle: "최근 삭제됨",
+  trashHint: "삭제된 구독을 여기서 복원할 수 있습니다",
+  trashEmpty: "삭제된 구독이 없습니다.",
+  bulkSelected: "{count}개 선택됨",
+  bulkCategory: "카테고리 설정",
+  bulkClear: "지우기",
+  bulkDeleteTitle: "선택한 구독을 삭제할까요?",
+  selectAll: "모두 선택",
+  selectRow: "{name} 선택"
 };
 
 // locales/pt.json
@@ -4407,7 +4669,7 @@ var pt_default = {
   settings_dataPath: "Pasta de dados do plugin",
   settings_defaultTab: "Aba padrão",
   settings_export: "Exportar dados",
-  settings_exportHint: "Baixar assinaturas como JSON ou CSV",
+  settings_exportHint: "Baixar assinaturas como JSON, CSV ou ICS",
   settings_horizonDays: "Horizonte futuro",
   settings_paths: "Caminhos",
   settings_rates: "Taxas de câmbio",
@@ -4500,17 +4762,17 @@ var pt_default = {
   tabCalendar: "Calendário",
   notify_test_message: "Notificação de teste do Hermes Subscriptions.",
   settings_notifications: "Notificações",
-  telegram_title: "Notificações do Telegram",
+  telegram_title: "Notificações do gateway",
   telegram_statusHint: "Verifica diariamente as próximas cobranças e envia para o Telegram",
   telegram_enabled: "Ativar lembretes",
-  telegram_enabledHint: "Executa uma verificação diária do Hermes cron sem gastar tokens do LLM",
+  telegram_enabledHint: "Executa uma verificação agendada do Hermes cron sem tokens de LLM",
   telegram_disabled: "Desativado",
   telegram_active: "Ativo",
   telegram_unavailableHint: "O Hermes cron não está disponível, então não é possível agendar lembretes do Telegram aqui.",
   telegram_time: "Hora de envio",
   telegram_timeHint: "Hora local no fuso horário do Hermes (HH:MM)",
   telegram_target: "Chat de entrega",
-  telegram_targetHint: "Usa o gateway do Telegram do Hermes",
+  telegram_targetHint: "Usa o gateway do Hermes",
   telegram_homeChannel: "Canal principal do Telegram",
   telegram_sendTest: "Enviar mensagem de teste",
   telegram_testing: "Enviando…",
@@ -4524,8 +4786,8 @@ var pt_default = {
   historyHint: "Cobranças dos últimos 12 meses",
   telegram_previewTitle: "Resumo de hoje",
   telegram_previewEmpty: "Nada pendente hoje.",
-  settings_import: "Importar JSON",
-  settings_importHint: "Mesclar ou restaurar assinaturas de um arquivo JSON exportado",
+  settings_import: "Importar arquivo",
+  settings_importHint: "Mesclar ou restaurar assinaturas de um arquivo JSON ou CSV exportado",
   settings_importMerge: "Mesclar",
   settings_importReplace: "Substituir",
   settings_importReplaceHint: "Substituir remove todas as assinaturas atuais após salvar um backup.",
@@ -4533,7 +4795,39 @@ var pt_default = {
   settings_importErrors: "{count} entradas com erros",
   settings_importApply: "Aplicar importação",
   settings_importDone: "Importação aplicada",
-  settings_importBackup: "Backup salvo como {name}"
+  settings_importBackup: "Backup salvo como {name}",
+  settings_budgets: "Orçamentos",
+  settings_monthlyBudget: "Orçamento mensal",
+  settings_monthlyBudgetHint: "Moeda base; 0 desativa",
+  settings_yearlyBudget: "Orçamento anual",
+  settings_categoryBudgets: "Orçamentos por categoria",
+  settings_categoryBudgetsHint: "Um por linha: Categoria=Valor (mensal)",
+  budgetRemaining: "Restante: {amount}",
+  budgetExceeded: "Excedido em {amount}",
+  forecastTitle: "Próximos 12 meses",
+  forecastAverage: "Média: {amount}",
+  priceChangesTitle: "Mudanças de preço",
+  priceChangesHint: "Atualizações recentes de preços",
+  telegram_schedule: "Agendamento",
+  telegram_scheduleDaily: "Diário",
+  telegram_scheduleWeekly: "Semanal",
+  telegram_weekday: "Dia da semana",
+  telegram_remindOnDay: "Lembrar no dia da cobrança",
+  telegram_remindOnDayHint: "Incluir um lembrete na própria data da cobrança",
+  settings_backups: "Backups",
+  settings_backupsHint: "Cópias automáticas criadas antes de uma importação de substituição",
+  settings_backupsEmpty: "Ainda não há backups.",
+  settings_restoredDone: "Restaurado",
+  restore: "Restaurar",
+  trashTitle: "Excluídos recentemente",
+  trashHint: "Assinaturas excluídas podem ser restauradas aqui",
+  trashEmpty: "Não há assinaturas excluídas.",
+  bulkSelected: "{count} selecionados",
+  bulkCategory: "Definir categoria",
+  bulkClear: "Limpar",
+  bulkDeleteTitle: "Remover as assinaturas selecionadas?",
+  selectAll: "Selecionar tudo",
+  selectRow: "Selecionar {name}"
 };
 
 // locales/ru.json
@@ -4896,7 +5190,7 @@ var ru_default = {
   settings_dataPath: "Папка данных плагина",
   settings_defaultTab: "Вкладка по умолчанию",
   settings_export: "Экспорт данных",
-  settings_exportHint: "Скачать подписки в JSON или CSV",
+  settings_exportHint: "Скачать подписки в JSON, CSV или ICS",
   settings_horizonDays: "Горизонт ближайших списаний",
   settings_paths: "Пути",
   settings_rates: "Курсы валют",
@@ -4989,17 +5283,17 @@ var ru_default = {
   tabCalendar: "Календарь",
   notify_test_message: "Тестовое уведомление от Hermes Subscriptions.",
   settings_notifications: "Уведомления",
-  telegram_title: "Уведомления Telegram",
+  telegram_title: "Уведомления через шлюз",
   telegram_statusHint: "Ежедневно проверять ближайшие списания и отправлять их в Telegram",
   telegram_enabled: "Включить напоминания",
-  telegram_enabledHint: "Запускает ежедневную проверку Hermes cron без расхода токенов LLM",
+  telegram_enabledHint: "Запускает проверку по расписанию Hermes cron без токенов LLM",
   telegram_disabled: "Выкл.",
   telegram_active: "Активно",
   telegram_unavailableHint: "Hermes cron недоступен, поэтому здесь нельзя запланировать напоминания Telegram.",
   telegram_time: "Время отправки",
   telegram_timeHint: "Местное время в часовом поясе Hermes (ЧЧ:ММ)",
   telegram_target: "Чат доставки",
-  telegram_targetHint: "Использует Telegram-шлюз Hermes",
+  telegram_targetHint: "Использует шлюз Hermes",
   telegram_homeChannel: "Домашний канал Telegram",
   telegram_sendTest: "Отправить тестовое сообщение",
   telegram_testing: "Отправка…",
@@ -5013,8 +5307,8 @@ var ru_default = {
   historyHint: "Списания за последние 12 месяцев",
   telegram_previewTitle: "Дайджест на сегодня",
   telegram_previewEmpty: "Сегодня напоминаний нет.",
-  settings_import: "Импорт JSON",
-  settings_importHint: "Объединить или восстановить подписки из экспортированного JSON-файла",
+  settings_import: "Импорт файла",
+  settings_importHint: "Объединить или восстановить подписки из экспортированного JSON- или CSV-файла",
   settings_importMerge: "Объединить",
   settings_importReplace: "Заменить",
   settings_importReplaceHint: "Замена удалит все текущие подписки после создания резервной копии.",
@@ -5022,7 +5316,39 @@ var ru_default = {
   settings_importErrors: "Ошибок в записях: {count}",
   settings_importApply: "Применить импорт",
   settings_importDone: "Импорт применён",
-  settings_importBackup: "Резервная копия сохранена как {name}"
+  settings_importBackup: "Резервная копия сохранена как {name}",
+  settings_budgets: "Бюджеты",
+  settings_monthlyBudget: "Бюджет на месяц",
+  settings_monthlyBudgetHint: "В базовой валюте; 0 отключает",
+  settings_yearlyBudget: "Бюджет на год",
+  settings_categoryBudgets: "Бюджеты по категориям",
+  settings_categoryBudgetsHint: "По одному в строке: Категория=Сумма (в месяц)",
+  budgetRemaining: "Осталось: {amount}",
+  budgetExceeded: "Превышение на {amount}",
+  forecastTitle: "Следующие 12 месяцев",
+  forecastAverage: "В среднем: {amount}",
+  priceChangesTitle: "Изменения цен",
+  priceChangesHint: "Последние изменения цен подписок",
+  telegram_schedule: "Расписание",
+  telegram_scheduleDaily: "Ежедневно",
+  telegram_scheduleWeekly: "Еженедельно",
+  telegram_weekday: "День недели",
+  telegram_remindOnDay: "Напоминать в день списания",
+  telegram_remindOnDayHint: "Добавлять напоминание в сам день списания",
+  settings_backups: "Резервные копии",
+  settings_backupsHint: "Автоматические копии перед импортом с заменой",
+  settings_backupsEmpty: "Резервных копий пока нет.",
+  settings_restoredDone: "Восстановлено",
+  restore: "Восстановить",
+  trashTitle: "Недавно удалённые",
+  trashHint: "Удалённые подписки можно восстановить здесь",
+  trashEmpty: "Удалённых подписок нет.",
+  bulkSelected: "Выбрано: {count}",
+  bulkCategory: "Задать категорию",
+  bulkClear: "Сбросить",
+  bulkDeleteTitle: "Удалить выбранные подписки?",
+  selectAll: "Выбрать все",
+  selectRow: "Выбрать {name}"
 };
 
 // locales/tr.json
@@ -5385,7 +5711,7 @@ var tr_default = {
   settings_dataPath: "Eklenti veri klasörü",
   settings_defaultTab: "Varsayılan sekme",
   settings_export: "Verileri dışa aktar",
-  settings_exportHint: "Abonelikleri JSON veya CSV olarak indir",
+  settings_exportHint: "Abonelikleri JSON, CSV veya ICS olarak indir",
   settings_horizonDays: "Yaklaşan dönem",
   settings_paths: "Yollar",
   settings_rates: "Döviz kurları",
@@ -5478,17 +5804,17 @@ var tr_default = {
   tabCalendar: "Takvim",
   notify_test_message: "Hermes Subscriptions test bildirimi.",
   settings_notifications: "Bildirimler",
-  telegram_title: "Telegram bildirimleri",
+  telegram_title: "Ağ geçidi bildirimleri",
   telegram_statusHint: "Yaklaşan ücretleri her gün kontrol et ve Telegram’a gönder",
   telegram_enabled: "Hatırlatıcıları aç",
-  telegram_enabledHint: "LLM jetonu harcamadan günlük Hermes cron kontrolü çalıştırır",
+  telegram_enabledHint: "LLM tokenı harcamadan zamanlanmış Hermes cron kontrolü çalıştırır",
   telegram_disabled: "Kapalı",
   telegram_active: "Etkin",
   telegram_unavailableHint: "Hermes cron kullanılamıyor, bu yüzden burada Telegram hatırlatıcıları planlanamaz.",
   telegram_time: "Gönderim saati",
   telegram_timeHint: "Hermes saat diliminde yerel saat (SS:DD)",
   telegram_target: "Teslim sohbeti",
-  telegram_targetHint: "Hermes Telegram ağ geçidini kullanır",
+  telegram_targetHint: "Hermes ağ geçidini kullanır",
   telegram_homeChannel: "Telegram ana kanalı",
   telegram_sendTest: "Test mesajı gönder",
   telegram_testing: "Gönderiliyor…",
@@ -5502,8 +5828,8 @@ var tr_default = {
   historyHint: "Son 12 ayın ödemeleri",
   telegram_previewTitle: "Bugünün özeti",
   telegram_previewEmpty: "Bugün vadesi gelen ödeme yok.",
-  settings_import: "JSON içe aktar",
-  settings_importHint: "Dışa aktarılan bir JSON dosyasından abonelikleri birleştir veya geri yükle",
+  settings_import: "Dosya içe aktar",
+  settings_importHint: "Dışa aktarılan JSON veya CSV dosyasından abonelikleri birleştir veya geri yükle",
   settings_importMerge: "Birleştir",
   settings_importReplace: "Değiştir",
   settings_importReplaceHint: "Değiştirmek, yedek kaydıktan sonra tüm mevcut abonelikleri siler.",
@@ -5511,7 +5837,39 @@ var tr_default = {
   settings_importErrors: "{count} kayıtta hata var",
   settings_importApply: "İçe aktarmayı uygula",
   settings_importDone: "İçe aktarma uygulandı",
-  settings_importBackup: "Yedek {name} olarak kaydedildi"
+  settings_importBackup: "Yedek {name} olarak kaydedildi",
+  settings_budgets: "Bütçeler",
+  settings_monthlyBudget: "Aylık bütçe",
+  settings_monthlyBudgetHint: "Temel para birimi; 0 devre dışı bırakır",
+  settings_yearlyBudget: "Yıllık bütçe",
+  settings_categoryBudgets: "Kategori bütçeleri",
+  settings_categoryBudgetsHint: "Her satıra bir tane: Kategori=Tutar (aylık)",
+  budgetRemaining: "Kalan: {amount}",
+  budgetExceeded: "Aşıldı: {amount}",
+  forecastTitle: "Sonraki 12 ay",
+  forecastAverage: "Ortalama: {amount}",
+  priceChangesTitle: "Fiyat değişiklikleri",
+  priceChangesHint: "Son abonelik fiyat güncellemeleri",
+  telegram_schedule: "Zamanlama",
+  telegram_scheduleDaily: "Günlük",
+  telegram_scheduleWeekly: "Haftalık",
+  telegram_weekday: "Hafta günü",
+  telegram_remindOnDay: "Ödeme günü hatırlat",
+  telegram_remindOnDayHint: "Ödeme gününün kendisinde hatırlatma ekle",
+  settings_backups: "Yedekler",
+  settings_backupsHint: "Değiştirme içe aktarmasından önce oluşturulan otomatik kopyalar",
+  settings_backupsEmpty: "Henüz yedek yok.",
+  settings_restoredDone: "Geri yüklendi",
+  restore: "Geri yükle",
+  trashTitle: "Son silinenler",
+  trashHint: "Silinen abonelikler burada geri yüklenebilir",
+  trashEmpty: "Silinmiş abonelik yok.",
+  bulkSelected: "{count} seçildi",
+  bulkCategory: "Kategori belirle",
+  bulkClear: "Temizle",
+  bulkDeleteTitle: "Seçilen abonelikler kaldırılsın mı?",
+  selectAll: "Tümünü seç",
+  selectRow: "{name} seç"
 };
 
 // locales/uk.json
@@ -5874,7 +6232,7 @@ var uk_default = {
   settings_dataPath: "Папка даних плагіна",
   settings_defaultTab: "Вкладка за замовчуванням",
   settings_export: "Експорт даних",
-  settings_exportHint: "Завантажити підписки у JSON або CSV",
+  settings_exportHint: "Завантажити підписки в JSON, CSV або ICS",
   settings_horizonDays: "Горизонт найближчих списань",
   settings_paths: "Шляхи",
   settings_rates: "Курси валют",
@@ -5967,17 +6325,17 @@ var uk_default = {
   tabCalendar: "Календар",
   notify_test_message: "Тестове сповіщення від Hermes Subscriptions.",
   settings_notifications: "Сповіщення",
-  telegram_title: "Сповіщення Telegram",
+  telegram_title: "Сповіщення через шлюз",
   telegram_statusHint: "Щодня перевіряти найближчі списання та надсилати їх у Telegram",
   telegram_enabled: "Увімкнути нагадування",
-  telegram_enabledHint: "Запускає щоденну перевірку Hermes cron без витрат токенів LLM",
+  telegram_enabledHint: "Запускає перевірку за розкладом Hermes cron без токенів LLM",
   telegram_disabled: "Вимк.",
   telegram_active: "Активно",
   telegram_unavailableHint: "Hermes cron недоступний, тому тут не можна запланувати нагадування Telegram.",
   telegram_time: "Час надсилання",
   telegram_timeHint: "Місцевий час у часовому поясі Hermes (ГГ:ХХ)",
   telegram_target: "Чат доставки",
-  telegram_targetHint: "Використовує Telegram-шлюз Hermes",
+  telegram_targetHint: "Використовує шлюз Hermes",
   telegram_homeChannel: "Домашній канал Telegram",
   telegram_sendTest: "Надіслати тестове повідомлення",
   telegram_testing: "Надсилання…",
@@ -5991,8 +6349,8 @@ var uk_default = {
   historyHint: "Списання за останні 12 місяців",
   telegram_previewTitle: "Дайджест на сьогодні",
   telegram_previewEmpty: "Сьогодні нагадувань немає.",
-  settings_import: "Імпорт JSON",
-  settings_importHint: "Об’єднати або відновити підписки з експортованого JSON-файлу",
+  settings_import: "Імпорт файлу",
+  settings_importHint: "Об’єднати або відновити підписки з експортованого JSON- або CSV-файлу",
   settings_importMerge: "Об’єднати",
   settings_importReplace: "Замінити",
   settings_importReplaceHint: "Заміна видалить усі поточні підписки після створення резервної копії.",
@@ -6000,7 +6358,39 @@ var uk_default = {
   settings_importErrors: "Помилок у записах: {count}",
   settings_importApply: "Застосувати імпорт",
   settings_importDone: "Імпорт застосовано",
-  settings_importBackup: "Резервну копію збережено як {name}"
+  settings_importBackup: "Резервну копію збережено як {name}",
+  settings_budgets: "Бюджети",
+  settings_monthlyBudget: "Бюджет на місяць",
+  settings_monthlyBudgetHint: "У базовій валюті; 0 вимикає",
+  settings_yearlyBudget: "Бюджет на рік",
+  settings_categoryBudgets: "Бюджети за категоріями",
+  settings_categoryBudgetsHint: "По одному в рядку: Категорія=Сума (на місяць)",
+  budgetRemaining: "Залишилось: {amount}",
+  budgetExceeded: "Перевищення на {amount}",
+  forecastTitle: "Наступні 12 місяців",
+  forecastAverage: "У середньому: {amount}",
+  priceChangesTitle: "Зміни цін",
+  priceChangesHint: "Останні зміни цін підписок",
+  telegram_schedule: "Розклад",
+  telegram_scheduleDaily: "Щодня",
+  telegram_scheduleWeekly: "Щотижня",
+  telegram_weekday: "День тижня",
+  telegram_remindOnDay: "Нагадувати в день списання",
+  telegram_remindOnDayHint: "Додавати нагадування в сам день списання",
+  settings_backups: "Резервні копії",
+  settings_backupsHint: "Автоматичні копії перед імпортом із заміною",
+  settings_backupsEmpty: "Резервних копій ще немає.",
+  settings_restoredDone: "Відновлено",
+  restore: "Відновити",
+  trashTitle: "Нещодавно видалені",
+  trashHint: "Видалені підписки можна відновити тут",
+  trashEmpty: "Видалених підписок немає.",
+  bulkSelected: "Вибрано: {count}",
+  bulkCategory: "Задати категорію",
+  bulkClear: "Скинути",
+  bulkDeleteTitle: "Видалити вибрані підписки?",
+  selectAll: "Вибрати всі",
+  selectRow: "Вибрати {name}"
 };
 
 // locales/zh.json
@@ -6363,7 +6753,7 @@ var zh_default = {
   settings_dataPath: "插件数据文件夹",
   settings_defaultTab: "默认标签页",
   settings_export: "导出数据",
-  settings_exportHint: "将订阅下载为 JSON 或 CSV",
+  settings_exportHint: "将订阅下载为 JSON、CSV 或 ICS",
   settings_horizonDays: "即将到期范围",
   settings_paths: "路径",
   settings_rates: "汇率",
@@ -6456,17 +6846,17 @@ var zh_default = {
   tabCalendar: "日历",
   notify_test_message: "来自 Hermes Subscriptions 的测试通知。",
   settings_notifications: "通知",
-  telegram_title: "Telegram 通知",
+  telegram_title: "网关通知",
   telegram_statusHint: "每天检查即将扣款的订阅并发送到 Telegram",
   telegram_enabled: "启用提醒",
-  telegram_enabledHint: "运行每日 Hermes cron 检查，不消耗 LLM 令牌",
+  telegram_enabledHint: "按计划运行 Hermes cron 检查，不消耗 LLM token",
   telegram_disabled: "关闭",
   telegram_active: "已启用",
   telegram_unavailableHint: "Hermes cron 不可用，因此无法在此安排 Telegram 提醒。",
   telegram_time: "发送时间",
   telegram_timeHint: "Hermes 时区的本地时间（HH:MM）",
   telegram_target: "接收聊天",
-  telegram_targetHint: "使用 Hermes 的 Telegram 网关",
+  telegram_targetHint: "使用 Hermes 网关",
   telegram_homeChannel: "Telegram 主频道",
   telegram_sendTest: "发送测试消息",
   telegram_testing: "发送中…",
@@ -6480,8 +6870,8 @@ var zh_default = {
   historyHint: "最近 12 个月的扣费",
   telegram_previewTitle: "今日摘要",
   telegram_previewEmpty: "今天没有到期提醒。",
-  settings_import: "导入 JSON",
-  settings_importHint: "从导出的 JSON 文件合并或恢复订阅",
+  settings_import: "导入文件",
+  settings_importHint: "从导出的 JSON 或 CSV 文件合并或恢复订阅",
   settings_importMerge: "合并",
   settings_importReplace: "替换",
   settings_importReplaceHint: "替换会在保存备份后移除所有当前订阅。",
@@ -6489,7 +6879,39 @@ var zh_default = {
   settings_importErrors: "{count} 条记录有错误",
   settings_importApply: "应用导入",
   settings_importDone: "导入已应用",
-  settings_importBackup: "备份已保存为 {name}"
+  settings_importBackup: "备份已保存为 {name}",
+  settings_budgets: "预算",
+  settings_monthlyBudget: "月度预算",
+  settings_monthlyBudgetHint: "基础货币；0 表示禁用",
+  settings_yearlyBudget: "年度预算",
+  settings_categoryBudgets: "分类预算",
+  settings_categoryBudgetsHint: "每行一项：分类=金额（每月）",
+  budgetRemaining: "剩余：{amount}",
+  budgetExceeded: "超出 {amount}",
+  forecastTitle: "未来 12 个月",
+  forecastAverage: "平均：{amount}",
+  priceChangesTitle: "价格变动",
+  priceChangesHint: "最近的订阅价格更新",
+  telegram_schedule: "计划",
+  telegram_scheduleDaily: "每天",
+  telegram_scheduleWeekly: "每周",
+  telegram_weekday: "星期",
+  telegram_remindOnDay: "在扣费当天提醒",
+  telegram_remindOnDayHint: "在扣费日期当天包含一条提醒",
+  settings_backups: "备份",
+  settings_backupsHint: "替换导入前自动创建的副本",
+  settings_backupsEmpty: "还没有备份。",
+  settings_restoredDone: "已恢复",
+  restore: "恢复",
+  trashTitle: "最近删除",
+  trashHint: "已删除的订阅可在此恢复",
+  trashEmpty: "没有已删除的订阅。",
+  bulkSelected: "已选择 {count} 项",
+  bulkCategory: "设置分类",
+  bulkClear: "清除",
+  bulkDeleteTitle: "移除所选订阅？",
+  selectAll: "全选",
+  selectRow: "选择 {name}"
 };
 
 // locales/zh-hant.json
@@ -6852,7 +7274,7 @@ var zh_hant_default = {
   settings_dataPath: "外掛程式資料資料夾",
   settings_defaultTab: "預設分頁",
   settings_export: "匯出資料",
-  settings_exportHint: "將訂閱下載為 JSON 或 CSV",
+  settings_exportHint: "將訂閱下載為 JSON、CSV 或 ICS",
   settings_horizonDays: "即將到期範圍",
   settings_paths: "路徑",
   settings_rates: "匯率",
@@ -6945,17 +7367,17 @@ var zh_hant_default = {
   tabCalendar: "日曆",
   notify_test_message: "來自 Hermes Subscriptions 的測試通知。",
   settings_notifications: "通知",
-  telegram_title: "Telegram 通知",
+  telegram_title: "閘道通知",
   telegram_statusHint: "每天檢查即將扣款的訂閱並傳送到 Telegram",
   telegram_enabled: "啟用提醒",
-  telegram_enabledHint: "執行每日 Hermes cron 檢查，不消耗 LLM 權杖",
+  telegram_enabledHint: "依排程執行 Hermes cron 檢查，不消耗 LLM token",
   telegram_disabled: "關閉",
   telegram_active: "已啟用",
   telegram_unavailableHint: "Hermes cron 無法使用，因此無法在此排程 Telegram 提醒。",
   telegram_time: "傳送時間",
   telegram_timeHint: "Hermes 時區的本地時間（HH:MM）",
   telegram_target: "接收聊天",
-  telegram_targetHint: "使用 Hermes 的 Telegram 閘道",
+  telegram_targetHint: "使用 Hermes 閘道",
   telegram_homeChannel: "Telegram 主要頻道",
   telegram_sendTest: "傳送測試訊息",
   telegram_testing: "傳送中…",
@@ -6969,8 +7391,8 @@ var zh_hant_default = {
   historyHint: "最近 12 個月的扣款",
   telegram_previewTitle: "今日摘要",
   telegram_previewEmpty: "今天沒有到期提醒。",
-  settings_import: "匯入 JSON",
-  settings_importHint: "從匯出的 JSON 檔案合併或還原訂閱",
+  settings_import: "匯入檔案",
+  settings_importHint: "從匯出的 JSON 或 CSV 檔案合併或還原訂閱",
   settings_importMerge: "合併",
   settings_importReplace: "取代",
   settings_importReplaceHint: "取代會在儲存備份後移除所有目前訂閱。",
@@ -6978,7 +7400,39 @@ var zh_hant_default = {
   settings_importErrors: "{count} 筆記錄有錯誤",
   settings_importApply: "套用匯入",
   settings_importDone: "匯入已套用",
-  settings_importBackup: "備份已儲存為 {name}"
+  settings_importBackup: "備份已儲存為 {name}",
+  settings_budgets: "預算",
+  settings_monthlyBudget: "每月預算",
+  settings_monthlyBudgetHint: "基礎貨幣；0 表示停用",
+  settings_yearlyBudget: "年度預算",
+  settings_categoryBudgets: "分類預算",
+  settings_categoryBudgetsHint: "每行一項：分類=金額（每月）",
+  budgetRemaining: "剩餘：{amount}",
+  budgetExceeded: "超出 {amount}",
+  forecastTitle: "未來 12 個月",
+  forecastAverage: "平均：{amount}",
+  priceChangesTitle: "價格變動",
+  priceChangesHint: "最近的訂閱價格更新",
+  telegram_schedule: "排程",
+  telegram_scheduleDaily: "每日",
+  telegram_scheduleWeekly: "每週",
+  telegram_weekday: "星期",
+  telegram_remindOnDay: "在扣款當天提醒",
+  telegram_remindOnDayHint: "在扣款日期當天包含一則提醒",
+  settings_backups: "備份",
+  settings_backupsHint: "取代匯入前自動建立的副本",
+  settings_backupsEmpty: "還沒有備份。",
+  settings_restoredDone: "已還原",
+  restore: "還原",
+  trashTitle: "最近刪除",
+  trashHint: "已刪除的訂閱可在此還原",
+  trashEmpty: "沒有已刪除的訂閱。",
+  bulkSelected: "已選取 {count} 項",
+  bulkCategory: "設定分類",
+  bulkClear: "清除",
+  bulkDeleteTitle: "移除所選訂閱？",
+  selectAll: "全選",
+  selectRow: "選取 {name}"
 };
 
 // desktop/src/i18n.js
@@ -7079,7 +7533,7 @@ function injectStyles(doc, css) {
 // desktop/src/pages/App.js
 import {
   Badge as Badge6,
-  Button as Button13,
+  Button as Button14,
   Codicon,
   DropdownMenu,
   DropdownMenuContent,
@@ -7092,9 +7546,9 @@ import {
   TabsList,
   TabsTrigger,
   Tip as Tip5,
-  host as host4,
+  host as host5,
   icons as icons7,
-  queryClient as queryClient6,
+  queryClient as queryClient7,
   useI18n,
   usePluginI18n,
   useQuery as useQuery5,
@@ -7115,8 +7569,6 @@ var FALLBACK = {
   "meta.name": "Subscriptions",
   "errors.bad_request": "The request was invalid.",
   "errors.subscription_not_found": "That subscription was not found.",
-  "errors.subscription_exists": "Subscription with this name already exists.",
-  "errors.subscription_ambiguous": "Several subscriptions match that query.",
   "errors.not_found": "Not found.",
   "errors.validation_error": "Some fields are invalid.",
   "errors.invalid_name": "A subscription name is required.",
@@ -7157,6 +7609,8 @@ var FALLBACK = {
   "errors.invalid_target": "Choose the Telegram home channel or a Telegram chat.",
   "errors.telegram_unavailable": "Telegram notifications are unavailable in this Hermes install.",
   "errors.telegram_failed": "Could not send or schedule Telegram notifications.",
+  "errors.subscription_exists": "Subscription with this name already exists.",
+  "errors.subscription_ambiguous": "Several subscriptions match that query.",
   "warnings.missing_amount": "“{name}” has no amount.",
   "warnings.reminder_unsupported": "Some reminder days cannot be stored in Google Calendar for “{name}”.",
   "warnings.duplicate_event": "Duplicate calendar event ignored ({subscriptionId}).",
@@ -7211,6 +7665,8 @@ var FALLBACK = {
   "chat.unfrozen_set": "{name} is unfrozen.",
   "chat.edit_hint": "Nothing to change. Use field=value, e.g. amount=20 currency=USD period=monthly day=15.",
   "chat.help": "Commands:\n• list — all subscriptions\n• add <name> [amount] [currency] [period] [day] — add a subscription\n• edit <name> field=value — change fields\n• delete <name> — remove a subscription\n• paid|unpaid <name> [YYYY-MM] — mark a month paid\n• freeze|unfreeze <name> [note=...] — pause or resume\n• status — counts, calendar and sync state\n• upcoming [days] — upcoming charges\n• month [YYYY-MM] — charges for a month\n• sync — start calendar sync\n• lang <code> — set chat reply language\n• <text> — search subscriptions",
+  "chat.paid_bulk_set": "{count} subscriptions marked paid for {month}.",
+  "chat.unpaid_bulk_set": "{count} subscriptions marked unpaid for {month}.",
   about_dataPath: "Data folder",
   about_diagnosticsHint: "Diagnostics (no secrets)",
   about_license: "License",
@@ -7446,7 +7902,7 @@ var FALLBACK = {
   settings_dataPath: "Plugin data folder",
   settings_defaultTab: "Default tab",
   settings_export: "Export data",
-  settings_exportHint: "Download subscriptions as JSON or CSV",
+  settings_exportHint: "Download subscriptions as JSON, CSV or ICS",
   settings_horizonDays: "Upcoming horizon",
   settings_paths: "Paths",
   settings_rates: "Exchange rates",
@@ -7483,7 +7939,6 @@ var FALLBACK = {
   syncUpdated: "Updated",
   tabAll: "All subscriptions",
   tabMonth: "Month",
-  tabCalendar: "Calendar",
   tabOverview: "Overview",
   tabUpcoming: "Upcoming",
   tabYear: "Year",
@@ -7508,15 +7963,14 @@ var FALLBACK = {
   "nav.subscriptions": "Subscriptions",
   "palette.open": "Subscriptions: open page",
   "palette.month": "Subscriptions: this month",
-  "palette.calendar": "Subscriptions: calendar",
   "palette.upcoming": "Subscriptions: upcoming charges",
   "palette.year": "Subscriptions: year and charts",
   "palette.sync": "Subscriptions: sync calendar",
   "palette.settings": "Subscriptions: settings",
+  "palette.calendar": "Subscriptions: calendar",
   "composer.subscriptions": "Subscriptions",
   openPage: "Open subscriptions",
   openPageTip: "Open the Subscriptions page",
-  moreActions: "More actions",
   filterAll: "All",
   filterRecurring: "Recurring",
   filterOneOff: "One-off",
@@ -7531,19 +7985,21 @@ var FALLBACK = {
   settings_calendars: "Calendars",
   settings_data: "Data",
   settings_about: "About",
+  moreActions: "More actions",
+  tabCalendar: "Calendar",
   notify_test_message: "Test notification from Hermes Subscriptions.",
   settings_notifications: "Notifications",
-  telegram_title: "Telegram notifications",
+  telegram_title: "Gateway notifications",
   telegram_statusHint: "Check upcoming charges every day and send them to Telegram",
   telegram_enabled: "Enable reminders",
-  telegram_enabledHint: "Runs a daily Hermes cron check with no LLM tokens",
+  telegram_enabledHint: "Runs a scheduled Hermes cron check with no LLM tokens",
   telegram_disabled: "Off",
   telegram_active: "Active",
   telegram_unavailableHint: "Hermes cron is unavailable, so Telegram reminders cannot be scheduled here.",
   telegram_time: "Send time",
   telegram_timeHint: "Local time in the Hermes timezone (HH:MM)",
   telegram_target: "Delivery chat",
-  telegram_targetHint: "Uses the Hermes Telegram gateway",
+  telegram_targetHint: "Uses the Hermes gateway",
   telegram_homeChannel: "Telegram home channel",
   telegram_sendTest: "Send test message",
   telegram_testing: "Sending…",
@@ -7553,14 +8009,12 @@ var FALLBACK = {
   telegram_never: "Never",
   telegram_todayCount: "Reminders due today: {count}",
   telegram_reminderHint: "Uses each subscription’s reminder days and the charge day; paid and frozen subscriptions are skipped.",
-  "chat.paid_bulk_set": "{count} subscriptions marked paid for {month}.",
-  "chat.unpaid_bulk_set": "{count} subscriptions marked unpaid for {month}.",
   historyTitle: "Past months",
   historyHint: "Charges from the last 12 months",
   telegram_previewTitle: "Today's digest",
   telegram_previewEmpty: "Nothing due today.",
-  settings_import: "Import JSON",
-  settings_importHint: "Merge or restore subscriptions from an exported JSON file",
+  settings_import: "Import file",
+  settings_importHint: "Merge or restore subscriptions from an exported JSON or CSV file",
   settings_importMerge: "Merge",
   settings_importReplace: "Replace",
   settings_importReplaceHint: "Replacing removes all current subscriptions after saving a backup.",
@@ -7568,7 +8022,39 @@ var FALLBACK = {
   settings_importErrors: "{count} entries have errors",
   settings_importApply: "Apply import",
   settings_importDone: "Import applied",
-  settings_importBackup: "Backup saved as {name}"
+  settings_importBackup: "Backup saved as {name}",
+  settings_budgets: "Budgets",
+  settings_monthlyBudget: "Monthly budget",
+  settings_monthlyBudgetHint: "Base currency; 0 disables",
+  settings_yearlyBudget: "Yearly budget",
+  settings_categoryBudgets: "Category budgets",
+  settings_categoryBudgetsHint: "One per line: Category=Amount (monthly)",
+  budgetRemaining: "Remaining: {amount}",
+  budgetExceeded: "Over budget by {amount}",
+  forecastTitle: "Next 12 months",
+  forecastAverage: "Average: {amount}",
+  priceChangesTitle: "Price changes",
+  priceChangesHint: "Recent subscription price updates",
+  telegram_schedule: "Schedule",
+  telegram_scheduleDaily: "Daily",
+  telegram_scheduleWeekly: "Weekly",
+  telegram_weekday: "Day of week",
+  telegram_remindOnDay: "Remind on the charge day",
+  telegram_remindOnDayHint: "Include a reminder on the charge date itself",
+  settings_backups: "Backups",
+  settings_backupsHint: "Automatic copies created before a replace import",
+  settings_backupsEmpty: "No backups yet.",
+  settings_restoredDone: "Restored",
+  restore: "Restore",
+  trashTitle: "Recently deleted",
+  trashHint: "Deleted subscriptions can be restored here",
+  trashEmpty: "No deleted subscriptions.",
+  bulkSelected: "{count} selected",
+  bulkCategory: "Set category",
+  bulkClear: "Clear",
+  bulkDeleteTitle: "Remove selected subscriptions?",
+  selectAll: "Select all",
+  selectRow: "Select {name}"
 };
 function makeT(t) {
   const translate2 = typeof t === "function" ? t : () => "";
@@ -7618,9 +8104,9 @@ function errorText(t, error) {
   }
   return text || t("errors.unknown");
 }
-function toastError(host12, t, err) {
-  if (host12 && typeof host12.notify === "function") {
-    host12.notify({ kind: "error", message: errorText(t, err) });
+function toastError(host13, t, err) {
+  if (host13 && typeof host13.notify === "function") {
+    host13.notify({ kind: "error", message: errorText(t, err) });
   }
 }
 
@@ -8974,7 +9460,10 @@ function monthKeyFromLabel(label) {
 
 // desktop/src/pages/AllView.js
 import {
+  Button as Button10,
+  ConfirmDialog as ConfirmDialog3,
   EmptyState,
+  Input as Input2,
   SearchField,
   SegmentedControl as SegmentedControl3,
   Select as Select2,
@@ -8982,6 +9471,8 @@ import {
   SelectItem as SelectItem2,
   SelectTrigger as SelectTrigger2,
   SelectValue as SelectValue2,
+  host as host4,
+  queryClient as queryClient6,
   useValue as useValue4
 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect4, useMemo, useState as useState4 } from "react";
@@ -9028,12 +9519,30 @@ function PaidButton({ paid, onToggle, disabled, t }) {
 }
 
 // desktop/src/components/rows/SubRow.js
-function SubRow({ entry, busy, t, locale, onTogglePaid, onToggleFrozen, onEdit, onRemove }) {
+function SubRow({
+  entry,
+  busy,
+  t,
+  locale,
+  onTogglePaid,
+  onToggleFrozen,
+  onEdit,
+  onRemove,
+  selected,
+  onSelect
+}) {
   const schedule = scheduleKey(entry);
   const next = entry.next_charge ? formatDate(entry.next_charge, locale) : t("noNextCharge");
   return jsxs8("div", {
     className: `hs-row hs-row--top${entry.frozen ? " hs-row--muted" : ""}`,
     children: [
+      onSelect ? jsx12("input", {
+        "aria-label": t("selectRow", { name: entry.name }),
+        checked: !!selected,
+        className: "hs-check",
+        onChange: () => onSelect(entry.id, !selected),
+        type: "checkbox"
+      }) : null,
       jsxs8("div", {
         className: "hs-subrow__main",
         children: [
@@ -9128,6 +9637,10 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
   const sort = useValue4($sort);
   const [draft, setDraft] = useState4("");
   const [query, setQuery] = useState4("");
+  const [selected, setSelected] = useState4(() => /* @__PURE__ */ new Set());
+  const [categoryDraft, setCategoryDraft] = useState4("");
+  const [working, setWorking] = useState4(false);
+  const [confirmDelete, setConfirmDelete] = useState4(false);
   useEffect4(() => {
     const timer = setTimeout(() => setQuery(draft.trim().toLowerCase()), 200);
     return () => clearTimeout(timer);
@@ -9141,6 +9654,46 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
     });
     return sortEntries(filtered, sort);
   }, [data.entries, filter, query, sort]);
+  const allSelected = visible.length > 0 && visible.every((entry) => selected.has(entry.id));
+  const toggleRow = (id, next) => {
+    setSelected((current) => {
+      const updated = new Set(current);
+      if (next) updated.add(id);
+      else updated.delete(id);
+      return updated;
+    });
+  };
+  const toggleAll = () => {
+    setSelected(allSelected ? /* @__PURE__ */ new Set() : new Set(visible.map((entry) => entry.id)));
+  };
+  const runBulk = async (action) => {
+    const ids = [...selected];
+    if (!ids.length) return;
+    setWorking(true);
+    try {
+      const api = getApi();
+      if (action === "delete") {
+        for (const id of ids) await api.deleteSubscription(id);
+      } else if (action === "paid" || action === "unpaid") {
+        const month = monthKeyFromLabel(data.month?.label || "");
+        await Promise.all(ids.map((id) => api.setPaid(id, month, action === "paid")));
+      } else if (action === "freeze" || action === "unfreeze") {
+        await Promise.all(ids.map((id) => api.freeze(id, action === "freeze", "")));
+      } else if (action === "category") {
+        const category = categoryDraft.trim();
+        await Promise.all(ids.map((id) => api.saveSubscription({ id, category })));
+      }
+      setSelected(/* @__PURE__ */ new Set());
+      setCategoryDraft("");
+      setConfirmDelete(false);
+      await queryClient6.invalidateQueries?.({ queryKey: [ID] });
+    } catch (err) {
+      host4.notify({ kind: "error", message: errorText(t, err) });
+    } finally {
+      setWorking(false);
+    }
+  };
+  const disabled = !!busy || working;
   return jsxs9("div", {
     style: { display: "flex", flexDirection: "column", gap: 24 },
     children: [
@@ -9179,28 +9732,119 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
           })
         ]
       }),
+      selected.size ? jsxs9("div", {
+        className: "hs-toolbar",
+        children: [
+          jsx13("span", {
+            className: "hs-toolbar__label",
+            children: t("bulkSelected", { count: selected.size })
+          }),
+          jsx13(Button10, {
+            disabled,
+            onClick: () => void runBulk("paid"),
+            size: "xs",
+            variant: "secondary",
+            children: t("markPaid")
+          }),
+          jsx13(Button10, {
+            disabled,
+            onClick: () => void runBulk("unpaid"),
+            size: "xs",
+            variant: "ghost",
+            children: t("unmarkPaid")
+          }),
+          jsx13(Button10, {
+            disabled,
+            onClick: () => void runBulk("freeze"),
+            size: "xs",
+            variant: "secondary",
+            children: t("freeze")
+          }),
+          jsx13(Button10, {
+            disabled,
+            onClick: () => void runBulk("unfreeze"),
+            size: "xs",
+            variant: "ghost",
+            children: t("unfreeze")
+          }),
+          jsx13(Input2, {
+            "aria-label": t("bulkCategory"),
+            className: "hs-input--num",
+            onChange: (event) => setCategoryDraft(String(event.target.value || "")),
+            placeholder: t("bulkCategory"),
+            value: categoryDraft
+          }),
+          jsx13(Button10, {
+            disabled: disabled || !categoryDraft.trim(),
+            onClick: () => void runBulk("category"),
+            size: "xs",
+            variant: "secondary",
+            children: t("conflictApply")
+          }),
+          jsx13(Button10, {
+            disabled,
+            onClick: () => setConfirmDelete(true),
+            size: "xs",
+            variant: "secondary",
+            children: t("remove")
+          }),
+          jsx13(Button10, {
+            onClick: () => setSelected(/* @__PURE__ */ new Set()),
+            size: "xs",
+            variant: "ghost",
+            children: t("bulkClear")
+          })
+        ]
+      }) : null,
       jsx13(Section, {
         meta: `${visible.length}`,
         title: t("allSubs"),
-        children: visible.length ? jsx13("div", {
+        children: visible.length ? jsxs9("div", {
           className: "hs-list",
-          children: visible.map(
-            (entry) => jsx13(
-              SubRow,
-              {
-                busy,
-                entry,
-                locale,
-                onEdit,
-                onRemove,
-                onToggleFrozen,
-                onTogglePaid,
-                t
-              },
-              entry.id
+          children: [
+            jsxs9("div", {
+              className: "hs-toolbar",
+              children: [
+                jsx13("input", {
+                  "aria-label": t("selectAll"),
+                  checked: allSelected,
+                  className: "hs-check",
+                  onChange: toggleAll,
+                  type: "checkbox"
+                }),
+                jsx13("span", { className: "hs-toolbar__label", children: t("selectAll") })
+              ]
+            }),
+            ...visible.map(
+              (entry) => jsx13(
+                SubRow,
+                {
+                  busy: disabled,
+                  entry,
+                  locale,
+                  onEdit,
+                  onRemove,
+                  onSelect: toggleRow,
+                  onToggleFrozen,
+                  onTogglePaid,
+                  selected: selected.has(entry.id),
+                  t
+                },
+                entry.id
+              )
             )
-          )
+          ]
         }) : jsx13(EmptyState, { description: t("emptyHint"), title: t("empty") })
+      }),
+      jsx13(ConfirmDialog3, {
+        busyLabel: t("saving"),
+        confirmLabel: t("remove"),
+        description: t("bulkSelected", { count: selected.size }),
+        destructive: true,
+        onClose: () => setConfirmDelete(false),
+        onConfirm: () => runBulk("delete"),
+        open: confirmDelete,
+        title: t("bulkDeleteTitle")
       })
     ]
   });
@@ -9208,7 +9852,7 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
 
 // desktop/src/pages/CalendarView.js
 import {
-  Button as Button11,
+  Button as Button12,
   Select as Select3,
   SelectContent as SelectContent3,
   SelectItem as SelectItem3,
@@ -9220,7 +9864,7 @@ import { useEffect as useEffect5, useMemo as useMemo2, useState as useState5 } f
 import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
 
 // desktop/src/components/rows/ChargeRow.js
-import { Badge as Badge3, Button as Button10, Tip as Tip4, icons as icons4 } from "@hermes/plugin-sdk";
+import { Badge as Badge3, Button as Button11, Tip as Tip4, icons as icons4 } from "@hermes/plugin-sdk";
 import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 function ChargeRow({ charge, busy, t, locale, onTogglePaid, onEdit }) {
   const month = (charge.date || "").slice(0, 7);
@@ -9244,7 +9888,7 @@ function ChargeRow({ charge, busy, t, locale, onTogglePaid, onEdit }) {
       }) : null,
       onEdit ? jsx14(Tip4, {
         label: t("edit"),
-        children: jsx14(Button10, {
+        children: jsx14(Button11, {
           "aria-label": t("edit"),
           onClick: () => onEdit(charge),
           size: "icon-xs",
@@ -9385,7 +10029,7 @@ function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit
         ]
       }),
       jsxs11(Section, {
-        aside: jsx15(Button11, {
+        aside: jsx15(Button12, {
           disabled: busy,
           onClick: () => onMonthPaid && onMonthPaid(month.label, !allPaid),
           size: "sm",
@@ -9502,7 +10146,7 @@ function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit
 
 // desktop/src/pages/MonthView.js
 import {
-  Button as Button12,
+  Button as Button13,
   EmptyState as EmptyState2,
   Select as Select4,
   SelectContent as SelectContent4,
@@ -9580,7 +10224,7 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit })
         ]
       }),
       jsxs12(Section, {
-        aside: jsx16(Button12, {
+        aside: jsx16(Button13, {
           disabled: busy,
           onClick: () => onMonthPaid && onMonthPaid(month.label, !allPaid),
           size: "sm",
@@ -9807,6 +10451,17 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
   const yearly = data.yearly;
   const insights = data.insights || {};
   const base = data.base_currency;
+  const budgets = data.budgets || {};
+  const budgetRows = [
+    budgets.monthly?.enabled ? { key: "monthly", label: t("settings_monthlyBudget"), row: budgets.monthly } : null,
+    budgets.yearly?.enabled ? { key: "yearly", label: t("settings_yearlyBudget"), row: budgets.yearly } : null,
+    ...(budgets.categories || []).map((row) => ({
+      key: `category-${row.category}`,
+      label: row.category || t("other"),
+      row
+    }))
+  ].filter(Boolean);
+  const priceChanges = insights.price_changes || [];
   const slices = (data.categories || []).filter((category) => category.total && category.total.value > 0).map((category) => ({
     label: category.category || t("other"),
     title: `${category.category || t("other")}: ${currencyLine(category.by_currency, locale)}`,
@@ -9859,6 +10514,47 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
           }) : null
         ].filter(Boolean)
       }),
+      budgetRows.length ? jsx19(Section, {
+        title: t("settings_budgets"),
+        children: jsxs15("div", {
+          className: "hs-list",
+          children: budgetRows.map(
+            ({ key, label, row }) => jsxs15(
+              "div",
+              {
+                className: "hs-stack hs-stack--sm",
+                children: [
+                  jsxs15("div", {
+                    className: "hs-row",
+                    children: [
+                      jsx19("span", { className: "hs-row__name", children: label }),
+                      jsx19("span", {
+                        className: "hs-row__meta hs-num",
+                        children: `${formatMoney(row.spent, base, locale)} / ${formatMoney(row.limit, base, locale)}`
+                      })
+                    ]
+                  }),
+                  jsx19(Progress, {
+                    labels: { paid: t("paid"), planned: t("planned") },
+                    locale,
+                    paid: row.spent || 0,
+                    total: row.limit || 1
+                  }),
+                  jsx19("span", {
+                    className: `hs-note${row.exceeded ? " hs-error" : ""}`,
+                    children: row.exceeded ? t("budgetExceeded", {
+                      amount: formatMoney(Math.abs((row.spent || 0) - row.limit), base, locale)
+                    }) : t("budgetRemaining", {
+                      amount: formatMoney(row.remaining ?? row.limit, base, locale)
+                    })
+                  })
+                ]
+              },
+              key
+            )
+          )
+        })
+      }) : null,
       jsxs15("div", {
         className: "hs-columns",
         children: [
@@ -10027,7 +10723,34 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
             ]
           }) : null
         ].filter(Boolean)
-      })
+      }),
+      priceChanges.length ? jsx19(Section, {
+        hint: t("priceChangesHint"),
+        title: t("priceChangesTitle"),
+        children: jsx19("div", {
+          className: "hs-list",
+          children: priceChanges.slice(0, 8).map(
+            (item) => jsxs15(
+              "div",
+              {
+                className: "hs-row",
+                children: [
+                  jsx19("span", { className: "hs-row__name", children: item.name }),
+                  jsx19("span", {
+                    className: "hs-row__meta",
+                    children: `${formatMoney(item.previous_amount, item.previous_currency, locale)} → ${formatMoney(item.amount, item.currency, locale)}`
+                  }),
+                  jsx19("span", {
+                    className: "hs-row__meta",
+                    children: item.changed_at ? formatDate(item.changed_at, locale) : "—"
+                  })
+                ]
+              },
+              `${item.id}-${item.changed_at}`
+            )
+          )
+        })
+      }) : null
     ].filter(Boolean)
   });
 }
@@ -10146,6 +10869,7 @@ function YearView({ data, t, locale }) {
   const base = data.base_currency;
   const yearly = data.yearly;
   const history = data.history || [];
+  const forecast = data.forecast || null;
   const openMonth = (label) => {
     $month.set(label);
     $tab.set("month");
@@ -10174,8 +10898,16 @@ function YearView({ data, t, locale }) {
             label: t("statYearAll"),
             sub: t("yearAllHint"),
             value: formatMoney(yearly.total_all, base, locale)
-          })
-        ]
+          }),
+          forecast ? jsx21(Metric, {
+            icon: icons6.BarChart3,
+            label: t("forecastTitle"),
+            sub: t("forecastAverage", {
+              amount: formatMoney(forecast.average_month, base, locale)
+            }),
+            value: formatMoney(forecast.total?.value, base, locale)
+          }) : null
+        ].filter(Boolean)
       }),
       jsx21(Section, {
         hint: t("timelineHint"),
@@ -10241,58 +10973,67 @@ function YearView({ data, t, locale }) {
           ]
         })
       }),
-      history.length ? jsx21(Section, {
+      history.length ? jsxs17(Section, {
         hint: t("historyHint"),
         title: t("historyTitle"),
-        children: jsx21("div", {
-          className: "hs-table",
-          children: [
-            jsxs17("div", {
-              className: "hs-table__head",
-              role: "row",
-              children: [
-                jsx21("span", { className: "hs-table__cell hs-col--grow", children: t("monthCol") }),
-                jsx21("span", { className: "hs-table__cell hs-col--count", children: t("countCol") }),
-                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("totalCol") }),
-                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("paidCol") }),
-                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("plannedCol") })
-              ]
-            }),
-            ...[...history].reverse().map(
-              (month) => jsxs17(
-                RowButton,
-                {
-                  "aria-label": `${monthLabel(month.year, month.month, locale)}: ${formatMoney(month.total.value, base, locale)}`,
-                  className: "hs-table__row",
-                  onClick: () => openMonth(month.label),
-                  children: [
-                    jsx21("span", {
-                      className: "hs-table__cell hs-col--grow",
-                      children: monthLabel(month.year, month.month, locale)
-                    }),
-                    jsx21("span", {
-                      className: "hs-table__cell hs-col--count hs-num",
-                      children: month.charges.length
-                    }),
-                    jsx21("span", {
-                      className: "hs-table__cell hs-col--money hs-num",
-                      children: formatMoney(month.total.value, base, locale)
-                    }),
-                    jsx21("span", {
-                      className: "hs-table__cell hs-col--money hs-num hs-tone-success",
-                      children: month.paid_total.value ? formatMoney(month.paid_total.value, base, locale) : "—"
-                    }),
-                    jsx21("span", {
-                      className: "hs-table__cell hs-col--money hs-num hs-row__meta",
-                      children: formatMoney(month.unpaid_total.value, base, locale)
-                    })
-                  ]
-                },
-                month.label
+        children: [
+          jsx21(MonthBars, {
+            labels: { paid: t("paid"), planned: t("planned") },
+            locale,
+            onPick: openMonth,
+            selected: null,
+            timeline: history
+          }),
+          jsx21("div", {
+            className: "hs-table",
+            children: [
+              jsxs17("div", {
+                className: "hs-table__head",
+                role: "row",
+                children: [
+                  jsx21("span", { className: "hs-table__cell hs-col--grow", children: t("monthCol") }),
+                  jsx21("span", { className: "hs-table__cell hs-col--count", children: t("countCol") }),
+                  jsx21("span", { className: "hs-table__cell hs-col--money", children: t("totalCol") }),
+                  jsx21("span", { className: "hs-table__cell hs-col--money", children: t("paidCol") }),
+                  jsx21("span", { className: "hs-table__cell hs-col--money", children: t("plannedCol") })
+                ]
+              }),
+              ...[...history].reverse().map(
+                (month) => jsxs17(
+                  RowButton,
+                  {
+                    "aria-label": `${monthLabel(month.year, month.month, locale)}: ${formatMoney(month.total.value, base, locale)}`,
+                    className: "hs-table__row",
+                    onClick: () => openMonth(month.label),
+                    children: [
+                      jsx21("span", {
+                        className: "hs-table__cell hs-col--grow",
+                        children: monthLabel(month.year, month.month, locale)
+                      }),
+                      jsx21("span", {
+                        className: "hs-table__cell hs-col--count hs-num",
+                        children: month.charges.length
+                      }),
+                      jsx21("span", {
+                        className: "hs-table__cell hs-col--money hs-num",
+                        children: formatMoney(month.total.value, base, locale)
+                      }),
+                      jsx21("span", {
+                        className: "hs-table__cell hs-col--money hs-num hs-tone-success",
+                        children: month.paid_total.value ? formatMoney(month.paid_total.value, base, locale) : "—"
+                      }),
+                      jsx21("span", {
+                        className: "hs-table__cell hs-col--money hs-num hs-row__meta",
+                        children: formatMoney(month.unpaid_total.value, base, locale)
+                      })
+                    ]
+                  },
+                  month.label
+                )
               )
-            )
-          ]
-        })
+            ]
+          })
+        ]
       }) : null
     ]
   });
@@ -10348,7 +11089,7 @@ function App({ ctx }) {
     staleTime: 1e4
   });
   const refreshAll = useCallback(async () => {
-    await queryClient6.invalidateQueries?.({ queryKey: [ID] });
+    await queryClient7.invalidateQueries?.({ queryKey: [ID] });
   }, []);
   const run = useCallback(async (key, work) => {
     setBusy(key);
@@ -10388,39 +11129,39 @@ function App({ ctx }) {
   const onTogglePaid = async (id, month, paid) => {
     try {
       await run(`paid:${id}`, () => api.setPaid(id, month, paid));
-      host4.notify({ kind: "info", message: paid ? t("markedPaid") : t("unmarkedPaid") });
+      host5.notify({ kind: "info", message: paid ? t("markedPaid") : t("unmarkedPaid") });
       await refreshAll();
     } catch (err) {
-      toastError(host4, t, err);
+      toastError(host5, t, err);
     }
   };
   const onToggleFrozen = async (entry, frozen) => {
     try {
       await run(`freeze:${entry.id}`, () => api.freeze(entry.id, frozen, ""));
       await refreshAll();
-      host4.notify({ kind: "info", message: frozen ? t("frozenDone") : t("unfrozenDone") });
+      host5.notify({ kind: "info", message: frozen ? t("frozenDone") : t("unfrozenDone") });
     } catch (err) {
-      toastError(host4, t, err);
+      toastError(host5, t, err);
     }
   };
   const onMonthPaid = async (month, paid) => {
     try {
       await run("paid:month", () => api.setPaidBulk(monthKeyFromLabel(month), paid));
-      host4.notify({ kind: "info", message: paid ? t("markedWhole") : t("unmarkedWhole") });
+      host5.notify({ kind: "info", message: paid ? t("markedWhole") : t("unmarkedWhole") });
       await refreshAll();
     } catch (err) {
-      toastError(host4, t, err);
+      toastError(host5, t, err);
     }
   };
   const doSync = async () => {
     $syncOpen.set(true);
     try {
       await run("sync", () => api.sync());
-      host4.notify({ kind: "info", message: t("syncStarted") });
+      host5.notify({ kind: "info", message: t("syncStarted") });
       await refreshAll();
     } catch (err) {
       $syncOpen.set(false);
-      toastError(host4, t, err);
+      toastError(host5, t, err);
     }
   };
   const copySummary = async () => {
@@ -10441,11 +11182,11 @@ function App({ ctx }) {
     const writeClipboard = ctx?.os?.writeClipboard;
     const ok = writeClipboard ? await writeClipboard(lines.join("\n")) : false;
     if (ok === false || ok === void 0) {
-      host4.notify({ kind: "error", message: t("copyFailed") });
+      host5.notify({ kind: "error", message: t("copyFailed") });
       return;
     }
     setCopied(true);
-    host4.notify({ kind: "info", message: t("copied") });
+    host5.notify({ kind: "info", message: t("copied") });
     setTimeout(() => setCopied(false), 2e3);
   };
   if (overviewQuery.isPending && !data) {
@@ -10506,10 +11247,10 @@ function App({ ctx }) {
               children: [
                 jsx22(Tip5, {
                   label: t("google_status"),
-                  children: jsxs18(Button13, {
+                  children: jsxs18(Button14, {
                     "aria-label": t("google_status"),
                     className: "hs-header__action",
-                    onClick: () => host4.navigate(CALENDARS_PATH),
+                    onClick: () => host5.navigate(CALENDARS_PATH),
                     size: "sm",
                     variant: "secondary",
                     children: [
@@ -10520,10 +11261,10 @@ function App({ ctx }) {
                 }),
                 jsx22(Tip5, {
                   label: t("palette.settings"),
-                  children: jsx22(Button13, {
+                  children: jsx22(Button14, {
                     "aria-label": t("palette.settings"),
                     className: "hs-header__action",
-                    onClick: () => host4.navigate(SETTINGS_PATH),
+                    onClick: () => host5.navigate(SETTINGS_PATH),
                     size: "icon-xs",
                     variant: "ghost",
                     children: jsx22(icons7.Settings, { size: 13 })
@@ -10531,7 +11272,7 @@ function App({ ctx }) {
                 }),
                 google?.connected ? jsx22(Tip5, {
                   label: t("sync"),
-                  children: jsxs18(Button13, {
+                  children: jsxs18(Button14, {
                     "aria-label": t("sync"),
                     className: "hs-header__action",
                     disabled: busy === "sync",
@@ -10549,7 +11290,7 @@ function App({ ctx }) {
                 }) : null,
                 conflictCount ? jsx22(Tip5, {
                   label: t("conflictsTitle"),
-                  children: jsxs18(Button13, {
+                  children: jsxs18(Button14, {
                     "aria-label": `${t("conflictsTitle")}: ${conflictCount}`,
                     className: "hs-header__action",
                     onClick: () => $conflictOpen.set(true),
@@ -10565,7 +11306,7 @@ function App({ ctx }) {
                   children: [
                     jsx22(DropdownMenuTrigger, {
                       asChild: true,
-                      children: jsx22(Button13, {
+                      children: jsx22(Button14, {
                         "aria-label": t("moreActions"),
                         className: "hs-header__action",
                         size: "icon-xs",
@@ -10596,7 +11337,7 @@ function App({ ctx }) {
                 }),
                 jsx22(Tip5, {
                   label: t("add"),
-                  children: jsxs18(Button13, {
+                  children: jsxs18(Button14, {
                     "aria-label": t("add"),
                     className: "hs-header__action",
                     onClick: () => $editing.set({}),
@@ -10674,12 +11415,12 @@ function App({ ctx }) {
                 jsxs18("div", {
                   style: { display: "flex", gap: 8, flexWrap: "wrap" },
                   children: [
-                    jsxs18(Button13, {
+                    jsxs18(Button14, {
                       onClick: () => $editing.set({}),
                       size: "sm",
                       children: [jsx22(icons7.Plus, { size: 13 }), jsx22("span", { children: t("add") })]
                     }),
-                    google?.connected ? jsx22(Button13, {
+                    google?.connected ? jsx22(Button14, {
                       onClick: () => $importOpen.set(true),
                       size: "sm",
                       variant: "secondary",
@@ -10737,13 +11478,13 @@ import {
   Tabs as Tabs2,
   TabsList as TabsList2,
   TabsTrigger as TabsTrigger2,
-  queryClient as queryClient13,
-  useI18n as useI18n2,
+  queryClient as queryClient14,
+  useI18n as useI18n3,
   usePluginI18n as usePluginI18n2,
   useQuery as useQuery13
 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback2, useEffect as useEffect9, useRef as useRef3, useState as useState12 } from "react";
-import { jsx as jsx32, jsxs as jsxs28 } from "react/jsx-runtime";
+import { jsx as jsx33, jsxs as jsxs29 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
 function mergeDeep(base, patch) {
@@ -10761,10 +11502,10 @@ function mergeDeep(base, patch) {
 
 // desktop/src/lib/options.js
 var AUTO_SYNC = ["off", "6h", "daily", "weekly"];
-var SETTINGS_SECTIONS = ["general", "notifications", "calendars", "data", "about"];
+var SETTINGS_SECTIONS = ["general", "budgets", "notifications", "calendars", "data", "about"];
 
 // desktop/src/pages/settings/AboutSection.js
-import { Button as Button14, ListRow, host as host5, useQuery as useQuery6 } from "@hermes/plugin-sdk";
+import { Button as Button15, ListRow, host as host6, useQuery as useQuery6 } from "@hermes/plugin-sdk";
 import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
 var REPO = "https://github.com/NemoKing1210/hermes-subscriptions";
 function AboutSection({ t }) {
@@ -10783,8 +11524,8 @@ function AboutSection({ t }) {
       jsx23(ListRow, {
         title: t("about_repository"),
         description: REPO,
-        action: jsx23(Button14, {
-          onClick: () => host5.openExternal?.(REPO),
+        action: jsx23(Button15, {
+          onClick: () => host6.openExternal?.(REPO),
           size: "xs",
           variant: "secondary",
           children: t("about_openRepository")
@@ -10813,24 +11554,103 @@ function AboutSection({ t }) {
   });
 }
 
+// desktop/src/pages/settings/BudgetsSection.js
+import { Input as Input3, ListRow as ListRow2, Textarea as Textarea2 } from "@hermes/plugin-sdk";
+import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
+function parseCategories(text) {
+  const result = {};
+  for (const line of String(text || "").split(/\n+/)) {
+    const entry = line.trim();
+    if (!entry) continue;
+    const index = entry.lastIndexOf("=");
+    if (index <= 0) continue;
+    const name = entry.slice(0, index).trim();
+    const value = Number(
+      entry.slice(index + 1).trim().replace(",", ".")
+    );
+    if (name && Number.isFinite(value) && value > 0) result[name] = Math.round(value * 100) / 100;
+  }
+  return result;
+}
+function categoriesText(categories) {
+  return Object.entries(categories || {}).map(([name, value]) => `${name}=${value}`).join("\n");
+}
+function BudgetsSection({ config, save, t }) {
+  const budgets = config?.budgets ?? {};
+  const patch = (values) => save({ budgets: { ...budgets, ...values } });
+  const commitLimit = (key, raw) => {
+    const text = String(raw ?? "").trim().replace(",", ".");
+    if (!text) {
+      patch({ [key]: 0 });
+      return;
+    }
+    const value = Number(text);
+    if (!Number.isFinite(value) || value < 0) return;
+    patch({ [key]: Math.round(value * 100) / 100 });
+  };
+  const monthly = budgets.monthly ? String(budgets.monthly) : "";
+  const yearly = budgets.yearly ? String(budgets.yearly) : "";
+  const categories = categoriesText(budgets.categories);
+  return jsxs20("div", {
+    className: "hs-settings-section",
+    children: [
+      jsx24(ListRow2, {
+        title: t("settings_monthlyBudget"),
+        description: t("settings_monthlyBudgetHint"),
+        action: jsx24(Input3, {
+          className: "hs-input--num",
+          defaultValue: monthly,
+          key: `monthly-${monthly}`,
+          min: 0,
+          onBlur: (event) => commitLimit("monthly", event.target.value),
+          type: "number"
+        })
+      }),
+      jsx24(ListRow2, {
+        title: t("settings_yearlyBudget"),
+        description: t("settings_monthlyBudgetHint"),
+        action: jsx24(Input3, {
+          className: "hs-input--num",
+          defaultValue: yearly,
+          key: `yearly-${yearly}`,
+          min: 0,
+          onBlur: (event) => commitLimit("yearly", event.target.value),
+          type: "number"
+        })
+      }),
+      jsx24(ListRow2, {
+        title: t("settings_categoryBudgets"),
+        description: t("settings_categoryBudgetsHint"),
+        action: jsx24(Textarea2, {
+          defaultValue: categories,
+          key: `categories-${categories}`,
+          onBlur: (event) => patch({ categories: parseCategories(event.target.value) }),
+          placeholder: "Entertainment=50",
+          style: { minHeight: 90, width: 260 }
+        })
+      })
+    ]
+  });
+}
+
 // desktop/src/pages/settings/CalendarsSection.js
 import {
   Badge as Badge9,
-  Button as Button17,
-  ConfirmDialog as ConfirmDialog3,
-  ListRow as ListRow5,
+  Button as Button18,
+  ConfirmDialog as ConfirmDialog4,
+  ListRow as ListRow6,
   Switch as Switch3,
-  host as host8,
-  queryClient as queryClient10,
+  host as host9,
+  queryClient as queryClient11,
   useQuery as useQuery10
 } from "@hermes/plugin-sdk";
 import { useState as useState9 } from "react";
-import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
+import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
 
 // desktop/src/components/settings/CalendarPicker.js
-import { Badge as Badge7, Button as Button15, Input as Input2, ListRow as ListRow2, queryClient as queryClient7, useQuery as useQuery7 } from "@hermes/plugin-sdk";
+import { Badge as Badge7, Button as Button16, Input as Input4, ListRow as ListRow3, queryClient as queryClient8, useQuery as useQuery7 } from "@hermes/plugin-sdk";
 import { useState as useState7 } from "react";
-import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
+import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
 function CalendarPicker({ t }) {
   const api = getApi();
   const status = useQuery7({
@@ -10851,7 +11671,7 @@ function CalendarPicker({ t }) {
     setError("");
     try {
       await api.googleCalendar(body);
-      await queryClient7.invalidateQueries?.({ queryKey: [ID] });
+      await queryClient8.invalidateQueries?.({ queryKey: [ID] });
       setPending(null);
     } catch (err) {
       setError(errorText(t, err));
@@ -10874,19 +11694,19 @@ function CalendarPicker({ t }) {
   };
   const items = calendars.data?.items || [];
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  return jsxs20(Section, {
+  return jsxs21(Section, {
     hint: current ? `${current.summary} · ${current.id}` : t("calendar_none"),
     title: t("calendar_title"),
     children: [
-      jsx24("div", {
+      jsx25("div", {
         className: "hs-settings-section",
         children: items.map(
-          (item) => jsx24(
-            ListRow2,
+          (item) => jsx25(
+            ListRow3,
             {
               title: item.summary,
               description: `${item.timeZone || "UTC"} · ${item.accessRole || ""}`,
-              action: item.id === current?.id ? jsx24(Badge7, { variant: "success", children: t("calendar_selected") }) : jsx24(Button15, {
+              action: item.id === current?.id ? jsx25(Badge7, { variant: "success", children: t("calendar_selected") }) : jsx25(Button16, {
                 disabled: !status.data?.connected && !status.data?.auth?.has_token,
                 onClick: () => select2(item.id),
                 size: "xs",
@@ -10898,16 +11718,16 @@ function CalendarPicker({ t }) {
           )
         )
       }),
-      pending ? jsx24(Notice, {
+      pending ? jsx25(Notice, {
         tone: "info",
-        children: jsxs20("div", {
+        children: jsxs21("div", {
           className: "hs-stack hs-stack--sm",
           children: [
-            jsx24("span", { children: t("calendar_switchPrompt") }),
-            jsxs20("div", {
+            jsx25("span", { children: t("calendar_switchPrompt") }),
+            jsxs21("div", {
               style: { display: "flex", gap: 8, flexWrap: "wrap" },
               children: [
-                jsx24(Button15, {
+                jsx25(Button16, {
                   onClick: () => {
                     if (pending.action === "create") {
                       void apply({ ...pending, switchMode: "move" });
@@ -10920,7 +11740,7 @@ function CalendarPicker({ t }) {
                   variant: "secondary",
                   children: t("calendar_switchMove")
                 }),
-                jsx24(Button15, {
+                jsx25(Button16, {
                   onClick: () => {
                     if (pending.action === "create") {
                       void apply({ ...pending, switchMode: "leave" });
@@ -10933,7 +11753,7 @@ function CalendarPicker({ t }) {
                   variant: "ghost",
                   children: t("calendar_switchLeave")
                 }),
-                jsx24(Button15, {
+                jsx25(Button16, {
                   onClick: () => setPending(null),
                   size: "xs",
                   variant: "ghost",
@@ -10944,18 +11764,18 @@ function CalendarPicker({ t }) {
           ]
         })
       }) : null,
-      jsx24(ListRow2, {
+      jsx25(ListRow3, {
         title: t("calendar_create"),
         description: t("calendar_createHint", { timeZone }),
-        action: jsxs20("div", {
+        action: jsxs21("div", {
           style: { display: "flex", gap: 8, flexWrap: "wrap" },
           children: [
-            jsx24(Input2, {
+            jsx25(Input4, {
               onChange: (event) => setSummary(event.target.value),
               placeholder: t("calendar_createPlaceholder"),
               value: summary
             }),
-            jsx24(Button15, {
+            jsx25(Button16, {
               disabled: !summary.trim(),
               onClick: create,
               size: "xs",
@@ -10964,15 +11784,15 @@ function CalendarPicker({ t }) {
           ]
         })
       }),
-      error ? jsx24("p", { className: "hs-error", children: error }) : null
+      error ? jsx25("p", { className: "hs-error", children: error }) : null
     ].filter(Boolean)
   });
 }
 
 // desktop/src/components/settings/GoogleWizard.js
-import { Badge as Badge8, Button as Button16, Input as Input3, ListRow as ListRow3, Textarea as Textarea2, host as host6, queryClient as queryClient8, useQuery as useQuery8 } from "@hermes/plugin-sdk";
+import { Badge as Badge8, Button as Button17, Input as Input5, ListRow as ListRow4, Textarea as Textarea3, host as host7, queryClient as queryClient9, useQuery as useQuery8 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect7, useState as useState8 } from "react";
-import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
+import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
 var GOOGLE_LINKS = {
   credentials: "https://console.cloud.google.com/apis/credentials",
   audience: "https://console.cloud.google.com/auth/audience",
@@ -11002,10 +11822,10 @@ function GoogleWizard({ t, ctx }) {
   const openExternal = (url) => {
     if (!url) return;
     if (ctx?.os?.openExternal) ctx.os.openExternal(url);
-    else if (host6.openExternal) host6.openExternal(url);
+    else if (host7.openExternal) host7.openExternal(url);
   };
   const refresh = async () => {
-    await queryClient8.invalidateQueries?.({ queryKey: [ID, "google"] });
+    await queryClient9.invalidateQueries?.({ queryKey: [ID, "google"] });
   };
   const run = async (key, work) => {
     setBusy(key);
@@ -11065,52 +11885,52 @@ function GoogleWizard({ t, ctx }) {
   const data = status.data;
   const auth = data?.auth || {};
   const state = data?.state || "not_configured";
-  return jsxs21(Section, {
+  return jsxs22(Section, {
     hint: t("google_statusHint"),
-    meta: jsx25(Badge8, { variant: stateTone(state), children: t(`googleState_${state}`) }),
+    meta: jsx26(Badge8, { variant: stateTone(state), children: t(`googleState_${state}`) }),
     title: t("google_status"),
     children: [
-      jsxs21("div", {
+      jsxs22("div", {
         className: "hs-settings-section",
         children: [
-          jsx25(ListRow3, {
+          jsx26(ListRow4, {
             title: t("google_client"),
             description: auth.has_client ? t("google_clientReady") : t("google_clientMissing")
           }),
-          jsx25(ListRow3, {
+          jsx26(ListRow4, {
             title: t("google_token"),
             description: auth.has_token ? t("google_tokenReady") : t("google_tokenMissing")
           }),
-          auth.client_id ? jsx25(ListRow3, { title: t("google_clientId"), description: auth.client_id }) : null,
-          auth.scopes?.length ? jsx25(ListRow3, { title: t("google_scopes"), description: auth.scopes.join(", ") }) : null
+          auth.client_id ? jsx26(ListRow4, { title: t("google_clientId"), description: auth.client_id }) : null,
+          auth.scopes?.length ? jsx26(ListRow4, { title: t("google_scopes"), description: auth.scopes.join(", ") }) : null
         ].filter(Boolean)
       }),
-      jsxs21("div", {
+      jsxs22("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx25("div", { className: "hs-note", children: t("google_links") }),
-          jsxs21("div", {
+          jsx26("div", { className: "hs-note", children: t("google_links") }),
+          jsxs22("div", {
             style: { display: "flex", flexWrap: "wrap", gap: 8 },
             children: [
-              jsx25(Button16, {
+              jsx26(Button17, {
                 onClick: () => openExternal(GOOGLE_LINKS.credentials),
                 size: "xs",
                 variant: "secondary",
                 children: t("google_openCredentials")
               }),
-              jsx25(Button16, {
+              jsx26(Button17, {
                 onClick: () => openExternal(GOOGLE_LINKS.audience),
                 size: "xs",
                 variant: "ghost",
                 children: t("google_openAudience")
               }),
-              jsx25(Button16, {
+              jsx26(Button17, {
                 onClick: () => openExternal(GOOGLE_LINKS.library),
                 size: "xs",
                 variant: "ghost",
                 children: t("google_openLibrary")
               }),
-              jsx25(Button16, {
+              jsx26(Button17, {
                 onClick: () => openExternal(GOOGLE_LINKS.docs),
                 size: "xs",
                 variant: "ghost",
@@ -11120,17 +11940,17 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs21("div", {
+      jsxs22("div", {
         className: "hs-step",
         children: [
-          jsx25("div", { className: "hs-step__title", children: t("google_stepClient") }),
-          jsx25(Textarea2, {
+          jsx26("div", { className: "hs-step__title", children: t("google_stepClient") }),
+          jsx26(Textarea3, {
             onChange: (event) => setClientJson(event.target.value),
             placeholder: t("google_clientPlaceholder"),
             style: { fontFamily: "var(--font-mono)", fontSize: "0.75rem", minHeight: 70 },
             value: clientJson
           }),
-          jsx25(Button16, {
+          jsx26(Button17, {
             disabled: busy === "client" || !clientJson.trim(),
             onClick: () => void saveClient(),
             size: "xs",
@@ -11139,17 +11959,17 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs21("div", {
+      jsxs22("div", {
         className: "hs-step",
         children: [
-          jsx25("div", { className: "hs-step__title", children: t("google_stepToken") }),
-          jsx25(Textarea2, {
+          jsx26("div", { className: "hs-step__title", children: t("google_stepToken") }),
+          jsx26(Textarea3, {
             onChange: (event) => setTokenJson(event.target.value),
             placeholder: t("google_tokenPlaceholder"),
             style: { fontFamily: "var(--font-mono)", fontSize: "0.75rem", minHeight: 70 },
             value: tokenJson
           }),
-          jsx25(Button16, {
+          jsx26(Button17, {
             disabled: busy === "token" || !tokenJson.trim(),
             onClick: () => void saveToken(),
             size: "xs",
@@ -11158,26 +11978,26 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs21("div", {
+      jsxs22("div", {
         className: "hs-step",
         children: [
-          jsx25("div", { className: "hs-step__title", children: t("google_stepAuth") }),
-          jsxs21("div", {
+          jsx26("div", { className: "hs-step__title", children: t("google_stepAuth") }),
+          jsxs22("div", {
             style: { display: "flex", flexWrap: "wrap", gap: 8 },
             children: [
-              jsx25(Button16, {
+              jsx26(Button17, {
                 disabled: busy === "start" || !auth.has_client,
                 onClick: () => void startAuth(),
                 size: "xs",
                 children: t("google_startAuth")
               }),
-              authUrl ? jsx25(Button16, {
+              authUrl ? jsx26(Button17, {
                 onClick: () => openExternal(authUrl),
                 size: "xs",
                 variant: "secondary",
                 children: t("google_openAuth")
               }) : null,
-              authState === "pending" ? jsx25(Button16, {
+              authState === "pending" ? jsx26(Button17, {
                 onClick: () => void cancelAuth(),
                 size: "xs",
                 variant: "ghost",
@@ -11185,20 +12005,20 @@ function GoogleWizard({ t, ctx }) {
               }) : null
             ].filter(Boolean)
           }),
-          authState === "pending" ? jsx25("div", { className: "hs-note", role: "status", children: t("google_authPending") }) : null,
-          authState === "done" ? jsx25("div", {
+          authState === "pending" ? jsx26("div", { className: "hs-note", role: "status", children: t("google_authPending") }) : null,
+          authState === "done" ? jsx26("div", {
             className: "hs-note hs-tone-success",
             children: t("google_authDone")
           }) : null,
-          jsxs21("div", {
+          jsxs22("div", {
             style: { display: "flex", gap: 8, flexWrap: "wrap" },
             children: [
-              jsx25(Input3, {
+              jsx26(Input5, {
                 onChange: (event) => setCode(event.target.value),
                 placeholder: t("google_codePlaceholder"),
                 value: code
               }),
-              jsx25(Button16, {
+              jsx26(Button17, {
                 disabled: busy === "code" || !code.trim(),
                 onClick: () => void submitCode(),
                 size: "xs",
@@ -11209,32 +12029,32 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      message ? jsx25("p", { className: "hs-error", role: "alert", children: message }) : null
+      message ? jsx26("p", { className: "hs-error", role: "alert", children: message }) : null
     ].filter(Boolean)
   });
 }
 
 // desktop/src/components/settings/PolicyControls.js
-import { ListRow as ListRow4, ToggleRow, host as host7, queryClient as queryClient9, useQuery as useQuery9 } from "@hermes/plugin-sdk";
-import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
+import { ListRow as ListRow5, ToggleRow, host as host8, queryClient as queryClient10, useQuery as useQuery9 } from "@hermes/plugin-sdk";
+import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/controls.js
-import { Input as Input4, Select as Select5, SelectContent as SelectContent5, SelectItem as SelectItem5, SelectTrigger as SelectTrigger5, SelectValue as SelectValue5 } from "@hermes/plugin-sdk";
-import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
+import { Input as Input6, Select as Select5, SelectContent as SelectContent5, SelectItem as SelectItem5, SelectTrigger as SelectTrigger5, SelectValue as SelectValue5 } from "@hermes/plugin-sdk";
+import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
 function select(value, options, onChange) {
-  return jsxs22(Select5, {
+  return jsxs23(Select5, {
     value,
     onValueChange: onChange,
     children: [
-      jsx26(SelectTrigger5, { className: "hs-select-trigger", children: jsx26(SelectValue5, {}) }),
-      jsx26(SelectContent5, {
-        children: options.map(([id, label]) => jsx26(SelectItem5, { value: id, children: label }, id))
+      jsx27(SelectTrigger5, { className: "hs-select-trigger", children: jsx27(SelectValue5, {}) }),
+      jsx27(SelectContent5, {
+        children: options.map(([id, label]) => jsx27(SelectItem5, { value: id, children: label }, id))
       })
     ]
   });
 }
 function numberInput({ value, min, max, onChange }) {
-  return jsx26(Input4, {
+  return jsx27(Input6, {
     type: "number",
     min,
     max,
@@ -11262,16 +12082,16 @@ function PolicyControls({ t }) {
   const save = async (patch) => {
     try {
       await api.updateGooglePolicy({ ...policies, ...patch });
-      await queryClient9.invalidateQueries?.({ queryKey: [ID] });
+      await queryClient10.invalidateQueries?.({ queryKey: [ID] });
     } catch (err) {
-      host7.notify({ kind: "error", message: errorText(t, err) });
+      host8.notify({ kind: "error", message: errorText(t, err) });
     }
   };
-  return jsx27(Section, {
-    children: jsxs23("div", {
+  return jsx28(Section, {
+    children: jsxs24("div", {
       className: "hs-settings-section",
       children: [
-        jsx27(ListRow4, {
+        jsx28(ListRow5, {
           title: t("policy_conflict"),
           description: t("policy_conflictHint"),
           action: select(
@@ -11284,13 +12104,13 @@ function PolicyControls({ t }) {
             (value) => void save({ conflictPolicy: value })
           )
         }),
-        jsx27(ToggleRow, {
+        jsx28(ToggleRow, {
           checked: policies.syncOnChange !== false,
           description: t("policy_syncOnChangeHint"),
           label: t("policy_syncOnChange"),
           onChange: (value) => void save({ syncOnChange: !!value })
         }),
-        jsx27(ListRow4, {
+        jsx28(ListRow5, {
           title: t("policy_autoSync"),
           action: select(
             policies.autoSync || "off",
@@ -11298,7 +12118,7 @@ function PolicyControls({ t }) {
             (value) => void save({ autoSync: value })
           )
         }),
-        jsx27(ListRow4, {
+        jsx28(ListRow5, {
           title: t("policy_syncDebounceMs"),
           description: t("policy_syncDebounceMsHint"),
           action: numberInput({
@@ -11331,7 +12151,7 @@ function CalendarsSection({ t, ctx }) {
     try {
       await api.sync();
       $syncOpen.set(true);
-      await queryClient10.invalidateQueries?.({ queryKey: [ID] });
+      await queryClient11.invalidateQueries?.({ queryKey: [ID] });
     } catch (err) {
       setError(errorText(t, err));
     }
@@ -11341,59 +12161,59 @@ function CalendarsSection({ t, ctx }) {
     try {
       await api.disconnectGoogle({ confirm: true, removeEvents, revoke });
       setDisconnectOpen(false);
-      host8.notify({ kind: "info", message: t("google_disconnected") });
-      await queryClient10.invalidateQueries?.({ queryKey: [ID] });
+      host9.notify({ kind: "info", message: t("google_disconnected") });
+      await queryClient11.invalidateQueries?.({ queryKey: [ID] });
     } catch (err) {
       setError(errorText(t, err));
     }
   };
-  return jsxs24("div", {
+  return jsxs25("div", {
     className: "hs-stack",
     style: { gap: 24 },
     children: [
-      jsx28(Section, {
-        aside: jsxs24("div", {
+      jsx29(Section, {
+        aside: jsxs25("div", {
           className: "hs-toolbar",
           children: [
-            data?.connected ? jsx28(Button17, {
+            data?.connected ? jsx29(Button18, {
               onClick: () => void startSync(),
               size: "xs",
               variant: "secondary",
               children: t("sync")
             }) : null,
-            data?.connected ? jsx28(Button17, {
+            data?.connected ? jsx29(Button18, {
               onClick: () => $importOpen.set(true),
               size: "xs",
               variant: "secondary",
               children: t("importOpen")
             }) : null,
-            data?.conflicts_count ? jsxs24(Button17, {
+            data?.conflicts_count ? jsxs25(Button18, {
               onClick: () => $conflictOpen.set(true),
               size: "xs",
               variant: "secondary",
               children: [
-                jsx28("span", { children: t("conflictsTitle") }),
-                jsx28("span", { children: data.conflicts_count })
+                jsx29("span", { children: t("conflictsTitle") }),
+                jsx29("span", { children: data.conflicts_count })
               ]
             }) : null
           ].filter(Boolean)
         }),
-        meta: jsx28(Badge9, {
+        meta: jsx29(Badge9, {
           variant: data?.connected ? "success" : "muted",
           children: data?.connected ? t("google_connected") : t("google_disconnectedState")
         }),
         title: t("google_title"),
-        children: jsxs24("div", {
+        children: jsxs25("div", {
           className: "hs-settings-section",
           children: [
-            jsx28(ListRow5, {
+            jsx29(ListRow6, {
               title: t("google_lastSync"),
               description: data?.last_sync?.at ? `${data.last_sync.at} · ${data.last_sync.status || ""}` : t("google_neverSynced")
             }),
-            data?.needs_import_review ? jsx28(ListRow5, {
+            data?.needs_import_review ? jsx29(ListRow6, {
               title: t("google_importGate"),
               description: t("google_importGateHint"),
-              action: jsx28(Button17, {
+              action: jsx29(Button18, {
                 onClick: () => $importOpen.set(true),
                 size: "xs",
                 children: t("importOpen")
@@ -11402,15 +12222,15 @@ function CalendarsSection({ t, ctx }) {
           ].filter(Boolean)
         })
       }),
-      jsx28(GoogleWizard, { ctx, t }),
-      data?.auth?.has_token ? jsx28(CalendarPicker, { t }) : null,
-      data?.auth?.has_token ? jsx28(PolicyControls, { t }) : null,
-      data?.auth?.has_token ? jsxs24(Section, {
+      jsx29(GoogleWizard, { ctx, t }),
+      data?.auth?.has_token ? jsx29(CalendarPicker, { t }) : null,
+      data?.auth?.has_token ? jsx29(PolicyControls, { t }) : null,
+      data?.auth?.has_token ? jsxs25(Section, {
         className: "hs-danger-section",
         title: t("google_disconnectTitle"),
         children: [
-          jsx28("p", { className: "hs-note", children: t("google_disconnectHint") }),
-          jsx28(Button17, {
+          jsx29("p", { className: "hs-note", children: t("google_disconnectHint") }),
+          jsx29(Button18, {
             onClick: () => setDisconnectOpen(true),
             size: "xs",
             variant: "destructive",
@@ -11418,8 +12238,8 @@ function CalendarsSection({ t, ctx }) {
           })
         ]
       }) : null,
-      error ? jsx28("p", { className: "hs-error", role: "alert", children: error }) : null,
-      jsx28(ConfirmDialog3, {
+      error ? jsx29("p", { className: "hs-error", role: "alert", children: error }) : null,
+      jsx29(ConfirmDialog4, {
         confirmLabel: t("google_disconnect"),
         description: t("google_disconnectConfirm"),
         destructive: true,
@@ -11427,31 +12247,31 @@ function CalendarsSection({ t, ctx }) {
         onConfirm: disconnect,
         open: disconnectOpen,
         title: t("google_disconnectTitle"),
-        children: jsxs24("div", {
+        children: jsxs25("div", {
           className: "hs-stack hs-stack--sm",
           children: [
-            jsxs24("div", {
+            jsxs25("div", {
               className: "hs-row",
               children: [
-                jsx28(Switch3, {
+                jsx29(Switch3, {
                   "aria-label": t("google_disconnectRemoveEvents"),
                   checked: removeEvents,
                   onCheckedChange: (value) => setRemoveEvents(!!value),
                   size: "xs"
                 }),
-                jsx28("span", { className: "hs-note", children: t("google_disconnectRemoveEvents") })
+                jsx29("span", { className: "hs-note", children: t("google_disconnectRemoveEvents") })
               ]
             }),
-            jsxs24("div", {
+            jsxs25("div", {
               className: "hs-row",
               children: [
-                jsx28(Switch3, {
+                jsx29(Switch3, {
                   "aria-label": t("google_disconnectRevoke"),
                   checked: revoke,
                   onCheckedChange: (value) => setRevoke(!!value),
                   size: "xs"
                 }),
-                jsx28("span", { className: "hs-note", children: t("google_disconnectRevoke") })
+                jsx29("span", { className: "hs-note", children: t("google_disconnectRevoke") })
               ]
             })
           ]
@@ -11462,37 +12282,51 @@ function CalendarsSection({ t, ctx }) {
 }
 
 // desktop/src/pages/settings/DataSection.js
-import { Button as Button18, ListRow as ListRow6, SegmentedControl as SegmentedControl5, host as host9, queryClient as queryClient11, useQuery as useQuery11 } from "@hermes/plugin-sdk";
+import { Button as Button19, ListRow as ListRow7, SegmentedControl as SegmentedControl5, host as host10, queryClient as queryClient12, useQuery as useQuery11 } from "@hermes/plugin-sdk";
 import { useRef as useRef2, useState as useState10 } from "react";
-import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
-function DataSection({ t }) {
+import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
+function DataSection({ t, locale = "en" }) {
   const api = getApi();
   const diagnostics = useQuery11({
     queryKey: [ID, "diagnostics"],
     queryFn: () => api.diagnostics(),
     staleTime: 3e4
   });
+  const backups = useQuery11({
+    queryKey: [ID, "backups"],
+    queryFn: () => api.listBackups(),
+    staleTime: 1e4
+  });
+  const trash = useQuery11({
+    queryKey: [ID, "trash"],
+    queryFn: () => api.trash(),
+    staleTime: 1e4
+  });
   const fileRef = useRef2(null);
   const [mode, setMode] = useState10("merge");
   const [importText, setImportText] = useState10("");
+  const [importFormat, setImportFormat] = useState10("json");
   const [preview, setPreview] = useState10(null);
   const [importError, setImportError] = useState10("");
   const [busy, setBusy] = useState10("");
+  const refresh = async () => {
+    await queryClient12.invalidateQueries?.({ queryKey: [ID] });
+  };
   const clearRates = async () => {
     try {
       await api.clearCache("rates");
-      host9.notify({ kind: "info", message: t("settings_ratesCleared") });
-      await queryClient11.invalidateQueries?.({ queryKey: [ID] });
+      host10.notify({ kind: "info", message: t("settings_ratesCleared") });
+      await refresh();
     } catch (err) {
-      host9.notify({ kind: "error", message: errorText(t, err) });
+      host10.notify({ kind: "error", message: errorText(t, err) });
     }
   };
-  const runPreview = async (text, nextMode) => {
+  const runPreview = async (text, nextMode, format2) => {
     setBusy("preview");
     setImportError("");
     setPreview(null);
     try {
-      const result = await api.importData({ data: text, mode: nextMode, preview: true });
+      const result = await api.importData({ data: text, mode: nextMode, preview: true, format: format2 });
       setPreview(result);
     } catch (err) {
       setImportError(errorText(t, err));
@@ -11505,17 +12339,20 @@ function DataSection({ t }) {
     const file = input.files?.[0];
     input.value = "";
     if (!file) return;
+    const isCsv = /\.csv$/i.test(file.name || "");
+    const format2 = isCsv ? "csv" : "json";
     try {
       const text = await file.text();
       setImportText(text);
-      await runPreview(text, mode);
+      setImportFormat(format2);
+      await runPreview(text, mode, format2);
     } catch (err) {
       setImportError(errorText(t, err));
     }
   };
   const changeMode = (value) => {
     setMode(value);
-    if (importText) void runPreview(importText, value);
+    if (importText) void runPreview(importText, value, importFormat);
     else setPreview(null);
   };
   const cancelImport = () => {
@@ -11528,11 +12365,16 @@ function DataSection({ t }) {
     setBusy("apply");
     setImportError("");
     try {
-      const result = await api.importData({ data: importText, mode, preview: false });
+      const result = await api.importData({
+        data: importText,
+        mode,
+        preview: false,
+        format: importFormat
+      });
       setPreview(result);
       if (result.applied) {
-        host9.notify({ kind: "info", message: t("settings_importDone") });
-        await queryClient11.invalidateQueries?.({ queryKey: [ID] });
+        host10.notify({ kind: "info", message: t("settings_importDone") });
+        await refresh();
       }
     } catch (err) {
       setImportError(errorText(t, err));
@@ -11540,34 +12382,88 @@ function DataSection({ t }) {
       setBusy("");
     }
   };
+  const restoreBackup = async (name) => {
+    setBusy("backup-restore");
+    try {
+      await api.restoreBackup(name);
+      host10.notify({ kind: "info", message: t("settings_restoredDone") });
+      await refresh();
+    } catch (err) {
+      host10.notify({ kind: "error", message: errorText(t, err) });
+    } finally {
+      setBusy("");
+    }
+  };
+  const deleteBackup = async (name) => {
+    setBusy("backup-delete");
+    try {
+      await api.deleteBackup(name);
+      await refresh();
+    } catch (err) {
+      host10.notify({ kind: "error", message: errorText(t, err) });
+    } finally {
+      setBusy("");
+    }
+  };
+  const restoreTrash = async (trashId) => {
+    setBusy("trash-restore");
+    try {
+      await api.restoreTrash(trashId);
+      host10.notify({ kind: "info", message: t("settings_restoredDone") });
+      await refresh();
+    } catch (err) {
+      host10.notify({ kind: "error", message: errorText(t, err) });
+    } finally {
+      setBusy("");
+    }
+  };
+  const deleteTrash = async (trashId) => {
+    setBusy("trash-delete");
+    try {
+      await api.deleteTrash(trashId);
+      await refresh();
+    } catch (err) {
+      host10.notify({ kind: "error", message: errorText(t, err) });
+    } finally {
+      setBusy("");
+    }
+  };
   const paths = diagnostics.data?.paths || {};
   const importErrors = preview?.errors || [];
   const readyCount = (preview?.changes || []).length;
-  return jsxs25(Section, {
+  const backupItems = backups.data?.items || [];
+  const trashItems = trash.data?.items || [];
+  return jsxs26(Section, {
     children: [
-      jsx29(ListRow6, {
+      jsx30(ListRow7, {
         title: t("settings_export"),
         description: t("settings_exportHint"),
-        action: jsxs25("div", {
+        action: jsxs26("div", {
           style: { display: "flex", gap: 8, flexWrap: "wrap" },
           children: [
-            jsx29(Button18, {
+            jsx30(Button19, {
               onClick: () => window.open(api.exportUrl("json"), "_blank", "noopener,noreferrer"),
               size: "xs",
               variant: "secondary",
               children: "JSON"
             }),
-            jsx29(Button18, {
+            jsx30(Button19, {
               onClick: () => window.open(api.exportUrl("csv"), "_blank", "noopener,noreferrer"),
               size: "xs",
               variant: "secondary",
               children: "CSV"
+            }),
+            jsx30(Button19, {
+              onClick: () => window.open(api.exportUrl("ics"), "_blank", "noopener,noreferrer"),
+              size: "xs",
+              variant: "secondary",
+              children: "ICS"
             })
           ]
         })
       }),
-      jsx29("input", {
-        accept: ".json,application/json",
+      jsx30("input", {
+        accept: ".json,.csv,application/json,text/csv",
         "aria-hidden": "true",
         onChange: (event) => void onFile(event),
         ref: fileRef,
@@ -11575,10 +12471,10 @@ function DataSection({ t }) {
         tabIndex: -1,
         type: "file"
       }),
-      jsx29(ListRow6, {
+      jsx30(ListRow7, {
         title: t("settings_import"),
         description: t("settings_importHint"),
-        action: jsx29(Button18, {
+        action: jsx30(Button19, {
           disabled: busy === "preview",
           onClick: () => fileRef.current?.click(),
           size: "xs",
@@ -11586,11 +12482,11 @@ function DataSection({ t }) {
           children: t("settings_import")
         })
       }),
-      importError ? jsx29("p", { className: "hs-error", role: "alert", children: importError }) : null,
-      preview ? jsxs25("div", {
+      importError ? jsx30("p", { className: "hs-error", role: "alert", children: importError }) : null,
+      preview ? jsxs26("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx29(SegmentedControl5, {
+          jsx30(SegmentedControl5, {
             onChange: changeMode,
             options: [
               { id: "merge", label: t("settings_importMerge") },
@@ -11598,8 +12494,8 @@ function DataSection({ t }) {
             ],
             value: mode
           }),
-          mode === "replace" ? jsx29("div", { className: "hs-note", children: t("settings_importReplaceHint") }) : null,
-          jsx29("div", {
+          mode === "replace" ? jsx30("div", { className: "hs-note", children: t("settings_importReplaceHint") }) : null,
+          jsx30("div", {
             className: "hs-note",
             children: t("settings_importPreview", {
               count: readyCount,
@@ -11607,15 +12503,15 @@ function DataSection({ t }) {
               updated: preview.counts?.updated ?? 0
             })
           }),
-          importErrors.length ? jsxs25("div", {
+          importErrors.length ? jsxs26("div", {
             className: "hs-stack hs-stack--sm",
             children: [
-              jsx29("div", {
+              jsx30("div", {
                 className: "hs-error",
                 children: t("settings_importErrors", { count: importErrors.length })
               }),
               ...importErrors.map(
-                (item, index) => jsx29(
+                (item, index) => jsx30(
                   "div",
                   {
                     className: "hs-note",
@@ -11629,21 +12525,21 @@ function DataSection({ t }) {
               )
             ]
           }) : null,
-          preview.applied ? jsx29("div", { className: "hs-note hs-tone-success", children: t("settings_importDone") }) : null,
-          preview.applied && preview.backup ? jsx29("div", {
+          preview.applied ? jsx30("div", { className: "hs-note hs-tone-success", children: t("settings_importDone") }) : null,
+          preview.applied && preview.backup ? jsx30("div", {
             className: "hs-note",
             children: t("settings_importBackup", { name: preview.backup })
           }) : null,
-          jsxs25("div", {
+          jsxs26("div", {
             className: "hs-toolbar",
             children: [
-              preview.applied || preview.ok === false ? null : jsx29(Button18, {
+              preview.applied || preview.ok === false ? null : jsx30(Button19, {
                 disabled: busy === "apply" || importErrors.length > 0,
                 onClick: () => void applyImport(),
                 size: "xs",
                 children: t("settings_importApply")
               }),
-              jsx29(Button18, {
+              jsx30(Button19, {
                 onClick: cancelImport,
                 size: "xs",
                 variant: "ghost",
@@ -11653,32 +12549,106 @@ function DataSection({ t }) {
           })
         ].filter(Boolean)
       }) : null,
-      jsx29(ListRow6, {
+      jsx30(ListRow7, {
+        title: t("settings_backups"),
+        description: t("settings_backupsHint")
+      }),
+      backupItems.length ? jsxs26("div", {
+        className: "hs-list",
+        children: backupItems.map(
+          (item) => jsxs26(
+            "div",
+            {
+              className: "hs-row",
+              children: [
+                jsx30("span", { className: "hs-row__name hs-code", children: item.name }),
+                jsx30("span", {
+                  className: "hs-row__meta",
+                  children: item.subscriptions === null || item.subscriptions === void 0 ? String(item.size) : `${item.subscriptions} · ${item.size}`
+                }),
+                jsx30(Button19, {
+                  disabled: busy === "backup-restore",
+                  onClick: () => void restoreBackup(item.name),
+                  size: "xs",
+                  variant: "secondary",
+                  children: t("restore")
+                }),
+                jsx30(Button19, {
+                  disabled: busy === "backup-delete",
+                  onClick: () => void deleteBackup(item.name),
+                  size: "xs",
+                  variant: "ghost",
+                  children: t("remove")
+                })
+              ]
+            },
+            item.name
+          )
+        )
+      }) : jsx30("div", { className: "hs-note", children: t("settings_backupsEmpty") }),
+      jsx30(ListRow7, {
+        title: t("trashTitle"),
+        description: t("trashHint")
+      }),
+      trashItems.length ? jsxs26("div", {
+        className: "hs-list",
+        children: trashItems.map(
+          (item) => jsxs26(
+            "div",
+            {
+              className: "hs-row",
+              children: [
+                jsx30("span", { className: "hs-row__name", children: item.entry?.name || "—" }),
+                jsx30("span", {
+                  className: "hs-row__meta",
+                  children: formatMoney(item.entry?.amount, item.entry?.currency, locale)
+                }),
+                jsx30(Button19, {
+                  disabled: busy === "trash-restore",
+                  onClick: () => void restoreTrash(item.trash_id),
+                  size: "xs",
+                  variant: "secondary",
+                  children: t("restore")
+                }),
+                jsx30(Button19, {
+                  disabled: busy === "trash-delete",
+                  onClick: () => void deleteTrash(item.trash_id),
+                  size: "xs",
+                  variant: "ghost",
+                  children: t("remove")
+                })
+              ]
+            },
+            item.trash_id
+          )
+        )
+      }) : jsx30("div", { className: "hs-note", children: t("trashEmpty") }),
+      jsx30(ListRow7, {
         title: t("settings_rates"),
         description: t("settings_ratesHint"),
-        action: jsx29(Button18, {
+        action: jsx30(Button19, {
           onClick: () => void clearRates(),
           size: "xs",
           variant: "secondary",
           children: t("settings_clearRates")
         })
       }),
-      jsx29(ListRow6, {
+      jsx30(ListRow7, {
         title: t("settings_dataPath"),
         description: diagnostics.data?.data_dir || "—"
       }),
-      jsxs25("div", {
+      jsxs26("div", {
         className: "hs-paths",
         children: [
-          jsx29("div", { className: "hs-note", children: t("settings_paths") }),
+          jsx30("div", { className: "hs-note", children: t("settings_paths") }),
           ...Object.entries(paths).map(
-            ([key, value]) => jsxs25(
+            ([key, value]) => jsxs26(
               "div",
               {
                 className: "hs-path-row hs-code",
                 children: [
-                  jsx29("span", { className: "hs-path-row__key", children: key }),
-                  jsx29("span", { className: "hs-path-row__value", children: value })
+                  jsx30("span", { className: "hs-path-row__key", children: key }),
+                  jsx30("span", { className: "hs-path-row__value", children: value })
                 ]
               },
               key
@@ -11691,16 +12661,16 @@ function DataSection({ t }) {
 }
 
 // desktop/src/pages/settings/GeneralSection.js
-import { Input as Input5, ListRow as ListRow7, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
-import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
+import { Input as Input7, ListRow as ListRow8, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
+import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
 function GeneralSection({ config, save, t }) {
   const general = config?.general ?? {};
   const patch = (values) => save({ general: values });
   const remindValue = (general.defaultRemindDays || [3, 1]).join(",");
-  return jsxs26("div", {
+  return jsxs27("div", {
     className: "hs-settings-section",
     children: [
-      jsx30(ListRow7, {
+      jsx31(ListRow8, {
         title: t("settings_baseCurrency"),
         description: t("settings_baseCurrencyHint"),
         action: select(
@@ -11709,13 +12679,13 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ baseCurrency: value })
         )
       }),
-      jsx30(ToggleRow2, {
+      jsx31(ToggleRow2, {
         checked: general.convert !== false,
         description: t("settings_convertHint"),
         label: t("settings_convert"),
         onChange: (value) => patch({ convert: !!value })
       }),
-      jsx30(ListRow7, {
+      jsx31(ListRow8, {
         title: t("settings_defaultTab"),
         action: select(
           general.defaultTab ?? "overview",
@@ -11723,7 +12693,7 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ defaultTab: value })
         )
       }),
-      jsx30(ListRow7, {
+      jsx31(ListRow8, {
         title: t("settings_horizonDays"),
         action: select(
           String(general.horizonDays ?? 30),
@@ -11731,10 +12701,10 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ horizonDays: Number(value) })
         )
       }),
-      jsx30(ListRow7, {
+      jsx31(ListRow8, {
         title: t("settings_remindDays"),
         description: t("settings_remindDaysHint"),
-        action: jsx30(Input5, {
+        action: jsx31(Input7, {
           className: "hs-input--num",
           defaultValue: remindValue,
           key: remindValue,
@@ -11755,7 +12725,7 @@ function GeneralSection({ config, save, t }) {
           }
         })
       }),
-      jsx30(ToggleRow2, {
+      jsx31(ToggleRow2, {
         checked: general.chatButton !== false,
         label: t("settings_chatButton"),
         onChange: (value) => patch({ chatButton: !!value })
@@ -11765,12 +12735,31 @@ function GeneralSection({ config, save, t }) {
 }
 
 // desktop/src/pages/settings/NotificationsSection.js
-import { Badge as Badge10, Button as Button19, Input as Input6, ListRow as ListRow8, ToggleRow as ToggleRow3, host as host10, queryClient as queryClient12, useQuery as useQuery12 } from "@hermes/plugin-sdk";
+import {
+  Badge as Badge10,
+  Button as Button20,
+  Input as Input8,
+  ListRow as ListRow9,
+  SegmentedControl as SegmentedControl6,
+  ToggleRow as ToggleRow3,
+  host as host11,
+  queryClient as queryClient13,
+  useI18n as useI18n2,
+  useQuery as useQuery12
+} from "@hermes/plugin-sdk";
 import { useEffect as useEffect8, useState as useState11 } from "react";
-import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
+import { jsx as jsx32, jsxs as jsxs28 } from "react/jsx-runtime";
 var TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+function weekdayName2(locale, index) {
+  try {
+    return new Intl.DateTimeFormat(locale, { weekday: "long" }).format(new Date(2024, 0, 1 + index));
+  } catch {
+    return String(index);
+  }
+}
 function NotificationsSection({ t }) {
   const api = getApi();
+  const { locale } = useI18n2();
   const status = useQuery12({
     queryKey: [ID, "telegram"],
     queryFn: () => api.telegramStatus(),
@@ -11787,11 +12776,11 @@ function NotificationsSection({ t }) {
     setError("");
     try {
       const updated = await api.saveTelegram(patch);
-      queryClient12.setQueryData?.([ID, "telegram"], updated);
-      await queryClient12.invalidateQueries?.({ queryKey: [ID, "config"] });
+      queryClient13.setQueryData?.([ID, "telegram"], updated);
+      await queryClient13.invalidateQueries?.({ queryKey: [ID, "config"] });
     } catch (err) {
       setError(errorText(t, err));
-      await queryClient12.invalidateQueries?.({ queryKey: [ID, "telegram"] });
+      await queryClient13.invalidateQueries?.({ queryKey: [ID, "telegram"] });
     }
   };
   const commitTime = () => {
@@ -11807,7 +12796,7 @@ function NotificationsSection({ t }) {
     setTesting(true);
     try {
       await api.sendTelegramTest();
-      host10.notify({ kind: "info", message: t("telegram_testSent") });
+      host11.notify({ kind: "info", message: t("telegram_testSent") });
     } catch (err) {
       setError(errorText(t, err));
     } finally {
@@ -11829,31 +12818,31 @@ function NotificationsSection({ t }) {
   const active = Boolean(data?.enabled && job && job.enabled !== false);
   const lastRun = job?.last_run_at ? `${job.last_run_at}${job.last_status ? ` · ${job.last_status}` : ""}` : t("telegram_never");
   const nextRun = job?.next_run_at || t("telegram_never");
-  return jsxs27("div", {
+  return jsxs28("div", {
     className: "hs-stack",
     style: { gap: 24 },
     children: [
-      jsx31(Section, {
-        meta: jsx31(Badge10, {
+      jsx32(Section, {
+        meta: jsx32(Badge10, {
           variant: active ? "success" : "muted",
           children: active ? t("telegram_active") : t("telegram_disabled")
         }),
         title: t("telegram_title"),
         hint: t("telegram_statusHint"),
-        children: jsxs27("div", {
+        children: jsxs28("div", {
           className: "hs-settings-section",
           children: [
-            data && data.available === false ? jsx31(Notice, { tone: "warn", children: t("telegram_unavailableHint") }) : null,
-            jsx31(ToggleRow3, {
+            data && data.available === false ? jsx32(Notice, { tone: "warn", children: t("telegram_unavailableHint") }) : null,
+            jsx32(ToggleRow3, {
               checked: Boolean(data?.enabled),
               description: t("telegram_enabledHint"),
               label: t("telegram_enabled"),
               onChange: (value) => void save({ enabled: !!value })
             }),
-            jsx31(ListRow8, {
+            jsx32(ListRow9, {
               title: t("telegram_time"),
               description: t("telegram_timeHint"),
-              action: jsx31(Input6, {
+              action: jsx32(Input8, {
                 type: "time",
                 className: "hs-input--num",
                 value: timeDraft,
@@ -11861,36 +12850,61 @@ function NotificationsSection({ t }) {
                 onBlur: commitTime
               })
             }),
-            jsx31(ListRow8, {
+            jsx32(ListRow9, {
+              title: t("telegram_schedule"),
+              action: jsx32(SegmentedControl6, {
+                onChange: (value) => void save({ schedule: value }),
+                options: [
+                  { id: "daily", label: t("telegram_scheduleDaily") },
+                  { id: "weekly", label: t("telegram_scheduleWeekly") }
+                ],
+                value: data?.schedule || "daily"
+              })
+            }),
+            (data?.schedule || "daily") === "weekly" ? jsx32(ListRow9, {
+              title: t("telegram_weekday"),
+              action: select(
+                String(data?.weekday ?? 0),
+                [0, 1, 2, 3, 4, 5, 6].map((index) => [String(index), weekdayName2(locale, index)]),
+                (value) => void save({ weekday: Number(value) })
+              )
+            }) : null,
+            jsx32(ToggleRow3, {
+              checked: data?.remind_on_day !== false,
+              description: t("telegram_remindOnDayHint"),
+              label: t("telegram_remindOnDay"),
+              onChange: (value) => void save({ remind_on_day: !!value })
+            }),
+            jsx32(ListRow9, {
               title: t("telegram_target"),
               description: t("telegram_targetHint"),
               action: select(currentTarget, options, (value) => void save({ target: value }))
             }),
-            jsx31(ListRow8, {
+            jsx32(ListRow9, {
               title: t("telegram_todayCount", { count: data?.today_count ?? 0 }),
               description: t("telegram_reminderHint")
             }),
-            jsxs27("div", {
+            jsxs28("div", {
               className: "hs-stack hs-stack--sm",
               children: [
-                jsx31("span", { className: "hs-field__label", children: t("telegram_previewTitle") }),
-                jsx31("div", {
+                jsx32("span", { className: "hs-field__label", children: t("telegram_previewTitle") }),
+                jsx32("div", {
                   className: "hs-digest hs-note",
                   children: data?.preview || t("telegram_previewEmpty")
                 })
               ]
             }),
-            jsx31(ListRow8, {
+            jsx32(ListRow9, {
               title: t("telegram_lastRun"),
               description: lastRun
             }),
-            jsx31(ListRow8, {
+            jsx32(ListRow9, {
               title: t("telegram_nextRun"),
               description: nextRun
             }),
-            jsx31("div", {
+            jsx32("div", {
               className: "hs-toolbar",
-              children: jsx31(Button19, {
+              children: jsx32(Button20, {
                 onClick: () => void sendTest(),
                 disabled: testing || data && data.available === false,
                 size: "xs",
@@ -11901,7 +12915,7 @@ function NotificationsSection({ t }) {
           ].filter(Boolean)
         })
       }),
-      error ? jsx31("p", { className: "hs-error", role: "alert", children: error }) : null
+      error ? jsx32("p", { className: "hs-error", role: "alert", children: error }) : null
     ].filter(Boolean)
   });
 }
@@ -11909,6 +12923,7 @@ function NotificationsSection({ t }) {
 // desktop/src/pages/SettingsPage.js
 var TITLES = {
   general: "settings_general",
+  budgets: "settings_budgets",
   notifications: "settings_notifications",
   calendars: "settings_calendars",
   data: "settings_data",
@@ -11916,7 +12931,7 @@ var TITLES = {
 };
 function SettingsPage({ section = "general", ctx }) {
   const t = makeT(usePluginI18n2(ID));
-  const { locale } = useI18n2();
+  const { locale } = useI18n3();
   const [activeSection, setActiveSection] = useState12(section);
   const api = getApi();
   const config = useQuery13({ queryKey: [ID, "config"], queryFn: () => api.config() });
@@ -11930,18 +12945,18 @@ function SettingsPage({ section = "general", ctx }) {
     try {
       const updated = await api.saveConfig(patch);
       if (!Object.keys(pending.current).length) {
-        queryClient13.setQueryData?.([ID, "config"], updated);
+        queryClient14.setQueryData?.([ID, "config"], updated);
       }
       setStatus("saved");
     } catch {
-      queryClient13.invalidateQueries?.({ queryKey: [ID, "config"] });
+      queryClient14.invalidateQueries?.({ queryKey: [ID, "config"] });
       setStatus("error");
     }
   }, [api]);
   const save = useCallback2(
     (patch) => {
       pending.current = mergeDeep(pending.current, patch);
-      queryClient13.setQueryData?.([ID, "config"], (current) => mergeDeep(current ?? {}, patch));
+      queryClient14.setQueryData?.([ID, "config"], (current) => mergeDeep(current ?? {}, patch));
       setStatus("saving");
       clearTimeout(timer.current);
       timer.current = setTimeout(() => void flush(), 400);
@@ -11958,37 +12973,38 @@ function SettingsPage({ section = "general", ctx }) {
     };
   }, [flush]);
   if (config.error) {
-    return jsx32(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
+    return jsx33(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
   }
   const renderSection = () => {
     if (config.isPending) {
-      return jsxs28("div", {
+      return jsxs29("div", {
         className: "hs-stack",
         children: [
-          jsx32(Skeleton4, { style: { height: 56, width: "100%" } }),
-          jsx32(Skeleton4, { style: { height: 56, width: "100%" } }),
-          jsx32(Skeleton4, { style: { height: 56, width: "100%" } })
+          jsx33(Skeleton4, { style: { height: 56, width: "100%" } }),
+          jsx33(Skeleton4, { style: { height: 56, width: "100%" } }),
+          jsx33(Skeleton4, { style: { height: 56, width: "100%" } })
         ]
       });
     }
-    const shared = { api, config: config.data, t, ctx, save };
-    if (activeSection === "notifications") return jsx32(NotificationsSection, shared);
-    if (activeSection === "calendars") return jsx32(CalendarsSection, shared);
-    if (activeSection === "data") return jsx32(DataSection, shared);
-    if (activeSection === "about") return jsx32(AboutSection, shared);
-    return jsx32(GeneralSection, shared);
+    const shared = { api, config: config.data, locale, t, ctx, save };
+    if (activeSection === "budgets") return jsx33(BudgetsSection, shared);
+    if (activeSection === "notifications") return jsx33(NotificationsSection, shared);
+    if (activeSection === "calendars") return jsx33(CalendarsSection, shared);
+    if (activeSection === "data") return jsx33(DataSection, shared);
+    if (activeSection === "about") return jsx33(AboutSection, shared);
+    return jsx33(GeneralSection, shared);
   };
-  return jsxs28("div", {
+  return jsxs29("div", {
     className: "hs-settings-section",
     dir: isRtlLocale(locale) ? "rtl" : "ltr",
     children: [
-      jsx32(Tabs2, {
+      jsx33(Tabs2, {
         onValueChange: (value) => setActiveSection(value),
         value: activeSection,
-        children: jsx32(TabsList2, {
+        children: jsx33(TabsList2, {
           className: "hs-settings__tabs",
           children: SETTINGS_SECTIONS.map(
-            (id) => jsx32(
+            (id) => jsx33(
               TabsTrigger2,
               {
                 value: id,
@@ -11999,16 +13015,16 @@ function SettingsPage({ section = "general", ctx }) {
           )
         })
       }),
-      status !== "idle" ? jsx32("div", {
+      status !== "idle" ? jsx33("div", {
         className: `hs-settings__status${status === "error" ? " hs-settings__error" : ""}`,
         "aria-live": "polite",
         role: "status",
         children: status === "error" ? t("settings_saveFailed") : status === "saving" ? t("settings_saving") : t("settings_saved")
       }) : null,
       renderSection(),
-      jsx32(ConflictDialog, { t }),
-      jsx32(ImportDialog, { t }),
-      jsx32(SyncDialog, { t })
+      jsx33(ConflictDialog, { t }),
+      jsx33(ImportDialog, { t }),
+      jsx33(SyncDialog, { t })
     ]
   });
 }
@@ -12018,17 +13034,17 @@ function settingsPage(ctx, pick) {
     title: pick("meta.name", "Subscriptions"),
     icon: "credit-card",
     order: 49,
-    render: () => jsx32(SettingsPage, { section: "general", ctx }),
+    render: () => jsx33(SettingsPage, { section: "general", ctx }),
     children: SETTINGS_SECTIONS.map((id) => ({
       id,
       title: pick(TITLES[id], id),
-      render: () => jsx32(SettingsPage, { section: id, ctx })
+      render: () => jsx33(SettingsPage, { section: id, ctx })
     }))
   };
 }
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 16px 20px;\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: end;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__days {\n  flex-shrink: 0;\n  width: 96px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__base {\n  flex-shrink: 0;\n  width: 90px;\n  text-align: end;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-inline-start: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n\n  .hs-row__days,\n  .hs-row__base {\n    display: none;\n  }\n\n  .hs-list .hs-row {\n    flex-wrap: wrap;\n  }\n\n  .hs-col--money {\n    width: 72px;\n  }\n\n  .hs-col--count {\n    width: 32px;\n  }\n}\n\n@container (max-width: 820px) {\n  .hs-header__meta,\n  .hs-btn-label {\n    display: none;\n  }\n}\n\n.hs-header {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  flex-wrap: nowrap;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-header__icon {\n  flex-shrink: 0;\n  width: 20px;\n  height: 20px;\n  border-radius: var(--radius-sm);\n  object-fit: contain;\n}\n\n.hs-header__title {\n  flex-shrink: 1;\n  min-width: 0;\n  margin: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  flex-wrap: nowrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 4px;\n  flex-shrink: 0;\n}\n\n.hs-tabs-list {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  height: auto;\n}\n\n.hs-tabs-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: end;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  display: flex;\n  flex-direction: column;\n  font-size: 0.8125rem;\n}\n\n.hs-table__head,\n.hs-table__row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px;\n  text-align: start;\n}\n\n.hs-table__head {\n  color: var(--ui-text-tertiary);\n  font-size: 0.75rem;\n  font-weight: 500;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-table__row {\n  width: 100%;\n  border: none;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  cursor: pointer;\n}\n\n.hs-table__row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hs-table__row:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-table__cell {\n  min-width: 0;\n}\n\n.hs-table__cell--current {\n  color: var(--ui-text-primary);\n  font-weight: 600;\n}\n\n.hs-col--grow {\n  flex: 1;\n}\n\n.hs-col--count {\n  width: 44px;\n  text-align: end;\n}\n\n.hs-col--money {\n  width: 96px;\n  text-align: end;\n}\n\n.hs-tone-success {\n  color: var(--ui-green);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.hs-toolbar__label {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-toolbar__right {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-toolbar__meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px;\n  margin-inline-start: auto;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar {\n  display: flex;\n  flex-direction: column;\n  gap: 0;\n  min-width: 0;\n}\n\n.hs-calendar__weekdays {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  padding-bottom: 6px;\n}\n\n.hs-calendar__weekday {\n  text-align: center;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__grid {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n  background: var(--ui-stroke-tertiary);\n  overflow: hidden;\n  border-radius: var(--radius-sm);\n}\n\n.hs-calendar__cell {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n  min-height: 92px;\n  padding: 6px;\n  background: var(--ui-surface-background);\n}\n\n.hs-calendar__cell--blank {\n  background: var(--ui-bg-secondary);\n}\n\n.hs-calendar__cell.is-selected {\n  background: color-mix(in srgb, var(--ui-accent) 9%, var(--ui-surface-background));\n}\n\n.hs-calendar__cell.is-today .hs-calendar__day {\n  color: var(--ui-accent);\n  font-weight: 700;\n}\n\n.hs-calendar__day {\n  align-self: flex-start;\n  padding: 2px 4px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 0.75rem;\n  font-weight: 500;\n  line-height: 1;\n  cursor: pointer;\n}\n\n.hs-calendar__day:hover {\n  background: var(--chrome-action-hover);\n  color: var(--ui-text-primary);\n}\n\n.hs-calendar__events {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.hs-calendar__event {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 1px;\n  width: 100%;\n  min-width: 0;\n  padding: 3px 5px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 0.6875rem;\n  line-height: 1.2;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hs-calendar__event:hover {\n  background: var(--ui-control-active-background);\n}\n\n.hs-calendar__event--paid {\n  background: color-mix(in srgb, var(--ui-green) 14%, var(--ui-bg-tertiary));\n}\n\n.hs-calendar__event--passed:not(.hs-calendar__event--paid) {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__event-name {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-weight: 500;\n}\n\n.hs-calendar__event-amount {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--ui-text-secondary);\n  font-size: 0.6875rem;\n}\n\n.hs-calendar__event-amount--compact {\n  display: none;\n}\n\n.hs-calendar__event--paid .hs-calendar__event-amount {\n  color: var(--ui-green);\n}\n\n.hs-calendar__detail {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 14px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-calendar__detail-title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n@container (max-width: 620px) {\n  .hs-calendar__weekday {\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__cell {\n    min-height: 58px;\n    padding: 2px;\n    gap: 2px;\n  }\n\n  .hs-calendar__day {\n    padding: 1px 2px;\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__event {\n    padding: 2px;\n  }\n\n  .hs-calendar__event-name {\n    display: none;\n  }\n\n  .hs-calendar__event-amount {\n    overflow: visible;\n    text-overflow: clip;\n    white-space: normal;\n    overflow-wrap: normal;\n    font-size: 0.65625rem;\n    line-height: 1.1;\n  }\n\n  .hs-calendar__event-amount--full {\n    display: none;\n  }\n\n  .hs-calendar__event-amount--compact {\n    display: inline;\n  }\n}\n\n.hs-search {\n  width: 13rem;\n  max-width: 100%;\n}\n\n.hs-row--muted .hs-subrow__name {\n  color: var(--ui-text-secondary);\n}\n\n.hs-subrow__main {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-subrow__title {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-subrow__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-subrow__meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  gap: 4px;\n}\n\n.hs-tone-warn {\n  color: var(--ui-orange);\n}\n\n.hs-step {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-step__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n}\n\n.hs-danger-section {\n  padding-top: 16px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 4px 0;\n}\n\n.hs-form__group {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form__group:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-form__row {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 12px;\n}\n\n.hs-field {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-field__label {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-secondary);\n}\n\n.hs-field__hint {\n  font-weight: 400;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-form__switch {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-conflict__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-conflict__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-conflict__actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-list {\n  display: flex;\n  flex-direction: column;\n  max-height: 360px;\n  overflow-y: auto;\n}\n\n.hs-import-row {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-import-row:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-import-row__head {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-row__name {\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-import-row__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-chart {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-chart__legend {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.hs-chart__legend-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n\n.hs-chart__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n}\n\n.hs-chart__plot {\n  display: flex;\n  align-items: flex-end;\n  gap: 6px;\n  height: 176px;\n}\n\n.hs-chart__bar {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  justify-content: flex-end;\n  min-width: 0;\n  height: 100%;\n  padding: 2px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: inherit;\n  cursor: default;\n}\n\n.hs-chart__bar--pick {\n  cursor: pointer;\n}\n\n.hs-chart__bar--active {\n  background: var(--ui-control-active-background);\n}\n\n.hs-chart__value {\n  height: 12px;\n  font-size: 0.65625rem;\n}\n\n.hs-chart__stack {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  width: 100%;\n}\n\n.hs-chart__paid {\n  background: var(--ui-green);\n}\n\n.hs-chart__planned {\n  background: var(--ui-accent);\n}\n\n.hs-chart__planned--muted {\n  opacity: 0.6;\n}\n\n.hs-chart__label {\n  font-size: 0.65625rem;\n}\n\n.hs-chart__label--current {\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-chart-empty {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 160px;\n}\n\n.hs-donut {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n\n.hs-donut__legend {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 200px;\n}\n\n.hs-donut__item {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hs-donut__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 999px;\n}\n\n.hs-donut__label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-donut__share {\n  width: 40px;\n  text-align: end;\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-digest {\n  white-space: pre-line;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-tertiary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font-size: 0.75rem;\n  white-space: pre-wrap;\n  max-height: 240px;\n  overflow: auto;\n}\n\n.hs-paths {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding-top: 4px;\n}\n\n.hs-path-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-path-row__key {\n  flex-shrink: 0;\n  min-width: 140px;\n  color: var(--ui-text-secondary);\n}\n\n.hs-path-row__value {\n  min-width: 0;\n  word-break: break-all;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    gap: 4px;\n  }\n\n  .hs-header__count {\n    display: none;\n  }\n\n  .hs-header__actions {\n    gap: 4px;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 6px;\n  height: auto;\n  margin-bottom: 14px;\n}\n";
+var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 16px 20px;\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: end;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__days {\n  flex-shrink: 0;\n  width: 96px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__base {\n  flex-shrink: 0;\n  width: 90px;\n  text-align: end;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-inline-start: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n\n  .hs-row__days,\n  .hs-row__base {\n    display: none;\n  }\n\n  .hs-list .hs-row {\n    flex-wrap: wrap;\n  }\n\n  .hs-col--money {\n    width: 72px;\n  }\n\n  .hs-col--count {\n    width: 32px;\n  }\n}\n\n@container (max-width: 820px) {\n  .hs-header__meta,\n  .hs-btn-label {\n    display: none;\n  }\n}\n\n.hs-header {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  flex-wrap: nowrap;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-header__icon {\n  flex-shrink: 0;\n  width: 20px;\n  height: 20px;\n  border-radius: var(--radius-sm);\n  object-fit: contain;\n}\n\n.hs-header__title {\n  flex-shrink: 1;\n  min-width: 0;\n  margin: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  flex-wrap: nowrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 4px;\n  flex-shrink: 0;\n}\n\n.hs-tabs-list {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  height: auto;\n}\n\n.hs-tabs-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: end;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  display: flex;\n  flex-direction: column;\n  font-size: 0.8125rem;\n}\n\n.hs-table__head,\n.hs-table__row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px;\n  text-align: start;\n}\n\n.hs-table__head {\n  color: var(--ui-text-tertiary);\n  font-size: 0.75rem;\n  font-weight: 500;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-table__row {\n  width: 100%;\n  border: none;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  cursor: pointer;\n}\n\n.hs-table__row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hs-table__row:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-table__cell {\n  min-width: 0;\n}\n\n.hs-table__cell--current {\n  color: var(--ui-text-primary);\n  font-weight: 600;\n}\n\n.hs-col--grow {\n  flex: 1;\n}\n\n.hs-col--count {\n  width: 44px;\n  text-align: end;\n}\n\n.hs-col--money {\n  width: 96px;\n  text-align: end;\n}\n\n.hs-tone-success {\n  color: var(--ui-green);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.hs-toolbar__label {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-toolbar__right {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-toolbar__meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px;\n  margin-inline-start: auto;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar {\n  display: flex;\n  flex-direction: column;\n  gap: 0;\n  min-width: 0;\n}\n\n.hs-calendar__weekdays {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  padding-bottom: 6px;\n}\n\n.hs-calendar__weekday {\n  text-align: center;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__grid {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n  background: var(--ui-stroke-tertiary);\n  overflow: hidden;\n  border-radius: var(--radius-sm);\n}\n\n.hs-calendar__cell {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n  min-height: 92px;\n  padding: 6px;\n  background: var(--ui-surface-background);\n}\n\n.hs-calendar__cell--blank {\n  background: var(--ui-bg-secondary);\n}\n\n.hs-calendar__cell.is-selected {\n  background: color-mix(in srgb, var(--ui-accent) 9%, var(--ui-surface-background));\n}\n\n.hs-calendar__cell.is-today .hs-calendar__day {\n  color: var(--ui-accent);\n  font-weight: 700;\n}\n\n.hs-calendar__day {\n  align-self: flex-start;\n  padding: 2px 4px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 0.75rem;\n  font-weight: 500;\n  line-height: 1;\n  cursor: pointer;\n}\n\n.hs-calendar__day:hover {\n  background: var(--chrome-action-hover);\n  color: var(--ui-text-primary);\n}\n\n.hs-calendar__events {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.hs-calendar__event {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 1px;\n  width: 100%;\n  min-width: 0;\n  padding: 3px 5px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 0.6875rem;\n  line-height: 1.2;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hs-calendar__event:hover {\n  background: var(--ui-control-active-background);\n}\n\n.hs-calendar__event--paid {\n  background: color-mix(in srgb, var(--ui-green) 14%, var(--ui-bg-tertiary));\n}\n\n.hs-calendar__day:focus-visible,\n.hs-calendar__event:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-check {\n  flex-shrink: 0;\n  width: 14px;\n  height: 14px;\n  margin: 0;\n  accent-color: var(--ui-accent);\n}\n\n.hs-calendar__event--passed:not(.hs-calendar__event--paid) {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__event-name {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-weight: 500;\n}\n\n.hs-calendar__event-amount {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--ui-text-secondary);\n  font-size: 0.6875rem;\n}\n\n.hs-calendar__event-amount--compact {\n  display: none;\n}\n\n.hs-calendar__event--paid .hs-calendar__event-amount {\n  color: var(--ui-green);\n}\n\n.hs-calendar__detail {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 14px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-calendar__detail-title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n@container (max-width: 620px) {\n  .hs-calendar__weekday {\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__cell {\n    min-height: 58px;\n    padding: 2px;\n    gap: 2px;\n  }\n\n  .hs-calendar__day {\n    padding: 1px 2px;\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__event {\n    padding: 2px;\n  }\n\n  .hs-calendar__event-name {\n    display: none;\n  }\n\n  .hs-calendar__event-amount {\n    overflow: visible;\n    text-overflow: clip;\n    white-space: normal;\n    overflow-wrap: normal;\n    font-size: 0.65625rem;\n    line-height: 1.1;\n  }\n\n  .hs-calendar__event-amount--full {\n    display: none;\n  }\n\n  .hs-calendar__event-amount--compact {\n    display: inline;\n  }\n}\n\n.hs-search {\n  width: 13rem;\n  max-width: 100%;\n}\n\n.hs-row--muted .hs-subrow__name {\n  color: var(--ui-text-secondary);\n}\n\n.hs-subrow__main {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-subrow__title {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-subrow__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-subrow__meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  gap: 4px;\n}\n\n.hs-tone-warn {\n  color: var(--ui-orange);\n}\n\n.hs-step {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-step__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n}\n\n.hs-danger-section {\n  padding-top: 16px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 4px 0;\n}\n\n.hs-form__group {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form__group:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-form__row {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 12px;\n}\n\n.hs-field {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-field__label {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-secondary);\n}\n\n.hs-field__hint {\n  font-weight: 400;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-form__switch {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-conflict__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-conflict__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-conflict__actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-list {\n  display: flex;\n  flex-direction: column;\n  max-height: 360px;\n  overflow-y: auto;\n}\n\n.hs-import-row {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-import-row:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-import-row__head {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-row__name {\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-import-row__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-chart {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-chart__legend {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.hs-chart__legend-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n\n.hs-chart__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n}\n\n.hs-chart__plot {\n  display: flex;\n  align-items: flex-end;\n  gap: 6px;\n  height: 176px;\n}\n\n.hs-chart__bar {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  justify-content: flex-end;\n  min-width: 0;\n  height: 100%;\n  padding: 2px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: inherit;\n  cursor: default;\n}\n\n.hs-chart__bar--pick {\n  cursor: pointer;\n}\n\n.hs-chart__bar--active {\n  background: var(--ui-control-active-background);\n}\n\n.hs-chart__value {\n  height: 12px;\n  font-size: 0.65625rem;\n}\n\n.hs-chart__stack {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  width: 100%;\n}\n\n.hs-chart__paid {\n  background: var(--ui-green);\n}\n\n.hs-chart__planned {\n  background: var(--ui-accent);\n}\n\n.hs-chart__planned--muted {\n  opacity: 0.6;\n}\n\n.hs-chart__label {\n  font-size: 0.65625rem;\n}\n\n.hs-chart__label--current {\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-chart-empty {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 160px;\n}\n\n.hs-donut {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n\n.hs-donut__legend {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 200px;\n}\n\n.hs-donut__item {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hs-donut__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 999px;\n}\n\n.hs-donut__label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-donut__share {\n  width: 40px;\n  text-align: end;\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-digest {\n  white-space: pre-line;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-tertiary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font-size: 0.75rem;\n  white-space: pre-wrap;\n  max-height: 240px;\n  overflow: auto;\n}\n\n.hs-paths {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding-top: 4px;\n}\n\n.hs-path-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-path-row__key {\n  flex-shrink: 0;\n  min-width: 140px;\n  color: var(--ui-text-secondary);\n}\n\n.hs-path-row__value {\n  min-width: 0;\n  word-break: break-all;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    gap: 4px;\n  }\n\n  .hs-header__count {\n    display: none;\n  }\n\n  .hs-header__actions {\n    gap: 4px;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 6px;\n  height: auto;\n  margin-bottom: 14px;\n}\n";
 
 // desktop/src/index.js
 function ComposerButton({ label }) {
@@ -12038,31 +13054,31 @@ function ComposerButton({ label }) {
     staleTime: 6e4
   });
   if (config.data?.general?.chatButton === false) return null;
-  return jsx33(Tip6, {
+  return jsx34(Tip6, {
     label,
-    children: jsx33(Button20, {
+    children: jsx34(Button21, {
       "aria-label": label,
-      onClick: () => host11.navigate(PAGE_PATH),
+      onClick: () => host12.navigate(PAGE_PATH),
       size: "icon-sm",
       variant: "ghost",
-      children: jsx33(icons8.CreditCard, { size: 14 })
+      children: jsx34(icons8.CreditCard, { size: 14 })
     })
   });
 }
 function SubscriptionsChip(props) {
   const t = usePluginI18n3(ID);
-  const { locale } = useI18n3();
+  const { locale } = useI18n4();
   const attrs = parseChipAttrs(props?.attrs || {});
   const text = chipText(attrs, t);
-  return jsx33(Tip6, {
+  return jsx34(Tip6, {
     label: t("openPageTip"),
-    children: jsx33(Button20, {
+    children: jsx34(Button21, {
       "aria-label": text,
       dir: isRtlLocale(locale) ? "rtl" : "ltr",
       onClick: () => {
         if (attrs.filter) $filter.set(attrs.filter);
         $tab.set(attrs.view || (attrs.filter ? "all" : "overview"));
-        host11.navigate(PAGE_PATH);
+        host12.navigate(PAGE_PATH);
       },
       size: "xs",
       variant: "secondary",
@@ -12080,14 +13096,14 @@ function contributions(ctx) {
   const pick = translate(ctx);
   const open = (view) => () => {
     if (view && TAB_IDS.includes(view)) $tab.set(view);
-    host11.navigate(PAGE_PATH);
+    host12.navigate(PAGE_PATH);
   };
   return [
     {
       id: "page",
       area: ROUTES_AREA,
       data: { path: PAGE_PATH },
-      render: () => jsx33(App, { ctx })
+      render: () => jsx34(App, { ctx })
     },
     {
       id: "nav",
@@ -12166,23 +13182,23 @@ function contributions(ctx) {
         id: "hermes-subscriptions.settings",
         label: pick("palette.settings", "Subscriptions: settings"),
         keywords: ["subscriptions", "settings", "google", "calendar"],
-        run: () => host11.navigate("/settings?tab=plugins&plugin=hermes-subscriptions")
+        run: () => host12.navigate("/settings?tab=plugins&plugin=hermes-subscriptions")
       }
     },
     {
       id: "composer",
       area: COMPOSER_AREAS.actions,
-      render: () => jsx33(ComposerButton, { label: pick("composer.subscriptions", "Subscriptions") })
+      render: () => jsx34(ComposerButton, { label: pick("composer.subscriptions", "Subscriptions") })
     },
     {
       id: "directive",
       area: TRANSCRIPT_DIRECTIVE_AREA,
-      data: { name: "subscriptions", render: (props) => jsx33(SubscriptionsChip, props) }
+      data: { name: "subscriptions", render: (props) => jsx34(SubscriptionsChip, props) }
     },
     {
       id: "directive-subs",
       area: TRANSCRIPT_DIRECTIVE_AREA,
-      data: { name: "subs", render: (props) => jsx33(SubscriptionsChip, props) }
+      data: { name: "subs", render: (props) => jsx34(SubscriptionsChip, props) }
     }
   ];
 }

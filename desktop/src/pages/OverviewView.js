@@ -4,13 +4,28 @@ import { Donut } from '../components/charts/Donut.js'
 import { MonthBars } from '../components/charts/MonthBars.js'
 import { FreezeButton } from '../components/rows/FreezeButton.js'
 import { Line, Metric, Progress, Section } from '../components/ui.js'
-import { currencyLine, daysLabel, formatMoney, formatNumber } from '../format.js'
+import { currencyLine, daysLabel, formatDate, formatMoney, formatNumber } from '../format.js'
 
 export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
   const month = data.month
   const yearly = data.yearly
   const insights = data.insights || {}
   const base = data.base_currency
+  const budgets = data.budgets || {}
+  const budgetRows = [
+    budgets.monthly?.enabled
+      ? { key: 'monthly', label: t('settings_monthlyBudget'), row: budgets.monthly }
+      : null,
+    budgets.yearly?.enabled
+      ? { key: 'yearly', label: t('settings_yearlyBudget'), row: budgets.yearly }
+      : null,
+    ...(budgets.categories || []).map((row) => ({
+      key: `category-${row.category}`,
+      label: row.category || t('other'),
+      row,
+    })),
+  ].filter(Boolean)
+  const priceChanges = insights.price_changes || []
   const slices = (data.categories || [])
     .filter((category) => category.total && category.total.value > 0)
     .map((category) => ({
@@ -68,6 +83,51 @@ export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFroze
             : null,
         ].filter(Boolean),
       }),
+      budgetRows.length
+        ? jsx(Section, {
+            title: t('settings_budgets'),
+            children: jsxs('div', {
+              className: 'hs-list',
+              children: budgetRows.map(({ key, label, row }) =>
+                jsxs(
+                  'div',
+                  {
+                    className: 'hs-stack hs-stack--sm',
+                    children: [
+                      jsxs('div', {
+                        className: 'hs-row',
+                        children: [
+                          jsx('span', { className: 'hs-row__name', children: label }),
+                          jsx('span', {
+                            className: 'hs-row__meta hs-num',
+                            children: `${formatMoney(row.spent, base, locale)} / ${formatMoney(row.limit, base, locale)}`,
+                          }),
+                        ],
+                      }),
+                      jsx(Progress, {
+                        labels: { paid: t('paid'), planned: t('planned') },
+                        locale,
+                        paid: row.spent || 0,
+                        total: row.limit || 1,
+                      }),
+                      jsx('span', {
+                        className: `hs-note${row.exceeded ? ' hs-error' : ''}`,
+                        children: row.exceeded
+                          ? t('budgetExceeded', {
+                              amount: formatMoney(Math.abs((row.spent || 0) - row.limit), base, locale),
+                            })
+                          : t('budgetRemaining', {
+                              amount: formatMoney(row.remaining ?? row.limit, base, locale),
+                            }),
+                      }),
+                    ],
+                  },
+                  key
+                )
+              ),
+            }),
+          })
+        : null,
       jsxs('div', {
         className: 'hs-columns',
         children: [
@@ -249,6 +309,35 @@ export function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFroze
             : null,
         ].filter(Boolean),
       }),
+      priceChanges.length
+        ? jsx(Section, {
+            hint: t('priceChangesHint'),
+            title: t('priceChangesTitle'),
+            children: jsx('div', {
+              className: 'hs-list',
+              children: priceChanges.slice(0, 8).map((item) =>
+                jsxs(
+                  'div',
+                  {
+                    className: 'hs-row',
+                    children: [
+                      jsx('span', { className: 'hs-row__name', children: item.name }),
+                      jsx('span', {
+                        className: 'hs-row__meta',
+                        children: `${formatMoney(item.previous_amount, item.previous_currency, locale)} → ${formatMoney(item.amount, item.currency, locale)}`,
+                      }),
+                      jsx('span', {
+                        className: 'hs-row__meta',
+                        children: item.changed_at ? formatDate(item.changed_at, locale) : '—',
+                      }),
+                    ],
+                  },
+                  `${item.id}-${item.changed_at}`
+                )
+              ),
+            }),
+          })
+        : null,
     ].filter(Boolean),
   })
 }

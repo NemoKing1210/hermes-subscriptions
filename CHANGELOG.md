@@ -33,6 +33,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - RTL direction support for Arabic in the page, settings shell and directive chip with logical CSS
   properties.
 - CI Python coverage gate (80% minimum) and `pytest-cov` dev dependency.
+- Budgets: config schema version 3 with monthly/yearly/category limits, a Settings **Budgets**
+  section, progress bars and over-budget warnings in Overview, plus a 12-month forecast metric.
+- CSV import and `.ics` export (RRULEs, VALARMs, line folding), plus backup listing, restore,
+  delete and 5-copy rotation in **Settings → Data**.
+- Soft-delete trash with restore and permanent delete in **Settings → Data**.
+- Background auto-sync worker honouring the Google `autoSync` policy when the page is closed.
+- Notification scheduling (daily/weekly + weekday), charge-day reminder toggle and generic Hermes
+  gateway channel targets in the Notifications section.
+- Bulk selection actions in **All subscriptions** (paid/unpaid, freeze/unfreeze, set category,
+  delete with confirmation).
+- Per-subscription price history recorded on amount/currency changes and shown as price-change
+  insights in Overview.
+- File locks extended to Google credentials, provider settings and sync state.
+- JavaScript coverage gate with `c8` (85% lines/statements), an accessibility test suite, RTL/Arabic
+  layout polish and focus-visible styles for custom controls.
 
 ### Fixed
 

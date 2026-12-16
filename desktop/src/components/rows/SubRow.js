@@ -5,12 +5,32 @@ import { scheduleKey } from '../../lib/labels.js'
 import { FreezeButton } from './FreezeButton.js'
 import { PaidButton } from './PaidButton.js'
 
-export function SubRow({ entry, busy, t, locale, onTogglePaid, onToggleFrozen, onEdit, onRemove }) {
+export function SubRow({
+  entry,
+  busy,
+  t,
+  locale,
+  onTogglePaid,
+  onToggleFrozen,
+  onEdit,
+  onRemove,
+  selected,
+  onSelect,
+}) {
   const schedule = scheduleKey(entry)
   const next = entry.next_charge ? formatDate(entry.next_charge, locale) : t('noNextCharge')
   return jsxs('div', {
     className: `hs-row hs-row--top${entry.frozen ? ' hs-row--muted' : ''}`,
     children: [
+      onSelect
+        ? jsx('input', {
+            'aria-label': t('selectRow', { name: entry.name }),
+            checked: !!selected,
+            className: 'hs-check',
+            onChange: () => onSelect(entry.id, !selected),
+            type: 'checkbox',
+          })
+        : null,
       jsxs('div', {
         className: 'hs-subrow__main',
         children: [

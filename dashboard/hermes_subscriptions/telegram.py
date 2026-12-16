@@ -173,9 +173,11 @@ class HermesTelegramBridge:
         jobs = api.list_jobs()
         return [job for job in jobs or [] if isinstance(job, dict) and job.get("name") == JOB_NAME]
 
-    def sync_job(self, time_value: str, target: str) -> dict:
+    def sync_job(self, time_value: str, target: str, schedule: str = "daily", weekday: int = 0) -> dict:
         api = self._cron()
-        expression = notifications.schedule_expression(time_value)
+        expression = notifications.schedule_expression(
+            time_value, None if schedule == "daily" else int(weekday)
+        )
         self.ensure_script()
         matches = self._matching_jobs(api)
         try:
@@ -238,30 +240,36 @@ class HermesTelegramBridge:
         except (OSError, ValueError):
             return []
         platforms = data.get("platforms") if isinstance(data, dict) else None
-        entries = platforms.get("telegram") if isinstance(platforms, dict) else None
+        if not isinstance(platforms, dict):
+            return []
         result: list[dict] = []
         seen: set[str] = set()
-        for item in entries or []:
-            if not isinstance(item, dict):
+        for platform, entries in platforms.items():
+            if not isinstance(platform, str) or not platform.strip():
                 continue
-            raw_id = item.get("id")
-            if raw_id is None or str(raw_id).strip() == "":
-                continue
-            chat_id = str(raw_id).strip()
-            thread_id = item.get("thread_id")
-            target = f"telegram:{chat_id}"
-            if thread_id is not None and str(thread_id).strip() != "":
-                target = f"{target}:{str(thread_id).strip()}"
-            if target in seen:
-                continue
-            seen.add(target)
-            result.append(
-                {
-                    "id": target,
-                    "name": str(item.get("name") or chat_id),
-                    "type": str(item.get("type") or "dm"),
-                }
-            )
+            platform = platform.strip().lower()
+            for item in entries or []:
+                if not isinstance(item, dict):
+                    continue
+                raw_id = item.get("id")
+                if raw_id is None or str(raw_id).strip() == "":
+                    continue
+                chat_id = str(raw_id).strip()
+                thread_id = item.get("thread_id")
+                target = f"{platform}:{chat_id}"
+                if thread_id is not None and str(thread_id).strip() != "":
+                    target = f"{target}:{str(thread_id).strip()}"
+                if target in seen:
+                    continue
+                seen.add(target)
+                result.append(
+                    {
+                        "id": target,
+                        "name": str(item.get("name") or chat_id),
+                        "type": str(item.get("type") or "dm"),
+                        "platform": platform,
+                    }
+                )
         return result
 
     def gateway(self) -> dict:

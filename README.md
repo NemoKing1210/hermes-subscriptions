@@ -25,28 +25,31 @@ gateway.
 
 ## Features
 
-- **Overview** — month and year totals, paid ahead vs planned, spending structure donut, 12-month
-  forward timeline plus 12-month past history, top subscriptions, insights and frozen totals.
+- **Overview** — month and year totals, paid ahead vs planned, monthly/yearly/category budgets with
+  progress, spending structure donut, 12-month forward timeline plus 12-month past history and
+  projection, top subscriptions, price-change history, insights and frozen totals.
 - **Month / Upcoming / Year / All** — 12 month chips, 14/30/60/90/180/365 day horizons, year table
-  with paid/planned split, past-months table, search, filters and sorting.
+  and past-months chart, search, filters, sorting and bulk actions (paid, freeze, category, delete).
 - **Subscription editor** — flexible periods (monthly, quarterly, yearly, weekly, once), ISO
   currencies, reminders, categories, notes and freezing.
 - **Local-first storage** — versioned JSON in Hermes `plugin-data`, atomic writes with cross-process
-  locking, stable `id` plus `revision`/`updated_at` change tracking, rotating corrupt-file backups.
+  locking, stable `id` plus `revision`/`updated_at` change tracking, rotating corrupt-file backup
+  copies, soft-delete trash and restoreable replace-import backups.
 - **Google Calendar integration (optional)** — self-contained OAuth with loopback + PKCE, create or
   select a calendar, import existing marked events, push and pull changes, and resolve
   conflicts field by field.
 - **Three-way merge** — base snapshots, automatic non-conflicting merges, explicit conflict queue
   with `Hermes wins` / `Calendar wins` / ask policy.
-- **Telegram reminders (optional)** — daily digest of upcoming charges delivered to your Telegram
-  home channel or a chosen chat through the Hermes gateway, scheduled as a no-agent Hermes cron job,
-  with a live preview of today's digest in Settings.
+- **Gateway reminders (optional)** — daily or weekly digest of upcoming charges delivered to any
+  Hermes gateway channel target, scheduled as a no-agent Hermes cron job, with a live preview of
+  today's digest, charge-day reminder toggle and background auto-sync worker.
 - **Chat** — `/subscriptions` summary, `help`, `list`, `add`, `edit`, `delete`, `paid`/`unpaid`
   (single or `all` for a month), `freeze`/`unfreeze`, `status`, `upcoming [days]`,
   `month [YYYY-MM]`, `sync`, `lang <code>` and search — plus eight Hermes agent tools so
   natural-language requests work in any Hermes chat, including the Telegram gateway bot.
 - **14 languages** — English, Russian, Ukrainian, Spanish, Portuguese (Brazil), German, French,
-  Italian, Turkish, Chinese (Simplified and Traditional), Japanese, Korean and Arabic.
+  Italian, Turkish, Chinese (Simplified and Traditional), Japanese, Korean and Arabic, including
+  right-to-left layout for Arabic.
 - **Private by design** — no telemetry, no analytics, no third-party servers of ours.
 
 ## Screenshots
@@ -89,9 +92,10 @@ automatically.
 | Section | What it controls |
 | --- | --- |
 | **General** | Base currency, converted totals, default tab, upcoming horizon, default reminder days, composer button |
-| **Notifications** | Telegram reminders: enable toggle, daily send time, delivery chat, today's digest preview, status, test message |
+| **Budgets** | Monthly and yearly limits plus per-category monthly budgets in the base currency |
+| **Notifications** | Gateway reminders: enable toggle, send time, daily/weekly schedule and weekday, delivery channel target, charge-day toggle, digest preview, status, test message |
 | **Calendars** | Google Calendar connection, OAuth client/token, calendar selection/creation, import, conflict and sync policy, sync now, disconnect |
-| **Data** | JSON/CSV export, JSON import (merge or replace with preview and backup), exchange-rate cache, paths, diagnostics |
+| **Data** | JSON/CSV/ICS export, JSON/CSV import (merge or replace with preview and backup), backup restore/delete, recently-deleted trash restore, exchange-rate cache, paths, diagnostics |
 | **About** | Version, repository, license, outbound hosts, data folder, diagnostics |
 
 ## Telegram notifications
@@ -101,9 +105,12 @@ Telegram API directly. Open **Settings → Plugins → Subscriptions → Notific
 time and delivery chat (default: the configured Telegram home channel), and enable reminders.
 The plugin installs a small script shim in `~/.hermes/scripts/` and registers a daily Hermes cron
 job in no-agent mode; its stdout is delivered verbatim by the gateway (no LLM tokens are spent).
-The digest includes each subscription's reminder days plus the charge day, and skips paid and frozen
-subscriptions. Settings shows a live preview of today's digest before you enable the job. Use
-**Send test message** to check delivery. The Hermes gateway must be running for cron jobs to fire.
+The digest includes each subscription's reminder days plus (optionally) the charge day, and skips
+paid and frozen subscriptions. Reminders can run daily or weekly on a chosen weekday, and any channel
+target from the Hermes gateway directory (Telegram, Discord, Slack, …) can be selected. Settings shows
+a live preview of today's digest before you enable the job. Use **Send test message** to check
+delivery. The Hermes gateway must be running for cron jobs to fire. A background worker also honours
+the Google Calendar auto-sync policy even when the Subscriptions page is not open.
 
 ## Calendar integration
 
@@ -136,7 +143,7 @@ The plugin talks only to these hosts, and only when needed:
 | `oauth2.googleapis.com` | token exchange, refresh and revoke |
 | `www.googleapis.com` | Google Calendar API events and calendars |
 
-Subscriptions, settings, tokens and sync state stay in
+Subscriptions, settings, tokens, price history, trash and sync state stay in
 `~/.hermes/plugin-data/hermes-subscriptions/` (or the active profile's data directory). Google
 credentials are stored in `integrations/google/credentials.json` with owner-only permissions where
 supported and are never returned by APIs, logs or diagnostics. Telegram reminders reuse the

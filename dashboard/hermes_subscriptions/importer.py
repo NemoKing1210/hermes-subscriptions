@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
+import re
 from datetime import date
 
 from .errors import PluginError, error
@@ -10,10 +13,88 @@ from .models import build_subscription
 
 MAX_IMPORT_ENTRIES = 5000
 MAX_IMPORT_CHARS = 5_000_000
+_FORMULA_CHARS = "=+-@\t\r"
 
 
-def parse_import_payload(raw) -> list:
-    """Accept an exported JSON document, a bare list, or the raw JSON text."""
+def _unprotect_cell(value: str) -> str:
+    if len(value) > 1 and value[0] == "'" and value[1] in _FORMULA_CHARS:
+        return value[1:]
+    return value
+
+
+def _parse_csv(raw_text: str, today: date) -> list[dict]:
+    reader = csv.DictReader(io.StringIO(raw_text))
+    if not reader.fieldnames:
+        raise error("bad_request", status=400, field="data")
+    headers = [str(name or "").strip().lower() for name in reader.fieldnames]
+    if "name" not in headers:
+        raise error("bad_request", status=400, field="data")
+    items: list[dict] = []
+    for row in reader:
+        values = {
+            str(key or "").strip().lower(): (value if isinstance(value, str) else "")
+            for key, value in row.items()
+            if key is not None
+        }
+        if not any(value.strip() for value in values.values()):
+            continue
+        if len(items) >= MAX_IMPORT_ENTRIES:
+            raise error("bad_request", status=400, field="data")
+        item: dict = {"name": _unprotect_cell(values.get("name", "").strip())}
+        for key in ("id", "currency", "note", "category"):
+            text = _unprotect_cell(values.get(key, "").strip())
+            if text:
+                item[key] = text
+        period = values.get("period", "").strip().lower()
+        item["period"] = period or "monthly"
+        amount_text = values.get("amount", "").strip()
+        if "," in amount_text and "." not in amount_text:
+            amount_text = amount_text.replace(",", ".")
+        if amount_text:
+            item["amount"] = amount_text
+        for key in ("day", "month", "weekday"):
+            text = values.get(key, "").strip()
+            if text:
+                item[key] = text
+        date_text = values.get("date", "").strip()
+        if date_text:
+            item["date"] = date_text
+        remind_text = values.get("remind_days", "").strip()
+        if remind_text:
+            item["remind_days"] = [part for part in re.split(r"[;,\s]+", remind_text) if part]
+        paid_text = values.get("paid_months", "").strip()
+        if paid_text:
+            item["paid_months"] = [part for part in re.split(r"[;,\s]+", paid_text) if part]
+        frozen_text = values.get("frozen", "").strip().lower()
+        if frozen_text:
+            item["frozen"] = frozen_text in ("true", "1", "yes", "y", "да")
+        if item["period"] in ("monthly", "quarterly", "yearly"):
+            if "day" not in item:
+                item["day"] = today.day
+            if item["period"] in ("yearly", "quarterly") and "month" not in item:
+                item["month"] = today.month
+        elif item["period"] == "weekly" and "weekday" not in item:
+            item["weekday"] = 0
+        items.append(item)
+    return items
+
+
+def parse_import_payload(raw, *, format: str = "auto", today: date | None = None) -> list:
+    """Accept an exported JSON/CSV document, a bare list, or raw file text."""
+    if format not in ("auto", "json", "csv"):
+        raise error("bad_request", status=400, field="format")
+    today = today or date.today()
+    if format == "csv":
+        if not isinstance(raw, str) or len(raw) > MAX_IMPORT_CHARS:
+            raise error("bad_request", status=400, field="data")
+        return _parse_csv(raw, today)
+    if format == "auto" and isinstance(raw, str):
+        if len(raw) > MAX_IMPORT_CHARS:
+            raise error("bad_request", status=400, field="data")
+        stripped = raw.lstrip()
+        if not stripped.startswith(("{", "[")) and ("," in raw or "\n" in raw):
+            return _parse_csv(raw, today)
+        format = "json"
     if isinstance(raw, str):
         if len(raw) > MAX_IMPORT_CHARS:
             raise error("bad_request", status=400, field="data")

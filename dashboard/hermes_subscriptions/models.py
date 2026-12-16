@@ -21,6 +21,28 @@ from .money import normalize_currency
 
 MONTH_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_MAX_PRICE_HISTORY = 50
+
+
+def _clean_price_history(value) -> list[dict]:
+    if not isinstance(value, list):
+        return []
+    result: list[dict] = []
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        at = item.get("at")
+        amount = _tolerant_amount(item.get("amount"))
+        if not isinstance(at, str) or not at.strip() or amount is None:
+            continue
+        result.append(
+            {
+                "at": at.strip()[:40],
+                "amount": amount,
+                "currency": normalize_currency(item.get("currency"), default="USD"),
+            }
+        )
+    return result[-_MAX_PRICE_HISTORY:]
 
 
 def new_id() -> str:
@@ -287,6 +309,28 @@ def build_subscription(
 
     entry["currency"] = currency
     entry["period"] = period
+    if base is None:
+        history = _clean_price_history(payload.get("price_history"))
+        if not history and amount is not None:
+            history = [{"at": now, "amount": amount, "currency": currency}]
+    else:
+        history = _clean_price_history(base.get("price_history"))
+        previous_amount = base.get("amount")
+        previous_currency = base.get("currency")
+        if (previous_amount, previous_currency) != (amount, currency):
+            if not history and previous_amount is not None:
+                history.append(
+                    {
+                        "at": base.get("created_at") or now,
+                        "amount": previous_amount,
+                        "currency": previous_currency,
+                    }
+                )
+            if amount is not None:
+                history.append({"at": now, "amount": amount, "currency": currency})
+            history = history[-_MAX_PRICE_HISTORY:]
+    if history:
+        entry["price_history"] = history
     entry.update(_apply_schedule(payload, base, period, today))
 
     if "remind_days" in payload:
@@ -391,6 +435,9 @@ def normalize_stored_subscription(
     paid = _paid_months(raw.get("paid_months"))
     if paid:
         entry["paid_months"] = paid
+    history = _clean_price_history(raw.get("price_history"))
+    if history:
+        entry["price_history"] = history
     created = (
         raw.get("created_at") if isinstance(raw.get("created_at"), str) and raw.get("created_at") else now
     )

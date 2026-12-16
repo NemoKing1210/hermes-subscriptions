@@ -19,7 +19,7 @@ from ..models import (
     snapshot_of,
     utc_now,
 )
-from ..storage import JsonStore
+from ..storage import JsonStore, file_lock
 from ..store import SubscriptionStore
 from .base import EventRecord
 
@@ -802,18 +802,20 @@ class SyncStateStore:
         self.store = JsonStore(self.path)
 
     def load(self) -> dict:
-        raw = self.store.read(None)
-        if raw is None:
-            if self.store.last_error:
+        with file_lock(self.path):
+            raw = self.store.read(None)
+            if raw is None:
+                if self.store.last_error:
+                    self.store.quarantine()
+                return default_state()
+            if not isinstance(raw, dict):
                 self.store.quarantine()
-            return default_state()
-        if not isinstance(raw, dict):
-            self.store.quarantine()
-            return default_state()
-        return _normalize_state(raw)
+                return default_state()
+            return _normalize_state(raw)
 
     def save(self, state: dict) -> None:
-        self.store.write(_normalize_state(state))
+        with file_lock(self.path):
+            self.store.write(_normalize_state(state))
 
 
 def _apply_conflict_upserts(existing: list[dict], resolved_ids: list, upserts: list[dict]) -> list[dict]:
