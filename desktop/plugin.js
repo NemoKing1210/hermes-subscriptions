@@ -9016,7 +9016,7 @@ function SyncDialog({ t }) {
               children: `${t("syncPhase")}: ${data.phase || "idle"} · ${processed}/${total}`
             }),
             total ? jsx5(Progress, { paid: processed, total }) : null,
-            jsxs4("div", {
+            jsx5("div", {
               className: "hs-note hs-num",
               children: [
                 `${t("syncCreated")}: ${data.created || 0}`,
