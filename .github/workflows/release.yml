@@ -32,9 +32,10 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
-          python -m pytest -q
+          python -m pytest -q --cov=hermes_subscriptions --cov-report=term-missing --cov-fail-under=80
           npm run build:check
           npm test
+          npm run test:coverage
           npm run lint
           npm run format:check
           npm run i18n:check
@@ -46,6 +47,7 @@ jobs:
           rsync -a \
             --exclude='.git' \
             --exclude='node_modules' \
+            --exclude='dist' \
             --exclude='tests' \
             --exclude='scripts' \
             --exclude='docs' \
@@ -55,6 +57,10 @@ jobs:
             --exclude='__pycache__' \
             --exclude='plugin-data' \
             --exclude='*.egg-info' \
+            --exclude='.coverage' \
+            --exclude='.superpowers' \
+            --exclude='.preview-data' \
+            --exclude='preview/.build' \
             ./ dist/hermes-subscriptions/
           rm -rf dist/hermes-subscriptions/docs/superpowers dist/hermes-subscriptions/.superpowers
           (cd dist && zip -r "hermes-subscriptions-v${VERSION}.zip" hermes-subscriptions)
