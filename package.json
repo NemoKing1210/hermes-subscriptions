@@ -19,7 +19,7 @@
     "test:coverage": "c8 --temp-directory node_modules/.cache/c8 --reporter=text --lines 85 --branches 65 --functions 70 --statements 85 node scripts/test-js.mjs"
   },
   "devDependencies": {
-    "@eslint/js": "^9.12.0",
+    "@eslint/js": "^10.0.1",
     "@nemoking/hermes-plugin-preview": "^0.6.1",
     "c8": "^12.0.0",
     "esbuild": "^0.25.0",
