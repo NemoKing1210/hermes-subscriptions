@@ -74,7 +74,7 @@ export function SyncDialog({ t }) {
               children: `${t('syncPhase')}: ${data.phase || 'idle'} · ${processed}/${total}`,
             }),
             total ? jsx(Progress, { paid: processed, total }) : null,
-            jsxs('div', {
+            jsx('div', {
               className: 'hs-note hs-num',
               children: [
                 `${t('syncCreated')}: ${data.created || 0}`,

@@ -151,7 +151,7 @@ function PreviewScreen({ view, section, target, services, ctx }) {
           children: jsx(SettingsPage, { ctx, section: section || 'general' }),
         })
       : jsx(App, { ctx })
-  return jsx(Fragment, { key: `${ID}-${generation}`, children: content })
+  return jsx(Fragment, { children: content }, `${ID}-${generation}`)
 }
 
 export default definePreview({
