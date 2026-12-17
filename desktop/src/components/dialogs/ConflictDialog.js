@@ -8,7 +8,6 @@ import {
   DialogHeader,
   DialogTitle,
   SegmentedControl,
-  Skeleton,
   queryClient,
   useQuery,
   useValue,
@@ -25,6 +24,7 @@ import {
   fieldConflictDraft,
 } from '../../lib/conflicts.js'
 import { errorText } from '../../lib/ui.js'
+import { ConflictDialogSkeleton } from '../skeletons.js'
 import { $conflictOpen } from '../../state.js'
 
 const DESTRUCTIVE = new Set(['delete_local', 'delete_remote'])
@@ -124,7 +124,7 @@ export function ConflictDialog({ t }) {
               })
             : null,
           conflicts.isPending
-            ? jsx(Skeleton, { style: { height: 96, width: '100%' } })
+            ? jsx(ConflictDialogSkeleton, { t })
             : conflicts.error
               ? null
               : items.length === 0

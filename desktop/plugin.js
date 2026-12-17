@@ -13,7 +13,7 @@ import {
   usePluginI18n as usePluginI18n3,
   useQuery as useQuery14
 } from "@hermes/plugin-sdk";
-import { jsx as jsx34 } from "react/jsx-runtime";
+import { jsx as jsx35 } from "react/jsx-runtime";
 
 // desktop/src/const.js
 var ID = "hermes-subscriptions";
@@ -7639,7 +7639,6 @@ import {
   DropdownMenuTrigger,
   ScrollArea,
   Separator,
-  Skeleton as Skeleton3,
   Tabs,
   TabsList,
   TabsTrigger,
@@ -7653,7 +7652,7 @@ import {
   useValue as useValue8
 } from "@hermes/plugin-sdk";
 import { useCallback, useEffect as useEffect6, useRef, useState as useState6 } from "react";
-import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
+import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
 
 // desktop/assets/plugin-icon.png
 var plugin_icon_default = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAV/ElEQVR42uWbebRV1X3HP7+9z53f4/FAJkEEhYiKRhxAAcUxsdomkfRZM8fVRNO5yWq7mtU01HRYq63JSpM0JmnaNEOTVJoaHGkSE55CVBCHgAYVZVDExwMeb7jzOfvXP84dzr333AfatCtr9bLe4px799ln/377N35/vw3/zz/yRp4ZYMD8MhKznvUO0P8VRq1hjfcGGfZ//TEDDNgTXetxBw0wYNezPqjfX83Kk8ueXYDSLzgTTiIKoKhE7wEIQK2KQ9RG5q3fKyoBYFBpea720fr3AWA7vw8CMDhnMEcSBHt+yCOHuq39dTOgPsG1LEoVzez3o7wXYZlgek3Lo9KyZGncS7hUtDFGGqM6F1IfFx0jk46NMtShqiMgTyB864A7+J3d7C4fjwlyPOLX2NVXG7WfMcg5iuLCVzlQBwKqGBFcg/7wPu5TH2Pa7jtkuMv4jrkUjNSv1YiIsVgEIdBgh6p+bJDNP5qMCbErXcMab5BBf7VZ+dEE3mcEISCoKoiE65EIvYiE+6ax9kfa5IPudkrbVxSRhcZvNUnSiBRIbUZVRXAgajGJcN3+Rwfdls/WaWp/pY3b+fu5P7jUXPJHKVKfDggCh3OCeCHxbdsrcVyUlv+lG1vaCZZJ9kY6VQ1pf15EEINiVFygqCZI/MpcmTv6kD780wEG7LM8q13fUheVy1j1a57x7g5wVVAbt+PHt67SstcS0WaN02ON41T7Uy0TTi484ZMqiDMYLxD/isFgy6Z2dejg/2pWT7VGnzHY2QGBE8ScCNGNBWhdKqRD2EUEEWlTiwgbFBTXkPi6QZ1UbY6jRgKBwXq+Bs+J2vMGGSxHtdFE9N4Cagy/nyA5x+F8QUI3F8Pt9mtp2aAm8UYMxoSaVg3KFP1x8v4IE7W/vD9KwR8l7x+jGIxTDSrhc8YiYk7IYalG3ivNddT+bEBQTYh3hqN6E6A1WjuUVS/m4kzKeLsM5hSHc00GSWQ3FK2JhNTsDkiNSU2dFzEoUAmK+JRJSZbp0+Yyc9ZCpvXPo6d3OslkFlAqlQLj44c5evQAw8N7OXrkVUqaxyNJ0mZr73GRzW06TG0xkJ3Gs7YvgYe1vgZbHtLNl9bocgBeTffNetYHScyFBjM/wDlp8T7hGzROEEXa7RAglIIJBMO8k89k6dLLWbRoBTNmLCCdzmKkuXNRCXMK5VKR4cP7ePGlbezc+RP2vbwDgLTtQUJf3yJhgtTCrzgj0lAg43ACnH8pl855mIcP1pngARziUPikkfMNBocGIXM6hV0AlXY7H15ZYyn5eRQ484zVrLzkRk477SLSqQS+D5VKhUI+31xcjXLVmlQB1nqcPGcJp85fwuqV7+KF3Y+x6aFv8MKeraQlizVJVIOGcdRYhey0yYoGVkw2UH8JcHCAAVnP+lACIqPmi0hs9BXv2aV5LzDhjzBv9tn8ylt/myVnrEKAYqnMWDmP5yVJpZJYk8Qp+D4EgQ8SEu3ZUBJCRpUpFqtYm+DMM1bxpsWXsG37Bh7Y+AWKxTEyXi+B89tij26rbvgbNRgCIzNwzU332gan4h7uHkQqIhbVgHJQ4IpVH+At13yEVCpDoVBE1ZFK58h6KcbHx9m3/0n279/BoeE9jI0OUy0XQSCV7qGvbyZz5ixm/vxzOXnOGWSzPZTKARP5PNZ6rLz4BhYuWMZ371zH/gM7yHlTcc5HMER9Rqc0aHs02UKz12bdtRuhcdbYiCVwPmqUm975KVYsv55CscrERJ5UKkMyZXjllRd4fPvd7Pr5Zo6OvIpPBRAMtrH4MMAO0KeUJGlmzzmdc899Cxec/zam9vVTKJQZGytw0vQF3PLhO/jOdz7Bzud+Qo/XH0qCCEYszgVtEkFUVTQu8mtjgJruDq9N48XguyrGs7zv3X/L0rMvYWysgIjQOyXH0SNDPHjPV3nyyY2U/AkSpEnaDCnJAYrTdocZ2gTnAl49uJt9B3fyyKPrueLym1lx0TtxzlEs5kkm07zvvX/HN//tT3lm14P0JKZTqk5QpUSaHoyxHSG5RP4LuuQddV12GmPc4hObACcB77npbzj7rJB4Yyy5XIYnn/oBn7/jg/x023pwQs7rJ2GTqDqcC8KdUhfea2jZnYbfAyRthh5vGuOjR1i/4Ta+/s2PUigeI5PJUamUUQfvvukvWXjKBRypvsK8OUu49opbyeb6cBrahoYj1Gg22kmLFxfWtzoUbc/PMWIpBqMMvO2TnHvuakZHC1hrSadT3L/xS/xo01dIkCbn9dcI9uPivo5vmhGhQxU8kyRpMux87icc/eoBPvC+zzBjxjwm8gWymSxr136Cbdv/k6vWfJhZs3s5NnaUx7b/B1nbh3NtPraLLTPd0hjtkutbsRSDMVYsW8uqVTcwNlbEGEsqneKu7/89P9h0Bznbh2cTDcJV41nZzbZEWRM4n15vOq8OP8/nv/A+Dhx4nnQqRalU4qRp83n79R/D89KMjASMjryGwUbsn7al4jq5BHTXf2kEOVVX5qS+eVx33e9RKvmoKrlcigce+AqDj32TKd5JEWMknUpYI6w1V9C20EVbVLDsF5gzbRGnnHomE/ljzKytJQiqFAoOaxOUynmGD+/DkqhlxTQDpBpuEKfM7Sqg2pGJRfM5Q0VLXHnlh5kyZSpjYxNM6enhqad/wg8Hv0yvNw2MYsTEMjQuVouXgWZ8EahPb880fut3vkZ/Xy+FAvjVCiJSm8/geR5DwweZmBjBk0SEgdJMmxENRxuZzA2KdEsuxVAO8syfvZRl572VQr5MKplmZPQI99x7O0mTAoWxymjt1aYte9U2tdKOBK49sKlvwNjYBFu33sOaS2/CGoOvLpQhMTgN8Dw4dGgvZZcn601BXdDhB+pRY9DmB7y43ZCOuD90UT4VVqxYSyqVZGx8gmw2xQMbv8HR8QNkvT6qQZW1H3wH5195HomkrWEHkYSlfVNOIMkVDPue3893P/9lntp5P++4/mOcftr5VCqOarXcmHLotd04XMTaa0fcqu2AbYwN0JhYDwF8v0x/dg5nLllDqeSTTmUYOvQq27ffS8b0Ug7KfPKf/4Rrb14LlH+BKLcCaa57/7V86NJb+PxXfpPVFw1w1ZUfor9/Jvl8kWoAr722G4sFbYp/qy1ROa4NMFEuaN2IhOJfochZC9fQ3z+NifE8vVNyPL1jI4XKCEqClVcv59qbr6Mw8lozVW53K1LHaeLDC4ka7ojh9KtHmbVgLh/55C188pa/4tFt3+PZXQ9zzdW3cPHyGyiWygwNvYRHspFUtTvZbuBchw1oJjfatNASTrRwwbJwGmMolavsevZhEpJiQsucvWIJkCbbP7UWcOoJlCT0dUiBx5LlizVFSrKJLIXxUdbf9Sl2PP0gYBgbH8YzyQjJekIIsHciLlBr9rN/2lxUIZFIcWx0iKGhPXg2hfUrFPMVHrzzB4wfGcHzvIYrivf/3fKLMC0WkVbTqSAJQyJlSSVTVKthppglyfMvPYYASZOJiHxchig1CGxyL6DxCw4Z8MQT97F40YUkEikeefROSv442WQfBsvI4aPcfsvtvDY6RIJkYzFNTC++qCGtSEMMmFqLBShz42+ulVQmSb5SQDRkTtrmaot2nUhR5PqEvEAE2muTAEfKZNnxzI8Y/sIevESSA6/uImWyqHMRxKhboCstY6AV1WlPX5VOLEpqkFE9zq9vo1PXkfu1Btf1J1TCK08nCYS0DeBqJSVpMwwN70FxJE06fJGEL0xnU7zl/dcwMnSEhJdogfHrUhA1w1ExF+lWB2gS5QQWnr2AB787GHk2MpdqRJakwxJIrZRiGqY9VgXCQd3Mk6ojYVON6/rLfQKmntTHh//6d4FiXL3lf1indUCK57c/yeeKBVIm1dxfMQRBBamhz865SBGlKW0OFQ1riJPHAZ1i3GpQoiLX8otTgqBMeXwMm/Aa/kx+AQV75xzJbJZKqdISYQpCOcgztWcmlWqZQnk0VMv26olqV/56ndsgXaoz3dG3ul5ba7CewVohDjZ9Q0FQLT63NdBQGqoUhuYrL76Rt15zK4XiGHeu/xR79z8VegTVNuceX5E1JyKEHSCJGKyxmBr2f2KE6huThah90KZRdc6nJzONq668hWRyCrNnzeOSS34DX6sRG6HHXZc5viZqCwsMhmpQYsI/RjUoY8Q2kJd4VFFjakn6+u2C04ZaGTFUtcTJJ59BLttLqZTH9x3j44e71qUFUY2huE0FVLSLv1YFYwwVV+D0hRdywQXXsGnTv3Pw8HN4kuCFJ19qzB74Lr6WqDGoi7SWwLXTAeD7PsncdF782V7KlMnZHIHvc845V+F5BhFwanhx97bQA2hbKV5B5QRyAUVU4qushJ4mLFxeffWtnLP0zSxZcgX33PdZHn/ybjb/8Kc8+O3/4qp3Xw+UOpOAbmXdE7ADSdK8+uJLfP1vv03GZChXi8zsW8jSpVdSKlVJJNIcOTrEvr1Pk5QMqkFrHCGC6SJ17aiwaFwBtJbW+q7MSf3zmTN7MYcPl0l4Pbzrxr9g4YJlbLjvdj7+nk9w0+ZnuOCq8/ASJmKIpEM9WpOW+u8R9KB2rQp7d73MXV/cwNDBQ+QSPYxVD3P9pe+hp6eXifEJent72LV1E6PlYXq8qaErbIkvQ1m2x0eERKOi0yiLSyj+VVdhwcJl5HJZ8vkizkGh4HPxirdzyryzufN7t/HVO77Cd+/o79L7IC0dQxqTvRMTKgcEZMiQTeSYqI6waN5yli9/O8VCGc9LUiyV2Lb1+yRJxWSDbVduckislR1St5RS8ybCokXLaQKuIVCSzxeZNWsRv/vb/8Ld9/49W7dtCP2xakwu3NZM1VIorXFcW/EpEUEdVIIy2dQUbrjh4xhjqQQVpvTm2PLoBl4Z/jk5218Tf+1QPo02BLhJMEHp0m3guyq96ZM49dQ3U62Epeq6hBjjUSrmyfWkmTPrTfhBlSQh1t8NZ9YWmExbxklLztAMmwNX5qYb/pKTTz6NiXyBZDLF6PgxfvzjrzZ0X2MccxPrPw4q7FqGaGNrxFiqLs/p8y6kb8p0qpUKPdkMpXJA4HysMVS0whe/9Ie8tG87GW9KWORo0QPt0jc0OVRqxODUUXZ53vlrf8ay865kIl/EiJBKeWzY8EWOjL1Mzk6tMTwK6jRTa+1igE3bjUpcQUmEAJ/TT7+Qvj6L9Twe2XoXE/kjJDwPP6iSy/RxzdW30pOdRtnPY02iKcJdIgONiQ2i31vjUQ3K+FrmxnesY+WqteTzJVAll8uw7fH/4tEnvhcWQjRAOyx3q7eVSDNnLANcy8ZoSzrskWDPS0/w1M+28M1v/THfuOtPuO/+z2A9i4hQrpR50+ILufVDX2bWzIVM+EfDBKURLUpH2isdTXS1RRkT2hZ/hN6+6dz8gX9g+cVvI58v1eoQWfbue5bv3/03pEymgb01zEdr8DjpxwIsYIHZxz53qsy/zohd7nAubNCRSEUoyaEje9n6xH0cObqfKd4M9g/9jGqpwjnnrKZaDaiUK0ydOovz3vxWivkxXj6wk6qW8STV6BMSiekyEFPL5gzqHCU3AapcsOxXeddv/DVz555RK7cruWyW4eH9fO3rf0ixME7CJFvtRd3FSl0IpN605QzGBgT/uV9f3lGn2ZscDms1TgmbIkkaBQLnk7P9DG75V7xEiuuv/QjFYoVSsUAykePGX/9z3nzuW3ho87d48cXHKfgFLAk8ErXwuQa9q+Lw8amgOLKJKZy7+EpWrXwXp592AVXfUSwWAejtyXLgwIt87RsfZXTsEGmb7dT7Dq9Wyx1UJexsmRwWbwQhIjG9nW3JsqojY6fwo01folgc5e2/+kd4XpJyuYDvC4sXrWDRohW8/MpOdj23hX37nubI4VcoFSfwgyqCkEik6emZyowZC1iw8DzetOhi5sw+HadQLIYibz2PbCbBzme2cOd//AWFwihpmyVwQSfS3KXB2EgY5epkgEgDyRZp64rUDt8cMiP8LmunsvmxbzN8aC9rb/g4s2fNp1CsUijkMcYyf+5STluwlEoVCsVRCoUxqtUyIoZUKkMuO5V0OoMxUK1CoRh2l3g2QSaTpFgqcu/9/8Smwa9jsKRsFueCznyjYV6koxQXQbx1MlA0H1coq+uuqsQ4MkU1IGf72b1nK/94x81ccfkHWX7RWnp7c1QqUCwVcMXQrCS9LOn+vmZnmAtwQUChkEdVMcaSTGRIJqFa9Xny6R/y4I//hQNDPydrpoBICMrUNqa1jhCtQDXyv0g4rKjTPMBMZmpnYUR4kfYwuKN2X+vUl1agxTmftO2lUiyy4YHb2bptAysuegdnnXUF06fNxVoIHAQBqAsa9XsRQyKZJGOTYZNUACMjB3n+hZ/y+PZ72ffK01i8Wq+B31pVqQeO3RKYGiNq6JENNFDF7AE4i7OadZt1rDO3cZu7jMvOEaNPRfqv25qHtBU0atG3ZtRmxFIJilQo0ZeewamnnsuCU89j9pzF9PXNJpPuwVgPdUqlWqJQOMbY6BCvDe1m//4dHHjl54yWhrEkSNlsBIOU2IaN9vi1MabZzOmsWBtosC+rvWdsZGM50vHXYjRljazeZsUu8wkCwEbpa3K7XTy0rX+o5toQ/KBKhRJKgEeCpM2STKaxNmxDrFTLVCoFqpRxBBgsSTLYWnGlDr7G4nttLfNxul9r3PQTeImqVj43qFv+INo6394r7BA+W2th1GgsLRLpOJEYMyvNP63tmNMAYywZ20PO6ydlczgXUCiOMz5xlPH8CJVKEWM8MraXnNdPxvZijGn0EbWeROloYujceekgXgUxvvpVVfsFgMsZdB2RYI0jZqab8+2qVrdavISCPylcpZEKaBsGqS1ptcM5H6cBIgZrPDyTwDNeI0BSdaFtqPUExzc11QojEpftdA39/ASedQSffoiHXhhgwN4WyQdbQuF1rGM96wNR9wGHGzeYhEIQ1zIlDVGPXHet+Utrytu0yY3t1NgqUTd0UaI+uxFVSuRfLdesethkWatbDuuxdbWzAm5SDLR+oGCVXXVNQu09BkkFuApo49hc1ENot3qvaqORuaN/syWcaM3Y5HVUkNt7TCItbg4lSEgiWcX/WcX51zwSniYz7ZBIB0r0LM/qAAN2o27cfYqd/5BRrvbwpoXd1uJrFKzvqBREcvqISEisnkqb+GrMCaPj166bJU1VQQIVVYv1PPFsoMF9qoW1m9k6HEf8CZ0au4iLZuck8ymE93rYTL2xVSdtoj2OdEwStcqkB0G6l9WlBtkrSqDBSyp6+6DbfEdE1d0bPjcIcBmXLTaGG1C9XEVPU6W3ZScbqReR/pJ6tGS0AbtHWjYUNaaevDV8rGhnm6pG7Yi2NrQLgG9gGJUdCA84d/j+QZ6d4ARakeREzwpHDxoNMGCPcSwNQ8CsxsAKFQFIktTodX1chYokGdHwmSEq9LeMj/4WnTdu7nBs/bf+YJDB0mQnXn8RH7OGNd461v1SHpyuE/16zg3/TyqXv4yHqN9QEfq/AQ014WiycAGZAAAAAElFTkSuQmCC";
@@ -8278,13 +8277,12 @@ import {
   DialogHeader,
   DialogTitle,
   SegmentedControl,
-  Skeleton,
   queryClient as queryClient2,
   useQuery,
   useValue
 } from "@hermes/plugin-sdk";
 import { useEffect, useState } from "react";
-import { jsx as jsx2, jsxs } from "react/jsx-runtime";
+import { jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
 
 // desktop/src/lib/conflicts.js
 var ACTIONS = {
@@ -8344,6 +8342,385 @@ function conflictActionLabel(kind, action, t) {
 }
 function conflictActions(kind) {
   return ACTIONS[kind] || [];
+}
+
+// desktop/src/components/skeletons.js
+import { Skeleton } from "@hermes/plugin-sdk";
+import { jsx as jsx2, jsxs } from "react/jsx-runtime";
+var TAB_WIDTHS = [78, 66, 84, 70, 60, 92];
+var CHART_BARS = [42, 58, 36, 72, 54, 88, 46, 64, 50, 78, 40, 60];
+function loadingLabel(t) {
+  return t ? t("appLoading") : "Loading…";
+}
+function statusProps(t, className) {
+  return {
+    "aria-busy": true,
+    "aria-label": loadingLabel(t),
+    className,
+    role: "status"
+  };
+}
+function PageSkeleton({ t }) {
+  return jsxs("div", {
+    ...statusProps(t, "hs-page hs-skeleton-page"),
+    children: [
+      jsxs("header", {
+        className: "hs-header hs-skeleton-header",
+        children: [
+          jsx2(Skeleton, { className: "hs-skel hs-skel-icon" }),
+          jsx2(Skeleton, { className: "hs-skel hs-skel-title" }),
+          jsx2(Skeleton, { className: "hs-skel hs-skel-count" }),
+          jsx2(Skeleton, { className: "hs-skel hs-skel-meta" }),
+          jsxs("div", {
+            className: "hs-header__actions hs-skel-actions",
+            children: [
+              jsx2(Skeleton, { className: "hs-skel hs-skel-action" }, "action-1"),
+              jsx2(Skeleton, { className: "hs-skel hs-skel-action hs-skel-action--icon" }, "action-2"),
+              jsx2(Skeleton, { className: "hs-skel hs-skel-action hs-skel-action--wide" }, "action-3")
+            ]
+          })
+        ]
+      }),
+      jsx2("div", {
+        className: "hs-tabs-bar hs-skel-tabs",
+        children: TAB_WIDTHS.map(
+          (width, index) => jsx2(Skeleton, { className: "hs-skel hs-skel-tab", style: { width } }, `tab-${index}`)
+        )
+      }),
+      jsx2("div", {
+        className: "hs-scroll hs-skel-scroll",
+        children: jsxs("div", {
+          className: "hs-body hs-skeleton-body",
+          children: [
+            jsxs("div", {
+              className: "hs-summary hs-skel-metrics",
+              children: [
+                jsxs(
+                  "div",
+                  {
+                    className: "hs-metric hs-skel-metric hs-skel-primary",
+                    children: [
+                      jsx2(Skeleton, { className: "hs-skel hs-skel-metric-label" }),
+                      jsx2(Skeleton, {
+                        className: "hs-skel hs-skel-metric-value hs-skel-metric-value--lg"
+                      }),
+                      jsx2(Skeleton, { className: "hs-skel hs-skel-progress" }),
+                      jsx2(Skeleton, { className: "hs-skel hs-skel-metric-sub" })
+                    ]
+                  },
+                  "metric-primary"
+                ),
+                ...[0, 1, 2, 3].map(
+                  (index) => jsxs(
+                    "div",
+                    {
+                      className: "hs-metric hs-skel-metric",
+                      children: [
+                        jsx2(Skeleton, { className: "hs-skel hs-skel-metric-label" }),
+                        jsx2(Skeleton, { className: "hs-skel hs-skel-metric-value" }),
+                        jsx2(Skeleton, {
+                          className: "hs-skel hs-skel-metric-sub",
+                          style: { width: 80 + index * 12 }
+                        })
+                      ]
+                    },
+                    `metric-${index}`
+                  )
+                )
+              ]
+            }),
+            jsxs("div", {
+              className: "hs-columns hs-columns--wide hs-skel-columns",
+              children: [
+                jsxs("section", {
+                  className: "hs-section hs-skel-card hs-skel-chart",
+                  children: [
+                    jsxs("div", {
+                      className: "hs-section__head",
+                      children: [
+                        jsx2(Skeleton, {
+                          className: "hs-skel hs-skel-heading",
+                          style: { width: 128 }
+                        }),
+                        jsx2(Skeleton, {
+                          className: "hs-skel hs-skel-note",
+                          style: { width: 70 }
+                        })
+                      ]
+                    }),
+                    jsx2("div", {
+                      className: "hs-skel-chart-bars",
+                      children: CHART_BARS.map(
+                        (height, index) => jsx2(
+                          Skeleton,
+                          {
+                            className: "hs-skel hs-skel-chart-bar",
+                            style: { height: `${height}%` }
+                          },
+                          `bar-${index}`
+                        )
+                      )
+                    }),
+                    jsxs("div", {
+                      className: "hs-skel-legend",
+                      children: [
+                        jsx2(Skeleton, { className: "hs-skel hs-skel-legend-dot" }, "dot-1"),
+                        jsx2(
+                          Skeleton,
+                          {
+                            className: "hs-skel hs-skel-legend-label",
+                            style: { width: 64 }
+                          },
+                          "legend-1"
+                        ),
+                        jsx2(Skeleton, { className: "hs-skel hs-skel-legend-dot" }, "dot-2"),
+                        jsx2(
+                          Skeleton,
+                          {
+                            className: "hs-skel hs-skel-legend-label",
+                            style: { width: 52 }
+                          },
+                          "legend-2"
+                        )
+                      ]
+                    })
+                  ]
+                }),
+                jsxs("section", {
+                  className: "hs-section hs-skel-card hs-skel-list",
+                  children: [
+                    jsxs("div", {
+                      className: "hs-section__head",
+                      children: [
+                        jsx2(Skeleton, {
+                          className: "hs-skel hs-skel-heading",
+                          style: { width: 140 }
+                        }),
+                        jsx2(Skeleton, {
+                          className: "hs-skel hs-skel-note",
+                          style: { width: 54 }
+                        })
+                      ]
+                    }),
+                    jsx2("div", {
+                      className: "hs-skel-list-rows",
+                      children: [0, 1, 2, 3].map(
+                        (index) => jsxs(
+                          "div",
+                          {
+                            className: "hs-skel-list-row",
+                            children: [
+                              jsxs("div", {
+                                className: "hs-skel-list-main",
+                                children: [
+                                  jsx2(Skeleton, {
+                                    className: "hs-skel hs-skel-list-name",
+                                    style: { width: `${58 + index * 7}%` }
+                                  }),
+                                  jsx2(Skeleton, {
+                                    className: "hs-skel hs-skel-list-sub",
+                                    style: { width: `${34 + index * 6}%` }
+                                  })
+                                ]
+                              }),
+                              jsx2(Skeleton, { className: "hs-skel hs-skel-list-amount" })
+                            ]
+                          },
+                          `list-row-${index}`
+                        )
+                      )
+                    })
+                  ]
+                })
+              ]
+            }),
+            jsxs("section", {
+              className: "hs-section hs-skel-card hs-skel-table",
+              children: [
+                jsxs("div", {
+                  className: "hs-section__head",
+                  children: [
+                    jsx2(Skeleton, {
+                      className: "hs-skel hs-skel-heading",
+                      style: { width: 150 }
+                    }),
+                    jsx2(Skeleton, { className: "hs-skel hs-skel-note", style: { width: 60 } })
+                  ]
+                }),
+                jsxs("div", {
+                  className: "hs-skel-table-head",
+                  children: [
+                    jsx2(Skeleton, {
+                      className: "hs-skel hs-skel-table-cell hs-skel-grow"
+                    }),
+                    jsx2(Skeleton, {
+                      className: "hs-skel hs-skel-table-cell hs-skel-col"
+                    }),
+                    jsx2(Skeleton, {
+                      className: "hs-skel hs-skel-table-cell hs-skel-col"
+                    })
+                  ]
+                }),
+                ...[0, 1, 2, 3, 4].map(
+                  (index) => jsxs(
+                    "div",
+                    {
+                      className: "hs-skel-table-row",
+                      children: [
+                        jsx2(Skeleton, {
+                          className: "hs-skel hs-skel-table-cell hs-skel-grow",
+                          style: { width: `${50 + index * 17 % 35}%` }
+                        }),
+                        jsx2(Skeleton, {
+                          className: "hs-skel hs-skel-table-cell hs-skel-col"
+                        }),
+                        jsx2(Skeleton, {
+                          className: "hs-skel hs-skel-table-cell hs-skel-col"
+                        })
+                      ]
+                    },
+                    `table-row-${index}`
+                  )
+                )
+              ]
+            })
+          ]
+        })
+      })
+    ]
+  });
+}
+function SettingsSkeleton({ t }) {
+  return jsxs("div", {
+    ...statusProps(t, "hs-stack hs-skel-settings"),
+    children: [
+      jsxs("div", {
+        className: "hs-skel-section-head",
+        children: [
+          jsx2(Skeleton, { className: "hs-skel hs-skel-heading", style: { width: 160 } }),
+          jsx2(Skeleton, { className: "hs-skel hs-skel-note", style: { width: 280 } })
+        ]
+      }),
+      ...[0, 1, 2].map(
+        (index) => jsxs(
+          "div",
+          {
+            className: "hs-skel-setting-row",
+            children: [
+              jsxs("div", {
+                className: "hs-skel-setting-text",
+                children: [
+                  jsx2(Skeleton, {
+                    className: "hs-skel hs-skel-setting-label",
+                    style: { width: 120 + index * 24 }
+                  }),
+                  jsx2(Skeleton, {
+                    className: "hs-skel hs-skel-setting-hint",
+                    style: { width: 210 + index * 30 }
+                  })
+                ]
+              }),
+              jsx2(Skeleton, {
+                className: `hs-skel hs-skel-setting-control${index === 1 ? " hs-skel-setting-control--toggle" : ""}`
+              })
+            ]
+          },
+          `setting-${index}`
+        )
+      ),
+      jsxs("div", {
+        className: "hs-skel-setting-note",
+        children: [
+          jsx2(Skeleton, { className: "hs-skel hs-skel-note", style: { width: "42%" } }),
+          jsx2(Skeleton, { className: "hs-skel hs-skel-note", style: { width: "68%" } })
+        ]
+      })
+    ]
+  });
+}
+function ConflictDialogSkeleton({ t }) {
+  return jsxs("div", {
+    ...statusProps(t, "hs-stack hs-skel-conflicts"),
+    children: [0, 1].map(
+      (index) => jsxs(
+        "div",
+        {
+          className: "hs-skel-conflict-card",
+          children: [
+            jsxs("div", {
+              className: "hs-skel-conflict-head",
+              children: [
+                jsx2(Skeleton, {
+                  className: "hs-skel hs-skel-conflict-title",
+                  style: { width: index === 0 ? 150 : 120 }
+                }),
+                jsx2(Skeleton, { className: "hs-skel hs-skel-badge" })
+              ]
+            }),
+            jsx2("div", {
+              className: "hs-skel-conflict-diff",
+              children: [0, 1, 2].map(
+                (column) => jsxs(
+                  "div",
+                  {
+                    className: "hs-skel-diff-col",
+                    children: [
+                      jsx2(Skeleton, { className: "hs-skel hs-skel-diff-label" }),
+                      jsx2(Skeleton, { className: "hs-skel hs-skel-diff-value" }),
+                      jsx2(Skeleton, {
+                        className: "hs-skel hs-skel-diff-value hs-skel-diff-value--short"
+                      })
+                    ]
+                  },
+                  `diff-${index}-${column}`
+                )
+              )
+            }),
+            jsxs("div", {
+              className: "hs-skel-conflict-actions",
+              children: [
+                jsx2(Skeleton, { className: "hs-skel hs-skel-button" }, `action-${index}-a`),
+                jsx2(Skeleton, { className: "hs-skel hs-skel-button" }, `action-${index}-b`)
+              ]
+            })
+          ]
+        },
+        `conflict-${index}`
+      )
+    )
+  });
+}
+function ImportDialogSkeleton({ t }) {
+  return jsx2("div", {
+    ...statusProps(t, "hs-import-list hs-skel-imports"),
+    children: [0, 1, 2].map(
+      (index) => jsxs(
+        "div",
+        {
+          className: "hs-skel-import-row",
+          children: [
+            jsx2(Skeleton, { className: "hs-skel hs-skel-import-check" }),
+            jsxs("div", {
+              className: "hs-skel-import-body",
+              children: [
+                jsx2(Skeleton, {
+                  className: "hs-skel hs-skel-import-name",
+                  style: { width: `${52 + index * 10}%` }
+                }),
+                jsx2(Skeleton, {
+                  className: "hs-skel hs-skel-import-meta",
+                  style: { width: `${72 - index * 6}%` }
+                })
+              ]
+            }),
+            jsx2(Skeleton, { className: "hs-skel hs-skel-badge" }),
+            jsx2(Skeleton, { className: "hs-skel hs-skel-import-action" })
+          ]
+        },
+        `import-${index}`
+      )
+    )
+  });
 }
 
 // desktop/src/state.js
@@ -8425,67 +8802,67 @@ function ConflictDialog({ t }) {
     [conflictId]: { ...current[conflictId] || {}, [field]: value }
   }));
   const setAction = (conflictId, action) => setDrafts((current) => ({ ...current, [conflictId]: action }));
-  return jsxs(Dialog, {
+  return jsxs2(Dialog, {
     onOpenChange: (value) => !value && $conflictOpen.set(false),
     open,
     children: [
-      jsxs(DialogContent, {
+      jsxs2(DialogContent, {
         children: [
-          jsxs(DialogHeader, {
+          jsxs2(DialogHeader, {
             children: [
-              jsx2(DialogTitle, { children: t("conflictsTitle") }),
-              jsx2(DialogDescription, { children: t("conflictsHint") })
+              jsx3(DialogTitle, { children: t("conflictsTitle") }),
+              jsx3(DialogDescription, { children: t("conflictsHint") })
             ]
           }),
-          notice ? jsx2("p", { className: "hs-error", role: "alert", children: notice }) : null,
-          conflicts.error ? jsx2("p", {
+          notice ? jsx3("p", { className: "hs-error", role: "alert", children: notice }) : null,
+          conflicts.error ? jsx3("p", {
             className: "hs-error",
             role: "alert",
             children: errorText(t, conflicts.error)
           }) : null,
-          conflicts.isPending ? jsx2(Skeleton, { style: { height: 96, width: "100%" } }) : conflicts.error ? null : items.length === 0 ? jsx2("p", { className: "hs-note", children: t("conflictsEmpty") }) : jsxs("div", {
+          conflicts.isPending ? jsx3(ConflictDialogSkeleton, { t }) : conflicts.error ? null : items.length === 0 ? jsx3("p", { className: "hs-note", children: t("conflictsEmpty") }) : jsxs2("div", {
             role: "region",
             "aria-label": t("conflictsTitle"),
             children: items.map((conflict) => {
               const rows = conflictFieldRows(conflict, t);
               const actions = conflictActions(conflict.kind);
               const draft = drafts[conflict.id];
-              return jsxs(
+              return jsxs2(
                 "div",
                 {
                   className: "hs-conflict",
                   children: [
-                    jsxs("div", {
+                    jsxs2("div", {
                       className: "hs-conflict__head",
                       children: [
-                        jsx2("h3", {
+                        jsx3("h3", {
                           className: "hs-conflict__title",
                           children: t(`conflictKind_${conflict.kind}`)
                         }),
-                        conflict.eventId ? jsx2("span", { className: "hs-note hs-code", children: conflict.eventId }) : null
+                        conflict.eventId ? jsx3("span", { className: "hs-note hs-code", children: conflict.eventId }) : null
                       ].filter(Boolean)
                     }),
-                    conflict.local || conflict.remote ? jsxs("div", {
+                    conflict.local || conflict.remote ? jsxs2("div", {
                       className: "hs-conflict-diff",
                       children: [
-                        jsx2("span", {
+                        jsx3("span", {
                           className: "hs-conflict-diff__label",
                           children: t("conflictLocal")
                         }),
-                        jsx2("span", {
+                        jsx3("span", {
                           className: "hs-conflict-diff__label",
                           children: t("conflictRemote")
                         })
                       ]
                     }) : null,
                     rows.length ? rows.map(
-                      (row) => jsxs(
+                      (row) => jsxs2(
                         "div",
                         {
                           className: "hs-stack hs-stack--sm",
                           children: [
-                            jsx2("div", { className: "hs-note", children: row.label }),
-                            jsxs("div", {
+                            jsx3("div", { className: "hs-note", children: row.label }),
+                            jsxs2("div", {
                               style: {
                                 alignItems: "center",
                                 display: "flex",
@@ -8493,8 +8870,8 @@ function ConflictDialog({ t }) {
                                 flexWrap: "wrap"
                               },
                               children: [
-                                jsx2("span", { className: "hs-num", children: row.local }),
-                                jsx2(SegmentedControl, {
+                                jsx3("span", { className: "hs-num", children: row.local }),
+                                jsx3(SegmentedControl, {
                                   onChange: (value) => setChoice(conflict.id, row.field, value),
                                   options: [
                                     { id: "local", label: t("keepLocal") },
@@ -8502,7 +8879,7 @@ function ConflictDialog({ t }) {
                                   ],
                                   value: draft && draft[row.field] ? draft[row.field] : "local"
                                 }),
-                                jsx2("span", { className: "hs-num", children: row.remote })
+                                jsx3("span", { className: "hs-num", children: row.remote })
                               ]
                             })
                           ]
@@ -8510,10 +8887,10 @@ function ConflictDialog({ t }) {
                         row.field
                       )
                     ) : null,
-                    actions.length ? jsx2("div", {
+                    actions.length ? jsx3("div", {
                       className: "hs-conflict__actions",
                       children: actions.map(
-                        (action) => jsx2(
+                        (action) => jsx3(
                           Button,
                           {
                             onClick: () => setAction(conflict.id, action),
@@ -8525,13 +8902,13 @@ function ConflictDialog({ t }) {
                         )
                       )
                     }) : null,
-                    conflict.local || conflict.remote ? jsx2("div", {
+                    conflict.local || conflict.remote ? jsx3("div", {
                       className: "hs-note hs-code",
                       children: `${t("conflictLocal")}: ${JSON.stringify(conflict.local)} · ${t("conflictRemote")}: ${JSON.stringify(conflict.remote)}`
                     }) : null,
-                    jsx2("div", {
+                    jsx3("div", {
                       style: { display: "flex", justifyContent: "flex-end", gap: 8 },
-                      children: jsx2(Button, {
+                      children: jsx3(Button, {
                         onClick: () => submit(conflict),
                         size: "xs",
                         children: t("conflictApply")
@@ -8543,8 +8920,8 @@ function ConflictDialog({ t }) {
               );
             })
           }),
-          jsx2(DialogFooter, {
-            children: jsx2(Button, {
+          jsx3(DialogFooter, {
+            children: jsx3(Button, {
               onClick: () => $conflictOpen.set(false),
               variant: "ghost",
               children: t("close")
@@ -8552,7 +8929,7 @@ function ConflictDialog({ t }) {
           })
         ]
       }),
-      confirm ? jsx2(ConfirmDialog2, {
+      confirm ? jsx3(ConfirmDialog2, {
         confirmLabel: conflictActionLabel(confirm.conflict.kind, confirm.draft, t),
         description: t("conflictDestructiveConfirm"),
         destructive: true,
@@ -8580,7 +8957,6 @@ import {
   DialogHeader as DialogHeader2,
   DialogTitle as DialogTitle2,
   SegmentedControl as SegmentedControl2,
-  Skeleton as Skeleton2,
   Switch,
   host as host2,
   queryClient as queryClient3,
@@ -8588,7 +8964,7 @@ import {
   useValue as useValue2
 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect2, useState as useState2 } from "react";
-import { jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
+import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
 var IMPORT_ACTIONS = ["create", "link", "skip"];
 function ImportDialog({ t }) {
   const api = getApi();
@@ -8646,80 +9022,80 @@ function ImportDialog({ t }) {
       setBusy("");
     }
   };
-  return jsx3(Dialog2, {
+  return jsx4(Dialog2, {
     onOpenChange: (value) => !value && $importOpen.set(false),
     open,
-    children: jsxs2(DialogContent2, {
+    children: jsxs3(DialogContent2, {
       children: [
-        jsxs2(DialogHeader2, {
+        jsxs3(DialogHeader2, {
           children: [
-            jsx3(DialogTitle2, { children: t("importTitle") }),
-            jsx3(DialogDescription2, { children: t("importHint") })
+            jsx4(DialogTitle2, { children: t("importTitle") }),
+            jsx4(DialogDescription2, { children: t("importHint") })
           ]
         }),
-        jsxs2("div", {
+        jsxs3("div", {
           className: "hs-row",
           children: [
-            jsx3(Switch, {
+            jsx4(Switch, {
               "aria-label": t("importIncludeUnmarked"),
               checked: includeUnmarked,
               onCheckedChange: (value) => $importIncludeUnmarked.set(!!value),
               size: "xs"
             }),
-            jsx3("span", { className: "hs-note", children: t("importIncludeUnmarked") })
+            jsx4("span", { className: "hs-note", children: t("importIncludeUnmarked") })
           ]
         }),
-        error ? jsx3("p", { className: "hs-error", role: "alert", children: error }) : null,
-        preview.error ? jsx3("p", {
+        error ? jsx4("p", { className: "hs-error", role: "alert", children: error }) : null,
+        preview.error ? jsx4("p", {
           className: "hs-error",
           role: "alert",
           children: errorText(t, preview.error)
         }) : null,
-        preview.isPending ? jsx3(Skeleton2, { style: { height: 120, width: "100%" } }) : preview.error ? null : items.length === 0 ? jsx3("p", { className: "hs-note", children: t("importEmpty") }) : jsx3("div", {
+        preview.isPending ? jsx4(ImportDialogSkeleton, { t }) : preview.error ? null : items.length === 0 ? jsx4("p", { className: "hs-note", children: t("importEmpty") }) : jsx4("div", {
           className: "hs-import-list",
           children: items.map(
-            (item) => jsxs2(
+            (item) => jsxs3(
               "div",
               {
                 className: "hs-import-row",
                 children: [
-                  jsxs2("div", {
+                  jsxs3("div", {
                     className: "hs-import-row__head",
                     children: [
-                      jsx3("span", {
+                      jsx4("span", {
                         className: "hs-import-row__name",
                         children: item.fields?.name || item.rawSummary || item.remoteId
                       }),
-                      jsx3(Badge, {
+                      jsx4(Badge, {
                         variant: "muted",
                         size: "xs",
                         children: t(`importSource_${item.source}`)
                       }),
-                      jsx3(Badge, {
+                      jsx4(Badge, {
                         variant: "outline",
                         size: "xs",
                         children: t(`importConfidence_${item.confidence}`)
                       }),
-                      item.matchedSubscriptionId ? jsx3(Badge, {
+                      item.matchedSubscriptionId ? jsx4(Badge, {
                         variant: "success",
                         size: "xs",
                         children: t("importMatched")
                       }) : null,
-                      item.duplicateOf ? jsx3(Badge, {
+                      item.duplicateOf ? jsx4(Badge, {
                         variant: "warn",
                         size: "xs",
                         children: t("importDuplicate")
                       }) : null
                     ].filter(Boolean)
                   }),
-                  jsx3("div", {
+                  jsx4("div", {
                     className: "hs-note hs-code",
                     children: item.rawSummary || item.remoteId
                   }),
-                  jsxs2("div", {
+                  jsxs3("div", {
                     className: "hs-import-row__actions",
                     children: [
-                      jsx3(SegmentedControl2, {
+                      jsx4(SegmentedControl2, {
                         onChange: (action) => setActions((current) => ({ ...current, [item.remoteId]: action })),
                         options: IMPORT_ACTIONS.map((action) => ({
                           id: action,
@@ -8735,20 +9111,20 @@ function ImportDialog({ t }) {
             )
           )
         }),
-        jsxs2(DialogFooter2, {
+        jsxs3(DialogFooter2, {
           children: [
-            jsx3(Button2, {
+            jsx4(Button2, {
               disabled: busy === "skip",
               onClick: () => void skip(),
               variant: "ghost",
               children: t("importSkip")
             }),
-            jsx3(Button2, {
+            jsx4(Button2, {
               onClick: () => $importOpen.set(false),
               variant: "ghost",
               children: t("cancel")
             }),
-            jsx3(Button2, {
+            jsx4(Button2, {
               disabled: busy === "apply" || items.length === 0,
               onClick: () => void apply(),
               children: t("importApply")
@@ -8773,10 +9149,10 @@ import {
   useQuery as useQuery3,
   useValue as useValue3
 } from "@hermes/plugin-sdk";
-import { jsx as jsx5, jsxs as jsxs4 } from "react/jsx-runtime";
+import { jsx as jsx6, jsxs as jsxs5 } from "react/jsx-runtime";
 
 // desktop/src/components/ui.js
-import { jsx as jsx4, jsxs as jsxs3 } from "react/jsx-runtime";
+import { jsx as jsx5, jsxs as jsxs4 } from "react/jsx-runtime";
 
 // desktop/src/format.js
 var SYMBOLS = {
@@ -8878,17 +9254,17 @@ function currencyLine(byCurrency, locale = "en") {
 // desktop/src/components/ui.js
 function Section({ icon: Icon, title, hint, meta, aside, className, children }) {
   const hasHead = Icon || title || hint || meta || aside;
-  return jsxs3("section", {
+  return jsxs4("section", {
     className: `hs-section${className ? ` ${className}` : ""}`,
     children: [
-      hasHead ? jsxs3("div", {
+      hasHead ? jsxs4("div", {
         className: "hs-section__head",
         children: [
-          Icon ? jsx4(Icon, { className: "hs-section__icon", size: 13 }) : null,
-          title ? jsx4("h2", { className: "hs-section__title", children: title }) : null,
-          hint ? jsx4("span", { className: "hs-section__hint", children: hint }) : null,
-          meta ? jsx4("span", { className: "hs-section__meta", children: meta }) : null,
-          aside ? jsx4("div", { className: "hs-section__aside", children: aside }) : null
+          Icon ? jsx5(Icon, { className: "hs-section__icon", size: 13 }) : null,
+          title ? jsx5("h2", { className: "hs-section__title", children: title }) : null,
+          hint ? jsx5("span", { className: "hs-section__hint", children: hint }) : null,
+          meta ? jsx5("span", { className: "hs-section__meta", children: meta }) : null,
+          aside ? jsx5("div", { className: "hs-section__aside", children: aside }) : null
         ].filter(Boolean)
       }) : null,
       children
@@ -8896,53 +9272,53 @@ function Section({ icon: Icon, title, hint, meta, aside, className, children }) 
   });
 }
 function Metric({ label, value, sub, extra, icon: Icon, tone, emphasis }) {
-  return jsxs3("div", {
+  return jsxs4("div", {
     className: `hs-metric${emphasis ? " hs-metric--primary" : ""}`,
     children: [
-      jsxs3("div", {
+      jsxs4("div", {
         className: "hs-metric__label",
-        children: [Icon ? jsx4(Icon, { size: 12 }) : null, jsx4("span", { children: label })].filter(Boolean)
+        children: [Icon ? jsx5(Icon, { size: 12 }) : null, jsx5("span", { children: label })].filter(Boolean)
       }),
-      jsx4("div", {
+      jsx5("div", {
         className: "hs-metric__value hs-num",
         style: tone ? { color: tone } : void 0,
         children: value
       }),
       extra || null,
-      sub ? jsx4("div", { className: "hs-metric__sub hs-note", children: sub }) : null
+      sub ? jsx5("div", { className: "hs-metric__sub hs-note", children: sub }) : null
     ].filter(Boolean)
   });
 }
 function Notice({ tone = "info", icon: Icon, role, children }) {
-  return jsxs3("div", {
+  return jsxs4("div", {
     className: `hs-notice hs-notice--${tone}`,
     role,
     children: [
-      Icon ? jsx4(Icon, { size: 12, className: "hs-notice__icon" }) : null,
-      jsx4("span", { className: "hs-notice__body", children })
+      Icon ? jsx5(Icon, { size: 12, className: "hs-notice__icon" }) : null,
+      jsx5("span", { className: "hs-notice__body", children })
     ].filter(Boolean)
   });
 }
 function Progress({ paid, total, labels, locale }) {
   const share = total ? Math.max(0, Math.min(100, Math.round(paid / total * 100))) : 0;
-  return jsxs3("div", {
+  return jsxs4("div", {
     style: { display: "flex", flexDirection: "column", gap: 4 },
     children: [
-      jsx4("div", {
+      jsx5("div", {
         className: "hs-progress",
-        children: jsx4("div", {
+        children: jsx5("div", {
           className: "hs-progress__bar",
           style: { width: `${share}%` }
         })
       }),
-      labels ? jsxs3("div", {
+      labels ? jsxs4("div", {
         className: "hs-note hs-progress__labels",
         children: [
-          jsx4("span", {
+          jsx5("span", {
             children: `${labels.paid || "Paid"}: ${formatNumber(paid, locale)} · ${share}%`
           }),
-          jsx4("span", { children: " · " }),
-          jsx4("span", {
+          jsx5("span", { children: " · " }),
+          jsx5("span", {
             children: `${labels.planned || "Planned"}: ${formatNumber(Math.max(0, total - paid), locale)}`
           })
         ]
@@ -8951,12 +9327,12 @@ function Progress({ paid, total, labels, locale }) {
   });
 }
 function Line({ label, value }) {
-  return jsxs3("div", {
+  return jsxs4("div", {
     className: "hs-note",
     style: { alignItems: "baseline", display: "flex", gap: 8 },
     children: [
-      jsx4("span", { style: { flex: 1, minWidth: 0 }, children: label }),
-      jsx4("span", { className: "hs-num", children: value })
+      jsx5("span", { style: { flex: 1, minWidth: 0 }, children: label }),
+      jsx5("span", { className: "hs-num", children: value })
     ]
   });
 }
@@ -8986,37 +9362,37 @@ function SyncDialog({ t }) {
   };
   const total = Number(data.total) || 0;
   const processed = Number(data.processed) || 0;
-  return jsx5(Dialog3, {
+  return jsx6(Dialog3, {
     onOpenChange: (value) => !value && void close(),
     open,
-    children: jsxs4(DialogContent3, {
+    children: jsxs5(DialogContent3, {
       children: [
-        jsxs4(DialogHeader3, {
+        jsxs5(DialogHeader3, {
           children: [
-            jsx5(DialogTitle3, { children: t("syncTitle") }),
-            jsx5(DialogDescription3, { children: t("syncHint") })
+            jsx6(DialogTitle3, { children: t("syncTitle") }),
+            jsx6(DialogDescription3, { children: t("syncHint") })
           ]
         }),
-        jsxs4("div", {
+        jsxs5("div", {
           className: "hs-stack hs-stack--sm",
           role: "status",
           "aria-live": "polite",
           children: [
-            status.error ? jsx5("p", {
+            status.error ? jsx6("p", {
               className: "hs-error",
               role: "alert",
               children: errorText(t, status.error)
             }) : null,
-            jsx5("div", {
+            jsx6("div", {
               className: "hs-note",
               children: data.running ? t("syncRunning") : data.error ? "" : t("syncDone")
             }),
-            jsx5("div", {
+            jsx6("div", {
               className: "hs-note",
               children: `${t("syncPhase")}: ${data.phase || "idle"} · ${processed}/${total}`
             }),
-            total ? jsx5(Progress, { paid: processed, total }) : null,
-            jsx5("div", {
+            total ? jsx6(Progress, { paid: processed, total }) : null,
+            jsx6("div", {
               className: "hs-note hs-num",
               children: [
                 `${t("syncCreated")}: ${data.created || 0}`,
@@ -9026,13 +9402,13 @@ function SyncDialog({ t }) {
                 ` · ${t("conflictsTitle")}: ${data.conflicts || 0}`
               ].join("")
             }),
-            data.error ? jsx5("p", {
+            data.error ? jsx6("p", {
               className: "hs-error",
               role: "alert",
               children: errorText(t, { code: data.error })
             }) : null,
             (data.warnings || []).map(
-              (warning, index) => jsx5(
+              (warning, index) => jsx6(
                 "div",
                 {
                   className: "hs-note",
@@ -9043,14 +9419,14 @@ function SyncDialog({ t }) {
             )
           ].filter(Boolean)
         }),
-        jsxs4(DialogFooter3, {
+        jsxs5(DialogFooter3, {
           children: [
-            data.running ? jsx5(Button3, {
+            data.running ? jsx6(Button3, {
               onClick: () => void cancel(),
               variant: "secondary",
               children: t("syncCancel")
             }) : null,
-            jsx5(Button3, { onClick: () => void close(), children: t("close") })
+            jsx6(Button3, { onClick: () => void close(), children: t("close") })
           ].filter(Boolean)
         })
       ]
@@ -9080,7 +9456,7 @@ import {
   useQuery as useQuery4
 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect3, useState as useState3 } from "react";
-import { jsx as jsx6, jsxs as jsxs5 } from "react/jsx-runtime";
+import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
 
 // desktop/src/lib/validation.js
 var SYMBOLS2 = {
@@ -9215,14 +9591,14 @@ function weekdayName(locale, index) {
   }
 }
 function Field({ label, hint, children }) {
-  return jsxs5("div", {
+  return jsxs6("div", {
     className: "hs-field",
     children: [
-      jsx6("span", {
+      jsx7("span", {
         className: "hs-field__label",
         children: [
-          jsx6("span", { children: label }),
-          hint ? jsx6("span", { className: "hs-field__hint", children: ` · ${hint}` }) : null
+          jsx7("span", { children: label }),
+          hint ? jsx7("span", { className: "hs-field__hint", children: ` · ${hint}` }) : null
         ].filter(Boolean)
       }),
       children
@@ -9279,54 +9655,54 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
   const needsDay = period === "monthly" || period === "quarterly" || period === "yearly";
   const needsMonth = period === "yearly" || period === "quarterly";
   const currencies = CURRENCIES.includes(draft.currency) ? CURRENCIES : [draft.currency, ...CURRENCIES].filter(Boolean);
-  return jsx6(Dialog4, {
+  return jsx7(Dialog4, {
     onOpenChange: (value) => !value && onClose(),
     open,
-    children: jsxs5(DialogContent4, {
+    children: jsxs6(DialogContent4, {
       children: [
-        jsxs5(DialogHeader4, {
+        jsxs6(DialogHeader4, {
           children: [
-            jsx6(DialogTitle4, { children: isNew ? t("addTitle") : t("editTitle") }),
-            jsx6(DialogDescription4, { children: t("editHint") })
+            jsx7(DialogTitle4, { children: isNew ? t("addTitle") : t("editTitle") }),
+            jsx7(DialogDescription4, { children: t("editHint") })
           ]
         }),
-        jsxs5("div", {
+        jsxs6("div", {
           className: "hs-form",
           children: [
-            jsxs5("div", {
+            jsxs6("div", {
               className: "hs-form__group",
               children: [
-                jsx6(Field, {
+                jsx7(Field, {
                   label: t("fieldName"),
-                  children: jsx6(Input, {
+                  children: jsx7(Input, {
                     autoFocus: isNew,
                     onChange: (event) => set("name")(event.target.value),
                     placeholder: t("nameHint"),
                     value: draft.name || ""
                   })
                 }),
-                jsxs5("div", {
+                jsxs6("div", {
                   className: "hs-form__row",
                   children: [
-                    jsx6(Field, {
+                    jsx7(Field, {
                       label: t("fieldAmount"),
-                      children: jsx6(Input, {
+                      children: jsx7(Input, {
                         inputMode: "decimal",
                         onChange: (event) => set("amount")(event.target.value),
                         placeholder: "649",
                         value: draft.amount || ""
                       })
                     }),
-                    jsx6(Field, {
+                    jsx7(Field, {
                       label: t("fieldCurrency"),
-                      children: jsxs5(Select, {
+                      children: jsxs6(Select, {
                         onValueChange: set("currency"),
                         value: draft.currency,
                         children: [
-                          jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
-                          jsx6(SelectContent, {
+                          jsx7(SelectTrigger, { children: jsx7(SelectValue, {}) }),
+                          jsx7(SelectContent, {
                             children: currencies.map(
-                              (currency) => jsx6(SelectItem, { value: currency, children: currency }, currency)
+                              (currency) => jsx7(SelectItem, { value: currency, children: currency }, currency)
                             )
                           })
                         ]
@@ -9336,42 +9712,42 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
                 })
               ]
             }),
-            jsxs5("div", {
+            jsxs6("div", {
               className: "hs-form__group",
               children: [
-                jsx6(Field, {
+                jsx7(Field, {
                   label: t("fieldPeriod"),
-                  children: jsxs5(Select, {
+                  children: jsxs6(Select, {
                     onValueChange: set("period"),
                     value: period,
                     children: [
-                      jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
-                      jsx6(SelectContent, {
+                      jsx7(SelectTrigger, { children: jsx7(SelectValue, {}) }),
+                      jsx7(SelectContent, {
                         children: PERIODS.map(
-                          (value) => jsx6(SelectItem, { value, children: t(`periods.${value}`) }, value)
+                          (value) => jsx7(SelectItem, { value, children: t(`periods.${value}`) }, value)
                         )
                       })
                     ]
                   })
                 }),
-                period === "once" ? jsx6(Field, {
+                period === "once" ? jsx7(Field, {
                   label: t("fieldDate"),
-                  children: jsx6(Input, {
+                  children: jsx7(Input, {
                     onChange: (event) => set("date")(event.target.value),
                     placeholder: "2027-06-23",
                     value: draft.date || ""
                   })
                 }) : null,
-                period === "weekly" ? jsx6(Field, {
+                period === "weekly" ? jsx7(Field, {
                   label: t("fieldWeekday"),
-                  children: jsxs5(Select, {
+                  children: jsxs6(Select, {
                     onValueChange: set("weekday"),
                     value: String(draft.weekday ?? "0"),
                     children: [
-                      jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
-                      jsx6(SelectContent, {
+                      jsx7(SelectTrigger, { children: jsx7(SelectValue, {}) }),
+                      jsx7(SelectContent, {
                         children: [0, 1, 2, 3, 4, 5, 6].map(
-                          (index) => jsx6(
+                          (index) => jsx7(
                             SelectItem,
                             { value: String(index), children: weekdayName(locale, index) },
                             String(index)
@@ -9381,28 +9757,28 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
                     ]
                   })
                 }) : null,
-                needsDay ? jsxs5("div", {
+                needsDay ? jsxs6("div", {
                   className: "hs-form__row",
                   children: [
-                    jsx6(Field, {
+                    jsx7(Field, {
                       label: t("fieldDay"),
-                      children: jsx6(Input, {
+                      children: jsx7(Input, {
                         inputMode: "numeric",
                         onChange: (event) => set("day")(event.target.value),
                         placeholder: "20",
                         value: draft.day || ""
                       })
                     }),
-                    needsMonth ? jsx6(Field, {
+                    needsMonth ? jsx7(Field, {
                       label: t("fieldMonth"),
-                      children: jsxs5(Select, {
+                      children: jsxs6(Select, {
                         onValueChange: set("month"),
                         value: String(draft.month ?? "1"),
                         children: [
-                          jsx6(SelectTrigger, { children: jsx6(SelectValue, {}) }),
-                          jsx6(SelectContent, {
+                          jsx7(SelectTrigger, { children: jsx7(SelectValue, {}) }),
+                          jsx7(SelectContent, {
                             children: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(
-                              (month) => jsx6(
+                              (month) => jsx7(
                                 SelectItem,
                                 { value: String(month), children: t(`months.${month}`) },
                                 String(month)
@@ -9416,23 +9792,23 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
                 }) : null
               ]
             }),
-            jsxs5("div", {
+            jsxs6("div", {
               className: "hs-form__group",
               children: [
-                jsxs5("div", {
+                jsxs6("div", {
                   className: "hs-form__row",
                   children: [
-                    jsx6(Field, {
+                    jsx7(Field, {
                       label: t("fieldRemind"),
-                      children: jsx6(Input, {
+                      children: jsx7(Input, {
                         onChange: (event) => set("remind_days")(event.target.value),
                         placeholder: "3,1",
                         value: draft.remind_days || ""
                       })
                     }),
-                    jsx6(Field, {
+                    jsx7(Field, {
                       label: t("fieldCategory"),
-                      children: jsx6(Input, {
+                      children: jsx7(Input, {
                         onChange: (event) => set("category")(event.target.value),
                         placeholder: t("categoryHint"),
                         value: draft.category || ""
@@ -9440,9 +9816,9 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
                     })
                   ]
                 }),
-                jsx6(Field, {
+                jsx7(Field, {
                   label: t("fieldNote"),
-                  children: jsx6(Textarea, {
+                  children: jsx7(Textarea, {
                     onChange: (event) => set("note")(event.target.value),
                     style: { minHeight: 80 },
                     value: draft.note || ""
@@ -9450,31 +9826,31 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
                 })
               ]
             }),
-            jsxs5("div", {
+            jsxs6("div", {
               className: "hs-form__switch",
               children: [
-                jsx6(Switch2, {
+                jsx7(Switch2, {
                   "aria-label": t("fieldFrozen"),
                   checked: !!draft.frozen,
                   onCheckedChange: (value) => set("frozen")(!!value),
                   size: "xs"
                 }),
-                jsxs5("div", {
+                jsxs6("div", {
                   style: { display: "flex", flexDirection: "column", gap: 2 },
                   children: [
-                    jsx6("span", { className: "hs-field__label", children: t("fieldFrozen") }),
-                    jsx6("span", { className: "hs-field__hint", children: t("fieldFrozenHint") })
+                    jsx7("span", { className: "hs-field__label", children: t("fieldFrozen") }),
+                    jsx7("span", { className: "hs-field__hint", children: t("fieldFrozenHint") })
                   ]
                 })
               ]
             }),
-            error ? jsx6("p", { className: "hs-error", role: "alert", children: error }) : null
+            error ? jsx7("p", { className: "hs-error", role: "alert", children: error }) : null
           ].filter(Boolean)
         }),
-        jsxs5(DialogFooter4, {
+        jsxs6(DialogFooter4, {
           children: [
-            jsx6(Button4, { onClick: onClose, variant: "ghost", children: t("cancel") }),
-            jsx6(Button4, {
+            jsx7(Button4, { onClick: onClose, variant: "ghost", children: t("cancel") }),
+            jsx7(Button4, {
               disabled: saving,
               onClick: () => void submit(),
               children: isNew ? t("add") : t("save")
@@ -9489,7 +9865,7 @@ function SubscriptionEditor({ open, entry, onClose, t, locale = "en" }) {
 // desktop/src/components/ErrorBoundary.js
 import { Button as Button5, ErrorState } from "@hermes/plugin-sdk";
 import { Component } from "react";
-import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
+import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
 var ErrorBoundary = class extends Component {
   constructor(props) {
     super(props);
@@ -9505,19 +9881,19 @@ var ErrorBoundary = class extends Component {
   render() {
     if (!this.state.error) return this.props.children;
     const { t, onBack } = this.props;
-    return jsx7(ErrorState, {
+    return jsx8(ErrorState, {
       title: t("errorTitle"),
       description: errorText(t, this.state.error),
-      children: jsxs6("div", {
+      children: jsxs7("div", {
         className: "hs-header__actions",
         children: [
-          jsx7(Button5, {
+          jsx8(Button5, {
             onClick: this.reset,
             size: "sm",
             variant: "secondary",
             children: t("retry")
           }),
-          onBack ? jsx7(Button5, {
+          onBack ? jsx8(Button5, {
             onClick: onBack,
             size: "sm",
             variant: "ghost",
@@ -9531,12 +9907,12 @@ var ErrorBoundary = class extends Component {
 
 // desktop/src/components/ErrorView.js
 import { Button as Button6, ErrorState as ErrorState2 } from "@hermes/plugin-sdk";
-import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx9, jsxs as jsxs8 } from "react/jsx-runtime";
 function ErrorView({ error, t, onRetry }) {
-  return jsx8(ErrorState2, {
+  return jsx9(ErrorState2, {
     title: t("errorTitle", { defaultValue: "Could not load subscriptions" }),
     description: errorText(t, error),
-    children: onRetry ? jsxs7(Button6, {
+    children: onRetry ? jsxs8(Button6, {
       onClick: onRetry,
       size: "sm",
       variant: "secondary",
@@ -9547,13 +9923,13 @@ function ErrorView({ error, t, onRetry }) {
 
 // desktop/src/components/PageHeader.js
 import * as sdk from "@hermes/plugin-sdk";
-import { jsx as jsx9 } from "react/jsx-runtime";
+import { jsx as jsx10 } from "react/jsx-runtime";
 function PageHeader({ children, id = "hermes-subscriptions:page-header" }) {
   const Host = sdk.WorkspacePageHeaderControl;
   if (!Host) {
-    return jsx9("div", { className: "hs-page-header hs-page-header--inline", children });
+    return jsx10("div", { className: "hs-page-header hs-page-header--inline", children });
   }
-  return jsx9(Host, { id, children: jsx9("div", { className: "hs-page-header", children }) });
+  return jsx10(Host, { id, children: jsx10("div", { className: "hs-page-header", children }) });
 }
 
 // desktop/src/lib/labels.js
@@ -9637,44 +10013,44 @@ import {
   useValue as useValue4
 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect4, useMemo, useState as useState4 } from "react";
-import { jsx as jsx13, jsxs as jsxs9 } from "react/jsx-runtime";
+import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
 
 // desktop/src/components/rows/SubRow.js
 import { Badge as Badge2, Button as Button9, Tip as Tip3, icons as icons3 } from "@hermes/plugin-sdk";
-import { jsx as jsx12, jsxs as jsxs8 } from "react/jsx-runtime";
+import { jsx as jsx13, jsxs as jsxs9 } from "react/jsx-runtime";
 
 // desktop/src/components/rows/FreezeButton.js
 import { Button as Button7, Tip, icons } from "@hermes/plugin-sdk";
-import { jsx as jsx10 } from "react/jsx-runtime";
+import { jsx as jsx11 } from "react/jsx-runtime";
 function FreezeButton({ frozen, onToggle, disabled, t }) {
   const label = frozen ? t("unfreeze") : t("freeze");
-  return jsx10(Tip, {
+  return jsx11(Tip, {
     label,
-    children: jsx10(Button7, {
+    children: jsx11(Button7, {
       "aria-label": label,
       disabled,
       onClick: () => onToggle(!frozen),
       size: "icon-xs",
       variant: "ghost",
-      children: frozen ? jsx10(icons.Play, { size: 12, style: { color: "var(--ui-orange)" } }) : jsx10(icons.Pause, { size: 12 })
+      children: frozen ? jsx11(icons.Play, { size: 12, style: { color: "var(--ui-orange)" } }) : jsx11(icons.Pause, { size: 12 })
     })
   });
 }
 
 // desktop/src/components/rows/PaidButton.js
 import { Button as Button8, Tip as Tip2, icons as icons2 } from "@hermes/plugin-sdk";
-import { jsx as jsx11 } from "react/jsx-runtime";
+import { jsx as jsx12 } from "react/jsx-runtime";
 function PaidButton({ paid, onToggle, disabled, t }) {
   const label = paid ? t("unmarkPaid") : t("markPaid");
-  return jsx11(Tip2, {
+  return jsx12(Tip2, {
     label,
-    children: jsx11(Button8, {
+    children: jsx12(Button8, {
       "aria-label": label,
       disabled,
       onClick: () => onToggle(!paid),
       size: "icon-xs",
       variant: "ghost",
-      children: paid ? jsx11(icons2.CheckCircle2, { size: 13, style: { color: "var(--ui-green)" } }) : jsx11(icons2.CircleIcon, { size: 13, style: { color: "var(--ui-text-quaternary)" } })
+      children: paid ? jsx12(icons2.CheckCircle2, { size: 13, style: { color: "var(--ui-green)" } }) : jsx12(icons2.CircleIcon, { size: 13, style: { color: "var(--ui-text-quaternary)" } })
     })
   });
 }
@@ -9694,83 +10070,83 @@ function SubRow({
 }) {
   const schedule = scheduleKey(entry);
   const next = entry.next_charge ? formatDate(entry.next_charge, locale) : t("noNextCharge");
-  return jsxs8("div", {
+  return jsxs9("div", {
     className: `hs-row hs-row--top${entry.frozen ? " hs-row--muted" : ""}`,
     children: [
-      onSelect ? jsx12("input", {
+      onSelect ? jsx13("input", {
         "aria-label": t("selectRow", { name: entry.name }),
         checked: !!selected,
         className: "hs-check",
         onChange: () => onSelect(entry.id, !selected),
         type: "checkbox"
       }) : null,
-      jsxs8("div", {
+      jsxs9("div", {
         className: "hs-subrow__main",
         children: [
-          jsxs8("div", {
+          jsxs9("div", {
             className: "hs-subrow__title",
             children: [
-              jsx12("span", { className: "hs-subrow__name", children: entry.name }),
-              entry.category ? jsx12(Badge2, { variant: "muted", size: "xs", children: entry.category }) : null,
-              entry.reminder_only ? jsx12(Badge2, { variant: "muted", size: "xs", children: t("reminderOnly") }) : null,
-              entry.paid_this_month ? jsx12(Badge2, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
-              entry.frozen ? jsx12(Badge2, { variant: "warn", size: "xs", children: t("frozenBadge") }) : null
+              jsx13("span", { className: "hs-subrow__name", children: entry.name }),
+              entry.category ? jsx13(Badge2, { variant: "muted", size: "xs", children: entry.category }) : null,
+              entry.reminder_only ? jsx13(Badge2, { variant: "muted", size: "xs", children: t("reminderOnly") }) : null,
+              entry.paid_this_month ? jsx13(Badge2, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+              entry.frozen ? jsx13(Badge2, { variant: "warn", size: "xs", children: t("frozenBadge") }) : null
             ].filter(Boolean)
           }),
-          jsxs8("div", {
+          jsxs9("div", {
             className: "hs-subrow__meta",
             children: [
-              jsx12("span", { children: t(schedule.key, schedule.params) }),
-              jsx12("span", { children: `· ${t("nextCharge")}: ${next}` }),
-              entry.per_year ? jsx12("span", {
+              jsx13("span", { children: t(schedule.key, schedule.params) }),
+              jsx13("span", { children: `· ${t("nextCharge")}: ${next}` }),
+              entry.per_year ? jsx13("span", {
                 children: `· ${t("perYear")}: ${formatMoney(entry.per_year, entry.currency, locale)}`
               }) : null
             ].filter(Boolean)
           }),
-          entry.frozen && entry.frozen_since ? jsx12("div", {
+          entry.frozen && entry.frozen_since ? jsx13("div", {
             className: "hs-subrow__meta hs-tone-warn",
             children: `${t("frozenSince")} ${formatDate(entry.frozen_since, locale)}${entry.frozen_note ? ` · ${entry.frozen_note}` : ""}`
           }) : null,
-          entry.note && !entry.frozen ? jsx12("div", { className: "hs-subrow__meta", children: entry.note }) : null
+          entry.note && !entry.frozen ? jsx13("div", { className: "hs-subrow__meta", children: entry.note }) : null
         ].filter(Boolean)
       }),
-      jsx12("span", {
+      jsx13("span", {
         className: "hs-row__amount",
         children: formatMoney(entry.amount, entry.currency, locale)
       }),
-      jsxs8("div", {
+      jsxs9("div", {
         className: "hs-row__actions",
         children: [
-          entry.month_charge && !entry.frozen ? jsx12(PaidButton, {
+          entry.month_charge && !entry.frozen ? jsx13(PaidButton, {
             disabled: busy,
             onToggle: (next2) => onTogglePaid(entry.id, entry.month_charge.slice(0, 7), next2),
             paid: !!entry.paid_this_month,
             t
           }) : null,
-          jsx12(FreezeButton, {
+          jsx13(FreezeButton, {
             disabled: busy,
             frozen: !!entry.frozen,
             onToggle: (next2) => onToggleFrozen(entry, next2),
             t
           }),
-          jsx12(Tip3, {
+          jsx13(Tip3, {
             label: t("edit"),
-            children: jsx12(Button9, {
+            children: jsx13(Button9, {
               "aria-label": t("edit"),
               onClick: () => onEdit(entry),
               size: "icon-xs",
               variant: "ghost",
-              children: jsx12(icons3.Pencil, { size: 12 })
+              children: jsx13(icons3.Pencil, { size: 12 })
             })
           }),
-          jsx12(Tip3, {
+          jsx13(Tip3, {
             label: t("remove"),
-            children: jsx12(Button9, {
+            children: jsx13(Button9, {
               "aria-label": t("remove"),
               onClick: () => onRemove(entry),
               size: "icon-xs",
               variant: "ghost",
-              children: jsx12(icons3.Trash2, { size: 12 })
+              children: jsx13(icons3.Trash2, { size: 12 })
             })
           })
         ].filter(Boolean)
@@ -9855,34 +10231,34 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
     }
   };
   const disabled = !!busy || working;
-  return jsxs9("div", {
+  return jsxs10("div", {
     style: { display: "flex", flexDirection: "column", gap: 24 },
     children: [
-      jsxs9("div", {
+      jsxs10("div", {
         className: "hs-toolbar",
         children: [
-          jsx13(SegmentedControl3, {
+          jsx14(SegmentedControl3, {
             onChange: (value) => $filter.set(value),
             options: FILTERS.map((id) => ({ id, label: t(FILTER_KEYS2[id]) })),
             value: filter
           }),
-          jsxs9("div", {
+          jsxs10("div", {
             className: "hs-toolbar__right",
             children: [
-              jsx13("span", { className: "hs-toolbar__label", children: t("sortBy") }),
-              jsxs9(Select2, {
+              jsx14("span", { className: "hs-toolbar__label", children: t("sortBy") }),
+              jsxs10(Select2, {
                 onValueChange: (value) => $sort.set(value),
                 value: sort,
                 children: [
-                  jsx13(SelectTrigger2, { className: "hs-select-trigger", children: jsx13(SelectValue2, {}) }),
-                  jsx13(SelectContent2, {
+                  jsx14(SelectTrigger2, { className: "hs-select-trigger", children: jsx14(SelectValue2, {}) }),
+                  jsx14(SelectContent2, {
                     children: SORTS.map(
-                      (key) => jsx13(SelectItem2, { value: key, children: t(SORT_KEYS[key]) }, key)
+                      (key) => jsx14(SelectItem2, { value: key, children: t(SORT_KEYS[key]) }, key)
                     )
                   })
                 ]
               }),
-              jsx13(SearchField, {
+              jsx14(SearchField, {
                 containerClassName: "hs-search",
                 onChange: setDraft,
                 onClear: () => setDraft(""),
@@ -9893,63 +10269,63 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
           })
         ]
       }),
-      selected.size ? jsxs9("div", {
+      selected.size ? jsxs10("div", {
         className: "hs-toolbar",
         children: [
-          jsx13("span", {
+          jsx14("span", {
             className: "hs-toolbar__label",
             children: t("bulkSelected", { count: selected.size })
           }),
-          jsx13(Button10, {
+          jsx14(Button10, {
             disabled,
             onClick: () => void runBulk("paid"),
             size: "xs",
             variant: "secondary",
             children: t("markPaid")
           }),
-          jsx13(Button10, {
+          jsx14(Button10, {
             disabled,
             onClick: () => void runBulk("unpaid"),
             size: "xs",
             variant: "ghost",
             children: t("unmarkPaid")
           }),
-          jsx13(Button10, {
+          jsx14(Button10, {
             disabled,
             onClick: () => void runBulk("freeze"),
             size: "xs",
             variant: "secondary",
             children: t("freeze")
           }),
-          jsx13(Button10, {
+          jsx14(Button10, {
             disabled,
             onClick: () => void runBulk("unfreeze"),
             size: "xs",
             variant: "ghost",
             children: t("unfreeze")
           }),
-          jsx13(Input2, {
+          jsx14(Input2, {
             "aria-label": t("bulkCategory"),
             className: "hs-input--num",
             onChange: (event) => setCategoryDraft(String(event.target.value || "")),
             placeholder: t("bulkCategory"),
             value: categoryDraft
           }),
-          jsx13(Button10, {
+          jsx14(Button10, {
             disabled: disabled || !categoryDraft.trim(),
             onClick: () => void runBulk("category"),
             size: "xs",
             variant: "secondary",
             children: t("conflictApply")
           }),
-          jsx13(Button10, {
+          jsx14(Button10, {
             disabled,
             onClick: () => setConfirmDelete(true),
             size: "xs",
             variant: "secondary",
             children: t("remove")
           }),
-          jsx13(Button10, {
+          jsx14(Button10, {
             onClick: () => setSelected(/* @__PURE__ */ new Set()),
             size: "xs",
             variant: "ghost",
@@ -9957,27 +10333,27 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
           })
         ]
       }) : null,
-      jsx13(Section, {
+      jsx14(Section, {
         meta: `${visible.length}`,
         title: t("allSubs"),
-        children: visible.length ? jsxs9("div", {
+        children: visible.length ? jsxs10("div", {
           className: "hs-list",
           children: [
-            jsxs9("div", {
+            jsxs10("div", {
               className: "hs-toolbar",
               children: [
-                jsx13("input", {
+                jsx14("input", {
                   "aria-label": t("selectAll"),
                   checked: allSelected,
                   className: "hs-check",
                   onChange: toggleAll,
                   type: "checkbox"
                 }),
-                jsx13("span", { className: "hs-toolbar__label", children: t("selectAll") })
+                jsx14("span", { className: "hs-toolbar__label", children: t("selectAll") })
               ]
             }),
             ...visible.map(
-              (entry) => jsx13(
+              (entry) => jsx14(
                 SubRow,
                 {
                   busy: disabled,
@@ -9995,9 +10371,9 @@ function AllView({ data, t, locale, busy, onTogglePaid, onToggleFrozen, onEdit, 
               )
             )
           ]
-        }) : jsx13(EmptyState, { description: t("emptyHint"), title: t("empty") })
+        }) : jsx14(EmptyState, { description: t("emptyHint"), title: t("empty") })
       }),
-      jsx13(ConfirmDialog3, {
+      jsx14(ConfirmDialog3, {
         busyLabel: t("saving"),
         confirmLabel: t("remove"),
         description: t("bulkSelected", { count: selected.size }),
@@ -10022,39 +10398,39 @@ import {
   useValue as useValue5
 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect5, useMemo as useMemo2, useState as useState5 } from "react";
-import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
+import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
 
 // desktop/src/components/rows/ChargeRow.js
 import { Badge as Badge3, Button as Button11, Tip as Tip4, icons as icons4 } from "@hermes/plugin-sdk";
-import { jsx as jsx14, jsxs as jsxs10 } from "react/jsx-runtime";
+import { jsx as jsx15, jsxs as jsxs11 } from "react/jsx-runtime";
 function ChargeRow({ charge, busy, t, locale, onTogglePaid, onEdit }) {
   const month = (charge.date || "").slice(0, 7);
-  return jsxs10("div", {
+  return jsxs11("div", {
     className: "hs-row",
     children: [
-      jsx14("span", { className: "hs-row__date", children: charge.date }),
-      jsx14("span", { className: "hs-row__name", children: charge.name }),
-      charge.category ? jsx14(Badge3, { variant: "muted", size: "xs", children: charge.category }) : null,
-      charge.paid ? jsx14(Badge3, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
-      charge.passed && !charge.paid ? jsx14(Badge3, { variant: "muted", size: "xs", children: t("passed") }) : null,
-      jsx14("span", {
+      jsx15("span", { className: "hs-row__date", children: charge.date }),
+      jsx15("span", { className: "hs-row__name", children: charge.name }),
+      charge.category ? jsx15(Badge3, { variant: "muted", size: "xs", children: charge.category }) : null,
+      charge.paid ? jsx15(Badge3, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+      charge.passed && !charge.paid ? jsx15(Badge3, { variant: "muted", size: "xs", children: t("passed") }) : null,
+      jsx15("span", {
         className: "hs-row__amount",
         children: formatMoney(charge.amount, charge.currency, locale)
       }),
-      onTogglePaid ? jsx14(PaidButton, {
+      onTogglePaid ? jsx15(PaidButton, {
         disabled: busy,
         onToggle: (next) => onTogglePaid(charge.id, month, next),
         paid: charge.paid,
         t
       }) : null,
-      onEdit ? jsx14(Tip4, {
+      onEdit ? jsx15(Tip4, {
         label: t("edit"),
-        children: jsx14(Button11, {
+        children: jsx15(Button11, {
           "aria-label": t("edit"),
           onClick: () => onEdit(charge),
           size: "icon-xs",
           variant: "ghost",
-          children: jsx14(icons4.Pencil, { size: 12 })
+          children: jsx15(icons4.Pencil, { size: 12 })
         })
       }) : null
     ].filter(Boolean)
@@ -10147,24 +10523,24 @@ function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit
   const allPaid = month.charges.length > 0 && month.charges.every((charge) => charge.paid);
   const dayCharges = selectedDate ? byDate.get(selectedDate) || [] : [];
   const editCharge = onEdit ? (charge) => onEdit(entryById.get(charge.id) || charge) : void 0;
-  return jsxs11("div", {
+  return jsxs12("div", {
     style: { display: "flex", flexDirection: "column", gap: 24 },
     children: [
-      jsxs11("div", {
+      jsxs12("div", {
         className: "hs-toolbar",
         children: [
-          jsx15("span", { className: "hs-toolbar__label", children: t("monthCol") }),
-          jsxs11(Select3, {
+          jsx16("span", { className: "hs-toolbar__label", children: t("monthCol") }),
+          jsxs12(Select3, {
             onValueChange: (value) => $month.set(value),
             value: month.label,
             children: [
-              jsx15(SelectTrigger3, {
+              jsx16(SelectTrigger3, {
                 className: "hs-select-trigger",
-                children: jsx15(SelectValue3, {})
+                children: jsx16(SelectValue3, {})
               }),
-              jsx15(SelectContent3, {
+              jsx16(SelectContent3, {
                 children: timeline.map(
-                  (item) => jsx15(
+                  (item) => jsx16(
                     SelectItem3,
                     {
                       value: item.label,
@@ -10176,21 +10552,21 @@ function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit
               })
             ]
           }),
-          jsxs11("span", {
+          jsxs12("span", {
             className: "hs-toolbar__meta hs-note",
             children: [
-              jsx15("span", {
+              jsx16("span", {
                 children: `${t("totalShort")}: ${formatMoney(month.total.value, base, locale)}`
               }),
-              month.paid_total.value ? jsx15("span", {
+              month.paid_total.value ? jsx16("span", {
                 children: ` · ${t("paid")}: ${formatMoney(month.paid_total.value, base, locale)}`
               }) : null
             ].filter(Boolean)
           })
         ]
       }),
-      jsxs11(Section, {
-        aside: jsx15(Button12, {
+      jsxs12(Section, {
+        aside: jsx16(Button12, {
           disabled: busy,
           onClick: () => onMonthPaid && onMonthPaid(month.label, !allPaid),
           size: "sm",
@@ -10200,21 +10576,21 @@ function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit
         hint: month.is_current ? t("thisMonthHint") : t("monthHint"),
         title: monthLabel(month.year, month.month, locale),
         children: [
-          jsxs11("div", {
+          jsxs12("div", {
             className: "hs-calendar",
             children: [
-              jsx15("div", {
+              jsx16("div", {
                 className: "hs-calendar__weekdays",
                 children: labels.map(
-                  (label, index) => jsx15("span", { className: "hs-calendar__weekday", children: label }, `${label}-${index}`)
+                  (label, index) => jsx16("span", { className: "hs-calendar__weekday", children: label }, `${label}-${index}`)
                 )
               }),
-              jsx15("div", {
+              jsx16("div", {
                 className: "hs-calendar__grid",
                 role: "grid",
                 children: cells.map((cell, index) => {
                   if (!cell) {
-                    return jsx15(
+                    return jsx16(
                       "div",
                       { className: "hs-calendar__cell hs-calendar__cell--blank", role: "gridcell" },
                       `blank-${index}`
@@ -10223,13 +10599,13 @@ function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit
                   const dayCharges2 = byDate.get(cell.date) || [];
                   const isSelected = selectedDate === cell.date;
                   const isToday = cell.date === data.today;
-                  return jsxs11(
+                  return jsxs12(
                     "div",
                     {
                       className: `hs-calendar__cell${isSelected ? " is-selected" : ""}${isToday ? " is-today" : ""}`,
                       role: "gridcell",
                       children: [
-                        jsx15("button", {
+                        jsx16("button", {
                           "aria-label": formatDate(cell.date, locale),
                           "aria-pressed": isSelected,
                           className: "hs-calendar__day",
@@ -10237,10 +10613,10 @@ function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit
                           type: "button",
                           children: cell.day
                         }),
-                        jsx15("div", {
+                        jsx16("div", {
                           className: "hs-calendar__events",
                           children: dayCharges2.map(
-                            (charge) => jsxs11(
+                            (charge) => jsxs12(
                               "button",
                               {
                                 "aria-label": `${charge.name}: ${formatMoney(charge.amount, charge.currency, locale)}`,
@@ -10248,15 +10624,15 @@ function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit
                                 onClick: () => setSelectedDate(cell.date),
                                 type: "button",
                                 children: [
-                                  jsx15("span", {
+                                  jsx16("span", {
                                     className: "hs-calendar__event-name",
                                     children: charge.name
                                   }),
-                                  jsx15("span", {
+                                  jsx16("span", {
                                     className: "hs-calendar__event-amount hs-calendar__event-amount--full hs-num",
                                     children: formatMoney(charge.amount, charge.currency, locale)
                                   }),
-                                  jsx15("span", {
+                                  jsx16("span", {
                                     "aria-hidden": "true",
                                     className: "hs-calendar__event-amount hs-calendar__event-amount--compact hs-num",
                                     children: formatCompactMoney(charge.amount, charge.currency, locale)
@@ -10275,11 +10651,11 @@ function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit
               })
             ]
           }),
-          (month.charges || []).length === 0 ? jsx15("div", { className: "hs-note", children: t("emptyMonthHint") }) : null,
-          selectedDate && dayCharges.length ? jsxs11("div", {
+          (month.charges || []).length === 0 ? jsx16("div", { className: "hs-note", children: t("emptyMonthHint") }) : null,
+          selectedDate && dayCharges.length ? jsxs12("div", {
             className: "hs-calendar__detail",
             children: [
-              jsx15("h3", {
+              jsx16("h3", {
                 className: "hs-calendar__detail-title",
                 children: formatDate(selectedDate, locale, {
                   weekday: "long",
@@ -10287,10 +10663,10 @@ function CalendarView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit
                   month: "long"
                 })
               }),
-              jsx15("div", {
+              jsx16("div", {
                 className: "hs-list",
                 children: dayCharges.map(
-                  (charge) => jsx15(
+                  (charge) => jsx16(
                     ChargeRow,
                     { busy, charge, locale, onEdit: editCharge, onTogglePaid, t },
                     `${charge.id || charge.name}-${charge.date}`
@@ -10316,7 +10692,7 @@ import {
   SelectValue as SelectValue4,
   useValue as useValue6
 } from "@hermes/plugin-sdk";
-import { jsx as jsx16, jsxs as jsxs12 } from "react/jsx-runtime";
+import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
 function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit }) {
   const months = [...data.history || [], ...data.timeline];
   const selected = useValue6($month) || data.timeline[0] && data.timeline[0].label;
@@ -10325,24 +10701,24 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit })
   const base = data.base_currency;
   const entryById = new Map((data.entries || []).map((entry) => [entry.id, entry]));
   const editCharge = onEdit ? (charge) => onEdit(entryById.get(charge.id) || charge) : void 0;
-  return jsxs12("div", {
+  return jsxs13("div", {
     style: { display: "flex", flexDirection: "column", gap: 24 },
     children: [
-      jsxs12("div", {
+      jsxs13("div", {
         className: "hs-toolbar",
         children: [
-          jsx16("span", { className: "hs-toolbar__label", children: t("monthCol") }),
-          jsxs12(Select4, {
+          jsx17("span", { className: "hs-toolbar__label", children: t("monthCol") }),
+          jsxs13(Select4, {
             onValueChange: (value) => $month.set(value),
             value: month.label,
             children: [
-              jsx16(SelectTrigger4, {
+              jsx17(SelectTrigger4, {
                 className: "hs-select-trigger",
-                children: jsx16(SelectValue4, {})
+                children: jsx17(SelectValue4, {})
               }),
-              jsx16(SelectContent4, {
+              jsx17(SelectContent4, {
                 children: months.map(
-                  (item) => jsx16(
+                  (item) => jsx17(
                     SelectItem4,
                     {
                       value: item.label,
@@ -10356,17 +10732,17 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit })
           })
         ]
       }),
-      jsxs12("div", {
+      jsxs13("div", {
         className: "hs-summary",
         children: [
-          jsx16(Metric, {
+          jsx17(Metric, {
             emphasis: true,
             label: t("monthTotal"),
             sub: `${month.charges.length} · ${currencyLine(month.by_currency, locale)}`,
             value: formatMoney(month.total.value, base, locale)
           }),
-          jsx16(Metric, {
-            extra: jsx16(Progress, {
+          jsx17(Metric, {
+            extra: jsx17(Progress, {
               labels: { paid: t("paid"), planned: t("planned") },
               locale,
               paid: month.paid_total.value,
@@ -10377,15 +10753,15 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit })
             tone: "var(--ui-green)",
             value: formatMoney(month.paid_total.value, base, locale)
           }),
-          jsx16(Metric, {
+          jsx17(Metric, {
             label: t("statPlanned"),
             sub: currencyLine(month.unpaid_by_currency, locale),
             value: formatMoney(month.unpaid_total.value, base, locale)
           })
         ]
       }),
-      jsxs12(Section, {
-        aside: jsx16(Button13, {
+      jsxs13(Section, {
+        aside: jsx17(Button13, {
           disabled: busy,
           onClick: () => onMonthPaid && onMonthPaid(month.label, !allPaid),
           size: "sm",
@@ -10395,16 +10771,16 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit })
         hint: month.is_current ? t("thisMonthHint") : t("monthHint"),
         title: monthLabel(month.year, month.month, locale),
         children: [
-          month.charges.length ? jsx16("div", {
+          month.charges.length ? jsx17("div", {
             className: "hs-list",
             children: month.charges.map(
-              (charge) => jsx16(
+              (charge) => jsx17(
                 ChargeRow,
                 { busy, charge, locale, onEdit: editCharge, onTogglePaid, t },
                 `${charge.id || charge.name}-${charge.date}`
               )
             )
-          }) : jsx16(EmptyState2, { description: t("emptyMonthHint"), title: t("empty") })
+          }) : jsx17(EmptyState2, { description: t("emptyMonthHint"), title: t("empty") })
         ]
       })
     ]
@@ -10413,10 +10789,10 @@ function MonthView({ data, t, locale, busy, onTogglePaid, onMonthPaid, onEdit })
 
 // desktop/src/pages/OverviewView.js
 import { Badge as Badge4, icons as icons5 } from "@hermes/plugin-sdk";
-import { jsx as jsx19, jsxs as jsxs15 } from "react/jsx-runtime";
+import { jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
 
 // desktop/src/components/charts/Donut.js
-import { jsx as jsx17, jsxs as jsxs13 } from "react/jsx-runtime";
+import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
 function arcPath(cx, cy, outer, inner, start, end) {
   const point = (radius, angle) => [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
   const span = Math.min(end - start, Math.PI * 2 - 1e-4);
@@ -10437,7 +10813,7 @@ function arcPath(cx, cy, outer, inner, start, end) {
 function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
   const total = slices.reduce((sum, slice) => sum + (Number(slice.value) || 0), 0);
   if (!total) {
-    return jsx17("div", {
+    return jsx18("div", {
       className: "hs-chart-empty hs-note",
       children: emptyLabel
     });
@@ -10448,7 +10824,7 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
   const cy = size / 2;
   const paths = slices.map((slice, index) => {
     const span = (Number(slice.value) || 0) / total * Math.PI * 2;
-    const path = jsx17(
+    const path = jsx18(
       "path",
       {
         d: arcPath(cx, cy, 76, 50, angle, angle + span),
@@ -10460,17 +10836,17 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
     angle += span;
     return path;
   });
-  return jsxs13("div", {
+  return jsxs14("div", {
     className: "hs-donut",
     children: [
-      jsxs13("svg", {
+      jsxs14("svg", {
         "aria-hidden": true,
         height: size,
         viewBox: `0 0 ${size} ${size}`,
         width: size,
         children: [
           ...paths,
-          jsx17("text", {
+          jsx18("text", {
             fill: "var(--ui-text-secondary)",
             fontSize: 15,
             fontWeight: 600,
@@ -10479,7 +10855,7 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
             y: cy - 2,
             children: center
           }),
-          jsx17("text", {
+          jsx18("text", {
             fill: "var(--ui-text-tertiary)",
             fontSize: 10.5,
             textAnchor: "middle",
@@ -10489,28 +10865,28 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
           })
         ]
       }),
-      jsx17("div", {
+      jsx18("div", {
         className: "hs-donut__legend",
         children: slices.map(
-          (slice, index) => jsxs13(
+          (slice, index) => jsxs14(
             "div",
             {
               className: "hs-donut__item hs-note",
               children: [
-                jsx17("span", {
+                jsx18("span", {
                   className: "hs-donut__swatch",
                   style: { background: PALETTE[index % PALETTE.length] }
                 }),
-                jsx17("span", {
+                jsx18("span", {
                   className: "hs-donut__label",
                   title: slice.title || slice.label,
                   children: slice.label
                 }),
-                jsx17("span", {
+                jsx18("span", {
                   className: "hs-donut__value hs-num",
                   children: formatNumber(slice.value, locale, { maximumFractionDigits: 2 })
                 }),
-                jsx17("span", {
+                jsx18("span", {
                   className: "hs-donut__share hs-num",
                   children: `${Math.round((Number(slice.value) || 0) / total * 100)}%`
                 })
@@ -10525,13 +10901,13 @@ function Donut({ slices = [], center, centerHint, emptyLabel, locale = "en" }) {
 }
 
 // desktop/src/components/charts/MonthBars.js
-import { jsx as jsx18, jsxs as jsxs14 } from "react/jsx-runtime";
+import { jsx as jsx19, jsxs as jsxs15 } from "react/jsx-runtime";
 function LegendItem({ color, label }) {
-  return jsxs14("span", {
+  return jsxs15("span", {
     className: "hs-chart__legend-item",
     children: [
-      jsx18("span", { className: "hs-chart__swatch", style: { background: color } }),
-      jsx18("span", { children: label })
+      jsx19("span", { className: "hs-chart__swatch", style: { background: color } }),
+      jsx19("span", { children: label })
     ]
   });
 }
@@ -10545,17 +10921,17 @@ function monthShort(year, month, locale) {
 function MonthBars({ timeline = [], selected, labels, locale = "en", onPick }) {
   const values = timeline.map((month) => Number(month.total?.value ?? month.rub?.value) || 0);
   const max = Math.max(1, ...values);
-  return jsxs14("div", {
+  return jsxs15("div", {
     className: "hs-chart",
     children: [
-      jsxs14("div", {
+      jsxs15("div", {
         className: "hs-chart__legend hs-note",
         children: [
-          jsx18(LegendItem, { color: "var(--ui-green)", label: labels?.paid || "Paid" }),
-          jsx18(LegendItem, { color: "var(--ui-accent)", label: labels?.planned || "Planned" })
+          jsx19(LegendItem, { color: "var(--ui-green)", label: labels?.paid || "Paid" }),
+          jsx19(LegendItem, { color: "var(--ui-accent)", label: labels?.planned || "Planned" })
         ]
       }),
-      jsx18("div", {
+      jsx19("div", {
         className: "hs-chart__plot",
         children: timeline.map((month) => {
           const total = Number(month.total?.value ?? month.rub?.value) || 0;
@@ -10565,7 +10941,7 @@ function MonthBars({ timeline = [], selected, labels, locale = "en", onPick }) {
           const active = selected === month.label;
           const label = `${month.label}: ${formatNumber(total, locale, { maximumFractionDigits: 2 })}`;
           const barClass = `hs-chart__bar${active ? " hs-chart__bar--active" : ""}${onPick ? " hs-chart__bar--pick" : ""}`;
-          return jsxs14(
+          return jsxs15(
             "button",
             {
               "aria-label": label,
@@ -10574,25 +10950,25 @@ function MonthBars({ timeline = [], selected, labels, locale = "en", onPick }) {
               onClick: () => onPick && onPick(month.label),
               type: "button",
               children: [
-                jsx18("span", {
+                jsx19("span", {
                   className: "hs-chart__value hs-note hs-num",
                   children: total ? formatNumber(total, locale, { maximumFractionDigits: 0 }) : ""
                 }),
-                jsxs14("span", {
+                jsxs15("span", {
                   className: "hs-chart__stack",
                   style: { height: `${height}%` },
                   children: [
-                    paidShare ? jsx18("span", {
+                    paidShare ? jsx19("span", {
                       className: "hs-chart__paid",
                       style: { height: `${paidShare}%` }
                     }) : null,
-                    jsx18("span", {
+                    jsx19("span", {
                       className: `hs-chart__planned${month.is_current ? "" : " hs-chart__planned--muted"}`,
                       style: { height: `${100 - paidShare}%` }
                     })
                   ]
                 }),
-                jsx18("span", {
+                jsx19("span", {
                   className: month.is_current ? "hs-chart__label hs-chart__label--current hs-num" : "hs-chart__label hs-note hs-num",
                   children: monthShort(month.year, month.month, locale)
                 })
@@ -10628,15 +11004,15 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
     title: `${category.category || t("other")}: ${currencyLine(category.by_currency, locale)}`,
     value: category.total.value
   }));
-  return jsxs15("div", {
+  return jsxs16("div", {
     style: { display: "flex", flexDirection: "column", gap: 24 },
     children: [
-      jsxs15("div", {
+      jsxs16("div", {
         className: "hs-summary",
         children: [
-          jsx19(Metric, {
+          jsx20(Metric, {
             emphasis: true,
-            extra: jsx19(Progress, {
+            extra: jsx20(Progress, {
               labels: { paid: t("paid"), planned: t("planned") },
               locale,
               paid: month.paid.total.value,
@@ -10647,26 +11023,26 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
             sub: `${month.charges.length} · ${currencyLine(month.by_currency, locale)}`,
             value: formatMoney(month.total.value, base, locale)
           }),
-          jsx19(Metric, {
+          jsx20(Metric, {
             icon: icons5.CheckCircle2,
             label: t("statPaidAhead"),
             sub: currencyLine(month.paid.by_currency, locale),
             tone: "var(--ui-green)",
             value: formatMoney(month.paid.total.value, base, locale)
           }),
-          jsx19(Metric, {
+          jsx20(Metric, {
             icon: icons5.Clock,
             label: t("statRemaining"),
             sub: currencyLine(month.remaining.by_currency, locale),
             value: formatMoney(month.remaining.total.value, base, locale)
           }),
-          jsx19(Metric, {
+          jsx20(Metric, {
             icon: icons5.BarChart3,
             label: t("statYear"),
             sub: `${t("perDay")}: ${formatMoney(insights.per_day, base, locale)} · ${t("perMonth")}: ${formatMoney(insights.per_month, base, locale)}`,
             value: formatMoney(yearly.total.value, base, locale)
           }),
-          insights.frozen_count ? jsx19(Metric, {
+          insights.frozen_count ? jsx20(Metric, {
             icon: icons5.Archive,
             label: t("statFrozen"),
             sub: `${t("perMonth")}: ${formatMoney(insights.frozen_per_month, base, locale)}`,
@@ -10675,33 +11051,33 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
           }) : null
         ].filter(Boolean)
       }),
-      budgetRows.length ? jsx19(Section, {
+      budgetRows.length ? jsx20(Section, {
         title: t("settings_budgets"),
-        children: jsxs15("div", {
+        children: jsxs16("div", {
           className: "hs-list",
           children: budgetRows.map(
-            ({ key, label, row }) => jsxs15(
+            ({ key, label, row }) => jsxs16(
               "div",
               {
                 className: "hs-stack hs-stack--sm",
                 children: [
-                  jsxs15("div", {
+                  jsxs16("div", {
                     className: "hs-row",
                     children: [
-                      jsx19("span", { className: "hs-row__name", children: label }),
-                      jsx19("span", {
+                      jsx20("span", { className: "hs-row__name", children: label }),
+                      jsx20("span", {
                         className: "hs-row__meta hs-num",
                         children: `${formatMoney(row.spent, base, locale)} / ${formatMoney(row.limit, base, locale)}`
                       })
                     ]
                   }),
-                  jsx19(Progress, {
+                  jsx20(Progress, {
                     labels: { paid: t("paid"), planned: t("planned") },
                     locale,
                     paid: row.spent || 0,
                     total: row.limit || 1
                   }),
-                  jsx19("span", {
+                  jsx20("span", {
                     className: `hs-note${row.exceeded ? " hs-error" : ""}`,
                     children: row.exceeded ? t("budgetExceeded", {
                       amount: formatMoney(Math.abs((row.spent || 0) - row.limit), base, locale)
@@ -10716,14 +11092,14 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
           )
         })
       }) : null,
-      jsxs15("div", {
+      jsxs16("div", {
         className: "hs-columns",
         children: [
-          jsxs15(Section, {
+          jsxs16(Section, {
             hint: t("structureHint"),
             title: t("structure"),
             children: [
-              jsx19(Donut, {
+              jsx20(Donut, {
                 center: formatMoney(data.yearly.total.value, base, locale),
                 centerHint: t("perYearTotal"),
                 emptyLabel: t("emptyHint"),
@@ -10732,12 +11108,12 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
               })
             ]
           }),
-          jsxs15(Section, {
-            aside: jsx19("span", { className: "hs-note", children: t("clickMonth") }),
+          jsxs16(Section, {
+            aside: jsx20("span", { className: "hs-note", children: t("clickMonth") }),
             hint: t("timelineHint"),
             title: t("timeline"),
             children: [
-              jsx19(MonthBars, {
+              jsx20(MonthBars, {
                 labels: { paid: t("paid"), planned: t("planned") },
                 locale,
                 onPick: (label) => onOpenMonth && onOpenMonth(label),
@@ -10747,27 +11123,27 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
           })
         ]
       }),
-      jsxs15("div", {
+      jsxs16("div", {
         className: "hs-columns",
         children: [
-          jsxs15(Section, {
+          jsxs16(Section, {
             hint: t("topHint"),
             title: t("top"),
             children: [
-              jsx19("div", {
+              jsx20("div", {
                 className: "hs-list",
                 children: (insights.top || []).map(
-                  (item) => jsxs15(
+                  (item) => jsxs16(
                     "div",
                     {
                       className: "hs-row",
                       children: [
-                        jsx19("span", { className: "hs-row__name", children: item.name }),
-                        jsx19("span", {
+                        jsx20("span", { className: "hs-row__name", children: item.name }),
+                        jsx20("span", {
                           className: "hs-row__meta",
                           children: t(`periods.${item.period || "monthly"}`)
                         }),
-                        jsx19("span", {
+                        jsx20("span", {
                           className: "hs-row__amount",
                           children: formatMoney(item.base_year, base, locale)
                         })
@@ -10779,26 +11155,26 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
               })
             ]
           }),
-          jsxs15(Section, {
+          jsxs16(Section, {
             hint: data.horizon ? `${data.horizon.days} ${t("daysShort")}` : "",
             title: t("upcoming"),
             children: [
-              jsx19("div", {
+              jsx20("div", {
                 className: "hs-list",
                 children: (data.upcoming || []).slice(0, 5).map(
-                  (entry) => jsxs15(
+                  (entry) => jsxs16(
                     "div",
                     {
                       className: "hs-row",
                       children: [
-                        jsx19("span", { className: "hs-row__date", children: entry.next_charge }),
-                        jsx19("span", { className: "hs-row__name", children: entry.name }),
-                        entry.paid_this_month ? jsx19(Badge4, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
-                        jsx19("span", {
+                        jsx20("span", { className: "hs-row__date", children: entry.next_charge }),
+                        jsx20("span", { className: "hs-row__name", children: entry.name }),
+                        entry.paid_this_month ? jsx20(Badge4, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+                        jsx20("span", {
                           className: "hs-row__meta",
                           children: daysLabel(entry.days_left, t, locale)
                         }),
-                        jsx19("span", {
+                        jsx20("span", {
                           className: "hs-row__amount",
                           children: formatMoney(entry.amount, entry.currency, locale)
                         })
@@ -10812,27 +11188,27 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
           })
         ]
       }),
-      jsxs15("div", {
+      jsxs16("div", {
         className: "hs-columns",
         children: [
-          jsxs15(Section, {
+          jsxs16(Section, {
             hint: t("insightsHint"),
             title: t("insights"),
             children: [
-              jsxs15("div", {
+              jsxs16("div", {
                 style: { display: "flex", flexDirection: "column", gap: 6 },
                 children: [
-                  jsx19(Line, { label: t("perDay"), value: formatMoney(insights.per_day, base, locale) }),
-                  jsx19(Line, { label: t("perMonth"), value: formatMoney(insights.per_month, base, locale) }),
-                  jsx19(Line, {
+                  jsx20(Line, { label: t("perDay"), value: formatMoney(insights.per_day, base, locale) }),
+                  jsx20(Line, { label: t("perMonth"), value: formatMoney(insights.per_month, base, locale) }),
+                  jsx20(Line, {
                     label: t("perYear"),
                     value: formatMoney(yearly.total.value + yearly.one_off_total.value, base, locale)
                   }),
-                  jsx19(Line, {
+                  jsx20(Line, {
                     label: t("currencyShare"),
                     value: Object.entries(insights.currency_share || {}).sort((a, b) => b[1] - a[1]).map(([currency, share]) => `${currency} ${formatNumber(share, locale)}%`).join(" · ") || "—"
                   }),
-                  jsx19(Line, {
+                  jsx20(Line, {
                     label: t("paid"),
                     value: `${formatMoney(insights.paid_ahead ? insights.paid_ahead.total.value : 0, base, locale)} · ${t("statPlanned")}: ${formatMoney(insights.unpaid ? insights.unpaid.total.value : 0, base, locale)}`
                   })
@@ -10840,36 +11216,36 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
               })
             ]
           }),
-          data.frozen && data.frozen.count ? jsxs15(Section, {
-            aside: jsx19("span", {
+          data.frozen && data.frozen.count ? jsxs16(Section, {
+            aside: jsx20("span", {
               className: "hs-note hs-num",
               children: `${t("perMonth")}: ${formatMoney(data.frozen.yearly.per_month, base, locale)} · ${t("perYear")}: ${formatMoney(data.frozen.yearly.total.value, base, locale)}`
             }),
             hint: t("frozenHint"),
             title: t("frozenPanel"),
             children: [
-              jsx19("div", {
+              jsx20("div", {
                 className: "hs-list",
                 children: data.frozen.entries.map(
-                  (entry) => jsxs15(
+                  (entry) => jsxs16(
                     "div",
                     {
                       className: "hs-row",
                       children: [
-                        jsx19("span", { className: "hs-row__name", children: entry.name }),
-                        entry.frozen_since ? jsx19("span", {
+                        jsx20("span", { className: "hs-row__name", children: entry.name }),
+                        entry.frozen_since ? jsx20("span", {
                           className: "hs-row__meta",
                           children: `${t("frozenSince")} ${entry.frozen_since}`
                         }) : null,
-                        jsx19("span", {
+                        jsx20("span", {
                           className: "hs-row__meta hs-num",
                           children: entry.per_year ? formatMoney(entry.per_year, entry.currency, locale) : "—"
                         }),
-                        jsx19("span", {
+                        jsx20("span", {
                           className: "hs-row__amount",
                           children: formatMoney(entry.base_year, base, locale)
                         }),
-                        jsx19(FreezeButton, {
+                        jsx20(FreezeButton, {
                           disabled: busy,
                           frozen: true,
                           onToggle: (next) => onToggleFrozen && onToggleFrozen(entry, next),
@@ -10885,23 +11261,23 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
           }) : null
         ].filter(Boolean)
       }),
-      priceChanges.length ? jsx19(Section, {
+      priceChanges.length ? jsx20(Section, {
         hint: t("priceChangesHint"),
         title: t("priceChangesTitle"),
-        children: jsx19("div", {
+        children: jsx20("div", {
           className: "hs-list",
           children: priceChanges.slice(0, 8).map(
-            (item) => jsxs15(
+            (item) => jsxs16(
               "div",
               {
                 className: "hs-row",
                 children: [
-                  jsx19("span", { className: "hs-row__name", children: item.name }),
-                  jsx19("span", {
+                  jsx20("span", { className: "hs-row__name", children: item.name }),
+                  jsx20("span", {
                     className: "hs-row__meta",
                     children: `${formatMoney(item.previous_amount, item.previous_currency, locale)} → ${formatMoney(item.amount, item.currency, locale)}`
                   }),
-                  jsx19("span", {
+                  jsx20("span", {
                     className: "hs-row__meta",
                     children: item.changed_at ? formatDate(item.changed_at, locale) : "—"
                   })
@@ -10919,7 +11295,7 @@ function OverviewView({ data, t, locale, busy, onOpenMonth, onToggleFrozen }) {
 // desktop/src/pages/UpcomingView.js
 import { Badge as Badge5, EmptyState as EmptyState3, SegmentedControl as SegmentedControl4, useValue as useValue7 } from "@hermes/plugin-sdk";
 import { useMemo as useMemo3 } from "react";
-import { jsx as jsx20, jsxs as jsxs16 } from "react/jsx-runtime";
+import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
 function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
   const horizon = useValue7($horizon);
   const groups = useMemo3(() => {
@@ -10938,24 +11314,24 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
   const base = data.base_currency;
   const total = rows.reduce((sum, entry) => sum + (entry.base_next || 0), 0);
   const totalPaid = rows.filter((entry) => entry.next_paid).reduce((sum, entry) => sum + (entry.base_next || 0), 0);
-  return jsxs16("div", {
+  return jsxs17("div", {
     style: { display: "flex", flexDirection: "column", gap: 24 },
     children: [
-      jsxs16("div", {
+      jsxs17("div", {
         className: "hs-toolbar",
         children: [
-          jsx20(SegmentedControl4, {
+          jsx21(SegmentedControl4, {
             onChange: (value) => $horizon.set(Number(value)),
             options: HORIZONS.map((days) => ({ id: String(days), label: `${days} ${t("daysShort")}` })),
             value: String(horizon)
           }),
-          jsxs16("span", {
+          jsxs17("span", {
             className: "hs-note",
             children: [
-              jsx20("span", {
+              jsx21("span", {
                 children: `${t("totalShort")}: ${formatMoney(total, base, locale)}`
               }),
-              totalPaid ? jsx20("span", {
+              totalPaid ? jsx21("span", {
                 children: ` · ${t("paid")}: ${formatMoney(totalPaid, base, locale)}`
               }) : null
             ].filter(Boolean)
@@ -10969,38 +11345,38 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
           return acc;
         }, {});
         const monthBase = items.reduce((sum, entry) => sum + (entry.base_next || 0), 0);
-        return jsx20(
+        return jsx21(
           Section,
           {
-            aside: jsx20("span", {
+            aside: jsx21("span", {
               className: "hs-note hs-num",
               children: `${currencyLine(byCurrency, locale)} · ${formatMoney(monthBase, base, locale)}`
             }),
             title: monthLabel(Number(key.slice(0, 4)), Number(key.slice(5, 7)), locale),
-            children: jsx20("div", {
+            children: jsx21("div", {
               className: "hs-list",
               children: items.map(
-                (entry) => jsxs16(
+                (entry) => jsxs17(
                   "div",
                   {
                     className: "hs-row",
                     children: [
-                      jsx20("span", { className: "hs-row__date", children: entry.next_charge }),
-                      jsx20("span", {
+                      jsx21("span", { className: "hs-row__date", children: entry.next_charge }),
+                      jsx21("span", {
                         className: "hs-row__days",
                         children: daysLabel(entry.days_left, t, locale)
                       }),
-                      jsx20("span", { className: "hs-row__name", children: entry.name }),
-                      entry.next_paid ? jsx20(Badge5, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
-                      jsx20("span", {
+                      jsx21("span", { className: "hs-row__name", children: entry.name }),
+                      entry.next_paid ? jsx21(Badge5, { variant: "success", size: "xs", children: t("paidBadge") }) : null,
+                      jsx21("span", {
                         className: "hs-row__amount",
                         children: formatMoney(entry.amount, entry.currency, locale)
                       }),
-                      jsx20("span", {
+                      jsx21("span", {
                         className: "hs-row__base hs-num",
                         children: entry.base_next ? `≈ ${formatMoney(entry.base_next, base, locale)}` : "—"
                       }),
-                      entry.next_month ? jsx20(PaidButton, {
+                      entry.next_month ? jsx21(PaidButton, {
                         disabled: busy,
                         onToggle: (next) => onTogglePaid && onTogglePaid(entry.id, entry.next_month, next),
                         paid: !!entry.next_paid,
@@ -11015,9 +11391,9 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
           },
           key
         );
-      }) : jsx20(Section, {
+      }) : jsx21(Section, {
         title: t("upcoming"),
-        children: jsx20(EmptyState3, { description: t("emptyHorizonHint"), title: t("empty") })
+        children: jsx21(EmptyState3, { description: t("emptyHorizonHint"), title: t("empty") })
       })
     ]
   });
@@ -11025,7 +11401,7 @@ function UpcomingView({ data, t, locale, busy, onTogglePaid }) {
 
 // desktop/src/pages/YearView.js
 import { RowButton, icons as icons6 } from "@hermes/plugin-sdk";
-import { jsx as jsx21, jsxs as jsxs17 } from "react/jsx-runtime";
+import { jsx as jsx22, jsxs as jsxs18 } from "react/jsx-runtime";
 function YearView({ data, t, locale }) {
   const base = data.base_currency;
   const yearly = data.yearly;
@@ -11035,32 +11411,32 @@ function YearView({ data, t, locale }) {
     $month.set(label);
     $tab.set("month");
   };
-  return jsxs17("div", {
+  return jsxs18("div", {
     style: { display: "flex", flexDirection: "column", gap: 24 },
     children: [
-      jsxs17("div", {
+      jsxs18("div", {
         className: "hs-summary",
         children: [
-          jsx21(Metric, {
+          jsx22(Metric, {
             icon: icons6.RefreshCw,
             label: t("statYearRecurring"),
             sub: currencyLine(yearly.by_currency, locale),
             value: formatMoney(yearly.total.value, base, locale)
           }),
-          jsx21(Metric, {
+          jsx22(Metric, {
             icon: icons6.Send,
             label: t("statOneOff"),
             sub: currencyLine(yearly.one_off_by_currency, locale),
             value: formatMoney(yearly.one_off_total.value, base, locale)
           }),
-          jsx21(Metric, {
+          jsx22(Metric, {
             emphasis: true,
             icon: icons6.CreditCard,
             label: t("statYearAll"),
             sub: t("yearAllHint"),
             value: formatMoney(yearly.total_all, base, locale)
           }),
-          forecast ? jsx21(Metric, {
+          forecast ? jsx22(Metric, {
             icon: icons6.BarChart3,
             label: t("forecastTitle"),
             sub: t("forecastAverage", {
@@ -11070,10 +11446,10 @@ function YearView({ data, t, locale }) {
           }) : null
         ].filter(Boolean)
       }),
-      jsx21(Section, {
+      jsx22(Section, {
         hint: t("timelineHint"),
         title: t("timeline"),
-        children: jsx21(MonthBars, {
+        children: jsx22(MonthBars, {
           labels: { paid: t("paid"), planned: t("planned") },
           locale,
           onPick: openMonth,
@@ -11081,48 +11457,48 @@ function YearView({ data, t, locale }) {
           timeline: data.timeline
         })
       }),
-      jsx21(Section, {
+      jsx22(Section, {
         hint: t("monthTableHint"),
         title: t("monthTable"),
-        children: jsx21("div", {
+        children: jsx22("div", {
           className: "hs-table",
           children: [
-            jsxs17("div", {
+            jsxs18("div", {
               className: "hs-table__head",
               role: "row",
               children: [
-                jsx21("span", { className: "hs-table__cell hs-col--grow", children: t("monthCol") }),
-                jsx21("span", { className: "hs-table__cell hs-col--count", children: t("countCol") }),
-                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("totalCol") }),
-                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("paidCol") }),
-                jsx21("span", { className: "hs-table__cell hs-col--money", children: t("plannedCol") })
+                jsx22("span", { className: "hs-table__cell hs-col--grow", children: t("monthCol") }),
+                jsx22("span", { className: "hs-table__cell hs-col--count", children: t("countCol") }),
+                jsx22("span", { className: "hs-table__cell hs-col--money", children: t("totalCol") }),
+                jsx22("span", { className: "hs-table__cell hs-col--money", children: t("paidCol") }),
+                jsx22("span", { className: "hs-table__cell hs-col--money", children: t("plannedCol") })
               ]
             }),
             ...data.timeline.map(
-              (month) => jsxs17(
+              (month) => jsxs18(
                 RowButton,
                 {
                   "aria-label": `${monthLabel(month.year, month.month, locale)}: ${formatMoney(month.total.value, base, locale)}`,
                   className: "hs-table__row",
                   onClick: () => openMonth(month.label),
                   children: [
-                    jsx21("span", {
+                    jsx22("span", {
                       className: `hs-table__cell hs-col--grow${month.is_current ? " hs-table__cell--current" : ""}`,
                       children: monthLabel(month.year, month.month, locale)
                     }),
-                    jsx21("span", {
+                    jsx22("span", {
                       className: "hs-table__cell hs-col--count hs-num",
                       children: month.charges.length
                     }),
-                    jsx21("span", {
+                    jsx22("span", {
                       className: "hs-table__cell hs-col--money hs-num",
                       children: formatMoney(month.total.value, base, locale)
                     }),
-                    jsx21("span", {
+                    jsx22("span", {
                       className: "hs-table__cell hs-col--money hs-num hs-tone-success",
                       children: month.paid_total.value ? formatMoney(month.paid_total.value, base, locale) : "—"
                     }),
-                    jsx21("span", {
+                    jsx22("span", {
                       className: "hs-table__cell hs-col--money hs-num hs-row__meta",
                       children: formatMoney(month.unpaid_total.value, base, locale)
                     })
@@ -11134,56 +11510,56 @@ function YearView({ data, t, locale }) {
           ]
         })
       }),
-      history.length ? jsxs17(Section, {
+      history.length ? jsxs18(Section, {
         hint: t("historyHint"),
         title: t("historyTitle"),
         children: [
-          jsx21(MonthBars, {
+          jsx22(MonthBars, {
             labels: { paid: t("paid"), planned: t("planned") },
             locale,
             onPick: openMonth,
             selected: null,
             timeline: history
           }),
-          jsx21("div", {
+          jsx22("div", {
             className: "hs-table",
             children: [
-              jsxs17("div", {
+              jsxs18("div", {
                 className: "hs-table__head",
                 role: "row",
                 children: [
-                  jsx21("span", { className: "hs-table__cell hs-col--grow", children: t("monthCol") }),
-                  jsx21("span", { className: "hs-table__cell hs-col--count", children: t("countCol") }),
-                  jsx21("span", { className: "hs-table__cell hs-col--money", children: t("totalCol") }),
-                  jsx21("span", { className: "hs-table__cell hs-col--money", children: t("paidCol") }),
-                  jsx21("span", { className: "hs-table__cell hs-col--money", children: t("plannedCol") })
+                  jsx22("span", { className: "hs-table__cell hs-col--grow", children: t("monthCol") }),
+                  jsx22("span", { className: "hs-table__cell hs-col--count", children: t("countCol") }),
+                  jsx22("span", { className: "hs-table__cell hs-col--money", children: t("totalCol") }),
+                  jsx22("span", { className: "hs-table__cell hs-col--money", children: t("paidCol") }),
+                  jsx22("span", { className: "hs-table__cell hs-col--money", children: t("plannedCol") })
                 ]
               }),
               ...[...history].reverse().map(
-                (month) => jsxs17(
+                (month) => jsxs18(
                   RowButton,
                   {
                     "aria-label": `${monthLabel(month.year, month.month, locale)}: ${formatMoney(month.total.value, base, locale)}`,
                     className: "hs-table__row",
                     onClick: () => openMonth(month.label),
                     children: [
-                      jsx21("span", {
+                      jsx22("span", {
                         className: "hs-table__cell hs-col--grow",
                         children: monthLabel(month.year, month.month, locale)
                       }),
-                      jsx21("span", {
+                      jsx22("span", {
                         className: "hs-table__cell hs-col--count hs-num",
                         children: month.charges.length
                       }),
-                      jsx21("span", {
+                      jsx22("span", {
                         className: "hs-table__cell hs-col--money hs-num",
                         children: formatMoney(month.total.value, base, locale)
                       }),
-                      jsx21("span", {
+                      jsx22("span", {
                         className: "hs-table__cell hs-col--money hs-num hs-tone-success",
                         children: month.paid_total.value ? formatMoney(month.paid_total.value, base, locale) : "—"
                       }),
-                      jsx21("span", {
+                      jsx22("span", {
                         className: "hs-table__cell hs-col--money hs-num hs-row__meta",
                         children: formatMoney(month.unpaid_total.value, base, locale)
                       })
@@ -11204,7 +11580,7 @@ function YearView({ data, t, locale }) {
 var SETTINGS_PATH = "/settings?tab=plugins&plugin=hermes-subscriptions";
 var CALENDARS_PATH = `${SETTINGS_PATH}&ppage=calendars`;
 function CalendarTabIcon({ size = 13 }) {
-  return jsx22(Codicon, { name: "calendar", size });
+  return jsx23(Codicon, { name: "calendar", size });
 }
 var TAB_ICONS = {
   Calendar: CalendarTabIcon,
@@ -11349,18 +11725,9 @@ function App({ ctx }) {
     host5.notify({ kind: "info", message: t("copied") });
     setTimeout(() => setCopied(false), 2e3);
   };
-  if (overviewQuery.isPending && !data) {
-    return jsxs18("div", {
-      style: { display: "flex", flexDirection: "column", gap: 12, padding: 16 },
-      children: [
-        jsx22(Skeleton3, { style: { height: 36, width: "100%" } }),
-        jsx22(Skeleton3, { style: { height: 96, width: "100%" } }),
-        jsx22(Skeleton3, { style: { height: 200, width: "100%" } })
-      ]
-    });
-  }
+  if (overviewQuery.isPending && !data) return jsx23(PageSkeleton, { t });
   if (overviewQuery.error) {
-    return jsx22(ErrorView, {
+    return jsx23(ErrorView, {
       error: overviewQuery.error,
       onRetry: () => overviewQuery.refetch?.(),
       t
@@ -11377,62 +11744,62 @@ function App({ ctx }) {
   };
   const View = views[tab] || OverviewView;
   const showWelcome = (data.entries || []).length === 0 && !editing;
-  return jsxs18("div", {
+  return jsxs19("div", {
     className: "hs-page",
     dir: isRtlLocale(locale) ? "rtl" : "ltr",
     children: [
-      jsx22(PageHeader, {
-        children: jsxs18("header", {
+      jsx23(PageHeader, {
+        children: jsxs19("header", {
           className: "hs-header",
           children: [
-            jsx22("img", {
+            jsx23("img", {
               alt: "",
               className: "hs-header__icon",
               height: 20,
               src: plugin_icon_default,
               width: 20
             }),
-            jsx22("h1", { className: "hs-header__title", children: t("pageTitle") }),
-            jsx22(Badge6, {
+            jsx23("h1", { className: "hs-header__title", children: t("pageTitle") }),
+            jsx23(Badge6, {
               className: "hs-header__count hs-num",
               variant: "muted",
               children: data.entries.length
             }),
-            jsx22("span", {
+            jsx23("span", {
               className: "hs-note hs-header__meta",
               children: `${t("updated")} ${data.generated_at.replace("T", " ")}`
             }),
-            jsxs18("div", {
+            jsxs19("div", {
               className: "hs-header__actions",
               children: [
-                jsx22(Tip5, {
+                jsx23(Tip5, {
                   label: t("google_status"),
-                  children: jsxs18(Button14, {
+                  children: jsxs19(Button14, {
                     "aria-label": t("google_status"),
                     className: "hs-header__action",
                     onClick: () => host5.navigate(CALENDARS_PATH),
                     size: "sm",
                     variant: "secondary",
                     children: [
-                      jsx22(icons7.Cloud, { size: 13 }),
-                      jsx22("span", { className: "hs-btn-label", children: t("google_status") })
+                      jsx23(icons7.Cloud, { size: 13 }),
+                      jsx23("span", { className: "hs-btn-label", children: t("google_status") })
                     ]
                   })
                 }),
-                jsx22(Tip5, {
+                jsx23(Tip5, {
                   label: t("palette.settings"),
-                  children: jsx22(Button14, {
+                  children: jsx23(Button14, {
                     "aria-label": t("palette.settings"),
                     className: "hs-header__action",
                     onClick: () => host5.navigate(SETTINGS_PATH),
                     size: "icon-xs",
                     variant: "ghost",
-                    children: jsx22(icons7.Settings, { size: 13 })
+                    children: jsx23(icons7.Settings, { size: 13 })
                   })
                 }),
-                google?.connected ? jsx22(Tip5, {
+                google?.connected ? jsx23(Tip5, {
                   label: t("sync"),
-                  children: jsxs18(Button14, {
+                  children: jsxs19(Button14, {
                     "aria-label": t("sync"),
                     className: "hs-header__action",
                     disabled: busy === "sync",
@@ -11440,71 +11807,71 @@ function App({ ctx }) {
                     size: "sm",
                     variant: "secondary",
                     children: [
-                      jsx22(icons7.RefreshCw, {
+                      jsx23(icons7.RefreshCw, {
                         className: busy === "sync" ? "animate-spin" : "",
                         size: 13
                       }),
-                      jsx22("span", { className: "hs-btn-label", children: t("sync") })
+                      jsx23("span", { className: "hs-btn-label", children: t("sync") })
                     ]
                   })
                 }) : null,
-                conflictCount ? jsx22(Tip5, {
+                conflictCount ? jsx23(Tip5, {
                   label: t("conflictsTitle"),
-                  children: jsxs18(Button14, {
+                  children: jsxs19(Button14, {
                     "aria-label": `${t("conflictsTitle")}: ${conflictCount}`,
                     className: "hs-header__action",
                     onClick: () => $conflictOpen.set(true),
                     size: "sm",
                     variant: "secondary",
                     children: [
-                      jsx22(icons7.AlertTriangle, { size: 13 }),
-                      jsx22("span", { children: conflictCount })
+                      jsx23(icons7.AlertTriangle, { size: 13 }),
+                      jsx23("span", { children: conflictCount })
                     ]
                   })
                 }) : null,
-                jsxs18(DropdownMenu, {
+                jsxs19(DropdownMenu, {
                   children: [
-                    jsx22(DropdownMenuTrigger, {
+                    jsx23(DropdownMenuTrigger, {
                       asChild: true,
-                      children: jsx22(Button14, {
+                      children: jsx23(Button14, {
                         "aria-label": t("moreActions"),
                         className: "hs-header__action",
                         size: "icon-xs",
                         variant: "ghost",
-                        children: jsx22(icons7.MoreHorizontal, { size: 13 })
+                        children: jsx23(icons7.MoreHorizontal, { size: 13 })
                       })
                     }),
-                    jsxs18(DropdownMenuContent, {
+                    jsxs19(DropdownMenuContent, {
                       align: "end",
                       children: [
-                        jsxs18(DropdownMenuItem, {
+                        jsxs19(DropdownMenuItem, {
                           onSelect: () => void refreshAll(),
                           children: [
-                            jsx22(icons7.RefreshCw, { size: 12 }),
-                            jsx22("span", { children: t("refresh") })
+                            jsx23(icons7.RefreshCw, { size: 12 }),
+                            jsx23("span", { children: t("refresh") })
                           ]
                         }),
-                        jsxs18(DropdownMenuItem, {
+                        jsxs19(DropdownMenuItem, {
                           onSelect: () => void copySummary(),
                           children: [
-                            jsx22(icons7.Copy, { size: 12 }),
-                            jsx22("span", { children: copied ? t("copied") : t("copySummary") })
+                            jsx23(icons7.Copy, { size: 12 }),
+                            jsx23("span", { children: copied ? t("copied") : t("copySummary") })
                           ]
                         })
                       ]
                     })
                   ]
                 }),
-                jsx22(Tip5, {
+                jsx23(Tip5, {
                   label: t("add"),
-                  children: jsxs18(Button14, {
+                  children: jsxs19(Button14, {
                     "aria-label": t("add"),
                     className: "hs-header__action",
                     onClick: () => $editing.set({}),
                     size: "sm",
                     children: [
-                      jsx22(icons7.Plus, { size: 13 }),
-                      jsx22("span", { className: "hs-btn-label", children: t("add") })
+                      jsx23(icons7.Plus, { size: 13 }),
+                      jsx23("span", { className: "hs-btn-label", children: t("add") })
                     ]
                   })
                 })
@@ -11513,21 +11880,21 @@ function App({ ctx }) {
           ]
         })
       }),
-      jsx22("div", {
+      jsx23("div", {
         className: "hs-tabs-bar",
-        children: jsx22(Tabs, {
+        children: jsx23(Tabs, {
           onValueChange: (value) => $tab.set(value),
           value: tab,
-          children: jsx22(TabsList, {
+          children: jsx23(TabsList, {
             className: "hs-tabs-list",
             children: TABS.map((item) => {
               const Icon = TAB_ICONS[item.icon] || icons7.CreditCard;
-              return jsxs18(
+              return jsxs19(
                 TabsTrigger,
                 {
                   className: "hs-tabs-trigger",
                   value: item.id,
-                  children: [jsx22(Icon, { size: 13 }), jsx22("span", { children: t(item.labelKey) })]
+                  children: [jsx23(Icon, { size: 13 }), jsx23("span", { children: t(item.labelKey) })]
                 },
                 item.id
               );
@@ -11535,13 +11902,13 @@ function App({ ctx }) {
           })
         })
       }),
-      jsx22(Separator, {}),
-      jsx22(ScrollArea, {
+      jsx23(Separator, {}),
+      jsx23(ScrollArea, {
         style: { flex: 1, minHeight: 0 },
-        children: jsxs18("div", {
+        children: jsxs19("div", {
           className: "hs-body",
           children: [
-            data.rates && data.convert !== false ? jsx22("div", {
+            data.rates && data.convert !== false ? jsx23("div", {
               className: "hs-note",
               children: data.rates.error ? errorText(t, {
                 code: "fx_unavailable",
@@ -11552,11 +11919,11 @@ function App({ ctx }) {
                 source: data.rates.source || ""
               })
             }) : null,
-            data.convert !== false && (data.month?.total && data.month.total.complete === false || data.yearly?.total && data.yearly.total.complete === false) ? jsx22("div", { className: "hs-note", children: t("ratesIncomplete") }) : null,
-            (data.warnings || []).length ? jsx22("div", {
+            data.convert !== false && (data.month?.total && data.month.total.complete === false || data.yearly?.total && data.yearly.total.complete === false) ? jsx23("div", { className: "hs-note", children: t("ratesIncomplete") }) : null,
+            (data.warnings || []).length ? jsx23("div", {
               className: "hs-stack hs-stack--sm",
               children: data.warnings.map(
-                (warning) => jsx22(
+                (warning) => jsx23(
                   Notice,
                   {
                     tone: "warn",
@@ -11571,19 +11938,19 @@ function App({ ctx }) {
                 )
               )
             }) : null,
-            showWelcome ? jsxs18(Section, {
+            showWelcome ? jsxs19(Section, {
               title: t("welcomeTitle"),
               children: [
-                jsx22("p", { className: "hs-note", children: t("welcomeBody") }),
-                jsxs18("div", {
+                jsx23("p", { className: "hs-note", children: t("welcomeBody") }),
+                jsxs19("div", {
                   style: { display: "flex", gap: 8, flexWrap: "wrap" },
                   children: [
-                    jsxs18(Button14, {
+                    jsxs19(Button14, {
                       onClick: () => $editing.set({}),
                       size: "sm",
-                      children: [jsx22(icons7.Plus, { size: 13 }), jsx22("span", { children: t("add") })]
+                      children: [jsx23(icons7.Plus, { size: 13 }), jsx23("span", { children: t("add") })]
                     }),
-                    google?.connected ? jsx22(Button14, {
+                    google?.connected ? jsx23(Button14, {
                       onClick: () => $importOpen.set(true),
                       size: "sm",
                       variant: "secondary",
@@ -11593,9 +11960,9 @@ function App({ ctx }) {
                 })
               ]
             }) : null,
-            jsx22(ErrorBoundary, {
+            jsx23(ErrorBoundary, {
               t,
-              children: jsx22(View, {
+              children: jsx23(View, {
                 busy,
                 data,
                 locale,
@@ -11615,29 +11982,28 @@ function App({ ctx }) {
           ].filter(Boolean)
         })
       }),
-      jsx22(SubscriptionEditor, {
+      jsx23(SubscriptionEditor, {
         entry: editing,
         locale,
         onClose: () => $editing.set(null),
         open: !!editing,
         t
       }),
-      jsx22(ConfirmDelete, {
+      jsx23(ConfirmDelete, {
         entry: removing,
         onClose: () => $removing.set(null),
         open: !!removing,
         t
       }),
-      jsx22(ConflictDialog, { t }),
-      jsx22(ImportDialog, { t }),
-      jsx22(SyncDialog, { t })
+      jsx23(ConflictDialog, { t }),
+      jsx23(ImportDialog, { t }),
+      jsx23(SyncDialog, { t })
     ]
   });
 }
 
 // desktop/src/pages/SettingsPage.js
 import {
-  Skeleton as Skeleton4,
   Tabs as Tabs2,
   TabsList as TabsList2,
   TabsTrigger as TabsTrigger2,
@@ -11647,7 +12013,7 @@ import {
   useQuery as useQuery13
 } from "@hermes/plugin-sdk";
 import { useCallback as useCallback2, useEffect as useEffect9, useRef as useRef3, useState as useState12 } from "react";
-import { jsx as jsx33, jsxs as jsxs29 } from "react/jsx-runtime";
+import { jsx as jsx34, jsxs as jsxs30 } from "react/jsx-runtime";
 
 // desktop/src/lib/settings.js
 function mergeDeep(base, patch) {
@@ -11669,7 +12035,7 @@ var SETTINGS_SECTIONS = ["general", "budgets", "notifications", "calendars", "da
 
 // desktop/src/pages/settings/AboutSection.js
 import { Button as Button15, ListRow, host as host6, useQuery as useQuery6 } from "@hermes/plugin-sdk";
-import { jsx as jsx23, jsxs as jsxs19 } from "react/jsx-runtime";
+import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
 var REPO = "https://github.com/NemoKing1210/hermes-subscriptions";
 function AboutSection({ t }) {
   const api = getApi();
@@ -11678,41 +12044,41 @@ function AboutSection({ t }) {
     queryFn: () => api.diagnostics(),
     staleTime: 3e4
   });
-  return jsxs19(Section, {
+  return jsxs20(Section, {
     children: [
-      jsx23(ListRow, {
+      jsx24(ListRow, {
         title: t("about_version"),
         description: diagnostics.data?.version || "—"
       }),
-      jsx23(ListRow, {
+      jsx24(ListRow, {
         title: t("about_repository"),
         description: REPO,
-        action: jsx23(Button15, {
+        action: jsx24(Button15, {
           onClick: () => host6.openExternal?.(REPO),
           size: "xs",
           variant: "secondary",
           children: t("about_openRepository")
         })
       }),
-      jsx23(ListRow, { title: t("about_license"), description: "MIT" }),
-      jsx23(ListRow, {
+      jsx24(ListRow, { title: t("about_license"), description: "MIT" }),
+      jsx24(ListRow, {
         title: t("about_outbound"),
         description: t("about_outboundHosts")
       }),
-      jsx23(ListRow, {
+      jsx24(ListRow, {
         title: t("about_dataPath"),
         description: diagnostics.data?.data_dir || "—"
       }),
-      jsxs19("div", {
+      jsxs20("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx23("div", { className: "hs-note", children: t("about_diagnosticsHint") }),
-          diagnostics.error ? jsx23("p", {
+          jsx24("div", { className: "hs-note", children: t("about_diagnosticsHint") }),
+          diagnostics.error ? jsx24("p", {
             className: "hs-error",
             role: "alert",
             children: errorText(t, diagnostics.error)
           }) : null,
-          jsx23("pre", {
+          jsx24("pre", {
             className: "hs-pre",
             children: diagnostics.data ? JSON.stringify(diagnostics.data, null, 2) : diagnostics.error ? "—" : t("appLoading")
           })
@@ -11724,7 +12090,7 @@ function AboutSection({ t }) {
 
 // desktop/src/pages/settings/BudgetsSection.js
 import { Input as Input3, ListRow as ListRow2, Textarea as Textarea2 } from "@hermes/plugin-sdk";
-import { jsx as jsx24, jsxs as jsxs20 } from "react/jsx-runtime";
+import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
 function parseCategories(text) {
   const result = {};
   for (const line of String(text || "").split(/\n+/)) {
@@ -11759,13 +12125,13 @@ function BudgetsSection({ config, save, t }) {
   const monthly = budgets.monthly ? String(budgets.monthly) : "";
   const yearly = budgets.yearly ? String(budgets.yearly) : "";
   const categories = categoriesText(budgets.categories);
-  return jsxs20("div", {
+  return jsxs21("div", {
     className: "hs-settings-section",
     children: [
-      jsx24(ListRow2, {
+      jsx25(ListRow2, {
         title: t("settings_monthlyBudget"),
         description: t("settings_monthlyBudgetHint"),
-        action: jsx24(Input3, {
+        action: jsx25(Input3, {
           className: "hs-input--num",
           defaultValue: monthly,
           key: `monthly-${monthly}`,
@@ -11774,10 +12140,10 @@ function BudgetsSection({ config, save, t }) {
           type: "number"
         })
       }),
-      jsx24(ListRow2, {
+      jsx25(ListRow2, {
         title: t("settings_yearlyBudget"),
         description: t("settings_monthlyBudgetHint"),
-        action: jsx24(Input3, {
+        action: jsx25(Input3, {
           className: "hs-input--num",
           defaultValue: yearly,
           key: `yearly-${yearly}`,
@@ -11786,10 +12152,10 @@ function BudgetsSection({ config, save, t }) {
           type: "number"
         })
       }),
-      jsx24(ListRow2, {
+      jsx25(ListRow2, {
         title: t("settings_categoryBudgets"),
         description: t("settings_categoryBudgetsHint"),
-        action: jsx24(Textarea2, {
+        action: jsx25(Textarea2, {
           defaultValue: categories,
           key: `categories-${categories}`,
           onBlur: (event) => patch({ categories: parseCategories(event.target.value) }),
@@ -11813,12 +12179,12 @@ import {
   useQuery as useQuery10
 } from "@hermes/plugin-sdk";
 import { useState as useState9 } from "react";
-import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
+import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
 
 // desktop/src/components/settings/CalendarPicker.js
 import { Badge as Badge7, Button as Button16, Input as Input4, ListRow as ListRow3, queryClient as queryClient8, useQuery as useQuery7 } from "@hermes/plugin-sdk";
 import { useState as useState7 } from "react";
-import { jsx as jsx25, jsxs as jsxs21 } from "react/jsx-runtime";
+import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
 function CalendarPicker({ t }) {
   const api = getApi();
   const status = useQuery7({
@@ -11864,24 +12230,24 @@ function CalendarPicker({ t }) {
   };
   const items = calendars.data?.items || [];
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  return jsxs21(Section, {
+  return jsxs22(Section, {
     hint: current ? `${current.summary} · ${current.id}` : t("calendar_none"),
     title: t("calendar_title"),
     children: [
-      calendars.error ? jsx25("p", {
+      calendars.error ? jsx26("p", {
         className: "hs-error",
         role: "alert",
         children: errorText(t, calendars.error)
       }) : null,
-      jsx25("div", {
+      jsx26("div", {
         className: "hs-settings-section",
         children: items.map(
-          (item) => jsx25(
+          (item) => jsx26(
             ListRow3,
             {
               title: item.summary,
               description: `${item.timeZone || "UTC"} · ${item.accessRole || ""}`,
-              action: item.id === current?.id ? jsx25(Badge7, { variant: "success", children: t("calendar_selected") }) : jsx25(Button16, {
+              action: item.id === current?.id ? jsx26(Badge7, { variant: "success", children: t("calendar_selected") }) : jsx26(Button16, {
                 disabled: !status.data?.connected && !status.data?.auth?.has_token,
                 onClick: () => select2(item.id),
                 size: "xs",
@@ -11893,16 +12259,16 @@ function CalendarPicker({ t }) {
           )
         )
       }),
-      pending ? jsx25(Notice, {
+      pending ? jsx26(Notice, {
         tone: "info",
-        children: jsxs21("div", {
+        children: jsxs22("div", {
           className: "hs-stack hs-stack--sm",
           children: [
-            jsx25("span", { children: t("calendar_switchPrompt") }),
-            jsxs21("div", {
+            jsx26("span", { children: t("calendar_switchPrompt") }),
+            jsxs22("div", {
               style: { display: "flex", gap: 8, flexWrap: "wrap" },
               children: [
-                jsx25(Button16, {
+                jsx26(Button16, {
                   onClick: () => {
                     if (pending.action === "create") {
                       void apply({ ...pending, switchMode: "move" });
@@ -11914,7 +12280,7 @@ function CalendarPicker({ t }) {
                   variant: "secondary",
                   children: t("calendar_switchMove")
                 }),
-                jsx25(Button16, {
+                jsx26(Button16, {
                   onClick: () => {
                     if (pending.action === "create") {
                       void apply({ ...pending, switchMode: "leave" });
@@ -11926,7 +12292,7 @@ function CalendarPicker({ t }) {
                   variant: "ghost",
                   children: t("calendar_switchLeave")
                 }),
-                jsx25(Button16, {
+                jsx26(Button16, {
                   onClick: () => setPending(null),
                   size: "xs",
                   variant: "ghost",
@@ -11937,18 +12303,18 @@ function CalendarPicker({ t }) {
           ]
         })
       }) : null,
-      jsx25(ListRow3, {
+      jsx26(ListRow3, {
         title: t("calendar_create"),
         description: t("calendar_createHint", { timeZone }),
-        action: jsxs21("div", {
+        action: jsxs22("div", {
           style: { display: "flex", gap: 8, flexWrap: "wrap" },
           children: [
-            jsx25(Input4, {
+            jsx26(Input4, {
               onChange: (event) => setSummary(event.target.value),
               placeholder: t("calendar_createPlaceholder"),
               value: summary
             }),
-            jsx25(Button16, {
+            jsx26(Button16, {
               disabled: !summary.trim(),
               onClick: create,
               size: "xs",
@@ -11957,7 +12323,7 @@ function CalendarPicker({ t }) {
           ]
         })
       }),
-      error ? jsx25("p", { className: "hs-error", children: error }) : null
+      error ? jsx26("p", { className: "hs-error", children: error }) : null
     ].filter(Boolean)
   });
 }
@@ -11965,7 +12331,7 @@ function CalendarPicker({ t }) {
 // desktop/src/components/settings/GoogleWizard.js
 import { Badge as Badge8, Button as Button17, Input as Input5, ListRow as ListRow4, Textarea as Textarea3, host as host7, queryClient as queryClient9, useQuery as useQuery8 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect7, useState as useState8 } from "react";
-import { jsx as jsx26, jsxs as jsxs22 } from "react/jsx-runtime";
+import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
 var GOOGLE_LINKS = {
   credentials: "https://console.cloud.google.com/apis/credentials",
   audience: "https://console.cloud.google.com/auth/audience",
@@ -12068,52 +12434,52 @@ function GoogleWizard({ t, ctx }) {
   const data = status.data;
   const auth = data?.auth || {};
   const state = data?.state || "not_configured";
-  return jsxs22(Section, {
+  return jsxs23(Section, {
     hint: t("google_statusHint"),
-    meta: jsx26(Badge8, { variant: stateTone(state), children: t(`googleState_${state}`) }),
+    meta: jsx27(Badge8, { variant: stateTone(state), children: t(`googleState_${state}`) }),
     title: t("google_status"),
     children: [
-      jsxs22("div", {
+      jsxs23("div", {
         className: "hs-settings-section",
         children: [
-          jsx26(ListRow4, {
+          jsx27(ListRow4, {
             title: t("google_client"),
             description: auth.has_client ? t("google_clientReady") : t("google_clientMissing")
           }),
-          jsx26(ListRow4, {
+          jsx27(ListRow4, {
             title: t("google_token"),
             description: auth.has_token ? t("google_tokenReady") : t("google_tokenMissing")
           }),
-          auth.client_id ? jsx26(ListRow4, { title: t("google_clientId"), description: auth.client_id }) : null,
-          auth.scopes?.length ? jsx26(ListRow4, { title: t("google_scopes"), description: auth.scopes.join(", ") }) : null
+          auth.client_id ? jsx27(ListRow4, { title: t("google_clientId"), description: auth.client_id }) : null,
+          auth.scopes?.length ? jsx27(ListRow4, { title: t("google_scopes"), description: auth.scopes.join(", ") }) : null
         ].filter(Boolean)
       }),
-      jsxs22("div", {
+      jsxs23("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx26("div", { className: "hs-note", children: t("google_links") }),
-          jsxs22("div", {
+          jsx27("div", { className: "hs-note", children: t("google_links") }),
+          jsxs23("div", {
             style: { display: "flex", flexWrap: "wrap", gap: 8 },
             children: [
-              jsx26(Button17, {
+              jsx27(Button17, {
                 onClick: () => openExternal(GOOGLE_LINKS.credentials),
                 size: "xs",
                 variant: "secondary",
                 children: t("google_openCredentials")
               }),
-              jsx26(Button17, {
+              jsx27(Button17, {
                 onClick: () => openExternal(GOOGLE_LINKS.audience),
                 size: "xs",
                 variant: "ghost",
                 children: t("google_openAudience")
               }),
-              jsx26(Button17, {
+              jsx27(Button17, {
                 onClick: () => openExternal(GOOGLE_LINKS.library),
                 size: "xs",
                 variant: "ghost",
                 children: t("google_openLibrary")
               }),
-              jsx26(Button17, {
+              jsx27(Button17, {
                 onClick: () => openExternal(GOOGLE_LINKS.docs),
                 size: "xs",
                 variant: "ghost",
@@ -12123,17 +12489,17 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs22("div", {
+      jsxs23("div", {
         className: "hs-step",
         children: [
-          jsx26("div", { className: "hs-step__title", children: t("google_stepClient") }),
-          jsx26(Textarea3, {
+          jsx27("div", { className: "hs-step__title", children: t("google_stepClient") }),
+          jsx27(Textarea3, {
             onChange: (event) => setClientJson(event.target.value),
             placeholder: t("google_clientPlaceholder"),
             style: { fontFamily: "var(--font-mono)", fontSize: "0.75rem", minHeight: 70 },
             value: clientJson
           }),
-          jsx26(Button17, {
+          jsx27(Button17, {
             disabled: busy === "client" || !clientJson.trim(),
             onClick: () => void saveClient(),
             size: "xs",
@@ -12142,17 +12508,17 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs22("div", {
+      jsxs23("div", {
         className: "hs-step",
         children: [
-          jsx26("div", { className: "hs-step__title", children: t("google_stepToken") }),
-          jsx26(Textarea3, {
+          jsx27("div", { className: "hs-step__title", children: t("google_stepToken") }),
+          jsx27(Textarea3, {
             onChange: (event) => setTokenJson(event.target.value),
             placeholder: t("google_tokenPlaceholder"),
             style: { fontFamily: "var(--font-mono)", fontSize: "0.75rem", minHeight: 70 },
             value: tokenJson
           }),
-          jsx26(Button17, {
+          jsx27(Button17, {
             disabled: busy === "token" || !tokenJson.trim(),
             onClick: () => void saveToken(),
             size: "xs",
@@ -12161,26 +12527,26 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      jsxs22("div", {
+      jsxs23("div", {
         className: "hs-step",
         children: [
-          jsx26("div", { className: "hs-step__title", children: t("google_stepAuth") }),
-          jsxs22("div", {
+          jsx27("div", { className: "hs-step__title", children: t("google_stepAuth") }),
+          jsxs23("div", {
             style: { display: "flex", flexWrap: "wrap", gap: 8 },
             children: [
-              jsx26(Button17, {
+              jsx27(Button17, {
                 disabled: busy === "start" || !auth.has_client,
                 onClick: () => void startAuth(),
                 size: "xs",
                 children: t("google_startAuth")
               }),
-              authUrl ? jsx26(Button17, {
+              authUrl ? jsx27(Button17, {
                 onClick: () => openExternal(authUrl),
                 size: "xs",
                 variant: "secondary",
                 children: t("google_openAuth")
               }) : null,
-              authState === "pending" ? jsx26(Button17, {
+              authState === "pending" ? jsx27(Button17, {
                 onClick: () => void cancelAuth(),
                 size: "xs",
                 variant: "ghost",
@@ -12188,20 +12554,20 @@ function GoogleWizard({ t, ctx }) {
               }) : null
             ].filter(Boolean)
           }),
-          authState === "pending" ? jsx26("div", { className: "hs-note", role: "status", children: t("google_authPending") }) : null,
-          authState === "done" ? jsx26("div", {
+          authState === "pending" ? jsx27("div", { className: "hs-note", role: "status", children: t("google_authPending") }) : null,
+          authState === "done" ? jsx27("div", {
             className: "hs-note hs-tone-success",
             children: t("google_authDone")
           }) : null,
-          jsxs22("div", {
+          jsxs23("div", {
             style: { display: "flex", gap: 8, flexWrap: "wrap" },
             children: [
-              jsx26(Input5, {
+              jsx27(Input5, {
                 onChange: (event) => setCode(event.target.value),
                 placeholder: t("google_codePlaceholder"),
                 value: code
               }),
-              jsx26(Button17, {
+              jsx27(Button17, {
                 disabled: busy === "code" || !code.trim(),
                 onClick: () => void submitCode(),
                 size: "xs",
@@ -12212,38 +12578,38 @@ function GoogleWizard({ t, ctx }) {
           })
         ]
       }),
-      status.error ? jsx26("p", { className: "hs-error", role: "alert", children: errorText(t, status.error) }) : null,
-      auth.error ? jsx26("p", {
+      status.error ? jsx27("p", { className: "hs-error", role: "alert", children: errorText(t, status.error) }) : null,
+      auth.error ? jsx27("p", {
         className: "hs-error",
         role: "alert",
         children: errorText(t, { code: auth.error })
       }) : null,
-      message ? jsx26("p", { className: "hs-error", role: "alert", children: message }) : null
+      message ? jsx27("p", { className: "hs-error", role: "alert", children: message }) : null
     ].filter(Boolean)
   });
 }
 
 // desktop/src/components/settings/PolicyControls.js
 import { ListRow as ListRow5, ToggleRow, host as host8, queryClient as queryClient10, useQuery as useQuery9 } from "@hermes/plugin-sdk";
-import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
+import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
 
 // desktop/src/pages/settings/controls.js
 import { Input as Input6, Select as Select5, SelectContent as SelectContent5, SelectItem as SelectItem5, SelectTrigger as SelectTrigger5, SelectValue as SelectValue5 } from "@hermes/plugin-sdk";
-import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
 function select(value, options, onChange) {
-  return jsxs23(Select5, {
+  return jsxs24(Select5, {
     value,
     onValueChange: onChange,
     children: [
-      jsx27(SelectTrigger5, { className: "hs-select-trigger", children: jsx27(SelectValue5, {}) }),
-      jsx27(SelectContent5, {
-        children: options.map(([id, label]) => jsx27(SelectItem5, { value: id, children: label }, id))
+      jsx28(SelectTrigger5, { className: "hs-select-trigger", children: jsx28(SelectValue5, {}) }),
+      jsx28(SelectContent5, {
+        children: options.map(([id, label]) => jsx28(SelectItem5, { value: id, children: label }, id))
       })
     ]
   });
 }
 function numberInput({ value, min, max, onChange }) {
-  return jsx27(Input6, {
+  return jsx28(Input6, {
     type: "number",
     min,
     max,
@@ -12276,11 +12642,11 @@ function PolicyControls({ t }) {
       host8.notify({ kind: "error", message: errorText(t, err) });
     }
   };
-  return jsx28(Section, {
-    children: jsxs24("div", {
+  return jsx29(Section, {
+    children: jsxs25("div", {
       className: "hs-settings-section",
       children: [
-        jsx28(ListRow5, {
+        jsx29(ListRow5, {
           title: t("policy_conflict"),
           description: t("policy_conflictHint"),
           action: select(
@@ -12293,13 +12659,13 @@ function PolicyControls({ t }) {
             (value) => void save({ conflictPolicy: value })
           )
         }),
-        jsx28(ToggleRow, {
+        jsx29(ToggleRow, {
           checked: policies.syncOnChange !== false,
           description: t("policy_syncOnChangeHint"),
           label: t("policy_syncOnChange"),
           onChange: (value) => void save({ syncOnChange: !!value })
         }),
-        jsx28(ListRow5, {
+        jsx29(ListRow5, {
           title: t("policy_autoSync"),
           action: select(
             policies.autoSync || "off",
@@ -12307,7 +12673,7 @@ function PolicyControls({ t }) {
             (value) => void save({ autoSync: value })
           )
         }),
-        jsx28(ListRow5, {
+        jsx29(ListRow5, {
           title: t("policy_syncDebounceMs"),
           description: t("policy_syncDebounceMsHint"),
           action: numberInput({
@@ -12359,58 +12725,58 @@ function CalendarsSection({ t, ctx }) {
       setError(errorText(t, err));
     }
   };
-  return jsxs25("div", {
+  return jsxs26("div", {
     className: "hs-stack",
     style: { gap: 24 },
     children: [
-      status.error ? jsx29("p", {
+      status.error ? jsx30("p", {
         className: "hs-error",
         role: "alert",
         children: errorText(t, status.error)
       }) : null,
-      jsx29(Section, {
-        aside: jsxs25("div", {
+      jsx30(Section, {
+        aside: jsxs26("div", {
           className: "hs-toolbar",
           children: [
-            data?.connected ? jsx29(Button18, {
+            data?.connected ? jsx30(Button18, {
               onClick: () => void startSync(),
               size: "xs",
               variant: "secondary",
               children: t("sync")
             }) : null,
-            data?.connected ? jsx29(Button18, {
+            data?.connected ? jsx30(Button18, {
               onClick: () => $importOpen.set(true),
               size: "xs",
               variant: "secondary",
               children: t("importOpen")
             }) : null,
-            data?.conflicts_count ? jsxs25(Button18, {
+            data?.conflicts_count ? jsxs26(Button18, {
               onClick: () => $conflictOpen.set(true),
               size: "xs",
               variant: "secondary",
               children: [
-                jsx29("span", { children: t("conflictsTitle") }),
-                jsx29("span", { children: data.conflicts_count })
+                jsx30("span", { children: t("conflictsTitle") }),
+                jsx30("span", { children: data.conflicts_count })
               ]
             }) : null
           ].filter(Boolean)
         }),
-        meta: jsx29(Badge9, {
+        meta: jsx30(Badge9, {
           variant: data?.connected ? "success" : "muted",
           children: data?.connected ? t("google_connected") : t("google_disconnectedState")
         }),
         title: t("google_title"),
-        children: jsxs25("div", {
+        children: jsxs26("div", {
           className: "hs-settings-section",
           children: [
-            jsx29(ListRow6, {
+            jsx30(ListRow6, {
               title: t("google_lastSync"),
               description: data?.last_sync?.at ? `${data.last_sync.at} · ${data.last_sync.status || ""}` : t("google_neverSynced")
             }),
-            data?.needs_import_review ? jsx29(ListRow6, {
+            data?.needs_import_review ? jsx30(ListRow6, {
               title: t("google_importGate"),
               description: t("google_importGateHint"),
-              action: jsx29(Button18, {
+              action: jsx30(Button18, {
                 onClick: () => $importOpen.set(true),
                 size: "xs",
                 children: t("importOpen")
@@ -12419,15 +12785,15 @@ function CalendarsSection({ t, ctx }) {
           ].filter(Boolean)
         })
       }),
-      jsx29(GoogleWizard, { ctx, t }),
-      data?.auth?.has_token ? jsx29(CalendarPicker, { t }) : null,
-      data?.auth?.has_token ? jsx29(PolicyControls, { t }) : null,
-      data?.auth?.has_token ? jsxs25(Section, {
+      jsx30(GoogleWizard, { ctx, t }),
+      data?.auth?.has_token ? jsx30(CalendarPicker, { t }) : null,
+      data?.auth?.has_token ? jsx30(PolicyControls, { t }) : null,
+      data?.auth?.has_token ? jsxs26(Section, {
         className: "hs-danger-section",
         title: t("google_disconnectTitle"),
         children: [
-          jsx29("p", { className: "hs-note", children: t("google_disconnectHint") }),
-          jsx29(Button18, {
+          jsx30("p", { className: "hs-note", children: t("google_disconnectHint") }),
+          jsx30(Button18, {
             onClick: () => setDisconnectOpen(true),
             size: "xs",
             variant: "destructive",
@@ -12435,8 +12801,8 @@ function CalendarsSection({ t, ctx }) {
           })
         ]
       }) : null,
-      error ? jsx29("p", { className: "hs-error", role: "alert", children: error }) : null,
-      jsx29(ConfirmDialog4, {
+      error ? jsx30("p", { className: "hs-error", role: "alert", children: error }) : null,
+      jsx30(ConfirmDialog4, {
         confirmLabel: t("google_disconnect"),
         description: t("google_disconnectConfirm"),
         destructive: true,
@@ -12444,31 +12810,31 @@ function CalendarsSection({ t, ctx }) {
         onConfirm: disconnect,
         open: disconnectOpen,
         title: t("google_disconnectTitle"),
-        children: jsxs25("div", {
+        children: jsxs26("div", {
           className: "hs-stack hs-stack--sm",
           children: [
-            jsxs25("div", {
+            jsxs26("div", {
               className: "hs-row",
               children: [
-                jsx29(Switch3, {
+                jsx30(Switch3, {
                   "aria-label": t("google_disconnectRemoveEvents"),
                   checked: removeEvents,
                   onCheckedChange: (value) => setRemoveEvents(!!value),
                   size: "xs"
                 }),
-                jsx29("span", { className: "hs-note", children: t("google_disconnectRemoveEvents") })
+                jsx30("span", { className: "hs-note", children: t("google_disconnectRemoveEvents") })
               ]
             }),
-            jsxs25("div", {
+            jsxs26("div", {
               className: "hs-row",
               children: [
-                jsx29(Switch3, {
+                jsx30(Switch3, {
                   "aria-label": t("google_disconnectRevoke"),
                   checked: revoke,
                   onCheckedChange: (value) => setRevoke(!!value),
                   size: "xs"
                 }),
-                jsx29("span", { className: "hs-note", children: t("google_disconnectRevoke") })
+                jsx30("span", { className: "hs-note", children: t("google_disconnectRevoke") })
               ]
             })
           ]
@@ -12481,7 +12847,7 @@ function CalendarsSection({ t, ctx }) {
 // desktop/src/pages/settings/DataSection.js
 import { Button as Button19, ListRow as ListRow7, SegmentedControl as SegmentedControl5, host as host10, queryClient as queryClient12, useQuery as useQuery11 } from "@hermes/plugin-sdk";
 import { useRef as useRef2, useState as useState10 } from "react";
-import { jsx as jsx30, jsxs as jsxs26 } from "react/jsx-runtime";
+import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
 function DataSection({ t, locale = "en" }) {
   const api = getApi();
   const diagnostics = useQuery11({
@@ -12630,27 +12996,27 @@ function DataSection({ t, locale = "en" }) {
   const readyCount = (preview?.changes || []).length;
   const backupItems = backups.data?.items || [];
   const trashItems = trash.data?.items || [];
-  return jsxs26(Section, {
+  return jsxs27(Section, {
     children: [
-      jsx30(ListRow7, {
+      jsx31(ListRow7, {
         title: t("settings_export"),
         description: t("settings_exportHint"),
-        action: jsxs26("div", {
+        action: jsxs27("div", {
           style: { display: "flex", gap: 8, flexWrap: "wrap" },
           children: [
-            jsx30(Button19, {
+            jsx31(Button19, {
               onClick: () => window.open(api.exportUrl("json"), "_blank", "noopener,noreferrer"),
               size: "xs",
               variant: "secondary",
               children: "JSON"
             }),
-            jsx30(Button19, {
+            jsx31(Button19, {
               onClick: () => window.open(api.exportUrl("csv"), "_blank", "noopener,noreferrer"),
               size: "xs",
               variant: "secondary",
               children: "CSV"
             }),
-            jsx30(Button19, {
+            jsx31(Button19, {
               onClick: () => window.open(api.exportUrl("ics"), "_blank", "noopener,noreferrer"),
               size: "xs",
               variant: "secondary",
@@ -12659,7 +13025,7 @@ function DataSection({ t, locale = "en" }) {
           ]
         })
       }),
-      jsx30("input", {
+      jsx31("input", {
         accept: ".json,.csv,application/json,text/csv",
         "aria-hidden": "true",
         onChange: (event) => void onFile(event),
@@ -12668,10 +13034,10 @@ function DataSection({ t, locale = "en" }) {
         tabIndex: -1,
         type: "file"
       }),
-      jsx30(ListRow7, {
+      jsx31(ListRow7, {
         title: t("settings_import"),
         description: t("settings_importHint"),
-        action: jsx30(Button19, {
+        action: jsx31(Button19, {
           disabled: busy === "preview",
           onClick: () => fileRef.current?.click(),
           size: "xs",
@@ -12679,18 +13045,18 @@ function DataSection({ t, locale = "en" }) {
           children: t("settings_import")
         })
       }),
-      importError ? jsx30("p", { className: "hs-error", role: "alert", children: importError }) : null,
-      backups.error ? jsx30("p", { className: "hs-error", role: "alert", children: errorText(t, backups.error) }) : null,
-      trash.error ? jsx30("p", { className: "hs-error", role: "alert", children: errorText(t, trash.error) }) : null,
-      diagnostics.error ? jsx30("p", {
+      importError ? jsx31("p", { className: "hs-error", role: "alert", children: importError }) : null,
+      backups.error ? jsx31("p", { className: "hs-error", role: "alert", children: errorText(t, backups.error) }) : null,
+      trash.error ? jsx31("p", { className: "hs-error", role: "alert", children: errorText(t, trash.error) }) : null,
+      diagnostics.error ? jsx31("p", {
         className: "hs-error",
         role: "alert",
         children: errorText(t, diagnostics.error)
       }) : null,
-      preview ? jsxs26("div", {
+      preview ? jsxs27("div", {
         className: "hs-stack hs-stack--sm",
         children: [
-          jsx30(SegmentedControl5, {
+          jsx31(SegmentedControl5, {
             onChange: changeMode,
             options: [
               { id: "merge", label: t("settings_importMerge") },
@@ -12698,8 +13064,8 @@ function DataSection({ t, locale = "en" }) {
             ],
             value: mode
           }),
-          mode === "replace" ? jsx30("div", { className: "hs-note", children: t("settings_importReplaceHint") }) : null,
-          jsx30("div", {
+          mode === "replace" ? jsx31("div", { className: "hs-note", children: t("settings_importReplaceHint") }) : null,
+          jsx31("div", {
             className: "hs-note",
             children: t("settings_importPreview", {
               count: readyCount,
@@ -12707,15 +13073,15 @@ function DataSection({ t, locale = "en" }) {
               updated: preview.counts?.updated ?? 0
             })
           }),
-          importErrors.length ? jsxs26("div", {
+          importErrors.length ? jsxs27("div", {
             className: "hs-stack hs-stack--sm",
             children: [
-              jsx30("div", {
+              jsx31("div", {
                 className: "hs-error",
                 children: t("settings_importErrors", { count: importErrors.length })
               }),
               ...importErrors.map(
-                (item, index) => jsx30(
+                (item, index) => jsx31(
                   "div",
                   {
                     className: "hs-note",
@@ -12729,21 +13095,21 @@ function DataSection({ t, locale = "en" }) {
               )
             ]
           }) : null,
-          preview.applied ? jsx30("div", { className: "hs-note hs-tone-success", children: t("settings_importDone") }) : null,
-          preview.applied && preview.backup ? jsx30("div", {
+          preview.applied ? jsx31("div", { className: "hs-note hs-tone-success", children: t("settings_importDone") }) : null,
+          preview.applied && preview.backup ? jsx31("div", {
             className: "hs-note",
             children: t("settings_importBackup", { name: preview.backup })
           }) : null,
-          jsxs26("div", {
+          jsxs27("div", {
             className: "hs-toolbar",
             children: [
-              preview.applied || preview.ok === false ? null : jsx30(Button19, {
+              preview.applied || preview.ok === false ? null : jsx31(Button19, {
                 disabled: busy === "apply" || importErrors.length > 0,
                 onClick: () => void applyImport(),
                 size: "xs",
                 children: t("settings_importApply")
               }),
-              jsx30(Button19, {
+              jsx31(Button19, {
                 onClick: cancelImport,
                 size: "xs",
                 variant: "ghost",
@@ -12753,31 +13119,31 @@ function DataSection({ t, locale = "en" }) {
           })
         ].filter(Boolean)
       }) : null,
-      jsx30(ListRow7, {
+      jsx31(ListRow7, {
         title: t("settings_backups"),
         description: t("settings_backupsHint")
       }),
-      backupItems.length ? jsxs26("div", {
+      backupItems.length ? jsxs27("div", {
         className: "hs-list",
         children: backupItems.map(
-          (item) => jsxs26(
+          (item) => jsxs27(
             "div",
             {
               className: "hs-row",
               children: [
-                jsx30("span", { className: "hs-row__name hs-code", children: item.name }),
-                jsx30("span", {
+                jsx31("span", { className: "hs-row__name hs-code", children: item.name }),
+                jsx31("span", {
                   className: "hs-row__meta",
                   children: item.subscriptions === null || item.subscriptions === void 0 ? String(item.size) : `${item.subscriptions} · ${item.size}`
                 }),
-                jsx30(Button19, {
+                jsx31(Button19, {
                   disabled: busy === "backup-restore",
                   onClick: () => void restoreBackup(item.name),
                   size: "xs",
                   variant: "secondary",
                   children: t("restore")
                 }),
-                jsx30(Button19, {
+                jsx31(Button19, {
                   disabled: busy === "backup-delete",
                   onClick: () => void deleteBackup(item.name),
                   size: "xs",
@@ -12789,32 +13155,32 @@ function DataSection({ t, locale = "en" }) {
             item.name
           )
         )
-      }) : jsx30("div", { className: "hs-note", children: t("settings_backupsEmpty") }),
-      jsx30(ListRow7, {
+      }) : jsx31("div", { className: "hs-note", children: t("settings_backupsEmpty") }),
+      jsx31(ListRow7, {
         title: t("trashTitle"),
         description: t("trashHint")
       }),
-      trashItems.length ? jsxs26("div", {
+      trashItems.length ? jsxs27("div", {
         className: "hs-list",
         children: trashItems.map(
-          (item) => jsxs26(
+          (item) => jsxs27(
             "div",
             {
               className: "hs-row",
               children: [
-                jsx30("span", { className: "hs-row__name", children: item.entry?.name || "—" }),
-                jsx30("span", {
+                jsx31("span", { className: "hs-row__name", children: item.entry?.name || "—" }),
+                jsx31("span", {
                   className: "hs-row__meta",
                   children: formatMoney(item.entry?.amount, item.entry?.currency, locale)
                 }),
-                jsx30(Button19, {
+                jsx31(Button19, {
                   disabled: busy === "trash-restore",
                   onClick: () => void restoreTrash(item.trash_id),
                   size: "xs",
                   variant: "secondary",
                   children: t("restore")
                 }),
-                jsx30(Button19, {
+                jsx31(Button19, {
                   disabled: busy === "trash-delete",
                   onClick: () => void deleteTrash(item.trash_id),
                   size: "xs",
@@ -12826,33 +13192,33 @@ function DataSection({ t, locale = "en" }) {
             item.trash_id
           )
         )
-      }) : jsx30("div", { className: "hs-note", children: t("trashEmpty") }),
-      jsx30(ListRow7, {
+      }) : jsx31("div", { className: "hs-note", children: t("trashEmpty") }),
+      jsx31(ListRow7, {
         title: t("settings_rates"),
         description: t("settings_ratesHint"),
-        action: jsx30(Button19, {
+        action: jsx31(Button19, {
           onClick: () => void clearRates(),
           size: "xs",
           variant: "secondary",
           children: t("settings_clearRates")
         })
       }),
-      jsx30(ListRow7, {
+      jsx31(ListRow7, {
         title: t("settings_dataPath"),
         description: diagnostics.data?.data_dir || "—"
       }),
-      jsxs26("div", {
+      jsxs27("div", {
         className: "hs-paths",
         children: [
-          jsx30("div", { className: "hs-note", children: t("settings_paths") }),
+          jsx31("div", { className: "hs-note", children: t("settings_paths") }),
           ...Object.entries(paths).map(
-            ([key, value]) => jsxs26(
+            ([key, value]) => jsxs27(
               "div",
               {
                 className: "hs-path-row hs-code",
                 children: [
-                  jsx30("span", { className: "hs-path-row__key", children: key }),
-                  jsx30("span", { className: "hs-path-row__value", children: value })
+                  jsx31("span", { className: "hs-path-row__key", children: key }),
+                  jsx31("span", { className: "hs-path-row__value", children: value })
                 ]
               },
               key
@@ -12866,15 +13232,15 @@ function DataSection({ t, locale = "en" }) {
 
 // desktop/src/pages/settings/GeneralSection.js
 import { Input as Input7, ListRow as ListRow8, ToggleRow as ToggleRow2 } from "@hermes/plugin-sdk";
-import { jsx as jsx31, jsxs as jsxs27 } from "react/jsx-runtime";
+import { jsx as jsx32, jsxs as jsxs28 } from "react/jsx-runtime";
 function GeneralSection({ config, save, t }) {
   const general = config?.general ?? {};
   const patch = (values) => save({ general: values });
   const remindValue = (general.defaultRemindDays || [3, 1]).join(",");
-  return jsxs27("div", {
+  return jsxs28("div", {
     className: "hs-settings-section",
     children: [
-      jsx31(ListRow8, {
+      jsx32(ListRow8, {
         title: t("settings_baseCurrency"),
         description: t("settings_baseCurrencyHint"),
         action: select(
@@ -12883,13 +13249,13 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ baseCurrency: value })
         )
       }),
-      jsx31(ToggleRow2, {
+      jsx32(ToggleRow2, {
         checked: general.convert !== false,
         description: t("settings_convertHint"),
         label: t("settings_convert"),
         onChange: (value) => patch({ convert: !!value })
       }),
-      jsx31(ListRow8, {
+      jsx32(ListRow8, {
         title: t("settings_defaultTab"),
         action: select(
           general.defaultTab ?? "overview",
@@ -12897,7 +13263,7 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ defaultTab: value })
         )
       }),
-      jsx31(ListRow8, {
+      jsx32(ListRow8, {
         title: t("settings_horizonDays"),
         action: select(
           String(general.horizonDays ?? 30),
@@ -12905,10 +13271,10 @@ function GeneralSection({ config, save, t }) {
           (value) => patch({ horizonDays: Number(value) })
         )
       }),
-      jsx31(ListRow8, {
+      jsx32(ListRow8, {
         title: t("settings_remindDays"),
         description: t("settings_remindDaysHint"),
-        action: jsx31(Input7, {
+        action: jsx32(Input7, {
           className: "hs-input--num",
           defaultValue: remindValue,
           key: remindValue,
@@ -12929,7 +13295,7 @@ function GeneralSection({ config, save, t }) {
           }
         })
       }),
-      jsx31(ToggleRow2, {
+      jsx32(ToggleRow2, {
         checked: general.chatButton !== false,
         label: t("settings_chatButton"),
         onChange: (value) => patch({ chatButton: !!value })
@@ -12952,7 +13318,7 @@ import {
   useQuery as useQuery12
 } from "@hermes/plugin-sdk";
 import { useEffect as useEffect8, useState as useState11 } from "react";
-import { jsx as jsx32, jsxs as jsxs28 } from "react/jsx-runtime";
+import { jsx as jsx33, jsxs as jsxs29 } from "react/jsx-runtime";
 var TIME_RE = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 function weekdayName2(locale, index) {
   try {
@@ -13023,35 +13389,35 @@ function NotificationsSection({ t }) {
   const active = Boolean(data?.enabled && job && job.enabled !== false);
   const lastRun = job?.last_run_at ? `${job.last_run_at}${job.last_status ? ` · ${job.last_status}` : ""}` : t("telegram_never");
   const nextRun = job?.next_run_at || t("telegram_never");
-  return jsxs28("div", {
+  return jsxs29("div", {
     className: "hs-stack",
     style: { gap: 24 },
     children: [
-      jsx32(Section, {
-        meta: jsx32(Badge10, {
+      jsx33(Section, {
+        meta: jsx33(Badge10, {
           variant: active ? "success" : "muted",
           children: active ? t("telegram_active") : t("telegram_disabled")
         }),
         title: t("telegram_title"),
         hint: t("telegram_statusHint"),
-        children: jsxs28("div", {
+        children: jsxs29("div", {
           className: "hs-settings-section",
           children: [
-            data && data.available === false ? jsx32(Notice, {
+            data && data.available === false ? jsx33(Notice, {
               tone: "warn",
               children: data.error ? errorText(t, data.error) : t("telegram_unavailableHint")
             }) : null,
-            status.error ? jsx32("p", { className: "hs-error", role: "alert", children: errorText(t, status.error) }) : null,
-            jsx32(ToggleRow3, {
+            status.error ? jsx33("p", { className: "hs-error", role: "alert", children: errorText(t, status.error) }) : null,
+            jsx33(ToggleRow3, {
               checked: Boolean(data?.enabled),
               description: t("telegram_enabledHint"),
               label: t("telegram_enabled"),
               onChange: (value) => void save({ enabled: !!value })
             }),
-            jsx32(ListRow9, {
+            jsx33(ListRow9, {
               title: t("telegram_time"),
               description: t("telegram_timeHint"),
-              action: jsx32(Input8, {
+              action: jsx33(Input8, {
                 type: "time",
                 className: "hs-input--num",
                 value: timeDraft,
@@ -13059,9 +13425,9 @@ function NotificationsSection({ t }) {
                 onBlur: commitTime
               })
             }),
-            jsx32(ListRow9, {
+            jsx33(ListRow9, {
               title: t("telegram_schedule"),
-              action: jsx32(SegmentedControl6, {
+              action: jsx33(SegmentedControl6, {
                 onChange: (value) => void save({ schedule: value }),
                 options: [
                   { id: "daily", label: t("telegram_scheduleDaily") },
@@ -13070,7 +13436,7 @@ function NotificationsSection({ t }) {
                 value: data?.schedule || "daily"
               })
             }),
-            (data?.schedule || "daily") === "weekly" ? jsx32(ListRow9, {
+            (data?.schedule || "daily") === "weekly" ? jsx33(ListRow9, {
               title: t("telegram_weekday"),
               action: select(
                 String(data?.weekday ?? 0),
@@ -13078,42 +13444,42 @@ function NotificationsSection({ t }) {
                 (value) => void save({ weekday: Number(value) })
               )
             }) : null,
-            jsx32(ToggleRow3, {
+            jsx33(ToggleRow3, {
               checked: data?.remind_on_day !== false,
               description: t("telegram_remindOnDayHint"),
               label: t("telegram_remindOnDay"),
               onChange: (value) => void save({ remind_on_day: !!value })
             }),
-            jsx32(ListRow9, {
+            jsx33(ListRow9, {
               title: t("telegram_target"),
               description: t("telegram_targetHint"),
               action: select(currentTarget, options, (value) => void save({ target: value }))
             }),
-            jsx32(ListRow9, {
+            jsx33(ListRow9, {
               title: t("telegram_todayCount", { count: data?.today_count ?? 0 }),
               description: t("telegram_reminderHint")
             }),
-            jsxs28("div", {
+            jsxs29("div", {
               className: "hs-stack hs-stack--sm",
               children: [
-                jsx32("span", { className: "hs-field__label", children: t("telegram_previewTitle") }),
-                jsx32("div", {
+                jsx33("span", { className: "hs-field__label", children: t("telegram_previewTitle") }),
+                jsx33("div", {
                   className: "hs-digest hs-note",
                   children: data?.preview || t("telegram_previewEmpty")
                 })
               ]
             }),
-            jsx32(ListRow9, {
+            jsx33(ListRow9, {
               title: t("telegram_lastRun"),
               description: lastRun
             }),
-            jsx32(ListRow9, {
+            jsx33(ListRow9, {
               title: t("telegram_nextRun"),
               description: nextRun
             }),
-            jsx32("div", {
+            jsx33("div", {
               className: "hs-toolbar",
-              children: jsx32(Button20, {
+              children: jsx33(Button20, {
                 onClick: () => void sendTest(),
                 disabled: testing || data && data.available === false,
                 size: "xs",
@@ -13124,7 +13490,7 @@ function NotificationsSection({ t }) {
           ].filter(Boolean)
         })
       }),
-      error ? jsx32("p", { className: "hs-error", role: "alert", children: error }) : null
+      error ? jsx33("p", { className: "hs-error", role: "alert", children: error }) : null
     ].filter(Boolean)
   });
 }
@@ -13185,38 +13551,29 @@ function SettingsPage({ section = "general", ctx }) {
     };
   }, [flush]);
   if (config.error) {
-    return jsx33(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
+    return jsx34(ErrorView, { error: config.error, onRetry: () => config.refetch?.(), t });
   }
   const renderSection = () => {
-    if (config.isPending) {
-      return jsxs29("div", {
-        className: "hs-stack",
-        children: [
-          jsx33(Skeleton4, { style: { height: 56, width: "100%" } }),
-          jsx33(Skeleton4, { style: { height: 56, width: "100%" } }),
-          jsx33(Skeleton4, { style: { height: 56, width: "100%" } })
-        ]
-      });
-    }
+    if (config.isPending) return jsx34(SettingsSkeleton, { t });
     const shared = { api, config: config.data, locale, t, ctx, save };
-    if (activeSection === "budgets") return jsx33(BudgetsSection, shared);
-    if (activeSection === "notifications") return jsx33(NotificationsSection, shared);
-    if (activeSection === "calendars") return jsx33(CalendarsSection, shared);
-    if (activeSection === "data") return jsx33(DataSection, shared);
-    if (activeSection === "about") return jsx33(AboutSection, shared);
-    return jsx33(GeneralSection, shared);
+    if (activeSection === "budgets") return jsx34(BudgetsSection, shared);
+    if (activeSection === "notifications") return jsx34(NotificationsSection, shared);
+    if (activeSection === "calendars") return jsx34(CalendarsSection, shared);
+    if (activeSection === "data") return jsx34(DataSection, shared);
+    if (activeSection === "about") return jsx34(AboutSection, shared);
+    return jsx34(GeneralSection, shared);
   };
-  return jsxs29("div", {
+  return jsxs30("div", {
     className: "hs-settings-section",
     dir: isRtlLocale(locale) ? "rtl" : "ltr",
     children: [
-      jsx33(Tabs2, {
+      jsx34(Tabs2, {
         onValueChange: (value) => setActiveSection(value),
         value: activeSection,
-        children: jsx33(TabsList2, {
+        children: jsx34(TabsList2, {
           className: "hs-settings__tabs",
           children: SETTINGS_SECTIONS.map(
-            (id) => jsx33(
+            (id) => jsx34(
               TabsTrigger2,
               {
                 value: id,
@@ -13227,16 +13584,16 @@ function SettingsPage({ section = "general", ctx }) {
           )
         })
       }),
-      status !== "idle" ? jsx33("div", {
+      status !== "idle" ? jsx34("div", {
         className: `hs-settings__status${status === "error" ? " hs-settings__error" : ""}`,
         "aria-live": "polite",
         role: "status",
         children: status === "error" ? saveError ? `${t("settings_saveFailed")}: ${saveError}` : t("settings_saveFailed") : status === "saving" ? t("settings_saving") : t("settings_saved")
       }) : null,
       renderSection(),
-      jsx33(ConflictDialog, { t }),
-      jsx33(ImportDialog, { t }),
-      jsx33(SyncDialog, { t })
+      jsx34(ConflictDialog, { t }),
+      jsx34(ImportDialog, { t }),
+      jsx34(SyncDialog, { t })
     ]
   });
 }
@@ -13246,17 +13603,17 @@ function settingsPage(ctx, pick) {
     title: pick("meta.name", "Subscriptions"),
     icon: "credit-card",
     order: 49,
-    render: () => jsx33(SettingsPage, { section: "general", ctx }),
+    render: () => jsx34(SettingsPage, { section: "general", ctx }),
     children: SETTINGS_SECTIONS.map((id) => ({
       id,
       title: pick(TITLES[id], id),
-      render: () => jsx33(SettingsPage, { section: id, ctx })
+      render: () => jsx34(SettingsPage, { section: id, ctx })
     }))
   };
 }
 
 // desktop/src/styles.css
-var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 16px 20px;\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: end;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__days {\n  flex-shrink: 0;\n  width: 96px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__base {\n  flex-shrink: 0;\n  width: 90px;\n  text-align: end;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-inline-start: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n\n  .hs-row__days,\n  .hs-row__base {\n    display: none;\n  }\n\n  .hs-list .hs-row {\n    flex-wrap: wrap;\n  }\n\n  .hs-col--money {\n    width: 72px;\n  }\n\n  .hs-col--count {\n    width: 32px;\n  }\n}\n\n@container (max-width: 820px) {\n  .hs-header__meta,\n  .hs-btn-label {\n    display: none;\n  }\n}\n\n.hs-header {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  flex-wrap: nowrap;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-header__icon {\n  flex-shrink: 0;\n  width: 20px;\n  height: 20px;\n  border-radius: var(--radius-sm);\n  object-fit: contain;\n}\n\n.hs-header__title {\n  flex-shrink: 1;\n  min-width: 0;\n  margin: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  flex-wrap: nowrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 4px;\n  flex-shrink: 0;\n}\n\n.hs-tabs-list {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  height: auto;\n}\n\n.hs-tabs-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: end;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  display: flex;\n  flex-direction: column;\n  font-size: 0.8125rem;\n}\n\n.hs-table__head,\n.hs-table__row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px;\n  text-align: start;\n}\n\n.hs-table__head {\n  color: var(--ui-text-tertiary);\n  font-size: 0.75rem;\n  font-weight: 500;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-table__row {\n  width: 100%;\n  border: none;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  cursor: pointer;\n}\n\n.hs-table__row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hs-table__row:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-table__cell {\n  min-width: 0;\n}\n\n.hs-table__cell--current {\n  color: var(--ui-text-primary);\n  font-weight: 600;\n}\n\n.hs-col--grow {\n  flex: 1;\n}\n\n.hs-col--count {\n  width: 44px;\n  text-align: end;\n}\n\n.hs-col--money {\n  width: 96px;\n  text-align: end;\n}\n\n.hs-tone-success {\n  color: var(--ui-green);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.hs-toolbar__label {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-toolbar__right {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-toolbar__meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px;\n  margin-inline-start: auto;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar {\n  display: flex;\n  flex-direction: column;\n  gap: 0;\n  min-width: 0;\n}\n\n.hs-calendar__weekdays {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  padding-bottom: 6px;\n}\n\n.hs-calendar__weekday {\n  text-align: center;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__grid {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n  background: var(--ui-stroke-tertiary);\n  overflow: hidden;\n  border-radius: var(--radius-sm);\n}\n\n.hs-calendar__cell {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n  min-height: 92px;\n  padding: 6px;\n  background: var(--ui-surface-background);\n}\n\n.hs-calendar__cell--blank {\n  background: var(--ui-bg-secondary);\n}\n\n.hs-calendar__cell.is-selected {\n  background: color-mix(in srgb, var(--ui-accent) 9%, var(--ui-surface-background));\n}\n\n.hs-calendar__cell.is-today .hs-calendar__day {\n  color: var(--ui-accent);\n  font-weight: 700;\n}\n\n.hs-calendar__day {\n  align-self: flex-start;\n  padding: 2px 4px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 0.75rem;\n  font-weight: 500;\n  line-height: 1;\n  cursor: pointer;\n}\n\n.hs-calendar__day:hover {\n  background: var(--chrome-action-hover);\n  color: var(--ui-text-primary);\n}\n\n.hs-calendar__events {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.hs-calendar__event {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 1px;\n  width: 100%;\n  min-width: 0;\n  padding: 3px 5px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 0.6875rem;\n  line-height: 1.2;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hs-calendar__event:hover {\n  background: var(--ui-control-active-background);\n}\n\n.hs-calendar__event--paid {\n  background: color-mix(in srgb, var(--ui-green) 14%, var(--ui-bg-tertiary));\n}\n\n.hs-calendar__day:focus-visible,\n.hs-calendar__event:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-check {\n  flex-shrink: 0;\n  width: 14px;\n  height: 14px;\n  margin: 0;\n  accent-color: var(--ui-accent);\n}\n\n.hs-calendar__event--passed:not(.hs-calendar__event--paid) {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__event-name {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-weight: 500;\n}\n\n.hs-calendar__event-amount {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--ui-text-secondary);\n  font-size: 0.6875rem;\n}\n\n.hs-calendar__event-amount--compact {\n  display: none;\n}\n\n.hs-calendar__event--paid .hs-calendar__event-amount {\n  color: var(--ui-green);\n}\n\n.hs-calendar__detail {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 14px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-calendar__detail-title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n@container (max-width: 620px) {\n  .hs-calendar__weekday {\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__cell {\n    min-height: 58px;\n    padding: 2px;\n    gap: 2px;\n  }\n\n  .hs-calendar__day {\n    padding: 1px 2px;\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__event {\n    padding: 2px;\n  }\n\n  .hs-calendar__event-name {\n    display: none;\n  }\n\n  .hs-calendar__event-amount {\n    overflow: visible;\n    text-overflow: clip;\n    white-space: normal;\n    overflow-wrap: normal;\n    font-size: 0.65625rem;\n    line-height: 1.1;\n  }\n\n  .hs-calendar__event-amount--full {\n    display: none;\n  }\n\n  .hs-calendar__event-amount--compact {\n    display: inline;\n  }\n}\n\n.hs-search {\n  width: 13rem;\n  max-width: 100%;\n}\n\n.hs-row--muted .hs-subrow__name {\n  color: var(--ui-text-secondary);\n}\n\n.hs-subrow__main {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-subrow__title {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-subrow__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-subrow__meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  gap: 4px;\n}\n\n.hs-tone-warn {\n  color: var(--ui-orange);\n}\n\n.hs-step {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-step__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n}\n\n.hs-danger-section {\n  padding-top: 16px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 4px 0;\n}\n\n.hs-form__group {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form__group:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-form__row {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 12px;\n}\n\n.hs-field {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-field__label {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-secondary);\n}\n\n.hs-field__hint {\n  font-weight: 400;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-form__switch {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-conflict__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-conflict__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-conflict__actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-list {\n  display: flex;\n  flex-direction: column;\n  max-height: 360px;\n  overflow-y: auto;\n}\n\n.hs-import-row {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-import-row:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-import-row__head {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-row__name {\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-import-row__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-chart {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-chart__legend {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.hs-chart__legend-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n\n.hs-chart__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n}\n\n.hs-chart__plot {\n  display: flex;\n  align-items: flex-end;\n  gap: 6px;\n  height: 176px;\n}\n\n.hs-chart__bar {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  justify-content: flex-end;\n  min-width: 0;\n  height: 100%;\n  padding: 2px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: inherit;\n  cursor: default;\n}\n\n.hs-chart__bar--pick {\n  cursor: pointer;\n}\n\n.hs-chart__bar--active {\n  background: var(--ui-control-active-background);\n}\n\n.hs-chart__value {\n  height: 12px;\n  font-size: 0.65625rem;\n}\n\n.hs-chart__stack {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  width: 100%;\n}\n\n.hs-chart__paid {\n  background: var(--ui-green);\n}\n\n.hs-chart__planned {\n  background: var(--ui-accent);\n}\n\n.hs-chart__planned--muted {\n  opacity: 0.6;\n}\n\n.hs-chart__label {\n  font-size: 0.65625rem;\n}\n\n.hs-chart__label--current {\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-chart-empty {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 160px;\n}\n\n.hs-donut {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n\n.hs-donut__legend {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 200px;\n}\n\n.hs-donut__item {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hs-donut__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 999px;\n}\n\n.hs-donut__label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-donut__share {\n  width: 40px;\n  text-align: end;\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-digest {\n  white-space: pre-line;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-tertiary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font-size: 0.75rem;\n  white-space: pre-wrap;\n  max-height: 240px;\n  overflow: auto;\n}\n\n.hs-paths {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding-top: 4px;\n}\n\n.hs-path-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-path-row__key {\n  flex-shrink: 0;\n  min-width: 140px;\n  color: var(--ui-text-secondary);\n}\n\n.hs-path-row__value {\n  min-width: 0;\n  word-break: break-all;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    gap: 4px;\n  }\n\n  .hs-header__count {\n    display: none;\n  }\n\n  .hs-header__actions {\n    gap: 4px;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 6px;\n  height: auto;\n  margin-bottom: 14px;\n}\n";
+var styles_default = "/* Hermes Subscriptions — desktop surfaces.\n   Every colour, stroke and surface comes from the app's theme tokens, so the\n   plugin follows light/dark and custom themes. Disk plugins are not scanned\n   by Tailwind; this file is bundled into plugin.js and injected at register time. */\n\n.hs-page {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  overflow: hidden;\n  background: var(--ui-surface-background);\n  color: var(--ui-text-primary);\n  font-size: 0.8125rem;\n  line-height: 1.45;\n  container-type: inline-size;\n}\n\n/* Flat sections: no card surface, no border, whitespace + one hairline where needed. */\n.hs-section {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.hs-section__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-section__icon {\n  align-self: center;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-section__hint,\n.hs-section__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-section__aside {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-columns {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 24px;\n  align-items: start;\n}\n\n.hs-columns--wide {\n  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);\n}\n\n.hs-summary {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 16px 20px;\n  align-items: start;\n}\n\n.hs-metric {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-metric--primary {\n  grid-column: span 2;\n}\n\n.hs-metric__label {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-metric__value {\n  font-size: 1.375rem;\n  font-weight: 600;\n  line-height: 1.2;\n  color: var(--ui-text-primary);\n}\n\n.hs-metric--primary .hs-metric__value {\n  font-size: 1.5rem;\n}\n\n.hs-metric__sub {\n  font-size: 0.75rem;\n}\n\n.hs-notice {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-notice__icon {\n  flex-shrink: 0;\n  margin-top: 2px;\n}\n\n.hs-notice--warn {\n  color: var(--ui-orange);\n}\n\n.hs-notice--danger {\n  color: var(--dt-destructive);\n}\n\n.hs-list {\n  display: flex;\n  flex-direction: column;\n}\n\n.hs-row__date {\n  flex-shrink: 0;\n  width: 88px;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__name {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  color: var(--ui-text-primary);\n}\n\n.hs-row__amount {\n  flex-shrink: 0;\n  width: 96px;\n  text-align: end;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-row__meta {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__days {\n  flex-shrink: 0;\n  width: 96px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__base {\n  flex-shrink: 0;\n  width: 90px;\n  text-align: end;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 860px) {\n  .hs-columns,\n  .hs-columns--wide {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 620px) {\n  .hs-summary {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-metric,\n  .hs-metric:first-child {\n    padding: 8px 0;\n    border-inline-start: none;\n  }\n\n  .hs-metric:first-child {\n    padding-top: 0;\n  }\n\n  .hs-metric + .hs-metric {\n    border-top: 1px solid var(--ui-stroke-tertiary);\n  }\n\n  .hs-metric--primary {\n    grid-column: auto;\n  }\n\n  .hs-row__days,\n  .hs-row__base {\n    display: none;\n  }\n\n  .hs-list .hs-row {\n    flex-wrap: wrap;\n  }\n\n  .hs-col--money {\n    width: 72px;\n  }\n\n  .hs-col--count {\n    width: 32px;\n  }\n}\n\n@container (max-width: 820px) {\n  .hs-header__meta,\n  .hs-btn-label {\n    display: none;\n  }\n}\n\n.hs-header {\n  display: flex;\n  flex: 1;\n  align-items: center;\n  flex-wrap: nowrap;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n}\n\n.hs-header__icon {\n  flex-shrink: 0;\n  width: 20px;\n  height: 20px;\n  border-radius: var(--radius-sm);\n  object-fit: contain;\n}\n\n.hs-header__title {\n  flex-shrink: 1;\n  min-width: 0;\n  margin: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.875rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-header__meta {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-header__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  flex-wrap: nowrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-header__action {\n  flex-shrink: 0;\n}\n\n.hs-tabs-bar {\n  padding: 4px;\n  flex-shrink: 0;\n}\n\n.hs-tabs-list {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  height: auto;\n}\n\n.hs-tabs-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hs-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.hs-body {\n  display: flex;\n  flex-direction: column;\n  gap: 24px;\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n  padding: 16px 20px 28px;\n}\n\n.hs-grid {\n  display: grid;\n  gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n}\n\n.hs-grid--wide {\n  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));\n}\n\n.hs-muted {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-soft {\n  color: var(--ui-text-secondary);\n}\n\n.hs-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 8px;\n  border-radius: var(--radius-sm);\n}\n\n.hs-row:hover {\n  background: var(--ui-row-hover-background);\n}\n\n.hs-row--top {\n  align-items: flex-start;\n}\n\n.hs-num {\n  font-variant-numeric: tabular-nums;\n}\n\n.hs-right {\n  text-align: end;\n}\n\n.hs-stack {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-stack--sm {\n  gap: 4px;\n}\n\n.hs-table {\n  display: flex;\n  flex-direction: column;\n  font-size: 0.8125rem;\n}\n\n.hs-table__head,\n.hs-table__row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px;\n  text-align: start;\n}\n\n.hs-table__head {\n  color: var(--ui-text-tertiary);\n  font-size: 0.75rem;\n  font-weight: 500;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-table__row {\n  width: 100%;\n  border: none;\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  cursor: pointer;\n}\n\n.hs-table__row:hover {\n  background: var(--ui-row-hover-background);\n  color: var(--ui-text-primary);\n}\n\n.hs-table__row:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-table__cell {\n  min-width: 0;\n}\n\n.hs-table__cell--current {\n  color: var(--ui-text-primary);\n  font-weight: 600;\n}\n\n.hs-col--grow {\n  flex: 1;\n}\n\n.hs-col--count {\n  width: 44px;\n  text-align: end;\n}\n\n.hs-col--money {\n  width: 96px;\n  text-align: end;\n}\n\n.hs-tone-success {\n  color: var(--ui-green);\n}\n\n.hs-progress {\n  height: 6px;\n  width: 100%;\n  border-radius: 999px;\n  background: var(--ui-bg-quaternary);\n  overflow: hidden;\n}\n\n.hs-progress__bar {\n  height: 100%;\n  background: var(--ui-green);\n}\n\n.hs-error {\n  color: var(--dt-destructive);\n  font-size: 0.75rem;\n}\n\n.hs-note {\n  color: var(--ui-text-tertiary);\n  font-size: 0.6875rem;\n}\n\n.hs-settings-section {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n\n.hs-settings__status {\n  font-size: 0.6875rem;\n  color: var(--ui-text-tertiary);\n  margin-bottom: 8px;\n}\n\n.hs-settings__error {\n  color: var(--ui-orange);\n}\n\n.hs-select-trigger {\n  min-width: 160px;\n}\n\n.hs-toolbar {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.hs-toolbar__label {\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-toolbar__right {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n\n.hs-toolbar__meta {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px;\n  margin-inline-start: auto;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar {\n  display: flex;\n  flex-direction: column;\n  gap: 0;\n  min-width: 0;\n}\n\n.hs-calendar__weekdays {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  padding-bottom: 6px;\n}\n\n.hs-calendar__weekday {\n  text-align: center;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__grid {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: 1px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n  background: var(--ui-stroke-tertiary);\n  overflow: hidden;\n  border-radius: var(--radius-sm);\n}\n\n.hs-calendar__cell {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n  min-height: 92px;\n  padding: 6px;\n  background: var(--ui-surface-background);\n}\n\n.hs-calendar__cell--blank {\n  background: var(--ui-bg-secondary);\n}\n\n.hs-calendar__cell.is-selected {\n  background: color-mix(in srgb, var(--ui-accent) 9%, var(--ui-surface-background));\n}\n\n.hs-calendar__cell.is-today .hs-calendar__day {\n  color: var(--ui-accent);\n  font-weight: 700;\n}\n\n.hs-calendar__day {\n  align-self: flex-start;\n  padding: 2px 4px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font: inherit;\n  font-size: 0.75rem;\n  font-weight: 500;\n  line-height: 1;\n  cursor: pointer;\n}\n\n.hs-calendar__day:hover {\n  background: var(--chrome-action-hover);\n  color: var(--ui-text-primary);\n}\n\n.hs-calendar__events {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.hs-calendar__event {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 1px;\n  width: 100%;\n  min-width: 0;\n  padding: 3px 5px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: var(--ui-bg-tertiary);\n  color: var(--ui-text-primary);\n  font: inherit;\n  font-size: 0.6875rem;\n  line-height: 1.2;\n  text-align: start;\n  cursor: pointer;\n}\n\n.hs-calendar__event:hover {\n  background: var(--ui-control-active-background);\n}\n\n.hs-calendar__event--paid {\n  background: color-mix(in srgb, var(--ui-green) 14%, var(--ui-bg-tertiary));\n}\n\n.hs-calendar__day:focus-visible,\n.hs-calendar__event:focus-visible {\n  outline: 2px solid var(--ui-accent);\n  outline-offset: -2px;\n}\n\n.hs-check {\n  flex-shrink: 0;\n  width: 14px;\n  height: 14px;\n  margin: 0;\n  accent-color: var(--ui-accent);\n}\n\n.hs-calendar__event--passed:not(.hs-calendar__event--paid) {\n  color: var(--ui-text-tertiary);\n}\n\n.hs-calendar__event-name {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-weight: 500;\n}\n\n.hs-calendar__event-amount {\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--ui-text-secondary);\n  font-size: 0.6875rem;\n}\n\n.hs-calendar__event-amount--compact {\n  display: none;\n}\n\n.hs-calendar__event--paid .hs-calendar__event-amount {\n  color: var(--ui-green);\n}\n\n.hs-calendar__detail {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 14px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-calendar__detail-title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n@container (max-width: 620px) {\n  .hs-calendar__weekday {\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__cell {\n    min-height: 58px;\n    padding: 2px;\n    gap: 2px;\n  }\n\n  .hs-calendar__day {\n    padding: 1px 2px;\n    font-size: 0.6875rem;\n  }\n\n  .hs-calendar__event {\n    padding: 2px;\n  }\n\n  .hs-calendar__event-name {\n    display: none;\n  }\n\n  .hs-calendar__event-amount {\n    overflow: visible;\n    text-overflow: clip;\n    white-space: normal;\n    overflow-wrap: normal;\n    font-size: 0.65625rem;\n    line-height: 1.1;\n  }\n\n  .hs-calendar__event-amount--full {\n    display: none;\n  }\n\n  .hs-calendar__event-amount--compact {\n    display: inline;\n  }\n}\n\n.hs-search {\n  width: 13rem;\n  max-width: 100%;\n}\n\n.hs-row--muted .hs-subrow__name {\n  color: var(--ui-text-secondary);\n}\n\n.hs-subrow__main {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-subrow__title {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n  min-width: 0;\n}\n\n.hs-subrow__name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-subrow__meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-row__actions {\n  display: flex;\n  align-items: center;\n  flex-shrink: 0;\n  gap: 4px;\n}\n\n.hs-tone-warn {\n  color: var(--ui-orange);\n}\n\n.hs-step {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-step__title {\n  font-size: 0.75rem;\n  font-weight: 600;\n  color: var(--ui-text-secondary);\n}\n\n.hs-danger-section {\n  padding-top: 16px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 4px 0;\n}\n\n.hs-form__group {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-form__group:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-form__row {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 12px;\n}\n\n.hs-field {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.hs-field__label {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 0.75rem;\n  font-weight: 500;\n  color: var(--ui-text-secondary);\n}\n\n.hs-field__hint {\n  font-weight: 400;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-form__switch {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding-top: 12px;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-conflict:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-conflict__head {\n  display: flex;\n  align-items: baseline;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-conflict__title {\n  margin: 0;\n  font-size: 0.8125rem;\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-conflict__actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-list {\n  display: flex;\n  flex-direction: column;\n  max-height: 360px;\n  overflow-y: auto;\n}\n\n.hs-import-row {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-import-row:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-import-row__head {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-import-row__name {\n  font-size: 0.8125rem;\n  font-weight: 500;\n  color: var(--ui-text-primary);\n}\n\n.hs-import-row__actions {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.hs-chart {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.hs-chart__legend {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.hs-chart__legend-item {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n}\n\n.hs-chart__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 2px;\n}\n\n.hs-chart__plot {\n  display: flex;\n  align-items: flex-end;\n  gap: 6px;\n  height: 176px;\n}\n\n.hs-chart__bar {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  justify-content: flex-end;\n  min-width: 0;\n  height: 100%;\n  padding: 2px;\n  border: none;\n  border-radius: var(--radius-xs);\n  background: transparent;\n  color: inherit;\n  cursor: default;\n}\n\n.hs-chart__bar--pick {\n  cursor: pointer;\n}\n\n.hs-chart__bar--active {\n  background: var(--ui-control-active-background);\n}\n\n.hs-chart__value {\n  height: 12px;\n  font-size: 0.65625rem;\n}\n\n.hs-chart__stack {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  width: 100%;\n}\n\n.hs-chart__paid {\n  background: var(--ui-green);\n}\n\n.hs-chart__planned {\n  background: var(--ui-accent);\n}\n\n.hs-chart__planned--muted {\n  opacity: 0.6;\n}\n\n.hs-chart__label {\n  font-size: 0.65625rem;\n}\n\n.hs-chart__label--current {\n  font-weight: 600;\n  color: var(--ui-text-primary);\n}\n\n.hs-chart-empty {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 160px;\n}\n\n.hs-donut {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n\n.hs-donut__legend {\n  display: flex;\n  flex: 1;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 200px;\n}\n\n.hs-donut__item {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.hs-donut__swatch {\n  flex-shrink: 0;\n  width: 8px;\n  height: 8px;\n  border-radius: 999px;\n}\n\n.hs-donut__label {\n  flex: 1;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.hs-donut__share {\n  width: 40px;\n  text-align: end;\n}\n\n.hs-input--num {\n  width: 96px;\n}\n\n.hs-code {\n  font-family: var(--font-mono);\n  font-size: 0.6875rem;\n  word-break: break-all;\n}\n\n.hs-digest {\n  white-space: pre-line;\n  font-size: 0.75rem;\n  color: var(--ui-text-secondary);\n}\n\n.hs-pre {\n  margin: 0;\n  padding: 10px;\n  border: 1px solid var(--ui-stroke-tertiary);\n  border-radius: var(--radius-sm);\n  background: transparent;\n  color: var(--ui-text-secondary);\n  font-size: 0.75rem;\n  white-space: pre-wrap;\n  max-height: 240px;\n  overflow: auto;\n}\n\n.hs-paths {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding-top: 4px;\n}\n\n.hs-path-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  font-size: 0.75rem;\n  color: var(--ui-text-tertiary);\n}\n\n.hs-path-row__key {\n  flex-shrink: 0;\n  min-width: 140px;\n  color: var(--ui-text-secondary);\n}\n\n.hs-path-row__value {\n  min-width: 0;\n  word-break: break-all;\n}\n\n.hs-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(80px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n  align-items: center;\n  font-size: 0.6875rem;\n}\n\n.hs-conflict-diff__label {\n  color: var(--ui-text-tertiary);\n}\n\n@container (max-width: 720px) {\n  .hs-body {\n    padding: 12px;\n  }\n\n  .hs-grid--wide {\n    grid-template-columns: 1fr;\n  }\n\n  .hs-conflict-diff {\n    grid-template-columns: 1fr;\n  }\n}\n\n@container (max-width: 520px) {\n  .hs-header {\n    gap: 4px;\n  }\n\n  .hs-header__count {\n    display: none;\n  }\n\n  .hs-header__actions {\n    gap: 4px;\n  }\n}\n\n.hs-page-header {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 0 8px;\n  color: var(--ui-text-secondary);\n  container-type: inline-size;\n}\n\n.hs-page-header--inline {\n  height: auto;\n  flex-shrink: 0;\n  padding: 6px 16px;\n  border-bottom: 1px solid var(--ui-stroke-secondary);\n}\n\n[data-panel-page-header] > [data-slot='pane-tab'] {\n  flex: 1 1 auto;\n  max-width: none;\n}\n\n.hs-settings__tabs {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  gap: 6px;\n  height: auto;\n  margin-bottom: 14px;\n}\n\n/* ---- loading skeletons -------------------------------------------------- */\n\n.hs-skel {\n  flex-shrink: 0;\n}\n\n.hs-skeleton-page {\n  gap: 0;\n}\n\n.hs-skeleton-header {\n  flex-wrap: nowrap;\n  gap: 10px;\n  min-height: 46px;\n  padding: 10px 16px;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-skel-icon {\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n}\n\n.hs-skel-title {\n  width: 148px;\n  height: 15px;\n}\n\n.hs-skel-count {\n  width: 28px;\n  height: 18px;\n  border-radius: 999px;\n}\n\n.hs-skel-meta {\n  width: 156px;\n  height: 10px;\n}\n\n.hs-skel-actions {\n  gap: 8px;\n}\n\n.hs-skel-action {\n  width: 88px;\n  height: 28px;\n  border-radius: 7px;\n}\n\n.hs-skel-action--icon {\n  width: 28px;\n}\n\n.hs-skel-action--wide {\n  width: 112px;\n}\n\n.hs-skel-tabs {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  padding: 8px 16px;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-skel-tab {\n  height: 24px;\n  border-radius: 6px;\n}\n\n.hs-skeleton-body {\n  gap: 22px;\n}\n\n.hs-skel-metrics {\n  align-items: start;\n}\n\n.hs-skel-metric {\n  gap: 8px;\n}\n\n.hs-skel-metric-label {\n  width: 68px;\n  height: 8px;\n}\n\n.hs-skel-metric-value {\n  width: 92px;\n  height: 20px;\n}\n\n.hs-skel-metric-value--lg {\n  width: 124px;\n  height: 24px;\n}\n\n.hs-skel-progress {\n  width: 100%;\n  height: 6px;\n  border-radius: 999px;\n}\n\n.hs-skel-metric-sub {\n  width: 112px;\n  height: 8px;\n}\n\n.hs-skel-card {\n  gap: 12px;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-tertiary);\n  border-radius: var(--radius-sm);\n  background: var(--ui-surface-background);\n}\n\n.hs-skel-heading {\n  width: 120px;\n  height: 10px;\n}\n\n.hs-skel-note {\n  height: 8px;\n}\n\n.hs-skel-chart-bars {\n  display: flex;\n  align-items: flex-end;\n  gap: 6px;\n  height: 132px;\n  padding-top: 4px;\n}\n\n.hs-skel-chart-bar {\n  flex: 1;\n  min-width: 4px;\n  border-radius: 4px 4px 2px 2px;\n}\n\n.hs-skel-legend {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.hs-skel-legend-dot {\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n}\n\n.hs-skel-legend-label {\n  height: 8px;\n  margin-inline-end: 8px;\n}\n\n.hs-skel-list-rows {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}\n\n.hs-skel-list-row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.hs-skel-list-main {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 5px;\n}\n\n.hs-skel-list-name {\n  height: 10px;\n}\n\n.hs-skel-list-sub {\n  height: 8px;\n}\n\n.hs-skel-list-amount {\n  width: 62px;\n  height: 14px;\n}\n\n.hs-skel-table-head,\n.hs-skel-table-row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.hs-skel-table-head {\n  padding-bottom: 6px;\n  border-bottom: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-skel-table-row {\n  height: 22px;\n}\n\n.hs-skel-table-cell {\n  height: 10px;\n}\n\n.hs-skel-grow {\n  flex: 1;\n  max-width: 70%;\n}\n\n.hs-skel-col {\n  width: 64px;\n}\n\n.hs-skel-conflicts {\n  gap: 12px;\n}\n\n.hs-skel-conflict-card {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 12px;\n  border: 1px solid var(--ui-stroke-tertiary);\n  border-radius: var(--radius-sm);\n}\n\n.hs-skel-conflict-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n}\n\n.hs-skel-conflict-title {\n  height: 12px;\n}\n\n.hs-skel-badge {\n  width: 52px;\n  height: 16px;\n  border-radius: 999px;\n}\n\n.hs-skel-conflict-diff {\n  display: grid;\n  grid-template-columns: minmax(64px, 1fr) minmax(0, 2fr) minmax(0, 2fr);\n  gap: 8px;\n}\n\n.hs-skel-diff-col {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n}\n\n.hs-skel-diff-label {\n  width: 48px;\n  height: 7px;\n}\n\n.hs-skel-diff-value {\n  width: 100%;\n  height: 10px;\n}\n\n.hs-skel-diff-value--short {\n  width: 64%;\n}\n\n.hs-skel-conflict-actions {\n  display: flex;\n  gap: 8px;\n}\n\n.hs-skel-button {\n  width: 86px;\n  height: 26px;\n  border-radius: 6px;\n}\n\n.hs-skel-setting-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 10px 12px;\n  border: 1px solid var(--ui-stroke-tertiary);\n  border-radius: var(--radius-sm);\n}\n\n.hs-skel-setting-text {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.hs-skel-setting-label {\n  height: 11px;\n}\n\n.hs-skel-setting-hint {\n  max-width: 100%;\n  height: 8px;\n}\n\n.hs-skel-setting-control {\n  flex-shrink: 0;\n  width: 128px;\n  height: 28px;\n  border-radius: 7px;\n}\n\n.hs-skel-setting-control--toggle {\n  width: 32px;\n  height: 18px;\n  border-radius: 999px;\n}\n\n.hs-skel-setting-note {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 4px 2px;\n}\n\n.hs-skel-import-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 10px 0;\n  border-top: 1px solid var(--ui-stroke-tertiary);\n}\n\n.hs-skel-import-row:first-child {\n  padding-top: 0;\n  border-top: none;\n}\n\n.hs-skel-import-check {\n  width: 16px;\n  height: 16px;\n  border-radius: 4px;\n}\n\n.hs-skel-import-body {\n  display: flex;\n  flex: 1;\n  min-width: 0;\n  flex-direction: column;\n  gap: 5px;\n}\n\n.hs-skel-import-name {\n  height: 11px;\n}\n\n.hs-skel-import-meta {\n  height: 8px;\n}\n\n.hs-skel-import-action {\n  width: 72px;\n  height: 26px;\n  border-radius: 6px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hs-skel {\n    animation: none;\n  }\n}\n";
 
 // desktop/src/index.js
 function ComposerButton({ label }) {
@@ -13266,14 +13623,14 @@ function ComposerButton({ label }) {
     staleTime: 6e4
   });
   if (config.data?.general?.chatButton === false) return null;
-  return jsx34(Tip6, {
+  return jsx35(Tip6, {
     label,
-    children: jsx34(Button21, {
+    children: jsx35(Button21, {
       "aria-label": label,
       onClick: () => host12.navigate(PAGE_PATH),
       size: "icon-sm",
       variant: "ghost",
-      children: jsx34(icons8.CreditCard, { size: 14 })
+      children: jsx35(icons8.CreditCard, { size: 14 })
     })
   });
 }
@@ -13282,9 +13639,9 @@ function SubscriptionsChip(props) {
   const { locale } = useI18n4();
   const attrs = parseChipAttrs(props?.attrs || {});
   const text = chipText(attrs, t);
-  return jsx34(Tip6, {
+  return jsx35(Tip6, {
     label: t("openPageTip"),
-    children: jsx34(Button21, {
+    children: jsx35(Button21, {
       "aria-label": text,
       dir: isRtlLocale(locale) ? "rtl" : "ltr",
       onClick: () => {
@@ -13315,7 +13672,7 @@ function contributions(ctx) {
       id: "page",
       area: ROUTES_AREA,
       data: { path: PAGE_PATH },
-      render: () => jsx34(App, { ctx })
+      render: () => jsx35(App, { ctx })
     },
     {
       id: "nav",
@@ -13400,17 +13757,17 @@ function contributions(ctx) {
     {
       id: "composer",
       area: COMPOSER_AREAS.actions,
-      render: () => jsx34(ComposerButton, { label: pick("composer.subscriptions", "Subscriptions") })
+      render: () => jsx35(ComposerButton, { label: pick("composer.subscriptions", "Subscriptions") })
     },
     {
       id: "directive",
       area: TRANSCRIPT_DIRECTIVE_AREA,
-      data: { name: "subscriptions", render: (props) => jsx34(SubscriptionsChip, props) }
+      data: { name: "subscriptions", render: (props) => jsx35(SubscriptionsChip, props) }
     },
     {
       id: "directive-subs",
       area: TRANSCRIPT_DIRECTIVE_AREA,
-      data: { name: "subs", render: (props) => jsx34(SubscriptionsChip, props) }
+      data: { name: "subs", render: (props) => jsx35(SubscriptionsChip, props) }
     }
   ];
 }

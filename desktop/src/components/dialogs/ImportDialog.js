@@ -8,7 +8,6 @@ import {
   DialogHeader,
   DialogTitle,
   SegmentedControl,
-  Skeleton,
   Switch,
   host,
   queryClient,
@@ -20,6 +19,7 @@ import { jsx, jsxs } from 'react/jsx-runtime'
 import { getApi } from '../../api.js'
 import { ID } from '../../const.js'
 import { errorText } from '../../lib/ui.js'
+import { ImportDialogSkeleton } from '../skeletons.js'
 import { $importIncludeUnmarked, $importOpen } from '../../state.js'
 
 const IMPORT_ACTIONS = ['create', 'link', 'skip']
@@ -116,7 +116,7 @@ export function ImportDialog({ t }) {
             })
           : null,
         preview.isPending
-          ? jsx(Skeleton, { style: { height: 120, width: '100%' } })
+          ? jsx(ImportDialogSkeleton, { t })
           : preview.error
             ? null
             : items.length === 0

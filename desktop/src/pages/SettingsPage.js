@@ -1,5 +1,4 @@
 import {
-  Skeleton,
   Tabs,
   TabsList,
   TabsTrigger,
@@ -14,6 +13,7 @@ import { getApi } from '../api.js'
 import { ConflictDialog } from '../components/dialogs/ConflictDialog.js'
 import { ImportDialog } from '../components/dialogs/ImportDialog.js'
 import { SyncDialog } from '../components/dialogs/SyncDialog.js'
+import { SettingsSkeleton } from '../components/skeletons.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { ID } from '../const.js'
 import { isRtlLocale } from '../i18n.js'
@@ -92,16 +92,7 @@ export function SettingsPage({ section = 'general', ctx }) {
   }
 
   const renderSection = () => {
-    if (config.isPending) {
-      return jsxs('div', {
-        className: 'hs-stack',
-        children: [
-          jsx(Skeleton, { style: { height: 56, width: '100%' } }),
-          jsx(Skeleton, { style: { height: 56, width: '100%' } }),
-          jsx(Skeleton, { style: { height: 56, width: '100%' } }),
-        ],
-      })
-    }
+    if (config.isPending) return jsx(SettingsSkeleton, { t })
     const shared = { api, config: config.data, locale, t, ctx, save }
     if (activeSection === 'budgets') return jsx(BudgetsSection, shared)
     if (activeSection === 'notifications') return jsx(NotificationsSection, shared)

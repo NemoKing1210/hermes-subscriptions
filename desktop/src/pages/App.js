@@ -8,7 +8,6 @@ import {
   DropdownMenuTrigger,
   ScrollArea,
   Separator,
-  Skeleton,
   Tabs,
   TabsList,
   TabsTrigger,
@@ -30,6 +29,7 @@ import { ConflictDialog } from '../components/dialogs/ConflictDialog.js'
 import { ImportDialog } from '../components/dialogs/ImportDialog.js'
 import { SyncDialog } from '../components/dialogs/SyncDialog.js'
 import { SubscriptionEditor } from '../components/dialogs/SubscriptionEditor.js'
+import { PageSkeleton } from '../components/skeletons.js'
 import { ErrorBoundary } from '../components/ErrorBoundary.js'
 import { ErrorView } from '../components/ErrorView.js'
 import { PageHeader } from '../components/PageHeader.js'
@@ -225,16 +225,7 @@ export function App({ ctx }) {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  if (overviewQuery.isPending && !data) {
-    return jsxs('div', {
-      style: { display: 'flex', flexDirection: 'column', gap: 12, padding: 16 },
-      children: [
-        jsx(Skeleton, { style: { height: 36, width: '100%' } }),
-        jsx(Skeleton, { style: { height: 96, width: '100%' } }),
-        jsx(Skeleton, { style: { height: 200, width: '100%' } }),
-      ],
-    })
-  }
+  if (overviewQuery.isPending && !data) return jsx(PageSkeleton, { t })
   if (overviewQuery.error) {
     return jsx(ErrorView, {
       error: overviewQuery.error,
