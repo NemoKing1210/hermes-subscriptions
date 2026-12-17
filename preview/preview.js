@@ -1,12 +1,23 @@
-import { jsx } from 'react/jsx-runtime'
+import { useEffect, useRef, useState } from 'react'
+import { Fragment, jsx } from 'react/jsx-runtime'
 import { definePreview, icons } from '@nemoking/hermes-plugin-preview'
 import { getApi, setRest } from '../desktop/src/api.js'
+import { ID } from '../desktop/src/const.js'
 import { BUNDLES } from '../desktop/src/i18n.js'
 import { App } from '../desktop/src/pages/App.js'
 import { SettingsPage } from '../desktop/src/pages/SettingsPage.js'
+import { $conflictOpen, $importOpen } from '../desktop/src/state.js'
 import pluginStyles from '../desktop/src/styles.css'
 import scenariosData from './scenarios.json'
 import staticBackend from './static-backend.js'
+import {
+  LOADING_CONTROLS,
+  LOADING_CONTROL_ID,
+  LOADING_STATES,
+  dialogForTarget,
+  queryKeyForTarget,
+  shouldHoldRequest,
+} from './loading.js'
 
 const LOCALES = [
   ['en', 'English'],
@@ -106,10 +117,49 @@ function makeCtx(services) {
   return ctx
 }
 
+const NEVER = new Promise(() => {})
+
+function PreviewScreen({ view, section, target, services, ctx }) {
+  const [generation, setGeneration] = useState(0)
+  const previous = useRef(undefined)
+
+  useEffect(() => {
+    if (previous.current === target) return
+    const initial = previous.current === undefined
+    previous.current = target
+    if (initial && target === 'none') return
+    const queryKey = queryKeyForTarget(target)
+    if (queryKey) services.queryClient.removeQueries?.({ queryKey })
+    const dialog = dialogForTarget(target)
+    if (dialog === 'conflicts') {
+      $conflictOpen.set(true)
+      $importOpen.set(false)
+    } else if (dialog === 'import') {
+      $importOpen.set(true)
+      $conflictOpen.set(false)
+    } else if (dialog === 'close') {
+      $conflictOpen.set(false)
+      $importOpen.set(false)
+    }
+    setGeneration((value) => value + 1)
+  }, [target, services])
+
+  const content =
+    view === 'settings'
+      ? jsx('div', {
+          className: 'pv-settings',
+          children: jsx(SettingsPage, { ctx, section: section || 'general' }),
+        })
+      : jsx(App, { ctx })
+  return jsx(Fragment, { key: `${ID}-${generation}`, children: content })
+}
+
 export default definePreview({
   navigation: NAVIGATION,
   scenarios: SCENARIOS,
   locales: LOCALES,
+  controls: LOADING_CONTROLS,
+  states: LOADING_STATES,
   i18n: BUNDLES,
   styles: [pluginStyles],
   sdk: {
@@ -136,6 +186,11 @@ export default definePreview({
   setup(services) {
     activeHost = services.host
     setRest(services.rest)
+    services.rest.use(async (request, next) => {
+      const target = services.controls.get(LOADING_CONTROL_ID)
+      if (shouldHoldRequest(target, request.path)) return NEVER
+      return next(request)
+    })
     return {
       onLocaleChange(locale) {
         return getApi()
@@ -145,14 +200,14 @@ export default definePreview({
       },
     }
   },
-  render({ view, section, services }) {
+  render({ view, section, services, controls }) {
     const ctx = makeCtx(services)
-    if (view === 'settings') {
-      return jsx('div', {
-        className: 'pv-settings',
-        children: jsx(SettingsPage, { ctx, section: section || 'general' }),
-      })
-    }
-    return jsx(App, { ctx })
+    return jsx(PreviewScreen, {
+      view,
+      section,
+      target: controls?.[LOADING_CONTROL_ID] || 'none',
+      services,
+      ctx,
+    })
   },
 })
