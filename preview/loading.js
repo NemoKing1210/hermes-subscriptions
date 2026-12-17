@@ -24,6 +24,7 @@ export const LOADING_CONTROLS = [
     label: 'Loading target',
     description: 'Keeps the selected request pending to inspect its loading skeleton',
     group: 'Loading states',
+    visibleWhen: () => false,
     defaultValue: 'none',
     options: [
       { value: 'none', label: 'Off' },

@@ -32,10 +32,10 @@ All commands are wrappers around the `hermes-preview` CLI (`hermes-preview dev`,
 
 ## Loading skeleton controls
 
-The right-hand Controls panel exposes a **Loading target** selector (Off / App screen /
-Settings screen / Conflicts dialog / Import dialog) and a **States** section with presets
-(`App skeleton`, `Settings skeleton`, `Conflicts skeleton`, `Import skeleton`). Selecting a target
-registers a highest-priority REST middleware rule that keeps the matching request pending
+The right-hand **States** section exposes loading presets (`App skeleton`, `Settings skeleton`,
+`Conflicts skeleton`, `Import skeleton`); clicking the active state again turns it off and resets
+its controls. Selecting a state registers a highest-priority REST middleware rule that keeps the
+matching request pending
 (`/overview`, `/config`, `/integrations/google/conflicts`, `/integrations/google/import/preview`),
 clears the relevant query cache and remounts the screen so its skeleton appears immediately.
 Conflicts and Import states switch to the seeded `calendar` scenario and open the matching dialog.

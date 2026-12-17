@@ -20,6 +20,8 @@ test('loading control offers off and the four skeleton targets', () => {
   assert.equal(control.type, 'select')
   assert.equal(control.defaultValue, 'none')
   assert.match(control.description, /pending/i)
+  assert.equal(typeof control.visibleWhen, 'function')
+  assert.equal(control.visibleWhen({}, {}), false)
   assert.deepEqual(
     control.options.map((option) => option.value),
     LOADING_TARGETS
