@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL, fileURLToPath } from 'node:url'
 import * as esbuild from 'esbuild'
@@ -102,4 +102,9 @@ test('ImportDialogSkeleton renders import rows with checkbox, name and action', 
   assert.match(markup, /hs-skel-import-check/)
   assert.match(markup, /hs-skel-import-name/)
   assert.match(markup, /hs-skel-import-action/)
+})
+
+test('skeleton header does not inherit page-filling flex from hs-header', () => {
+  const css = readFileSync(new URL('../../desktop/src/styles.css', import.meta.url), 'utf8')
+  assert.match(css, /\.hs-skeleton-header\s*\{[^}]*flex:\s*0\s+0\s+auto/s)
 })
