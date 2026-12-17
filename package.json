@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.12.0",
-    "@nemoking/hermes-plugin-preview": "^0.4.0",
+    "@nemoking/hermes-plugin-preview": "^0.5.0",
     "c8": "^12.0.0",
     "esbuild": "^0.25.0",
     "eslint": "^9.12.0",
